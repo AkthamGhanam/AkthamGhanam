@@ -1,5 +1,5 @@
 <a href="https://akthamghanam.github.io/AkthamGhanam/">
-  <img src="assets/readme/portada.jpg" alt="Aktham Ghanam: «Resuelvo problemas de empresas uniendo economía y tecnología»" width="100%">
+  <img src="assets/readme/portada.jpg" alt="Aktham Ghanam, CEO de Bytes Technology: «Resuelvo problemas de empresas uniendo economía y tecnología». Economista, solucionador, tecnología aplicada." width="100%">
 </a>
 
 # Hola, soy Aktham Ghanam
