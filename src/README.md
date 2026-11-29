@@ -2,7 +2,7 @@
 
 El sitio publicado en [akthamghanam.github.io/AkthamGhanam](https://akthamghanam.github.io/AkthamGhanam/) es una sola página en HTML, CSS y JavaScript, sin framework y sin dependencias que instalar.
 
-<img src="../assets/readme/sitio.jpg" alt="Sección «Hablemos» del sitio: el formulario por pasos y, a su lado, el mensaje armándose en vivo" width="100%">
+<img src="../assets/readme/sitio.jpg" alt="Sección «Hablemos» del sitio: el formulario de contacto, en una sola pantalla" width="100%">
 
 ## Cómo está organizada
 
@@ -14,19 +14,17 @@ Es una marca personal, así que todo va en primera persona y en lo esencial. Des
 4. **Proyectos.** Un índice con NIVEL, Education, Economía interactiva y WebMaind: qué es cada uno, su reconocimiento y sus enlaces.
 5. **Hablemos.** El formulario de contacto. Ocupa exactamente una pantalla.
 
-Abajo queda el **pie de página**, que se revela cuando la sección de contacto se levanta. Ahí están el WhatsApp, el correo y las redes, cada una con su icono y su usuario.
+Abajo queda el **pie de página**, que se revela cuando la sección de contacto se levanta. Ahí están el correo y las redes, cada una con su icono y su usuario.
 
-Al dejar la portada aparece una barra flotante que marca en qué sección estás (en el teléfono, un menú a pantalla completa). La barra de desplazamiento del navegador va oculta; en su lugar, una línea verde arriba muestra cuánto llevas leído.
+La página abre con un saludo en varios idiomas y el isotipo, y una cortina que sube para mostrar la portada. Al dejar la portada aparece una barra flotante que marca en qué sección estás (en el teléfono, un menú a pantalla completa). La barra de desplazamiento del navegador va oculta; en su lugar, una línea verde arriba muestra cuánto llevas leído.
 
 ## El formulario
 
-No hay servidor. El mensaje se arma en la página y sale por WhatsApp o por correo, desde la cuenta de quien escribe.
+Es un formulario clásico: nombre, correo, teléfono y empresa (opcionales), tema y mensaje. Ocupa una sola pantalla, también en el teléfono.
 
-- Es un asistente de cuatro pasos y se ve uno a la vez: de qué quieres hablar, el mensaje, quién eres y por dónde te respondo. Así cabe en una pantalla, también en el teléfono.
-- Al elegir el tema pasa solo al siguiente paso. Con teclado se avanza con Enter y se vuelve con «Atrás».
-- Solo pide el dato que hace falta: el número si la respuesta va por WhatsApp o llamada, el correo si va por correo.
-- En escritorio, a la izquierda se ve el mensaje armándose tal como me va a llegar, con lo que aún falta.
-- El último paso envía: abre WhatsApp o el correo con el mensaje ya escrito.
+- Cada mensaje llega a mi correo con mi isotipo, el asunto y los datos de quien escribe. De eso se encarga un programa pequeño de Google Apps Script; cómo publicarlo está en [`correo/README.md`](../correo/README.md).
+- Mientras ese programa no esté publicado, el formulario abre el correo de quien escribe con el mensaje ya redactado.
+- Avisa de los errores mientras la persona escribe y, si el envío falla, conserva lo escrito y ofrece el correo directo.
 - Guarda un borrador en el navegador de la persona (`localStorage`) y lo borra al enviar. No sale de su dispositivo.
 
 ## Cómo se edita
@@ -52,6 +50,9 @@ Luego abre `http://localhost:8000` en el navegador.
 ├── index.html            Página publicada (se genera, no se edita a mano)
 ├── sitemap.xml           Mapa del sitio (se genera)
 ├── build.py              Arma index.html y sitemap.xml a partir de src/page.html
+├── correo/
+│   ├── Codigo.gs         Programa que envía a mi correo los mensajes del formulario
+│   └── README.md         Cómo publicarlo
 ├── src/
 │   ├── page.html         Fuente de la página: estilos, contenido y animaciones
 │   └── README.md         Este documento
@@ -65,7 +66,7 @@ Luego abre `http://localhost:8000` en el navegador.
 
 Están al inicio del script, al final de `src/page.html`. Si alguno queda vacío, la página no lo muestra.
 
-- **`CONTACTO`**, con `whatsapp` (solo dígitos, con código de país), `whatsappVisible` (como se lee en pantalla) y `correo`. De ahí salen el envío del formulario y los enlaces directos.
+- **`CONTACTO`**, con `correo` (mi buzón, que aparece en el contacto y en el pie) y `servicio` (la dirección del programa que envía los mensajes del formulario; ver [`correo/README.md`](../correo/README.md)).
 - **`REDES`**, con la dirección completa de GitHub, YouTube, Instagram, X y Facebook. Aparecen en el pie, cada una con su icono.
 
 Si cambian las redes, se actualiza también la lista `REDES` al inicio de `build.py`, que es la que leen los buscadores.

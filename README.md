@@ -41,7 +41,7 @@ Empecé con la tecnología a los 12 años, con un sistema sencillo para que las 
 
 ## Hablemos
 
-Escríbeme desde el [formulario de mi sitio](https://akthamghanam.github.io/AkthamGhanam/#contacto), por [WhatsApp](https://wa.me/584121379799) o a ghanamaktham@gmail.com.
+Escríbeme desde el [formulario de mi sitio](https://akthamghanam.github.io/AkthamGhanam/#contacto) o a ghanamaktham@gmail.com.
 
 [YouTube](https://www.youtube.com/@AkthamGhanam) · [Instagram](https://www.instagram.com/aktham.abel/) · [X](https://x.com/AkthamGhan14658) · [Facebook](https://www.facebook.com/aktham.ghanam.2025/)
 

@@ -38,7 +38,8 @@
 <style>
 /* Layout: la portada queda fija y la página sube sobre ella en hojas de color que se apilan. Es una marca
    personal, así que todo va en primera persona y en lo esencial: quién soy, qué hago, la empresa que dirijo,
-   lo que he construido y cómo hablar conmigo. El contacto cabe en una pantalla y el pie reúne las redes.
+   lo que he construido y cómo hablar conmigo. El contacto cabe en una pantalla, sus mensajes llegan al correo,
+   y el pie reúne las redes.
    La barra de desplazamiento del navegador va oculta: la línea verde de arriba marca el avance. */
 :root{
   color-scheme: dark;
@@ -112,9 +113,10 @@ ul,ol{list-style:none}
 /* ── entrada ──────────────────────────────────────────── */
 .pre{display:none}
 /* la red de seguridad: si las librerías tardan, la cortina se quita sola */
-.js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--onix);color:#fff;animation:preFuera 0s 6s forwards}
+.js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--onix);color:#fff;border-radius:0 0 var(--R) var(--R);will-change:transform;animation:preFuera 0s 12s forwards}
 @keyframes preFuera{to{visibility:hidden}}
 .pre-word{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5.4vw,4rem);opacity:0}
+.pre-iso{position:absolute;width:clamp(44px,5vw,64px);height:auto;opacity:0}
 
 /* ── cabecera, isla de navegación y menú ──────────────── */
 .salto{position:fixed;left:12px;top:12px;z-index:120;background:#fff;color:var(--onix);padding:.8em 1.2em;border-radius:99px;font-weight:600;transform:translateY(-220%);transition:transform .3s}
@@ -279,105 +281,56 @@ ul,ol{list-style:none}
 .enlace{display:grid;grid-template-columns:auto minmax(2rem,1fr) auto;align-items:center;gap:clamp(.8rem,1.6vw,1.4rem);background:#18222c;border-radius:clamp(18px,2vw,28px);padding:clamp(1.2rem,2vw,1.9rem) clamp(1.1rem,2vw,1.8rem);font-family:var(--bytes);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.5rem);letter-spacing:-.02em;line-height:1}
 .enlace i{display:block;height:2px;border-radius:2px;background:linear-gradient(90deg,#9bd67f,var(--verde));transform-origin:left}
 
-/* 5 · hablemos: cabe en una pantalla; el formulario avanza un paso a la vez */
+/* 5 · hablemos: un formulario clásico que cabe en una pantalla; el mensaje llega al correo */
 .cola{position:relative}
 .cola>.band{z-index:1;border-radius:var(--R);padding-bottom:0}
 .con{min-height:100svh;display:grid;align-content:center;padding-block:clamp(76px,10svh,108px) clamp(28px,5svh,56px)}
 .con-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(2rem,5vw,6rem);align-items:center}
-.con-lado{display:grid;gap:clamp(1rem,2.4svh,1.7rem)}
-.cta-t{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,min(5vw,9svh),5rem);line-height:1;letter-spacing:-.02em}
+.con-lado{display:grid;gap:clamp(1rem,2.4svh,1.7rem);justify-items:start}
+.cta-t{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,min(5.6vw,10svh),5.6rem);line-height:1;letter-spacing:-.02em}
 .cta-t em{font-style:italic;font-weight:400}
 .cta-t .q{color:#9bd67f}
-.con-lado .lead{font-size:clamp(1rem,1.2vw,1.12rem);max-width:30em;opacity:.92}
+.con-lado .lead{font-size:clamp(1rem,1.25vw,1.16rem);max-width:28em;opacity:.92}
+.con-correo{display:grid;gap:.3rem;margin-top:clamp(.2rem,1.4svh,1rem)}
+.con-correo .mono{color:#9bd67f}
+.con-correo a{font-family:var(--serif);font-size:clamp(1.2rem,1.9vw,1.7rem);line-height:1.2;overflow-wrap:anywhere;border-bottom:1px solid var(--linea-osc);padding-bottom:.25em;transition:color .3s,border-color .3s}
+.con-correo a:hover,.con-correo a:focus-visible{color:#9bd67f;border-color:#9bd67f}
 
-.previa{background:var(--onix);border-radius:clamp(18px,2vw,28px);padding:clamp(1rem,1.5vw,1.3rem);display:grid;gap:.9rem;box-shadow:0 30px 60px -34px rgba(0,0,0,.75)}
-.previa-top{display:flex;align-items:center;gap:.8rem}
-.previa-yo{flex:none;width:40px;height:40px;border-radius:50%;background:var(--grafito);display:grid;place-items:center}
-.previa-yo svg{width:14px;height:auto}
-.previa-top b{display:block;font-weight:600;font-size:.95rem;line-height:1.25}
-.previa-top small{display:block;font-size:.8rem;line-height:1.3;color:var(--claro-2)}
-.previa-top .mono{margin-left:auto;color:#9bd67f;white-space:nowrap}
-.burbuja{justify-self:end;max-width:96%;max-height:min(26svh,250px);overflow-y:auto;scrollbar-width:thin;background:var(--niebla);color:var(--carbon);border-radius:18px 18px 4px 18px;padding:.9em 1.05em;font-size:.95rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.burbuja .hueco{color:rgba(16,24,32,.6);background:rgba(16,24,32,.08);border-radius:6px;padding:.05em .4em}
-.previa-pie{display:flex;align-items:center;justify-content:flex-end;gap:.5em;color:var(--oro);text-align:right}
-.previa-pie svg{flex:none;width:1.25em;height:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .3s}
-.previa.lista .previa-pie{color:#9bd67f}
-.previa.lista .previa-pie svg{opacity:1}
-
-.form{background:var(--blanco);color:var(--tinta);border-radius:var(--R);padding:clamp(1.2rem,2.6vw,2.6rem);display:flex;flex-direction:column;min-height:clamp(430px,60svh,540px)}
-#campos,.hecho{flex:1;display:flex;flex-direction:column;min-height:0}
-.form-top{display:flex;align-items:center;gap:1rem;margin-bottom:clamp(1rem,2.6svh,1.9rem)}
-.form-top .mono{color:var(--tinta-2);white-space:nowrap}
-.form-barra{flex:1;height:4px;border-radius:4px;background:var(--papel);overflow:hidden}
-.form-barra i{display:block;height:100%;border-radius:inherit;background:var(--verde);transform:scaleX(var(--p,.25));transform-origin:left;transition:transform .8s var(--suave)}
-.paso{border:0;margin:0;padding:0;min-width:0}
-.paso>legend{display:block;width:100%;padding:0}
-.paso>*+*{margin-top:clamp(.8rem,2svh,1.2rem)}
-.paso-t{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.15}
-.num{flex:none;position:relative;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.8rem;font-weight:500;box-shadow:inset 0 0 0 1px var(--linea);transition:background .4s,box-shadow .4s}
-.num span{transition:opacity .25s}
-.num svg,.tic{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s var(--suave)}
-.num svg{position:absolute;width:44%;height:auto;stroke:#fff}
-.paso.ok .num{background:var(--verde-bytes);box-shadow:none}
-.paso.ok .num span{opacity:0}
-.paso.ok .num svg{stroke-dashoffset:0;transition-delay:.12s}
-.fila2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem clamp(.9rem,1.6vw,1.4rem);align-items:start}
-.campo-f{display:grid;gap:.45rem;min-width:0}
-.campo-f label,.grupo legend{font-size:.9rem;font-weight:600;padding:0;line-height:1.3}
-.campo-f label small{font-weight:400;color:var(--tinta-2);font-size:inherit}
-.caja{position:relative}
-.campo-f input,.campo-f textarea{display:block;width:100%;border:0;border-radius:clamp(12px,1.2vw,16px);background:var(--papel);padding:.95em 1.1em;font-size:1.05rem;line-height:1.45;color:var(--tinta);color-scheme:light;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .3s,background .3s}
-.caja input{padding-right:2.9em}
-.campo-f textarea{height:clamp(110px,22svh,190px);resize:none}
-.campo-f input::placeholder,.campo-f textarea::placeholder{color:rgba(11,11,12,.5)}
-.campo-f input:hover,.campo-f textarea:hover{box-shadow:inset 0 0 0 1px var(--linea)}
-.campo-f input:focus,.campo-f textarea:focus{outline:0;background:#fff;box-shadow:inset 0 0 0 2px var(--verde)}
-.tic{position:absolute;right:1.05rem;top:50%;width:1.05rem;height:auto;margin-top:-.45rem;stroke:var(--verde-bytes);pointer-events:none}
-.campo-f.bien .tic{stroke-dashoffset:0}
-.campo-f.mal input,.campo-f.mal textarea{box-shadow:inset 0 0 0 2px #b45309;background:#fff}
-.mal .caja,.mal textarea,.mal>.chips{animation:tiembla .45s var(--suave)}
+.form{background:var(--blanco);color:var(--tinta);border-radius:var(--R);padding:clamp(1.2rem,2.4vw,2.4rem)}
+#campos{display:grid;gap:clamp(.6rem,1.6svh,.9rem)}
+.fila2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.6rem,1.6svh,.9rem) clamp(.6rem,1vw,.9rem);align-items:start}
+/* etiqueta flotante: ocupa el lugar del texto y sube al escribir */
+.campo-f{position:relative;min-width:0}
+.campo-f input,.campo-f textarea,.campo-f select{display:block;width:100%;border:0;border-radius:14px;background:var(--papel);padding:1.5em 1.05em .5em;font-size:1.02rem;line-height:1.4;color:var(--tinta);color-scheme:light;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .3s,background .3s}
+.campo-f textarea{height:clamp(96px,19svh,160px);resize:none}
+.campo-f select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:2.6em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230B0B0C' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1.05em center;background-size:.75em}
+.campo-f label{position:absolute;left:1.05rem;top:1rem;font-size:1.02rem;line-height:1.4;color:var(--tinta-2);pointer-events:none;transform-origin:0 0;transition:transform .3s var(--suave),color .3s;white-space:nowrap;max-width:calc(100% - 2rem);overflow:hidden;text-overflow:ellipsis}
+.campo-f label small{font-size:inherit;opacity:.8}
+.campo-f input:focus+label,.campo-f input:not(:placeholder-shown)+label,.campo-f input:-webkit-autofill+label,.campo-f textarea:focus+label,.campo-f textarea:not(:placeholder-shown)+label,.campo-f select+label{transform:translateY(-.6rem) scale(.76)}
+.campo-f input:hover,.campo-f textarea:hover,.campo-f select:hover{box-shadow:inset 0 0 0 1px var(--linea)}
+.campo-f input:focus,.campo-f textarea:focus,.campo-f select:focus{outline:0;background:#fff;box-shadow:inset 0 0 0 2px var(--verde)}
+.campo-f input:focus+label,.campo-f textarea:focus+label,.campo-f select:focus+label{color:var(--verde-bytes)}
+.campo-f.mal input,.campo-f.mal textarea{box-shadow:inset 0 0 0 2px #b45309;background:#fff;animation:tiembla .45s var(--suave)}
 @keyframes tiembla{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
-.err{font-size:.86rem;font-weight:500;color:#9a3412}
-.bajo{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
-.pista{font-size:.9rem;color:var(--tinta-2)}
-.cuenta{color:var(--tinta-2);white-space:nowrap}
-.grupo{border:0;margin:0;padding:0;min-width:0;display:grid;gap:.45rem;align-content:start}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.chips label{position:relative;cursor:pointer}
-.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chips span{display:block;border-radius:99px;padding:.8em 1.15em;font-weight:500;font-size:.93rem;line-height:1.1;background:var(--papel);box-shadow:inset 0 0 0 1px transparent;transition:background .35s,color .35s,box-shadow .35s,transform .35s var(--suave)}
-.chips label:hover span{box-shadow:inset 0 0 0 1px var(--tinta)}
-.chips label:active span{transform:scale(.95)}
-.chips input:checked+span{background:var(--onix);color:#fff;box-shadow:none}
-.chips input:focus-visible+span{outline:2px solid var(--verde);outline-offset:3px}
-#temas span{padding:.95em 1.3em;font-size:1rem}
-.seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--papel);border-radius:99px;padding:5px;--i:0}
-.seg::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 3);border-radius:99px;background:var(--onix);transform:translateX(calc(var(--i) * 100%));transition:transform .55s var(--suave)}
-.seg label{position:relative;cursor:pointer}
-.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.seg span{display:flex;align-items:center;justify-content:center;gap:.55em;padding:.9em .5em;border-radius:99px;font-weight:600;font-size:.95rem;line-height:1.1;transition:color .35s}
-.seg span svg{flex:none;width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.seg input:checked+span{color:#fff}
-.seg input:focus-visible+span{outline:2px solid var(--verde);outline-offset:2px}
-#cajaCorreo{grid-column:1/-1}
-.form-pie{margin-top:auto;padding-top:clamp(1rem,2.4svh,1.6rem)}
-.form-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.err{margin-top:.3rem;font-size:.84rem;font-weight:500;color:#9a3412}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.aviso{border-radius:14px;background:#fdf1e7;color:#7c2d12;padding:.85em 1.05em;font-size:.93rem;line-height:1.45}
+.aviso a{font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.form-pie{display:flex;justify-content:space-between;align-items:center;gap:.8rem 1.6rem;flex-wrap:wrap;margin-top:clamp(.1rem,.8svh,.4rem)}
+.form-nota{font-size:.84rem;color:var(--tinta-2);max-width:22em}
 .form .btn{padding:1.1em 1.8em;font-size:1rem}
-.atras{display:inline-flex;align-items:center;gap:.6em;font-weight:500;padding:.8em .2em}
-.atras svg{width:1.5em;height:.7em;fill:none;stroke:currentColor;stroke-width:1.4;transform:scaleX(-1);transition:transform .5s var(--suave)}
-.atras:hover svg{transform:scaleX(-1) translateX(.3em)}
-.form-nota{margin-top:.9rem;font-size:.84rem;color:var(--tinta-2)}
-.form-nota button,.hecho .enlace-t{font-weight:600;text-decoration:underline;text-underline-offset:.2em}
-.hecho{gap:clamp(.8rem,2svh,1.3rem);align-items:flex-start}
-.hecho-ok{flex:none;width:56px;height:56px;border-radius:50%;background:var(--verde-bytes);display:grid;place-items:center;transform:scale(.5);opacity:0;transition:transform .7s var(--suave),opacity .3s}
+.btn.cargando{pointer-events:none}
+.btn.cargando svg{display:none}
+.btn.cargando::after{content:"";width:1em;height:1em;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:gira .7s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
+.hecho{display:grid;gap:clamp(.9rem,2svh,1.3rem);justify-items:start;padding-block:clamp(.6rem,3svh,2rem)}
+.hecho-ok{width:60px;height:60px;border-radius:50%;background:var(--verde-bytes);display:grid;place-items:center;transform:scale(.5);opacity:0;transition:transform .7s var(--suave),opacity .3s}
 .hecho-ok svg{width:42%;height:auto;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s var(--suave) .3s}
 .hecho.listo .hecho-ok{transform:none;opacity:1}
 .hecho.listo .hecho-ok svg{stroke-dashoffset:0}
-.hecho h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,2.9vw,2.6rem);line-height:1.08}
-.hecho-p{font-size:1.02rem;color:var(--tinta-2);max-width:34em}
-.vista{width:100%;max-height:min(20svh,170px);overflow-y:auto;scrollbar-width:thin;background:var(--papel);border-radius:clamp(14px,1.4vw,20px);padding:1rem 1.2rem;font-size:.95rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.acciones{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;margin-top:auto}
-@media (min-width:901px){.vista{display:none}}
+.hecho h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.08}
+.hecho-p{font-size:1.05rem;color:var(--tinta-2);max-width:32em;overflow-wrap:anywhere}
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;margin-top:.4rem}
 
 /* pie de página: queda debajo y la sección de contacto se levanta para mostrarlo. Aquí viven el contacto directo y las redes. */
 .pie{position:relative;z-index:0;background:var(--onix);color:#fff;overflow:hidden;margin-top:calc(var(--R) * -1);padding-top:var(--R)}
@@ -388,11 +341,10 @@ ul,ol{list-style:none}
 .pie-frase{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.6vw,3.3rem);line-height:1.1;text-wrap:balance}
 .pie-frase em{font-style:italic;font-weight:400;color:var(--verde)}
 .pie-sub{margin-top:1rem;color:var(--claro-2);max-width:30em}
-.lista{border-top:1px solid var(--linea-osc)}
-.lista li{border-bottom:1px solid var(--linea-osc)}
-.lista a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.95rem 0;font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.15;transition:padding-left .5s var(--suave),color .3s}
-.lista a small{font-family:var(--mono);font-size:.8rem;opacity:.8;overflow-wrap:anywhere;text-align:right}
-.lista a:hover,.lista a:focus-visible{padding-left:.5em;color:#9bd67f}
+.pie-contacto{display:grid;gap:1rem;justify-items:start}
+.pie-contacto .mono{color:#9bd67f}
+.pie-correo{font-family:var(--serif);font-size:clamp(1.4rem,2.5vw,2.3rem);line-height:1.15;overflow-wrap:anywhere;border-bottom:1px solid var(--linea-osc);padding-bottom:.25em;transition:color .3s,border-color .3s}
+.pie-correo:hover,.pie-correo:focus-visible{color:#9bd67f;border-color:#9bd67f}
 .pie-rot{display:block;color:var(--claro-2);margin:clamp(2rem,3.4vw,3.2rem) 0 1rem}
 .redes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:clamp(8px,.8vw,12px)}
 .red{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.1rem .8rem;align-items:start;height:100%;border-radius:clamp(16px,1.6vw,22px);padding:clamp(1rem,1.4vw,1.35rem);box-shadow:inset 0 0 0 1px var(--linea-osc);transition:background .45s,box-shadow .45s,transform .6s var(--suave)}
@@ -407,7 +359,13 @@ ul,ol{list-style:none}
 .pie-nombre{position:relative;font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,12.1vw,13.6rem);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-align:center;margin-top:clamp(1.2rem,2vw,2rem);user-select:none}
 .pie-nombre .hueco{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.42)}
 .pie-nombre .lleno{position:absolute;inset:0;color:#fff}
-.js .pie-nombre .lleno{clip-path:inset(0 100% 0 0)}
+/* El pie se va mostrando según cuánto se ha descubierto (--rev, de 0 a 1, lo calcula el script con la posición
+   real en pantalla). El nombre termina de llenarse antes del final, para que siempre quede completo. */
+.pie{--rev:1}
+.js .pie-top>*{opacity:calc(var(--rev) * 3.2);transform:translateY(calc(clamp(0,1 - var(--rev) * 3.2,1) * 50px))}
+.js .redes li{opacity:calc((var(--rev) - .1 - var(--k,0) * .045) * 4);transform:translateY(calc(clamp(0,1 - (var(--rev) - .1 - var(--k,0) * .045) * 4,1) * 40px))}
+.js .pie-nombre{transform:translateY(calc((1 - var(--rev)) * 38%))}
+.js .pie-nombre .lleno{clip-path:inset(0 calc(clamp(0,1.12 - var(--rev) * 1.12,1) * 100%) 0 0)}
 .pie-base{display:flex;justify-content:space-between;align-items:center;gap:.8rem 2rem;flex-wrap:wrap;margin-top:clamp(.6rem,1.4vw,1.4rem);padding-block:clamp(16px,1.8vw,24px) calc(clamp(16px,1.8vw,24px) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--linea-osc);font-size:.88rem;color:var(--claro-2)}
 .pie-base .brand{color:#fff;font-size:.95rem}
 .pie-base .brand svg{width:16px}
@@ -443,27 +401,22 @@ ul,ol{list-style:none}
   .proy-links{justify-content:flex-start}
   .enlace{font-size:1.05rem}
   .con{padding-block:calc(78px + env(safe-area-inset-top,0px)) 22px}
-  .con-lado .lead,.previa{display:none}
+  .con-lado .lead,.con-correo{display:none}
   .cta-t{font-size:clamp(2rem,10vw,2.6rem)}
-  .form{min-height:clamp(400px,62svh,520px)}
-  .fila2{grid-template-columns:minmax(0,1fr)}
-  .seg span svg{display:none}
-  #cajaHora .chips span{padding:.75em .95em;font-size:.88rem}
-  .form-nav .btn{white-space:nowrap;padding:1.05em 1.4em}
-  .form-nav .btn svg{display:none}
-  .atras{flex:none;width:48px;height:48px;justify-content:center;padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px var(--linea)}
-  .atras span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .hecho-ok{width:44px;height:44px}
-  .hecho-p{font-size:.95rem}
-  .vista{max-height:min(15svh,120px);font-size:.9rem}
-  .acciones{gap:.5rem}
-  .acciones .btn{flex:1 1 calc(50% - .5rem);padding:1em .8em;font-size:.92rem;white-space:nowrap}
-  .acciones .btn.sobre-claro{flex-basis:100%}
-  .acciones .btn.linea svg{display:none}
-  .acciones .enlace-t{flex:1 1 100%;text-align:center;padding:.4em 0}
+  .fila2:first-child{grid-template-columns:minmax(0,1fr)}
+  .campo-f label small{display:none}
+  .campo-f label[for=f-tema] small{display:inline}
+  .form-pie .btn{flex:1 1 100%;padding:1em 1.4em}
+  .form{padding:16px}
+  #campos,.fila2{gap:.5rem}
+  .campo-f input,.campo-f textarea,.campo-f select{padding:1.35em .95em .4em;font-size:1rem}
+  .campo-f label{left:.95rem;top:.86rem;font-size:1rem}
+  .campo-f textarea{height:clamp(80px,13svh,120px)}
+  .form-nota{font-size:.8rem}
   .redes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pie-base{justify-content:flex-start}
 }
+@media (max-width:900px) and (max-height:700px){.con-lado .ante{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .pre{animation-delay:0s}
@@ -483,6 +436,7 @@ ul,ol{list-style:none}
 <!-- ═══ ENTRADA ═══ -->
 <div class="pre" id="pre" aria-hidden="true">
   <div class="pre-word" id="preWord">Hola</div>
+  <svg class="pre-iso iso" id="preIso" viewBox="0 0 590 832"><use href="#iso"/></svg>
 </div>
 
 <!-- ═══ NAVEGACIÓN ═══ -->
@@ -686,95 +640,47 @@ ul,ol{list-style:none}
         <div class="con-lado">
           <p class="ante">Hablemos</p>
           <h2 class="cta-t" id="t-contacto" data-split><span class="nw"><span class="q">¿</span>De</span> qué <span class="nw"><em>hablamos</em><span class="q">?</span></span></h2>
-          <p class="lead" data-rise>El mensaje me llega directo a mí. Lo leo yo mismo y te respondo por donde prefieras.</p>
-          <div class="previa" id="previa" aria-hidden="true" data-rise>
-            <div class="previa-top">
-              <span class="previa-yo"><svg class="iso" viewBox="0 0 590 832"><use href="#iso"/></svg></span>
-              <div><b>Aktham Ghanam</b><small id="previaCanal">por WhatsApp</small></div>
-              <span class="mono">Así me llega</span>
-            </div>
-            <p class="burbuja" id="previaTxt">Hola Aktham…</p>
-            <p class="previa-pie mono"><span id="previaEstado"></span><svg viewBox="0 0 18 10"><path d="M1 5.4l3.2 3.2L10.6 1.6M7.4 8.6L14 1.6"/></svg></p>
-          </div>
+          <p class="lead" data-rise>Déjame tus datos y cuéntame qué tienes en mente. El mensaje llega directo a mi correo y lo leo yo mismo.</p>
+          <p class="con-correo" data-rise><span class="mono">O escríbeme a</span><a href="mailto:ghanamaktham@gmail.com" id="conCorreo">ghanamaktham@gmail.com</a></p>
         </div>
 
         <form class="form" id="form" novalidate data-rise>
           <div id="campos">
-            <div class="form-top">
-              <span class="mono" id="formCuenta" aria-live="polite">Paso 1 de 4</span>
-              <div class="form-barra" aria-hidden="true"><i id="formBarra"></i></div>
+            <div class="fila2">
+              <div class="campo-f"><input id="f-nombre" name="nombre" type="text" placeholder=" " autocomplete="name" autocapitalize="words" maxlength="80" required aria-describedby="e-nombre"><label for="f-nombre">Nombre y apellido</label><p class="err" id="e-nombre" hidden></p></div>
+              <div class="campo-f"><input id="f-correo" name="correo" type="email" placeholder=" " inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" required aria-describedby="e-correo"><label for="f-correo">Correo</label><p class="err" id="e-correo" hidden></p></div>
             </div>
-
-            <fieldset class="paso" id="p-tema">
-              <legend><span class="paso-t" tabindex="-1"><span class="num"><span>1</span><svg viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></span>¿De qué quieres hablar?</span></legend>
-              <div class="chips" id="temas">
-                <label><input type="radio" name="tema" id="tm-problema" value="un problema de mi empresa" aria-describedby="e-tema"><span>Un problema de mi empresa</span></label>
-                <label><input type="radio" name="tema" id="tm-proyecto" value="un proyecto o una idea"><span>Un proyecto o una idea</span></label>
-                <label><input type="radio" name="tema" id="tm-evento" value="una charla o un evento"><span>Una charla o un evento</span></label>
-                <label><input type="radio" name="tema" id="tm-colab" value="una colaboración"><span>Una colaboración</span></label>
-                <label><input type="radio" name="tema" id="tm-saludo" value="saludarte"><span>Solo saludar</span></label>
-              </div>
-              <p class="err" id="e-tema" hidden></p>
-            </fieldset>
-
-            <div class="paso" id="p-detalle" hidden>
-              <label class="paso-t" for="f-detalle" tabindex="-1"><span class="num"><span>2</span><svg viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></span>Cuéntame</label>
-              <div class="campo-f">
-                <textarea id="f-detalle" name="detalle" maxlength="1200" aria-describedby="pista e-detalle"></textarea>
-                <div class="bajo"><p class="pista" id="pista">Con tus palabras. Unas líneas bastan.</p><span class="mono cuenta" id="cuenta" hidden></span></div>
-                <p class="err" id="e-detalle" hidden></p>
-              </div>
+            <div class="fila2">
+              <div class="campo-f"><input id="f-tel" name="tel" type="tel" placeholder=" " inputmode="tel" autocomplete="tel" maxlength="24" aria-describedby="e-tel"><label for="f-tel">Teléfono <small>(opcional)</small></label><p class="err" id="e-tel" hidden></p></div>
+              <div class="campo-f"><input id="f-empresa" name="empresa" type="text" placeholder=" " autocomplete="organization" maxlength="80"><label for="f-empresa">Empresa <small>(opcional)</small></label></div>
             </div>
-
-            <fieldset class="paso" id="p-quien" hidden>
-              <legend><span class="paso-t" tabindex="-1"><span class="num"><span>3</span><svg viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></span>¿Quién eres?</span></legend>
-              <div class="fila2">
-                <div class="campo-f"><label for="f-nombre">Nombre y apellido</label><div class="caja"><input id="f-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required aria-describedby="e-nombre"><svg class="tic" viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></div><p class="err" id="e-nombre" hidden></p></div>
-                <div class="campo-f"><label for="f-empresa">Empresa o proyecto <small>(opcional)</small></label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="80"></div>
-              </div>
-            </fieldset>
-
-            <fieldset class="paso" id="p-canal" hidden>
-              <legend><span class="paso-t" tabindex="-1"><span class="num"><span>4</span><svg viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></span>¿Por dónde te respondo?</span></legend>
-              <div class="seg" id="canales">
-                <label><input type="radio" name="canal" id="cn-wa" value="WhatsApp" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp</span></label>
-                <label><input type="radio" name="canal" id="cn-correo" value="correo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6"/></svg>Correo</span></label>
-                <label><input type="radio" name="canal" id="cn-llamada" value="llamada"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Llamada</span></label>
-              </div>
-              <div class="fila2">
-                <div class="campo-f" id="cajaTel"><label for="f-tel" id="l-tel">Tu WhatsApp</label><div class="caja"><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+58 412 000 0000" aria-describedby="e-tel"><svg class="tic" viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></div><p class="err" id="e-tel" hidden></p></div>
-                <div class="campo-f" id="cajaCorreo" hidden><label for="f-correo">Tu correo</label><div class="caja"><input id="f-correo" name="correo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="tu@correo.com" aria-describedby="e-correo"><svg class="tic" viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></div><p class="err" id="e-correo" hidden></p></div>
-                <fieldset class="grupo" id="cajaHora">
-                  <legend>Mejor horario</legend>
-                  <div class="chips">
-                    <label><input type="radio" name="hora" id="h-manana" value="mañana"><span>Mañana</span></label>
-                    <label><input type="radio" name="hora" id="h-tarde" value="tarde"><span>Tarde</span></label>
-                    <label><input type="radio" name="hora" id="h-noche" value="noche"><span>Noche</span></label>
-                    <label><input type="radio" name="hora" id="h-igual" value="" checked><span>Me da igual</span></label>
-                  </div>
-                </fieldset>
-              </div>
-            </fieldset>
-
+            <div class="campo-f">
+              <select id="f-tema" name="tema">
+                <option value="">Elige un tema</option>
+                <option value="un problema de mi empresa">Un problema de mi empresa</option>
+                <option value="un proyecto o una idea">Un proyecto o una idea</option>
+                <option value="una charla o un evento">Una charla o un evento</option>
+                <option value="una colaboración">Una colaboración</option>
+                <option value="saludarte">Solo saludar</option>
+              </select>
+              <label for="f-tema">¿De qué quieres hablar? <small>(opcional)</small></label>
+            </div>
+            <div class="campo-f"><textarea id="f-mensaje" name="mensaje" placeholder=" " maxlength="1200" required aria-describedby="e-mensaje"></textarea><label for="f-mensaje">Tu mensaje</label><p class="err" id="e-mensaje" hidden></p></div>
+            <div class="trampa" aria-hidden="true"><label for="f-web">No llenes este campo</label><input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+            <p class="aviso" id="aviso" role="alert" hidden></p>
             <div class="form-pie">
-              <div class="form-nav">
-                <button class="atras" type="button" id="atras" style="visibility:hidden"><svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg><span>Atrás</span></button>
-                <button class="btn sobre-claro" type="submit" id="enviar"><span id="enviarT">Siguiente</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></button>
-              </div>
-              <p class="form-nota">Uso tus datos solo para responderte. <span id="borradorNota" hidden>El borrador queda en este dispositivo. <button type="button" id="vaciar">Vaciar</button></span></p>
+              <p class="form-nota">Uso tus datos solo para responderte.</p>
+              <button class="btn sobre-claro" type="submit" id="enviar"><span id="enviarT">Enviar mensaje</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></button>
             </div>
           </div>
 
           <div class="hecho" id="hecho" hidden>
             <span class="hecho-ok" aria-hidden="true"><svg viewBox="0 0 12 10"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></span>
-            <h3 id="hechoT" tabindex="-1">Solo falta darle a enviar.</h3>
+            <h3 id="hechoT" tabindex="-1">Mensaje enviado.</h3>
             <p class="hecho-p" id="hechoP"></p>
-            <p class="vista" id="vista"></p>
             <div class="acciones">
-              <a class="btn sobre-claro" id="enviarWa" target="_blank" rel="noopener" hidden><span>Abrir WhatsApp</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-              <a class="btn sobre-claro" id="enviarCorreo" hidden><span>Abrir el correo</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-              <button class="btn linea" type="button" id="copiarMsg"><span>Copiar mensaje</span></button>
-              <button class="enlace-t" type="button" id="editar">Editar mensaje</button>
+              <a class="btn sobre-claro" id="abrirCorreo" hidden><span>Abrir el correo otra vez</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+              <button class="btn linea" type="button" id="otro"><span>Escribir otro mensaje</span></button>
             </div>
           </div>
         </form>
@@ -790,10 +696,11 @@ ul,ol{list-style:none}
           <p class="pie-frase">Gracias por llegar hasta aquí. <em>Sigamos la conversación.</em></p>
           <p class="pie-sub">Uno economía y tecnología para resolver problemas de empresas. Desde Valencia, Venezuela.</p>
         </div>
-        <ul class="lista" id="directo">
-          <li><a href="https://wa.me/584121379799" target="_blank" rel="noopener">WhatsApp <small>+58 412 137 9799</small></a></li>
-          <li><a href="mailto:ghanamaktham@gmail.com">Correo <small>ghanamaktham@gmail.com</small></a></li>
-        </ul>
+        <div class="pie-contacto">
+          <span class="mono">Escríbeme</span>
+          <a class="pie-correo" href="mailto:ghanamaktham@gmail.com" id="pieCorreo">ghanamaktham@gmail.com</a>
+          <a class="btn" href="#contacto">Ir al formulario <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+        </div>
       </div>
 
       <h3 class="mono pie-rot">Mis redes</h3>
@@ -828,10 +735,13 @@ ul,ol{list-style:none}
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
 (function(){
-  /* Datos de contacto. Al completarlos se activan los botones de envío y la lista "directo".
-     whatsapp: solo dígitos con código de país (ej. 584121234567). Las redes llevan la dirección completa;
-     las que queden vacías no se muestran. */
-  var CONTACTO={ whatsapp:'584121379799', whatsappVisible:'+58 412 137 9799', correo:'ghanamaktham@gmail.com' };
+  /* Datos de contacto.
+     correo: el buzón de Aktham; aparece en la sección de contacto y en el pie.
+     servicio: la dirección de la aplicación web que envía los mensajes del formulario a ese buzón, con formato
+     (termina en /exec; cómo publicarla está en correo/README.md). Mientras esté vacía, el formulario abre el
+     correo de quien escribe con el mensaje ya redactado.
+     Las redes llevan la dirección completa; las que queden vacías no se muestran. */
+  var CONTACTO={ correo:'ghanamaktham@gmail.com', servicio:'' };
   var REDES={ GitHub:'https://github.com/AkthamGhanam', YouTube:'https://www.youtube.com/@AkthamGhanam', Instagram:'https://www.instagram.com/aktham.abel/', X:'https://x.com/AkthamGhan14658', Facebook:'https://www.facebook.com/aktham.ghanam.2025/' };
 
   var root=document.documentElement, $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
@@ -848,6 +758,9 @@ ul,ol{list-style:none}
   var isla=$('#isla'), islaPill=$('#islaPill'), islaLinks=$$('#islaLinks a'), fab=$('#fab'), avance=$('#avance');
   var secciones=islaLinks.map(function(a){ return $(a.getAttribute('href')); });
   var secQuien=$('#quien'), secContacto=$('#contacto'), activa=-1, navPedido=false;
+  var pie=$('#pie'), FRACCION_REVELADO=.7;
+  /* si el pie cabe en la pantalla, se queda fijo abajo y la sección de contacto lo va destapando */
+  function pieModo(){ pie.classList.toggle('revela',pie.offsetHeight<=innerHeight); }
   function moverPill(){
     var a=islaLinks[activa];
     islaPill.style.setProperty('--o',a?'1':'0');
@@ -860,6 +773,9 @@ ul,ol{list-style:none}
     var pasoPortada=secQuien.getBoundingClientRect().top<alto*UMBRAL_PORTADA, enContacto=secContacto.getBoundingClientRect().top<alto*UMBRAL_CONTACTO;
     isla.classList.toggle('ver',pasoPortada);
     fab.classList.toggle('ver',pasoPortada&&!enContacto);
+    /* cuánto del pie se ha descubierto: se mide con la posición real, así no depende del alto total de la
+       página (que en el teléfono cambia cuando aparece o se esconde la barra del navegador) */
+    if(!reduce) pie.style.setProperty('--rev',Math.min(1,Math.max(0,(alto-secContacto.getBoundingClientRect().bottom)/(Math.min(pie.offsetHeight,alto)*FRACCION_REVELADO))).toFixed(3));
     var n=-1;
     if(!enContacto) secciones.forEach(function(s,i){ if(s&&s.getBoundingClientRect().top<alto*UMBRAL_SECCION) n=i; });
     if(n===activa) return;
@@ -869,9 +785,9 @@ ul,ol{list-style:none}
   }
   function pedirNav(){ if(navPedido) return; navPedido=true; requestAnimationFrame(navegar); }
   addEventListener('scroll',pedirNav,{passive:true});
-  addEventListener('resize',function(){ moverPill(); pedirNav(); });
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(moverPill);
-  navegar();
+  addEventListener('resize',function(){ pieModo(); moverPill(); pedirNav(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ pieModo(); moverPill(); pedirNav(); });
+  pieModo(); navegar();
 
   /* ════ menú (pantallas pequeñas) ════ */
   var burger=$('#burger'), menu=$('#menu'), abierto=false;
@@ -920,240 +836,138 @@ ul,ol{list-style:none}
     });
   });
 
-  /* ════ formulario de contacto: un paso a la vez, en una sola pantalla ════
-     No hay servidor: el mensaje se arma aquí y sale por WhatsApp o por correo, desde la cuenta de quien escribe. */
-  var CORREO_OK=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, TEL_MIN_DIGITOS=7, NOMBRE_MIN=2, CLAVE_BORRADOR='ag-borrador', AVISO_CUENTA=.8;
-  var ESPERA_AVANCE=320, PAUSA_ENTRE_PASOS=350;
-  var PISTA_BASE='Con tus palabras. Unas líneas bastan.';
-  var PISTAS={ 'un problema de mi empresa':'¿Qué pasa, desde cuándo y cuánto crees que te cuesta?', 'un proyecto o una idea':'¿Qué quieres construir y en qué punto está?',
-    'una charla o un evento':'¿Qué evento es, cuándo y para quiénes?', 'una colaboración':'¿Qué tienes en mente y dónde encajo yo?', 'saludarte':'Si quieres, deja unas líneas. No hace falta.' };
-  var FALTA={ tema:'el tema', detalle:'tu mensaje', nombre:'tu nombre', tel:'tu número', correo:'tu correo' };
-  var PASOS=[ {id:'p-tema',claves:['tema']}, {id:'p-detalle',claves:['detalle']}, {id:'p-quien',claves:['nombre']}, {id:'p-canal',claves:['tel','correo']} ];
-  var ORDEN=['tema','detalle','nombre','tel','correo'], ULTIMO=PASOS.length-1;
-  var form=$('#form'), campos=$('#campos'), hecho=$('#hecho'), vista=$('#vista');
-  var fNombre=$('#f-nombre'), fEmpresa=$('#f-empresa'), fCorreo=$('#f-correo'), fTel=$('#f-tel'), fDetalle=$('#f-detalle');
-  var btnWa=$('#enviarWa'), btnCorreo=$('#enviarCorreo'), btnCopiar=$('#copiarMsg'), btnAtras=$('#atras'), previa=$('#previa'), previaTxt=$('#previaTxt');
-  var paso=0, cambioDePaso=0, enviando=false, guardaT, avanceT;
-  var DONDE={
-    tema:{caja:$('#p-tema'),foco:$('#tm-problema'),err:$('#e-tema')},
-    detalle:{caja:fDetalle.closest('.campo-f'),foco:fDetalle,err:$('#e-detalle')},
-    nombre:{caja:fNombre.closest('.campo-f'),foco:fNombre,err:$('#e-nombre')},
-    tel:{caja:$('#cajaTel'),foco:fTel,err:$('#e-tel')},
-    correo:{caja:$('#cajaCorreo'),foco:fCorreo,err:$('#e-correo')}
-  };
+  /* ════ formulario de contacto ════
+     El mensaje se envía al servicio de correo (CONTACTO.servicio, ver correo/README.md), que lo hace llegar con
+     formato al buzón de Aktham. Mientras ese servicio no esté configurado, se abre el correo de quien escribe
+     con el mensaje ya redactado, para que el formulario nunca quede sin salida. */
+  var CORREO_OK=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, TEL_MIN_DIGITOS=7, NOMBRE_MIN=2, CLAVE_BORRADOR='ag-borrador', ESPERA_ENVIO_MS=15000;
+  var CAMPOS=['nombre','correo','tel','empresa','tema','mensaje'], ORDEN=['nombre','correo','tel','mensaje'];
+  var form=$('#form'), campos=$('#campos'), hecho=$('#hecho'), aviso=$('#aviso'), btnEnviar=$('#enviar'), btnAbrir=$('#abrirCorreo');
+  var f={}, enviando=false, guardaT;
+  CAMPOS.forEach(function(c){ f[c]=$('#f-'+c); });
   function unaLinea(s){ return s.replace(/\s+/g,' ').trim(); }
-  function marcado(n){ var r=$('input[name="'+n+'"]:checked'); return r?r.value:''; }
   function leer(){
-    return { nombre:unaLinea(fNombre.value), empresa:unaLinea(fEmpresa.value), correo:fCorreo.value.trim(), tel:unaLinea(fTel.value),
-      tema:marcado('tema'), canal:marcado('canal')||'WhatsApp', hora:marcado('hora'), detalle:fDetalle.value.trim() };
+    return { nombre:unaLinea(f.nombre.value), correo:f.correo.value.trim(), tel:unaLinea(f.tel.value), empresa:unaLinea(f.empresa.value),
+      tema:f.tema.value, mensaje:f.mensaje.value.trim() };
   }
   var REGLAS={
-    tema:function(d){ return d.tema?'':'Elige una opción para saber de qué hablamos.'; },
-    detalle:function(d){ return d.detalle||d.tema==='saludarte'?'':'Cuéntame al menos una línea.'; },
     nombre:function(d){ return d.nombre.length>=NOMBRE_MIN?'':'Dime cómo te llamas.'; },
-    tel:function(d){
-      if(d.canal==='correo') return '';
-      if(!d.tel) return 'Déjame tu número para '+(d.canal==='llamada'?'llamarte.':'responderte por WhatsApp.');
-      return d.tel.replace(/\D/g,'').length>=TEL_MIN_DIGITOS?'':'Ese número parece incompleto. Inclúyelo con código de país.';
-    },
-    correo:function(d){
-      if(d.canal!=='correo') return '';
-      if(!d.correo) return 'Déjame tu correo para responderte por ahí.';
-      return CORREO_OK.test(d.correo)?'':'Revisa el correo: le falta algo.';
-    }
+    correo:function(d){ return !d.correo?'Déjame tu correo para responderte.':(CORREO_OK.test(d.correo)?'':'Revisa el correo: le falta algo.'); },
+    tel:function(d){ return !d.tel||d.tel.replace(/\D/g,'').length>=TEL_MIN_DIGITOS?'':'Ese número parece incompleto.'; },
+    mensaje:function(d){ return d.mensaje?'':'Cuéntame al menos una línea.'; }
   };
-  function errores(d){ var e={}; ORDEN.forEach(function(k){ var t=REGLAS[k](d); if(t) e[k]=t; }); return e; }
-  /* por dónde sale el mensaje: el canal elegido, o el que esté configurado */
-  function via(d){
-    var v=d.canal==='correo'?'correo':'whatsapp';
-    if(!CONTACTO[v]) v=v==='correo'?'whatsapp':'correo';
-    return CONTACTO[v]?v:'';
-  }
-  function urlWa(m){ return 'https://wa.me/'+CONTACTO.whatsapp+'?text='+encodeURIComponent(m); }
-  function urlCorreo(m){ return 'mailto:'+CONTACTO.correo+'?subject='+encodeURIComponent('Hola Aktham')+'&body='+encodeURIComponent(m); }
-
-  /* el mensaje, por partes: 't' es texto y 'h' un hueco que aún falta llenar */
-  function partes(d){
-    var tema=!d.tema?'':(d.tema==='saludarte'?' Te escribo para saludarte.':' Te escribo por '+d.tema+'.');
-    var p=[['t','Hola Aktham, soy '], d.nombre?['t',d.nombre.replace(/[.\s]+$/,'')]:['h','tu nombre'],
-      ['t',(d.empresa?', de '+d.empresa.replace(/[.\s]+$/,''):'')+'.'+tema]];
-    if(d.detalle) p.push(['t','\n\n'+d.detalle]); else if(d.tema!=='saludarte') p.push(['t','\n\n'],['h','tu mensaje']);
-    if(d.canal==='correo') p.push(['t','\n\nRespóndeme por correo a '], d.correo?['t',d.correo]:['h','tu correo'], ['t','.']);
-    else p.push(['t','\n\n'+(d.canal==='llamada'?'Llámame al ':'Respóndeme por WhatsApp al ')], d.tel?['t',d.tel]:['h','tu número'], ['t',(d.hora?', en la '+d.hora:'')+'.']);
-    return p;
-  }
-  function componer(d){ return partes(d).map(function(x){ return x[1]; }).join(''); }
-  function enumerar(l){ return l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l[l.length-1]; }
-
   function marcar(k,texto){
-    var x=DONDE[k];
-    x.caja.classList.toggle('mal',!!texto);
-    if(k!=='tema') x.foco.setAttribute('aria-invalid',texto?'true':'false');
-    x.err.textContent=texto||''; x.err.hidden=!texto;
+    var e=$('#e-'+k);
+    f[k].closest('.campo-f').classList.toggle('mal',!!texto);
+    f[k].setAttribute('aria-invalid',texto?'true':'false');
+    e.textContent=texto||''; e.hidden=!texto;
   }
-  function pintarBoton(d){
-    var v=via(d);
-    $('#enviarT').textContent=paso<ULTIMO?'Siguiente':(v==='correo'?'Enviar por correo':(v==='whatsapp'?'Enviar por WhatsApp':'Preparar mensaje'));
-    $('#previaCanal').textContent=v==='correo'?'por correo':(v==='whatsapp'?'por WhatsApp':'mensaje');
-  }
-  function pintarCanal(d,animar){
-    var porCorreo=d.canal==='correo';
-    $('#canales').style.setProperty('--i',String({WhatsApp:0,correo:1,llamada:2}[d.canal]||0));
-    DONDE.tel.caja.hidden=porCorreo; DONDE.correo.caja.hidden=!porCorreo; $('#cajaHora').hidden=porCorreo;
-    $('#l-tel').textContent=d.canal==='llamada'?'Tu teléfono':'Tu WhatsApp';
-    if(animar&&G&&!reduce) G.fromTo([porCorreo?DONDE.correo.caja:DONDE.tel.caja,$('#cajaHora')],{y:14,opacity:0},{y:0,opacity:1,duration:.55,ease:'expo.out',stagger:.06,overwrite:true});
-  }
-  function pintar(d){
-    var e=errores(d), faltan=ORDEN.filter(function(k){ return e[k]; });
-    PASOS.forEach(function(p){ $('#'+p.id).classList.toggle('ok',!p.claves.some(function(k){ return e[k]; })); });
-    $('#formBarra').style.setProperty('--p',String((paso+1)/PASOS.length));
-    $('#formCuenta').textContent='Paso '+(paso+1)+' de '+PASOS.length;
-    /* un error que ya se mostró se corrige (o se quita) mientras la persona escribe */
-    ORDEN.forEach(function(k){ if(DONDE[k].caja.classList.contains('mal')) marcar(k,e[k]||''); });
-    DONDE.nombre.caja.classList.toggle('bien',!e.nombre);
-    DONDE.tel.caja.classList.toggle('bien',!e.tel&&!!d.tel);
-    DONDE.correo.caja.classList.toggle('bien',!e.correo&&!!d.correo);
-    previaTxt.textContent='';
-    partes(d).forEach(function(x){
-      if(x[0]==='t'){ previaTxt.appendChild(document.createTextNode(x[1])); return; }
-      var h=document.createElement('span'); h.className='hueco'; h.textContent=x[1]; previaTxt.appendChild(h);
-    });
-    previa.classList.toggle('lista',!faltan.length);
-    $('#previaEstado').textContent=faltan.length?'Falta '+enumerar(faltan.map(function(k){ return FALTA[k]; })):'Listo para enviar';
-    var largo=fDetalle.value.length, tope=fDetalle.maxLength, cuenta=$('#cuenta');
-    cuenta.hidden=!(tope>0&&largo>=tope*AVISO_CUENTA);
-    if(!cuenta.hidden) cuenta.textContent='Quedan '+(tope-largo);
-    $('#pista').textContent=PISTAS[d.tema]||PISTA_BASE;
-    $('#borradorNota').hidden=!(d.nombre||d.empresa||d.correo||d.tel||d.detalle);
-    pintarBoton(d);
-  }
-  function refrescar(animarCanal){ var d=leer(); pintarCanal(d,animarCanal); pintar(d); return d; }
-
-  /* los pasos: solo uno a la vista. Con ratón el foco va al campo; en pantallas táctiles va al título,
-     para no abrir el teclado antes de tiempo. */
-  function enfocarPaso(){
-    var caja=$('#'+PASOS[paso].id), campo=$('input:checked,textarea,input:not([type=radio])',caja)||$('input',caja);
-    var destino=fine?campo:$('.paso-t',caja);
-    if(destino) destino.focus({preventScroll:true});
-  }
-  function irPaso(n,opciones){
-    var o=opciones||{}, antes=paso;
-    paso=Math.max(0,Math.min(ULTIMO,n)); cambioDePaso=Date.now(); clearTimeout(avanceT);
-    PASOS.forEach(function(p,i){ $('#'+p.id).hidden=i!==paso; });
-    btnAtras.style.visibility=paso?'visible':'hidden';
-    refrescar();
-    if(G&&!reduce&&o.animar) G.fromTo($('#'+PASOS[paso].id).children,{x:(paso>=antes?1:-1)*30,opacity:0},{x:0,opacity:1,duration:.55,ease:'expo.out',stagger:.05,overwrite:true,clearProps:'transform,opacity'});
-    if(o.foco) enfocarPaso();
-  }
-  function validarPaso(d,n){
-    var e=errores(d), primero=null;
-    PASOS[n].claves.forEach(function(k){ marcar(k,e[k]||''); if(e[k]&&!primero) primero=DONDE[k]; });
-    if(primero) primero.foco.focus({preventScroll:true});
+  function validar(d){
+    var primero=null;
+    ORDEN.forEach(function(k){ var t=REGLAS[k](d); marcar(k,t); if(t&&!primero) primero=f[k]; });
+    if(primero) primero.focus();
     return !primero;
   }
-  function primerPasoMalo(d){
-    var e=errores(d);
-    for(var i=0;i<PASOS.length;i++){ if(PASOS[i].claves.some(function(k){ return e[k]; })) return i; }
-    return -1;
+  function avisar(nodos){
+    aviso.textContent='';
+    (nodos||[]).forEach(function(n){ aviso.appendChild(typeof n==='string'?document.createTextNode(n):n); });
+    aviso.hidden=!nodos;
   }
+  function tituloTema(d){ return !d.tema?'':(d.tema==='saludarte'?'saludarte':d.tema); }
+  /* el mismo mensaje, en texto, para cuando sale por el correo de quien escribe */
+  function urlCorreo(d){
+    var tema=tituloTema(d), cuerpo='Hola Aktham, soy '+d.nombre+(d.empresa?', de '+d.empresa:'')+'.'+(tema?(tema==='saludarte'?' Te escribo para saludarte.':' Te escribo por '+tema+'.'):'')+
+      '\n\n'+d.mensaje+'\n\nCorreo: '+d.correo+(d.tel?'\nTeléfono: '+d.tel:'');
+    return 'mailto:'+CONTACTO.correo+'?subject='+encodeURIComponent('Mensaje de '+d.nombre)+'&body='+encodeURIComponent(cuerpo);
+  }
+  function enlaceCorreo(d){ var a=document.createElement('a'); a.href=urlCorreo(d); a.textContent=CONTACTO.correo; return a; }
 
   /* borrador: se queda en este dispositivo y se borra al enviar */
-  function crudo(){ return { nombre:fNombre.value, empresa:fEmpresa.value, correo:fCorreo.value, tel:fTel.value, detalle:fDetalle.value, tema:marcado('tema'), canal:marcado('canal'), hora:marcado('hora') }; }
   function guardar(){
-    var b=crudo(), hay=b.nombre||b.empresa||b.correo||b.tel||b.detalle||b.tema;
+    var b={}, hay=false;
+    CAMPOS.forEach(function(c){ b[c]=f[c].value; if(b[c]) hay=true; });
     try{ if(hay) localStorage.setItem(CLAVE_BORRADOR,JSON.stringify(b)); else localStorage.removeItem(CLAVE_BORRADOR); }
     catch(err){ /* sin almacenamiento (modo privado o bloqueado): el formulario funciona igual, solo no recuerda el borrador */ }
   }
   function restaurar(){
     var b=null;
     try{ b=JSON.parse(localStorage.getItem(CLAVE_BORRADOR)||'null'); }catch(err){ b=null; /* borrador ilegible o sin almacenamiento: se empieza en blanco */ }
-    if(!b||typeof b!=='object') return false;
-    [['nombre',fNombre],['empresa',fEmpresa],['correo',fCorreo],['tel',fTel],['detalle',fDetalle]].forEach(function(x){
-      if(typeof b[x[0]]==='string') x[1].value=b[x[0]].slice(0,x[1].maxLength>0?x[1].maxLength:undefined);
+    if(!b||typeof b!=='object') return;
+    CAMPOS.forEach(function(c){
+      if(typeof b[c]!=='string') return;
+      if(c==='tema'){ if($$('option',f.tema).some(function(o){ return o.value===b[c]; })) f.tema.value=b[c]; }
+      else f[c].value=b[c].slice(0,f[c].maxLength>0?f[c].maxLength:undefined);
     });
-    ['tema','canal','hora'].forEach(function(n){ $$('input[name="'+n+'"]').forEach(function(r){ if(r.value===b[n]) r.checked=true; }); });
-    return true;
   }
   function olvidar(){ clearTimeout(guardaT); try{ localStorage.removeItem(CLAVE_BORRADOR); }catch(err){ /* sin almacenamiento: no había nada que borrar */ } }
 
   form.addEventListener('input',function(e){
-    refrescar(e.target&&e.target.name==='canal');
+    var k=e.target&&e.target.name;
+    /* un error que ya se mostró se corrige (o se quita) mientras la persona escribe */
+    if(REGLAS[k]&&f[k].closest('.campo-f').classList.contains('mal')) marcar(k,REGLAS[k](leer()));
+    if(!aviso.hidden) avisar(null);
     clearTimeout(guardaT); guardaT=setTimeout(guardar,400);
   });
-  /* al elegir el tema con el dedo o el ratón se pasa solo al siguiente paso; con teclado se avanza con Enter,
-     porque las flechas van cambiando la opción marcada */
-  $('#temas').addEventListener('pointerup',function(){
-    clearTimeout(avanceT);
-    avanceT=setTimeout(function(){ if(paso===0&&marcado('tema')) irPaso(1,{animar:true,foco:true}); },ESPERA_AVANCE);
-  });
-  /* al salir de un campo escrito se avisa si algo no cuadra; los vacíos solo se reclaman al avanzar */
+  /* al salir de un campo escrito se avisa si algo no cuadra; los vacíos solo se reclaman al enviar */
   form.addEventListener('focusout',function(e){
-    var k={ 'f-nombre':'nombre','f-tel':'tel','f-correo':'correo' }[e.target.id];
-    if(!k||!e.target.value.trim()) return;
-    marcar(k,REGLAS[k](leer()));
+    var k=e.target&&e.target.name;
+    if(REGLAS[k]&&e.target.value.trim()) marcar(k,REGLAS[k](leer()));
   });
-  fDetalle.addEventListener('keydown',function(e){
-    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); $('#enviar').click(); }
+  f.mensaje.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); btnEnviar.click(); }
   });
-  btnAtras.addEventListener('click',function(){ irPaso(paso-1,{animar:true,foco:true}); });
 
+  function ocupado(si){
+    enviando=si; btnEnviar.classList.toggle('cargando',si); btnEnviar.setAttribute('aria-busy',si?'true':'false');
+    $('#enviarT').textContent=si?'Enviando…':'Enviar mensaje';
+  }
   function mostrar(listo){
     campos.hidden=listo; hecho.hidden=!listo; hecho.classList.remove('listo');
-    if(listo) requestAnimationFrame(function(){ requestAnimationFrame(function(){ hecho.classList.add('listo'); }); });
-    if(G&&!reduce&&listo) G.fromTo(hecho.children,{y:24,opacity:0},{y:0,opacity:1,duration:.8,ease:'expo.out',stagger:.06,overwrite:true,clearProps:'transform,opacity'});
-    if(listo) $('#hechoT').focus({preventScroll:true});
+    if(!listo) return;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ hecho.classList.add('listo'); }); });
+    if(G&&!reduce) G.fromTo(hecho.children,{y:24,opacity:0},{y:0,opacity:1,duration:.8,ease:'expo.out',stagger:.07,overwrite:true,clearProps:'transform,opacity'});
+    $('#hechoT').focus({preventScroll:true});
   }
-  function anunciar(d,v,abrio){
-    var nombre=d.nombre.split(' ')[0], donde=v==='correo'?'tu correo':'WhatsApp';
-    var respuesta=d.canal==='correo'?'por correo':(d.canal==='llamada'?'con una llamada':'por WhatsApp')+(d.canal!=='correo'&&d.hora?', en la '+d.hora:'');
-    $('#hechoT').textContent=abrio?'Solo falta darle a enviar.':'Tu mensaje está listo.';
-    $('#hechoP').textContent=(abrio?'Se abrió '+donde+' con tu mensaje ya escrito, '+nombre+'. ':(v?'El navegador no abrió '+donde+', '+nombre+'. Ábrelo con el botón de abajo. ':'Cópialo y envíamelo por donde prefieras, '+nombre+'. '))+'Lo leo yo mismo y te respondo '+respuesta+'.';
-    btnWa.hidden=!CONTACTO.whatsapp; btnCorreo.hidden=!CONTACTO.correo;
-    [[btnWa,'whatsapp','Abrir WhatsApp otra vez','Enviar por WhatsApp'],[btnCorreo,'correo','Abrir el correo otra vez','Enviar por correo']].forEach(function(x){
-      var principal=x[1]===v;
-      x[0].classList.toggle('sobre-claro',principal); x[0].classList.toggle('linea',!principal);
-      x[0].querySelector('span').textContent=principal&&abrio?x[2]:x[3];
-    });
+  function exito(d,porSuCorreo){
+    var nombre=d.nombre.split(' ')[0];
+    $('#hechoT').textContent=porSuCorreo?'Solo falta darle a enviar.':'Mensaje enviado.';
+    $('#hechoP').textContent=porSuCorreo?'Se abrió tu correo con el mensaje ya escrito, '+nombre+'. En cuanto lo envíes, lo leo yo mismo y te respondo a '+d.correo+'.'
+      :'Gracias, '+nombre+'. Ya lo tengo en mi correo: lo leo yo mismo y te respondo a '+d.correo+'.';
+    btnAbrir.hidden=!porSuCorreo; if(porSuCorreo) btnAbrir.href=urlCorreo(d);
+    olvidar(); form.reset(); mostrar(true);
+  }
+  function fallo(d,motivo){
+    var texto=motivo==='limite'?'Estoy recibiendo muchos mensajes en este momento. Inténtalo de nuevo en un minuto, o escríbeme a '
+      :(motivo==='datos'?'No pude leer bien tus datos. Revísalos e inténtalo de nuevo, o escríbeme a '
+      :'No pude enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo, o escríbeme a ');
+    avisar([texto,enlaceCorreo(d),'.']);
+  }
+  function enviar(d){
+    var control=window.AbortController?new AbortController():null, reloj=setTimeout(function(){ if(control) control.abort(); },ESPERA_ENVIO_MS);
+    ocupado(true); avisar(null);
+    /* text/plain evita la consulta previa (preflight) que el servicio de correo no responde; el cuerpo sigue siendo JSON */
+    fetch(CONTACTO.servicio,{ method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, signal:control?control.signal:undefined,
+      body:JSON.stringify({ nombre:d.nombre, correo:d.correo, tel:d.tel, empresa:d.empresa, tema:d.tema, mensaje:d.mensaje, web:$('#f-web').value }) })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(j){ if(j&&j.ok===true){ exito(d,false); return; } fallo(d,j&&j.error); })
+      .catch(function(err){ console.error('No se pudo enviar el formulario:',err); fallo(d,'red'); })
+      .then(function(){ clearTimeout(reloj); ocupado(false); });
   }
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    /* un doble clic no debe saltarse un paso ni enviar dos veces */
-    if(enviando||Date.now()-cambioDePaso<PAUSA_ENTRE_PASOS) return;
+    if(enviando) return;
     var d=leer();
-    if(paso<ULTIMO){ if(validarPaso(d,paso)) irPaso(paso+1,{animar:true,foco:true}); return; }
-    var malo=primerPasoMalo(d);
-    if(malo>=0){ if(malo!==paso) irPaso(malo,{animar:true}); validarPaso(d,malo); return; }
-    enviando=true; setTimeout(function(){ enviando=false; },1200);
-    var m=componer(d), v=via(d), abrio=false;
-    vista.textContent=m;
-    if(CONTACTO.whatsapp) btnWa.href=urlWa(m);
-    if(CONTACTO.correo) btnCorreo.href=urlCorreo(m);
-    if(v==='whatsapp'){ var w=window.open(urlWa(m),'_blank'); abrio=!!w; if(w) w.opener=null; }
-    else if(v==='correo'){ location.href=urlCorreo(m); abrio=true; }
-    anunciar(d,v,abrio); olvidar(); mostrar(true);
+    if(!validar(d)) return;
+    /* la trampa es un campo invisible que solo llenan los robots: se les muestra el cierre y no se envía nada */
+    if($('#f-web').value){ exito(d,false); return; }
+    if(CONTACTO.servicio){ enviar(d); return; }
+    location.href=urlCorreo(d); exito(d,true);
   });
-  $('#editar').addEventListener('click',function(){ mostrar(false); irPaso(1,{animar:true,foco:true}); });
-  $('#vaciar').addEventListener('click',function(){
-    form.reset(); olvidar();
-    ORDEN.forEach(function(k){ marcar(k,''); });
-    irPaso(0,{animar:true,foco:true});
-  });
-  function copiar(texto,boton,nodoSel){
-    var s=boton.querySelector('span')||boton, antes=s.textContent;
-    function ok(){ s.textContent='Mensaje copiado'; setTimeout(function(){s.textContent=antes},1800); }
-    function sel(){
-      /* sin permiso para el portapapeles: se deja el texto seleccionado para copiarlo a mano */
-      var r=document.createRange(); r.selectNodeContents(nodoSel); var g=getSelection(); g.removeAllRanges(); g.addRange(r);
-      s.textContent='Seleccionado: cópialo'; setTimeout(function(){s.textContent=antes},2400);
-    }
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(texto).then(ok).catch(sel); } else sel();
-  }
-  btnCopiar.addEventListener('click',function(){ copiar(vista.textContent,btnCopiar,vista.offsetParent?vista:previaTxt); });
-  /* con un borrador guardado se retoma en el primer paso que falte */
-  if(restaurar()){ var pendiente=primerPasoMalo(leer()); irPaso(pendiente<0?ULTIMO:pendiente); } else irPaso(0);
-  cambioDePaso=0;
+  $('#otro').addEventListener('click',function(){ mostrar(false); f.nombre.focus({preventScroll:true}); });
+  restaurar();
 
-  /* ════ contacto directo y redes, en el pie ════ */
+  /* ════ correo directo y redes, en el pie ════ */
+  $$('#conCorreo,#pieCorreo').forEach(function(a){ a.href='mailto:'+CONTACTO.correo; a.textContent=CONTACTO.correo; });
   var TRAZOS={
     GitHub:'M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22',
     YouTube:'M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33zM9.75 15.02l5.75-3.27-5.75-3.27z',
@@ -1177,18 +991,12 @@ ul,ol{list-style:none}
     b.textContent=nombre; sm.textContent=usuario(url); a.appendChild(b); a.appendChild(sm); li.appendChild(a);
     return li;
   }
-  function fila(nombre,href,detalle){
-    var li=document.createElement('li'), a=document.createElement('a'), sm=document.createElement('small');
-    a.href=href; a.textContent=nombre+' '; sm.textContent=detalle; a.appendChild(sm);
-    if(href.indexOf('http')===0){ a.target='_blank'; a.rel='noopener'; }
-    li.appendChild(a); return li;
-  }
-  var directo=$('#directo'), pieRedes=$('#pieRedes');
-  directo.textContent=''; pieRedes.textContent='';
-  if(CONTACTO.whatsapp) directo.appendChild(fila('WhatsApp','https://wa.me/'+CONTACTO.whatsapp,CONTACTO.whatsappVisible||''));
-  if(CONTACTO.correo) directo.appendChild(fila('Correo','mailto:'+CONTACTO.correo,CONTACTO.correo));
-  directo.hidden=!directo.children.length;
-  Object.keys(REDES).forEach(function(k){ if(REDES[k]) pieRedes.appendChild(ficha(k,REDES[k])); });
+  var pieRedes=$('#pieRedes');
+  pieRedes.textContent='';
+  Object.keys(REDES).forEach(function(k){
+    if(!REDES[k]) return;
+    var li=ficha(k,REDES[k]); li.style.setProperty('--k',String(pieRedes.children.length)); pieRedes.appendChild(li);
+  });
 
   /* ════ a partir de aquí, solo animación: sin las librerías la página queda quieta pero completa ════ */
   if(!G){ if(pre) pre.style.display='none'; root.classList.remove('js'); return; }
@@ -1241,32 +1049,44 @@ ul,ol{list-style:none}
     });
   }
 
-  /* ── entrada: un saludo breve la primera vez; en las siguientes visitas de la sesión, directo a la portada ── */
+  /* ── entrada: «hola» en varios idiomas, el isotipo y la cortina que sube revelando la portada ──
+     La portada queda preparada (oculta) desde el primer instante y debajo de la cortina, así al subir no hay
+     ningún salto. La secuencia espera a la tipografía para que el saludo no cambie de letra a mitad de camino,
+     y la cortina se mueve con transform, que no obliga al navegador a repintar la página en cada cuadro. */
+  var PASO_SALUDO_MS=150, ESPERA_FUENTES_MS=900;
   function heroIn(){
-    var t=gsap.timeline({defaults:{ease:'expo.out'}});
-    t.from('#heroFig',{yPercent:10,scale:1.05,opacity:0,duration:1.5,transformOrigin:'50% 100%'},0)
-     .from('.mq',{yPercent:60,opacity:0,duration:1.4},.05)
-     .from('#heroBg',{opacity:0,scale:1.1,duration:1.8,ease:'power2.out'},0)
-     .from('[data-hero-in]',{y:40,opacity:0,duration:1.15,stagger:.09},.3)
-     .from('.top .wrap>*',{y:-22,opacity:0,duration:1,stagger:.08},.25);
+    return gsap.timeline({paused:true,defaults:{ease:'expo.out'}})
+      .from('#heroFig',{yPercent:10,scale:1.05,opacity:0,duration:1.6,transformOrigin:'50% 100%'},0)
+      .from('.mq',{yPercent:60,opacity:0,duration:1.5},.05)
+      .from('#heroBg',{opacity:0,scale:1.1,duration:1.9,ease:'power2.out'},0)
+      .from('[data-hero-in]',{y:40,opacity:0,duration:1.2,stagger:.1},.3)
+      .from('.top .wrap>*',{y:-22,opacity:0,duration:1.05,stagger:.08},.25);
   }
-  var visto=false;
-  try{ visto=sessionStorage.getItem('ag-visto')==='1'; sessionStorage.setItem('ag-visto','1'); }
-  catch(err){ visto=false; /* sin almacenamiento de sesión: el saludo se muestra en cada carga */ }
+  pre.style.animation='none';
   if(reduce){ pre.style.display='none'; }
-  else if(visto||location.hash.length>1){ pre.style.display='none'; heroIn(); }
   else{
-    var saludos=['Hola','مرحبا','Hello','Hola'], word=$('#preWord'), k=0;
-    if(lenis) lenis.stop();
-    root.classList.add('sin-scroll');
-    gsap.set(pre,{clipPath:'inset(0% 0% 0% 0%)'});
-    gsap.timeline({onComplete:function(){pre.style.display='none'}})
-      .fromTo(word,{opacity:0,y:16},{opacity:1,y:0,duration:.35,delay:.05})
-      .call(function(){ (function next(){ k++; if(k<saludos.length){ word.textContent=saludos[k]; word.dir=(k===1?'rtl':'ltr'); setTimeout(next,140); } })(); },null,'+=.15')
-      .to(word,{opacity:0,y:-12,duration:.2,ease:'power2.in'},'+=.55')
-      .addLabel('sale')
-      .to(pre,{clipPath:'inset(0% 0% 100% 0%)',duration:.8,ease:'power4.inOut'},'sale')
-      .call(function(){ root.classList.remove('sin-scroll'); if(lenis&&!abierto) lenis.start(); heroIn(); },null,'sale+=.15');
+    var tlHero=heroIn();
+    if(location.hash.length>1){ pre.style.display='none'; tlHero.progress(1); }
+    else{
+      var saludos=['Hola','مرحبا','Hello','Olá','Bonjour','Ciao','Hallo','Hola'], word=$('#preWord'), k=0, arrancado=false;
+      if(lenis) lenis.stop();
+      root.classList.add('sin-scroll');
+      var arrancar=function(){
+        if(arrancado) return;
+        arrancado=true;
+        gsap.timeline({onComplete:function(){ pre.style.display='none'; }})
+          .fromTo(word,{opacity:0,y:18},{opacity:1,y:0,duration:.5})
+          .call(function(){ (function next(){ k++; if(k<saludos.length){ word.textContent=saludos[k]; word.dir=(k===1?'rtl':'ltr'); setTimeout(next,PASO_SALUDO_MS); } })(); },null,'+=.3')
+          .to(word,{opacity:0,y:-14,duration:.28,ease:'power2.in'},'+=1.2')
+          .fromTo('#preIso',{opacity:0,scale:.86},{opacity:1,scale:1,duration:.5},'<.12')
+          .addLabel('sale','+=.35')
+          .to('#preIso',{scale:.7,opacity:0,duration:.55,ease:'power2.in'},'sale')
+          .to(pre,{yPercent:-100,duration:1.05,ease:'power4.inOut'},'sale+=.1')
+          .call(function(){ root.classList.remove('sin-scroll'); if(lenis&&!abierto) lenis.start(); tlHero.play(); },null,'sale+=.35');
+      };
+      if(document.fonts&&document.fonts.ready) document.fonts.ready.then(arrancar);
+      setTimeout(arrancar,ESPERA_FUENTES_MS);
+    }
   }
 
   /* ── portada fija: la hoja sube sobre ella ── */
@@ -1327,16 +1147,6 @@ ul,ol{list-style:none}
     /* 4 · proyectos: las filas del índice entran una tras otra */
     gsap.from('.proy',{y:36,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'#indice',start:'top 86%'}});
 
-    /* pie de página: se revela bajo la sección de contacto, las redes suben y el nombre se va llenando */
-    var pie=$('#pie');
-    function pieModo(){ pie.classList.toggle('revela',pie.offsetHeight<=innerHeight); }
-    pieModo(); addEventListener('resize',pieModo);
-    function pieEn(f){ return function(){ return ScrollTrigger.maxScroll(window)-pie.offsetHeight*f; }; }
-    var pieST={trigger:pie,start:pieEn(.92),end:'max',scrub:.6,invalidateOnRefresh:true};
-    gsap.fromTo('#pieLleno',{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:pieST});
-    gsap.from('#pieNombre',{yPercent:38,ease:'none',scrollTrigger:pieST});
-    gsap.from('.pie-top>*',{y:60,opacity:0,ease:'none',stagger:.1,scrollTrigger:{trigger:pie,start:pieEn(.92),end:pieEn(.4),scrub:.6,invalidateOnRefresh:true}});
-    gsap.from('#pieRedes li',{y:50,opacity:0,ease:'none',stagger:.08,scrollTrigger:{trigger:pie,start:pieEn(.78),end:pieEn(.2),scrub:.6,invalidateOnRefresh:true}});
   }
 
   /* si la página cambia de alto, se recalculan las posiciones */
@@ -1344,7 +1154,7 @@ ul,ol{list-style:none}
     var roT, roH=0;
     new ResizeObserver(function(){
       var h=document.documentElement.scrollHeight; if(Math.abs(h-roH)<4) return; roH=h;
-      clearTimeout(roT); roT=setTimeout(function(){ if(typeof pieModo==='function') pieModo(); ScrollTrigger.refresh(); },260);
+      clearTimeout(roT); roT=setTimeout(function(){ pieModo(); ScrollTrigger.refresh(); },260);
     }).observe($('.hoja'));
   }
   addEventListener('load',function(){ mqMeasure(); ScrollTrigger.refresh(); });
