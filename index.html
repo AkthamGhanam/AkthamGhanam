@@ -37,8 +37,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;1,800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 <style>
 /* Layout: la portada queda fija y la página sube sobre ella en hojas de color que se apilan. Es una marca
-   personal, así que todo va en primera persona: quién soy y qué creo, cómo pienso, cómo leo un problema, cómo
-   trabajo, qué he construido, la empresa que dirijo, a qué aspiro y cómo hablar conmigo. */
+   personal, así que todo va en primera persona, en siete hojas: quién soy y mi historia, cómo pienso y trabajo,
+   qué resuelvo (con su calculadora), la empresa que dirijo, lo que he construido, dónde he estado y a qué
+   aspiro, y cómo hablar conmigo. */
 :root{
   color-scheme: dark;
   --onix:#0B0B0C; --blanco:#FFFFFF; --platino:#E2E2E4; --grafito:#2A2A2D; --oro:#BD9B60; --arena:#F3ECDF;
@@ -107,13 +108,18 @@ ul,ol{list-style:none}
 .flecha:hover svg,.flecha:focus-visible svg{transform:translateX(.6em)}
 .flecha span{border-bottom:1px solid currentColor;padding-bottom:.15em}
 
-/* ── preloader ────────────────────────────────────────── */
+/* ── entrada ──────────────────────────────────────────── */
 .pre{display:none}
-.js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--onix);color:#fff}
+/* la red de seguridad: si las librerías tardan, la cortina se quita sola */
+.js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--onix);color:#fff;animation:preFuera 0s 6s forwards}
+@keyframes preFuera{to{visibility:hidden}}
 .pre-word{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5.4vw,4rem);opacity:0}
-.pre-iso{position:absolute;width:clamp(44px,5vw,64px);opacity:0}
 
-/* ── cabecera y menú ──────────────────────────────────── */
+/* ── cabecera, isla de navegación y menú ──────────────── */
+.salto{position:fixed;left:12px;top:12px;z-index:120;background:#fff;color:var(--onix);padding:.8em 1.2em;border-radius:99px;font-weight:600;transform:translateY(-220%);transition:transform .3s}
+.salto:focus{transform:none}
+[tabindex="-1"]:focus{outline:0}
+.avance{position:fixed;inset:0 0 auto;height:3px;z-index:70;background:var(--verde);transform:scaleX(var(--av,0));transform-origin:left;pointer-events:none}
 .top{position:absolute;inset:0 0 auto;z-index:20;padding-top:clamp(18px,2.6vw,34px)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .brand{display:flex;align-items:center;gap:.8em;font-weight:500;letter-spacing:.02em}
@@ -123,24 +129,41 @@ ul,ol{list-style:none}
 .top nav a.nl::after{content:"";position:absolute;left:.2em;right:.2em;bottom:.2em;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--suave)}
 .top nav a.nl:hover::after,.top nav a.nl:focus-visible::after{transform:scaleX(1);transform-origin:left}
 .top nav .btn{padding:.8em 1.4em;font-size:.9rem}
-.burger{position:fixed;z-index:60;top:calc(clamp(14px,2vw,26px) + env(safe-area-inset-top,0px));right:calc(max(var(--gut),env(safe-area-inset-right,0px)) - 6px);width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px);border-radius:16px;background:var(--grafito);display:grid;place-items:center;transform:scale(0);transition:background .35s,border-radius .45s var(--suave)}
+
+/* la isla aparece al dejar la portada y marca en qué sección estás */
+.isla{position:fixed;z-index:55;top:calc(12px + env(safe-area-inset-top,0px));left:50%;display:flex;align-items:center;gap:.25rem;padding:6px;border-radius:99px;background:rgba(11,11,12,.84);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 40px -20px rgba(11,11,12,.7);color:#fff;font-size:.88rem;font-weight:500;line-height:1.1;white-space:nowrap;transform:translate(-50%,-160%);opacity:0;visibility:hidden;transition:transform .7s var(--suave),opacity .4s,visibility 0s .7s}
+.isla.ver{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .7s var(--suave),opacity .4s,visibility 0s}
+.isla-marca{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--grafito);transition:background .35s}
+.isla-marca:hover,.isla-marca:focus-visible{background:var(--verde)}
+.isla-marca svg{width:13px;height:auto}
+.isla-links{position:relative;display:flex}
+.isla-links a{position:relative;z-index:1;padding:.9em 1em;border-radius:99px;color:rgba(255,255,255,.72);transition:color .3s}
+.isla-links a:hover,.isla-links a:focus-visible,.isla-links a[aria-current]{color:#fff}
+.isla-pill{position:absolute;top:0;bottom:0;left:0;width:var(--w,0px);transform:translateX(var(--x,0px));border-radius:99px;background:rgba(255,255,255,.14);opacity:var(--o,0);transition:transform .6s var(--suave),width .6s var(--suave),opacity .3s}
+.isla .btn{padding:.9em 1.35em;font-size:.88rem}
+
+.burger{position:fixed;z-index:60;top:calc(clamp(14px,2vw,26px) + env(safe-area-inset-top,0px));right:calc(max(var(--gut),env(safe-area-inset-right,0px)) - 6px);width:52px;height:52px;border-radius:16px;background:var(--grafito);display:none;place-items:center;transition:background .35s,border-radius .45s var(--suave)}
 .burger:hover,.burger.on{background:var(--verde);border-radius:50%}
 .burger i{position:absolute;width:36%;height:1.5px;background:#fff;transition:transform .45s var(--suave)}
 .burger i:first-child{transform:translateY(-4px)}
 .burger i:last-child{transform:translateY(4px)}
 .burger.on i:first-child{transform:rotate(45deg)}
 .burger.on i:last-child{transform:rotate(-45deg)}
-.menu{position:fixed;inset:0;z-index:50;background:var(--onix) url(assets/brand/aktham-patron.svg) center/300px;color:#fff;visibility:hidden;--r:0px;--cx:90%;--cy:6%;clip-path:circle(var(--r) at var(--cx) var(--cy));display:flex;flex-direction:column;justify-content:space-between;gap:2rem;overflow-y:auto;padding:calc(clamp(84px,12vh,130px) + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) calc(clamp(24px,4vh,48px) + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px))}
+.menu{position:fixed;inset:0;z-index:50;background:var(--onix) url(assets/brand/aktham-patron.svg) center/300px;color:#fff;visibility:hidden;--cx:90%;--cy:6%;clip-path:circle(0px at var(--cx) var(--cy));transition:clip-path .7s var(--ease),visibility 0s .7s;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;overflow-y:auto;overscroll-behavior:contain;padding:calc(clamp(84px,12vh,130px) + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) calc(clamp(24px,4vh,48px) + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px))}
+.menu.abierto{visibility:visible;clip-path:circle(150vmax at var(--cx) var(--cy));transition:clip-path 1s var(--ease),visibility 0s}
 .menu::before{content:"";position:absolute;inset:0;background:rgba(11,11,12,.86);pointer-events:none}
 .menu>*{position:relative}
-.menu ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,auto);grid-auto-columns:minmax(0,1fr);gap:.1em clamp(1.5rem,6vw,7rem);max-width:1240px}
+.menu ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:minmax(0,1fr);gap:.1em clamp(1.5rem,6vw,7rem);max-width:1240px}
 .menu li{overflow:hidden}
-.menu li a{font-family:var(--serif);font-size:clamp(1.6rem,3.3vw,3.1rem);line-height:1.32;display:inline-block;white-space:nowrap;transition:color .3s}
-.menu li a em{font-style:italic;font-weight:400}
+.menu li a{font-family:var(--serif);font-size:clamp(1.7rem,3.3vw,3.1rem);line-height:1.32;display:inline-block;white-space:nowrap;transform:translateY(115%);transition:transform .5s var(--suave),color .3s}
+.menu.abierto li a{transform:none;transition:transform .9s var(--suave) calc(.26s + var(--n,0) * .045s),color .3s}
 .menu li a:hover,.menu li a:focus-visible{color:var(--verde)}
-.menu-pie{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;border-top:1px solid var(--linea-osc);padding-top:1.4rem}
+.menu-pie{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;border-top:1px solid var(--linea-osc);padding-top:1.4rem;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s}
+.menu.abierto .menu-pie{opacity:1;transform:none;transition:opacity .7s .6s,transform .7s var(--suave) .6s}
 .menu-pie span{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--claro-2)}
-.fab{position:fixed;z-index:45;right:max(var(--gut),env(safe-area-inset-right,0px));bottom:calc(clamp(16px,2.4vw,30px) + env(safe-area-inset-bottom,0px));box-shadow:0 14px 34px -14px rgba(11,11,12,.55);opacity:0;visibility:hidden;transform:translateY(24px)}
+.sin-scroll{overflow:hidden}
+.fab{display:none;position:fixed;z-index:45;right:max(var(--gut),env(safe-area-inset-right,0px));bottom:calc(clamp(16px,2.4vw,30px) + env(safe-area-inset-bottom,0px));box-shadow:0 14px 34px -14px rgba(11,11,12,.55);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s,transform .6s var(--suave),visibility 0s .6s,color .45s}
+.fab.ver{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .6s var(--suave),visibility 0s,color .45s}
 
 /* ── portada ──────────────────────────────────────────── */
 .hero{position:sticky;top:0;z-index:0;height:100svh;min-height:580px;max-height:1200px;overflow:hidden;background:var(--onix)}
@@ -173,40 +196,43 @@ ul,ol{list-style:none}
 .b-arena{background:var(--arena);color:var(--tinta)}
 .b-onix{background:var(--onix);color:#fff}
 .b-verde{background:var(--verde-bytes);color:#fff}
-.sec{padding-block:clamp(80px,11vw,170px)}
-.sec-head{display:grid;gap:clamp(1.2rem,2.2vw,2.2rem);margin-bottom:clamp(2.6rem,5.6vw,5.6rem)}
-.cierre{display:flex;justify-content:space-between;align-items:center;gap:1.4rem 3rem;flex-wrap:wrap;margin-top:clamp(2.6rem,5vw,5rem);padding-top:clamp(1.6rem,2.6vw,2.4rem);border-top:1px solid currentColor}
-.cierre p{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.8vw,2.5rem);line-height:1.15;max-width:18em;text-wrap:balance}
-.cierre p em{font-style:italic;font-weight:400}
+.sec{padding-block:clamp(72px,8vw,124px)}
+.sec-head{display:grid;gap:clamp(1rem,1.8vw,1.8rem);margin-bottom:clamp(2.2rem,4.2vw,4.2rem)}
+.sub{font-family:var(--serif);font-weight:500;font-size:clamp(1.55rem,2.7vw,2.5rem);line-height:1.15;text-wrap:balance}
+.sub em{font-style:italic;font-weight:400}
 
-/* 1 · el dolor */
-.dolores{border-top:1px solid var(--tinta)}
-.dolor{display:grid;grid-template-columns:3.4rem minmax(0,1.5fr) minmax(0,1fr);gap:.6rem clamp(1rem,3vw,3.4rem);align-items:center;padding:clamp(1.4rem,3vw,3rem) 0;border-bottom:1px solid var(--linea);transition:opacity .6s,padding-left .6s var(--suave)}
-.foco .dolor{opacity:.26}
-.foco .dolor.on{opacity:1}
-.dolor .mono{color:var(--tinta-2)}
-.dolor .q{font-family:var(--serif);font-weight:500;font-size:clamp(1.55rem,3.5vw,3.3rem);line-height:1.12;text-wrap:balance}
-.dolor .q em{font-style:italic;font-weight:400;color:var(--verde-bytes)}
-.creo{margin-top:clamp(4rem,9vw,9rem)}
-.hist .dolor{grid-template-columns:8.5rem minmax(0,1.25fr) minmax(0,1.25fr)}
-.hist .dolor .mono{color:#8a6d3b}
-.hoy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1.6rem,5vw,6rem);margin-top:clamp(3rem,6vw,6rem);align-items:start}
-.dolor .c{font-size:clamp(.98rem,1.15vw,1.1rem);color:var(--tinta-2);max-width:24em}
-.dolor .ir{width:clamp(40px,3.6vw,54px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--linea);transition:background .4s,color .4s,transform .6s var(--suave)}
-.dolor .ir svg{width:38%;fill:none;stroke:currentColor;stroke-width:1.4}
-.dolor:hover .ir,.dolor:focus-visible .ir{background:var(--verde);color:#fff;box-shadow:none;transform:rotate(45deg)}
+/* 1 · quién soy: la frase y, al lado, la historia en cuatro hitos */
+.quien-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(2.4rem,6vw,7rem);align-items:start}
+.stmt{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.7vw,3.8rem);line-height:1.2;margin-top:clamp(1.4rem,2.4vw,2.4rem)}
+.hitos-t{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.25;color:var(--tinta-2);margin:0 0 clamp(1rem,1.6vw,1.4rem)}
+.hitos{border-top:1px solid var(--tinta)}
+.hito{display:grid;grid-template-columns:7.4rem minmax(0,1fr);gap:.35rem 1rem;align-items:baseline;padding:clamp(1rem,1.5vw,1.4rem) 0;border-bottom:1px solid var(--linea);transition:padding-left .6s var(--suave)}
+.hito .mono{color:#7a5f30}
+.hito h4{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,1.8vw,1.65rem);line-height:1.15}
+.hito h4 em{font-style:italic;font-weight:400;color:var(--verde-bytes)}
+.hito p{grid-column:2;font-size:.98rem;line-height:1.55;color:var(--tinta-2)}
+@media (hover:hover){.hito:hover{padding-left:.7rem}}
 
-/* 2 · lo que cuesta */
+/* 3 · qué resuelvo: se elige un problema y se le pone número */
 .costo{overflow:hidden}
 .costo .ante,.costo .cifra,.costo output{color:var(--oro)}
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,6vw,7rem);align-items:start}
-.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:clamp(1.8rem,3vw,2.8rem)}
-.tab{border-radius:99px;padding:.8em 1.25em;font-size:.92rem;font-weight:500;line-height:1.1;box-shadow:inset 0 0 0 1px var(--linea-osc);transition:background .35s,color .35s,box-shadow .35s}
-.tab:hover{box-shadow:inset 0 0 0 1px #fff}
-.tab[aria-selected="true"]{background:var(--oro);color:var(--onix);box-shadow:none}
-.esc{display:grid;gap:clamp(1.5rem,2.4vw,2.2rem)}
-.campo label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.9rem;font-size:1.02rem}
-.campo output{font-family:var(--mono);font-size:1.05rem;white-space:nowrap}
+.casos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,.8vw,12px);margin-bottom:clamp(1.8rem,3.4vw,3.4rem)}
+.caso-tab{display:grid;gap:.9rem;align-content:space-between;border-radius:clamp(16px,1.6vw,24px);padding:clamp(1rem,1.5vw,1.5rem);min-height:clamp(104px,9.4vw,146px);box-shadow:inset 0 0 0 1px var(--linea-osc);transition:background .45s,color .45s,box-shadow .45s,transform .6s var(--suave)}
+.caso-tab .mono{color:var(--oro);transition:color .45s}
+.caso-tab .cita{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.25}
+@media (hover:hover){.caso-tab:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.62);transform:translateY(-4px)}}
+.caso-tab[aria-selected="true"]{background:var(--oro);color:var(--onix);box-shadow:none}
+.caso-tab[aria-selected="true"] .mono{color:var(--onix)}
+.caso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,6rem);align-items:start}
+.caso-txt+.caso-txt{margin-top:clamp(2.4rem,4vw,4rem)}
+.caso-txt h3{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.2vw,3.9rem);line-height:1.03;letter-spacing:-.015em;text-wrap:balance}
+.lectura{margin-top:clamp(1.4rem,2.4vw,2.2rem);border-top:1px solid var(--linea-osc)}
+.lectura div{display:grid;grid-template-columns:minmax(0,13.5em) minmax(0,1fr);gap:.3rem 1.4rem;align-items:baseline;padding:clamp(1rem,1.5vw,1.35rem) 0;border-bottom:1px solid var(--linea-osc)}
+.lectura dt{color:var(--claro-2)}
+.lectura dd{font-size:clamp(1rem,1.2vw,1.12rem)}
+.lectura .busco dd{font-family:var(--serif);font-size:clamp(1.2rem,1.7vw,1.55rem);line-height:1.25;color:var(--oro)}
+.campo label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.6rem;font-size:1rem}
+.campo output{font-family:var(--mono);font-size:1.02rem;white-space:nowrap}
 input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;background:transparent;cursor:pointer;margin:0;--p:50%}
 input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--oro) var(--p),rgba(255,255,255,.2) var(--p))}
 input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--oro) var(--p),rgba(255,255,255,.2) var(--p))}
@@ -214,37 +240,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(189,155,96,.25)}
 input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(189,155,96,.3);transform:scale(1.08)}
 input[type=range]:focus-visible{outline:0}
-.calc-res{border-radius:var(--R);background:var(--grafito);padding:clamp(1.5rem,3.4vw,3.4rem);display:grid;gap:clamp(.8rem,1.4vw,1.2rem);justify-items:start;position:relative;overflow:hidden}
+.calc-res{border-radius:var(--R);background:var(--grafito);padding:clamp(1.4rem,2.8vw,2.8rem);display:grid;gap:clamp(1rem,1.6vw,1.4rem);justify-items:start;position:relative;overflow:hidden}
 .calc-res::after{content:"";position:absolute;inset:0;background:url(assets/brand/aktham-patron.svg) center/200px;opacity:.18;mix-blend-mode:screen;pointer-events:none}
 .calc-res>*{position:relative;z-index:1}
 .calc-res .mono{color:var(--claro-2)}
-.cifra{font-family:var(--serif);font-weight:500;font-size:clamp(3.6rem,9.5vw,8.6rem);line-height:.95;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;display:flex;align-items:flex-start;gap:.08em}
+.calc-total{display:grid;gap:.5rem;justify-items:start;width:100%}
+.cifra{font-family:var(--serif);font-weight:500;font-size:clamp(3.4rem,7.4vw,6.8rem);line-height:.95;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;display:flex;align-items:flex-start;gap:.08em}
 .cifra small{font-size:.42em;line-height:1.5;font-style:italic;font-weight:400}
-.anual{font-size:clamp(1.05rem,1.4vw,1.3rem)}
+.anual{font-size:clamp(1.02rem,1.3vw,1.2rem)}
 .anual b{font-family:var(--mono);font-weight:500}
-.formula{color:var(--claro-2);padding-top:clamp(.8rem,1.4vw,1.2rem);border-top:1px solid var(--linea-osc);width:100%}
-.calc-res .btn{margin-top:.6rem}
-.calc-res .nota{font-size:.86rem;color:var(--claro-2);max-width:32em}
+.esc{display:grid;gap:clamp(1rem,1.6vw,1.4rem);width:100%;padding-block:clamp(1.1rem,1.8vw,1.6rem);border-block:1px solid var(--linea-osc)}
+.esc-sin p:first-child{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3vw,2.7rem);line-height:1.1;color:var(--oro);text-wrap:balance}
+.esc-sin p+p{color:var(--claro-2);max-width:30em}
+.formula{color:var(--claro-2)}
+.calc-res .nota{font-size:.86rem;color:var(--claro-2);max-width:34em}
 
-/* 3 · cómo lo resuelvo: cartas que se apilan */
-.pila{display:grid;gap:clamp(16px,2vw,28px)}
-.carta{position:sticky;top:calc(clamp(74px,10vh,108px) + var(--i) * 14px);border-radius:var(--R);padding:clamp(1.5rem,3.6vw,3.8rem);min-height:min(70vh,620px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(1.4rem,3vw,3rem);transform-origin:50% 0;will-change:transform}
-.carta header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem 2rem;flex-wrap:wrap}
-.carta .cita{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.5vw,1.4rem);opacity:.8}
-.carta h3{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5.6vw,5.2rem);line-height:1;letter-spacing:-.015em;align-self:center}
-.carta .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem clamp(1.2rem,3vw,3.4rem);align-self:end}
-.carta .dos p{margin-top:.6em;font-size:clamp(1rem,1.2vw,1.14rem);max-width:28em}
-.carta footer{display:flex;justify-content:space-between;align-items:center;gap:1.2rem 2rem;flex-wrap:wrap;padding-top:clamp(1.2rem,2vw,1.8rem);border-top:1px solid currentColor}
-.carta .res{font-family:var(--serif);font-size:clamp(1.15rem,1.8vw,1.6rem);line-height:1.25;max-width:24em}
-.carta .res .mono{display:block;margin-bottom:.4em;opacity:.7}
-.c-arena{background:var(--arena);color:var(--tinta)}
-.c-niebla{background:var(--niebla);color:var(--carbon)}
-.c-carbon{background:var(--carbon);color:#fff}
-.c-verde{background:var(--verde-bytes);color:#fff}
-.c-arena footer,.c-niebla footer{border-top-color:var(--linea)}
-.c-carbon footer,.c-verde footer{border-top-color:var(--linea-osc)}
-
-/* 4 · qué pasa cuando me escribes */
+/* 2 · cómo trabajo: la ruta de cinco pasos */
 .ruta{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(1rem,2.2vw,2.6rem);padding-top:clamp(2.4rem,4vw,3.6rem);--p:0}
 .ruta-linea{position:absolute;left:0;right:0;top:6px;height:1px;background:var(--linea)}
 .ruta-linea i{position:absolute;inset:-1px 0;background:var(--verde-bytes);transform:scaleX(var(--p));transform-origin:left}
@@ -253,10 +264,10 @@ input[type=range]:focus-visible{outline:0}
 .etapa.on{opacity:1}
 .etapa.on::before{background:var(--verde-bytes);box-shadow:none;transform:rotate(45deg)}
 .etapa .mono{color:var(--tinta-2)}
-.etapa h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.1vw,1.95rem);line-height:1.12}
+.etapa h4{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.1vw,1.95rem);line-height:1.12}
 .etapa p{font-size:1rem;color:var(--tinta-2)}
 
-/* 5 · hecho, no prometido: paneles que se abren */
+/* 5 · lo que he construido: paneles que se abren */
 .obras{display:flex;gap:clamp(8px,.8vw,12px);height:clamp(460px,64vh,620px)}
 .obra{flex:1 1 0;min-width:0;border-radius:clamp(18px,2vw,30px);position:relative;overflow:hidden;cursor:pointer;transition:flex-grow .9s var(--suave)}
 .obra.on{flex-grow:6;cursor:default}
@@ -274,33 +285,34 @@ input[type=range]:focus-visible{outline:0}
 .o-grafito{background:var(--grafito);color:#fff}
 .o-niebla{background:var(--niebla);color:var(--carbon)}
 
-/* 6 · Bytes Technology */
+/* 4 · Bytes Technology */
 .bytes{position:relative;overflow:hidden;background:var(--niebla);color:var(--carbon);border-radius:clamp(26px,3.4vw,52px);font-family:var(--inter);font-weight:400;margin-inline:clamp(8px,1vw,16px)}
 .bytes-marca{position:absolute;right:-9%;top:-7%;width:min(58vw,760px);opacity:.07;will-change:transform;pointer-events:none}
 .bytes-marca img{width:100%;height:auto}
-.bytes .wrap{position:relative;padding-block:clamp(56px,8vw,120px)}
-.bytes-top{display:flex;justify-content:space-between;align-items:center;gap:1.4rem 2rem;flex-wrap:wrap;margin-bottom:clamp(2.4rem,5vw,5rem)}
-.bytes-logo{width:clamp(180px,20vw,290px);height:auto}
+.bytes .wrap{position:relative;padding-block:clamp(44px,5.4vw,84px)}
+.bytes-top{display:flex;justify-content:space-between;align-items:center;gap:1.4rem 2rem;flex-wrap:wrap;margin-bottom:clamp(2rem,3.6vw,3.4rem)}
+.bytes-cab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.4rem clamp(2rem,5vw,6rem);align-items:end}
+.bytes-logo{width:clamp(170px,17vw,250px);height:auto}
 .bytes-rol{font-family:var(--bytes);font-weight:600;font-size:.95rem;color:var(--verde-bytes);background:rgba(25,81,10,.09);border-radius:99px;padding:.7em 1.2em}
-.bytes h2{font-family:var(--bytes);font-weight:700;font-size:clamp(2.3rem,6.2vw,5.7rem);line-height:1;letter-spacing:-.035em;max-width:11em;text-wrap:balance}
+.bytes h2{font-family:var(--bytes);font-weight:700;font-size:clamp(2.2rem,4.8vw,4.5rem);line-height:1;letter-spacing:-.035em;max-width:11em;text-wrap:balance}
 .bytes h2 .v{color:var(--verde-bytes)}
-.bytes-lead{font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.55;max-width:36em;margin-top:clamp(1.4rem,2.6vw,2.4rem);color:rgba(16,24,32,.78)}
-.bytes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(2.4rem,5vw,5rem)}
-.tarjeta{border-radius:clamp(20px,2.2vw,32px);padding:clamp(1.4rem,2.6vw,2.4rem);background:var(--blanco);display:flex;flex-direction:column;gap:.9rem;min-height:clamp(180px,16vw,240px);transition:transform .7s var(--suave),box-shadow .7s var(--suave)}
+.bytes-lead{font-size:clamp(1.02rem,1.25vw,1.18rem);line-height:1.55;max-width:36em;color:rgba(16,24,32,.78)}
+.bytes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(2rem,3.6vw,3.4rem)}
+.tarjeta{border-radius:clamp(20px,2.2vw,32px);padding:clamp(1.4rem,2.6vw,2.4rem);background:var(--blanco);display:flex;flex-direction:column;gap:.7rem;transition:transform .7s var(--suave),box-shadow .7s var(--suave)}
 .tarjeta h3{font-family:var(--bytes);font-weight:700;font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.1;letter-spacing:-.02em}
 .tarjeta>p{color:rgba(16,24,32,.72);font-size:1rem;line-height:1.55}
 .tarjeta .ref{margin-top:auto;font-family:var(--bytes);font-weight:600;font-size:.95rem}
 @media (hover:hover){.tarjeta:hover{transform:translateY(-6px);box-shadow:0 26px 44px -30px rgba(16,24,32,.4)}}
 .tarjeta.verde{background:var(--verde-bytes);color:#fff}
 .tarjeta.verde>p{color:rgba(255,255,255,.84)}
-.tarjeta.ana{grid-column:1/-1;background:var(--carbon);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.6rem,4vw,4.5rem);padding:clamp(1.4rem,3.4vw,3.6rem);align-items:center}
+.tarjeta.ana{grid-column:1/-1;background:var(--carbon);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.4rem,4vw,4.5rem);padding:clamp(1.4rem,2.6vw,2.6rem);align-items:center}
 .tarjeta.ana:hover{transform:none;box-shadow:none}
 .ana-txt{display:grid;gap:1.1rem;align-content:start}
 .ana-txt .sobre{font-family:var(--bytes);font-weight:600;font-size:.9rem;color:#9bd67f}
-.ana-txt h3{font-family:var(--bytes);font-weight:800;font-style:italic;font-size:clamp(3.2rem,7vw,6rem);line-height:.9;letter-spacing:-.02em}
+.ana-txt h3{font-family:var(--bytes);font-weight:800;font-style:italic;font-size:clamp(3rem,5.4vw,4.8rem);line-height:.9;letter-spacing:-.02em}
 .ana-txt>p{color:rgba(255,255,255,.8);font-size:clamp(1rem,1.25vw,1.15rem);max-width:28em}
 
-.enlace{display:grid;grid-template-columns:auto minmax(2rem,1fr) auto;align-items:center;gap:clamp(.8rem,1.6vw,1.4rem);background:#18222c;border-radius:clamp(18px,2vw,28px);padding:clamp(2rem,5vw,5rem) clamp(1.2rem,2.6vw,2.6rem);font-family:var(--bytes);font-weight:700;font-size:clamp(1.15rem,2.2vw,2rem);letter-spacing:-.02em;line-height:1}
+.enlace{display:grid;grid-template-columns:auto minmax(2rem,1fr) auto;align-items:center;gap:clamp(.8rem,1.6vw,1.4rem);background:#18222c;border-radius:clamp(18px,2vw,28px);padding:clamp(1.6rem,3.2vw,3.2rem) clamp(1.2rem,2.6vw,2.6rem);font-family:var(--bytes);font-weight:700;font-size:clamp(1.15rem,2.2vw,2rem);letter-spacing:-.02em;line-height:1}
 .enlace i{display:block;height:2px;border-radius:2px;background:linear-gradient(90deg,#9bd67f,var(--verde));transform-origin:left}
 
 /* participaciones: credenciales que cuelgan de un riel */
@@ -317,7 +329,7 @@ input[type=range]:focus-visible{outline:0}
 .gafete-pie{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1;font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
 .gafete-pie svg{width:22px}
 
-/* 7 · por qué yo */
+/* 2 · cómo pienso: el gráfico */
 .porque{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,6vw,7rem);align-items:center}
 .eq-fig svg{width:100%;height:auto;overflow:visible}
 .eq-fig figcaption{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--tinta-2);margin-top:1rem;max-width:34em}
@@ -347,80 +359,118 @@ input[type=range]:focus-visible{outline:0}
 .versus li.yo b em{font-style:italic;font-weight:400;color:#8fd36f}
 .b-arena .versus span{color:#4c463c}
 
-/* 8 · quién soy */
-.quien-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(2rem,6vw,7rem);align-items:start}
-.stmt{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.9vw,4rem);line-height:1.2;margin-top:clamp(1.4rem,2.6vw,2.6rem)}
-.datos{border-top:1px solid var(--tinta);margin-top:clamp(0rem,4.6vw,5rem)}
-.datos div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--linea);align-items:baseline}
-.datos dt{color:var(--tinta-2)}
-.datos dd{font-family:var(--serif);font-size:clamp(1.15rem,1.6vw,1.45rem);line-height:1.25}
-.mision{margin-top:clamp(3rem,7vw,7rem);background:var(--onix);color:#fff;border-radius:var(--R);padding:clamp(2rem,6vw,6.4rem);position:relative;overflow:hidden}
-.mision-iso{position:absolute;right:max(-3vw,-40px);top:50%;width:min(40vw,460px);color:var(--grafito);will-change:transform}
+/* 6 · a qué aspiro */
+.mision{margin-top:clamp(2.6rem,5vw,5rem);background:var(--onix);color:#fff;border-radius:var(--R);padding:clamp(2rem,5vw,5.2rem);position:relative;overflow:hidden}
+.mision-iso{position:absolute;right:max(-3vw,-40px);top:50%;width:min(36vw,400px);color:var(--grafito);will-change:transform}
 .mision>*:not(.mision-iso){position:relative;z-index:1}
-.big{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4.8vw,4.6rem);line-height:1.12;margin-top:clamp(1.4rem,2.6vw,2.6rem);max-width:15em;text-wrap:balance}
+.big{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4.4vw,4.2rem);line-height:1.12;margin-top:clamp(1.2rem,2.2vw,2.2rem);max-width:15em;text-wrap:balance}
 
-/* 9 · dudas */
-.faqs{border-top:1px solid var(--tinta);max-width:980px}
-.faq{border-bottom:1px solid var(--linea)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:clamp(1.2rem,2.2vw,1.9rem) 0;font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,2.3vw,2.05rem);line-height:1.2}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary i{position:relative;flex:none;width:clamp(36px,3.2vw,46px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px var(--linea);transition:background .4s,transform .6s var(--suave)}
-.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:30%;right:30%;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .5s var(--suave)}
-.faq summary i::after{transform:rotate(90deg)}
-.faq[open] summary i{background:var(--onix);color:#fff;box-shadow:none;transform:rotate(180deg)}
-.faq[open] summary i::after{transform:rotate(0deg)}
-.faq .resp{overflow:hidden}
-.faq .resp p{padding:0 clamp(0px,6vw,5rem) clamp(1.3rem,2.2vw,2rem) 0;font-size:clamp(1.02rem,1.25vw,1.16rem);color:var(--tinta-2);max-width:44em}
-
-/* 9 · hablemos: un formulario de los de siempre, bien hecho */
+/* 7 · hablemos: cuatro pasos y, al lado, el mensaje armándose en vivo */
 .cola{position:relative}
 .cola>.band{z-index:1;border-radius:var(--R);padding-bottom:0}
-.cta-t{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,8.2vw,8.2rem);line-height:1;margin-top:clamp(1.2rem,2.6vw,2.6rem);letter-spacing:-.02em}
+.cta-t{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,7vw,7rem);line-height:1;margin-top:clamp(1.2rem,2.2vw,2.2rem);letter-spacing:-.02em}
 .cta-t em{font-style:italic;font-weight:400}
 .cta-t .q{color:#9bd67f}
-.con-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(2.4rem,6vw,7rem);margin-top:clamp(2.6rem,5vw,5rem);align-items:start}
-.con-lado{display:grid;gap:clamp(1.8rem,3vw,2.8rem);position:sticky;top:clamp(90px,14vh,140px)}
-.con-lado h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.15}
-.con-lado ol{margin-top:1rem;border-top:1px solid var(--linea-osc);counter-reset:d}
-.con-lado ol li{counter-increment:d;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.4rem;padding:1rem 0;border-bottom:1px solid var(--linea-osc)}
-.con-lado ol li::before{content:"0" counter(d);font-family:var(--mono);font-size:.8rem;color:#9bd67f;padding-top:.3em}
-.lista{margin-top:1rem;border-top:1px solid var(--linea-osc)}
-.lista li{border-bottom:1px solid var(--linea-osc)}
-.lista a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.9rem 0;font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.15;transition:padding-left .5s var(--suave),color .3s}
-.lista a small{font-family:var(--mono);font-size:.8rem;opacity:.75}
-.lista a:hover,.lista a:focus-visible{padding-left:.5em;color:#9bd67f}
-.form{background:var(--blanco);color:var(--tinta);border-radius:var(--R);padding:clamp(1.3rem,3.4vw,3.4rem)}
-.campos{display:grid;gap:clamp(1.3rem,2.2vw,2rem)}
-.fila2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.3rem,2.2vw,2rem) clamp(.9rem,1.6vw,1.4rem);align-items:start}
-.campo-f{display:grid;gap:.5rem}
-.campo-f label,.grupo legend{font-size:.92rem;font-weight:600;padding:0;line-height:1.3}
+.con-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(2rem,5vw,6rem);margin-top:clamp(2rem,4vw,4rem);align-items:start}
+.con-lado{display:grid;gap:clamp(1.4rem,2.4vw,2.2rem);position:sticky;top:clamp(84px,12vh,116px)}
+
+.previa{background:var(--onix);border-radius:clamp(18px,2vw,28px);padding:clamp(1rem,1.5vw,1.3rem);display:grid;gap:.9rem;box-shadow:0 30px 60px -34px rgba(0,0,0,.75)}
+.previa-top{display:flex;align-items:center;gap:.8rem}
+.previa-yo{flex:none;width:40px;height:40px;border-radius:50%;background:var(--grafito);display:grid;place-items:center}
+.previa-yo svg{width:14px;height:auto}
+.previa-top b{display:block;font-weight:600;font-size:.95rem;line-height:1.25}
+.previa-top small{display:block;font-size:.8rem;line-height:1.3;color:var(--claro-2)}
+.previa-top .mono{margin-left:auto;color:#9bd67f;white-space:nowrap}
+.burbuja{justify-self:end;max-width:96%;max-height:min(34vh,340px);overflow-y:auto;background:var(--niebla);color:var(--carbon);border-radius:18px 18px 4px 18px;padding:.9em 1.05em;font-size:.95rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.burbuja .hueco{color:rgba(16,24,32,.6);background:rgba(16,24,32,.08);border-radius:6px;padding:.05em .4em}
+.previa-pie{display:flex;align-items:center;justify-content:flex-end;gap:.5em;color:var(--oro);text-align:right}
+.previa-pie svg{flex:none;width:1.25em;height:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .3s}
+.previa.lista .previa-pie{color:#9bd67f}
+.previa.lista .previa-pie svg{opacity:1}
+
+.form{background:var(--blanco);color:var(--tinta);border-radius:var(--R);padding:clamp(1.2rem,3vw,3rem)}
+.form-top{display:flex;align-items:center;gap:1rem;margin-bottom:clamp(1.3rem,2.2vw,2rem)}
+.form-top .mono{color:var(--tinta-2);white-space:nowrap}
+.form-barra{flex:1;height:4px;border-radius:4px;background:var(--papel);overflow:hidden}
+.form-barra i{display:block;height:100%;border-radius:inherit;background:var(--verde);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .8s var(--suave)}
+.pasos-f{display:grid;gap:clamp(1.5rem,2.6vw,2.4rem)}
+.paso{border:0;margin:0;padding:0;min-width:0}
+.paso>legend{display:block;width:100%;padding:0}
+.paso>*+*{margin-top:.9rem}
+.paso-t{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-weight:500;font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.2}
+.num{flex:none;position:relative;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.8rem;font-weight:500;box-shadow:inset 0 0 0 1px var(--linea);transition:background .4s,box-shadow .4s}
+.num span{transition:opacity .25s}
+.num svg,.tic{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s var(--suave)}
+.num svg{position:absolute;width:44%;height:auto;stroke:#fff}
+.paso.ok .num{background:var(--verde-bytes);box-shadow:none}
+.paso.ok .num span{opacity:0}
+.paso.ok .num svg{stroke-dashoffset:0;transition-delay:.12s}
+.fila2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem clamp(.9rem,1.6vw,1.4rem);align-items:start}
+.campo-f{display:grid;gap:.45rem;min-width:0}
+.campo-f label,.grupo legend{font-size:.9rem;font-weight:600;padding:0;line-height:1.3}
 .campo-f label small{font-weight:400;color:var(--tinta-2);font-size:inherit}
-.campo-f input,.campo-f textarea{width:100%;border:0;border-radius:clamp(12px,1.2vw,16px);background:var(--papel);padding:1em 1.1em;font-size:1.05rem;line-height:1.45;color:var(--tinta);color-scheme:light;resize:vertical;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .3s,background .3s}
-.campo-f textarea{min-height:8.5em}
-.campo-f input::placeholder,.campo-f textarea::placeholder{color:rgba(11,11,12,.42)}
+.caja{position:relative}
+.campo-f input,.campo-f textarea{display:block;width:100%;border:0;border-radius:clamp(12px,1.2vw,16px);background:var(--papel);padding:1em 1.1em;font-size:1.05rem;line-height:1.45;color:var(--tinta);color-scheme:light;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .3s,background .3s}
+.caja input{padding-right:2.9em}
+.campo-f textarea{min-height:7em;max-height:22em;resize:none}
+.campo-f input::placeholder,.campo-f textarea::placeholder{color:rgba(11,11,12,.5)}
 .campo-f input:hover,.campo-f textarea:hover{box-shadow:inset 0 0 0 1px var(--linea)}
 .campo-f input:focus,.campo-f textarea:focus{outline:0;background:#fff;box-shadow:inset 0 0 0 2px var(--verde)}
+.tic{position:absolute;right:1.05rem;top:50%;width:1.05rem;height:auto;margin-top:-.45rem;stroke:var(--verde-bytes);pointer-events:none}
+.campo-f.bien .tic{stroke-dashoffset:0}
 .campo-f.mal input,.campo-f.mal textarea{box-shadow:inset 0 0 0 2px #b45309;background:#fff}
+.mal .caja,.mal textarea,.mal>.chips{animation:tiembla .45s var(--suave)}
+@keyframes tiembla{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
 .err{font-size:.86rem;font-weight:500;color:#9a3412}
-.grupo{border:0;margin:0;padding:0;min-width:0;display:grid;gap:.7rem;align-content:start}
+.bajo{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.pista{font-size:.9rem;color:var(--tinta-2)}
+.cuenta{color:var(--tinta-2);white-space:nowrap}
+.grupo{border:0;margin:0;padding:0;min-width:0;display:grid;gap:.45rem;align-content:start}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
 .chips label{position:relative;cursor:pointer}
 .chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chips span{display:block;border-radius:99px;padding:.75em 1.15em;font-weight:500;font-size:.93rem;line-height:1.1;background:var(--papel);box-shadow:inset 0 0 0 1px transparent;transition:background .35s,color .35s,box-shadow .35s}
+.chips span{display:block;border-radius:99px;padding:.8em 1.15em;font-weight:500;font-size:.93rem;line-height:1.1;background:var(--papel);box-shadow:inset 0 0 0 1px transparent;transition:background .35s,color .35s,box-shadow .35s,transform .35s var(--suave)}
 .chips label:hover span{box-shadow:inset 0 0 0 1px var(--tinta)}
+.chips label:active span{transform:scale(.95)}
 .chips input:checked+span{background:var(--onix);color:#fff;box-shadow:none}
 .chips input:focus-visible+span{outline:2px solid var(--verde);outline-offset:3px}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--papel);border-radius:99px;padding:5px;--i:0}
+.seg::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 3);border-radius:99px;background:var(--onix);transform:translateX(calc(var(--i) * 100%));transition:transform .55s var(--suave)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;gap:.55em;padding:.9em .5em;border-radius:99px;font-weight:600;font-size:.95rem;line-height:1.1;transition:color .35s}
+.seg span svg{flex:none;width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.seg input:checked+span{color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--verde);outline-offset:2px}
+#cajaCorreo{grid-column:1/-1}
 .calc-chip{display:flex;align-items:flex-start;gap:.8rem;background:var(--arena);border-radius:clamp(12px,1.2vw,16px);padding:.9em 1.1em;font-size:.95rem}
-.calc-chip button{margin-left:auto;font-weight:600;text-decoration:underline;white-space:nowrap}
-.form-pie{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap;padding-top:clamp(1.1rem,2vw,1.6rem);border-top:1px solid var(--linea)}
-.form-pie p{font-size:.88rem;color:var(--tinta-2)}
+.calc-chip button,.form-pie p button{font-weight:600;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
+.calc-chip button{margin-left:auto}
+.form-pie{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap;margin-top:clamp(1.5rem,2.6vw,2.4rem);padding-top:clamp(1.1rem,2vw,1.6rem);border-top:1px solid var(--linea)}
+.form-pie p{font-size:.86rem;color:var(--tinta-2);max-width:25em}
 .form .btn{padding:1.15em 1.9em;font-size:1rem}
-.hecho{display:grid;gap:clamp(1rem,1.8vw,1.5rem)}
-.hecho .mono{color:var(--tinta-2)}
-.hecho h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.08}
-.vista{background:var(--papel);border-radius:clamp(14px,1.4vw,20px);padding:clamp(1rem,1.8vw,1.5rem);font-size:1.05rem;line-height:1.6;white-space:pre-wrap}
+.hecho{display:grid;gap:clamp(1rem,1.8vw,1.5rem);justify-items:start}
+.hecho-ok{width:60px;height:60px;border-radius:50%;background:var(--verde-bytes);display:grid;place-items:center;transform:scale(.5);opacity:0;transition:transform .7s var(--suave),opacity .3s}
+.hecho-ok svg{width:42%;height:auto;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s var(--suave) .3s}
+.hecho.listo .hecho-ok{transform:none;opacity:1}
+.hecho.listo .hecho-ok svg{stroke-dashoffset:0}
+.hecho h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.08}
+.hecho-p{font-size:1.05rem;color:var(--tinta-2);max-width:34em}
+.vista{width:100%;background:var(--papel);border-radius:clamp(14px,1.4vw,20px);padding:clamp(1rem,1.8vw,1.5rem);font-size:1rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .acciones{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:center}
 .atras{font-weight:500;text-decoration:underline;text-underline-offset:.3em;padding:.6em 0}
+
+.directo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1.4rem clamp(2rem,5vw,6rem);align-items:start;margin-top:clamp(2.4rem,4.6vw,4.6rem)}
+.directo>div{display:grid;gap:1rem;justify-items:start}
+.directo .mono{color:#9bd67f}
+.redes{display:flex;flex-wrap:wrap;gap:.45rem}
+.redes a{border-radius:99px;padding:.65em 1.05em;font-size:.88rem;font-weight:500;line-height:1.1;box-shadow:inset 0 0 0 1px var(--linea-osc);transition:background .35s,color .35s,box-shadow .35s}
+.redes a:hover,.redes a:focus-visible{background:#fff;color:var(--verde-bytes);box-shadow:none}
+.lista{border-top:1px solid var(--linea-osc)}
+.lista li{border-bottom:1px solid var(--linea-osc)}
+.lista a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.9rem 0;font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.15;transition:padding-left .5s var(--suave),color .3s}
+.lista a small{font-family:var(--mono);font-size:.8rem;opacity:.8;overflow-wrap:anywhere;text-align:right}
+.lista a:hover,.lista a:focus-visible{padding-left:.5em;color:#9bd67f}
 
 /* pie de página: queda debajo y la sección de contacto se levanta para mostrarlo */
 .pie{position:relative;z-index:0;background:var(--onix);color:#fff;overflow:hidden;margin-top:calc(var(--R) * -1);padding-top:var(--R)}
@@ -450,8 +500,9 @@ input[type=range]:focus-visible{outline:0}
 
 /* ── adaptación ───────────────────────────────────────── */
 @media (max-width:900px){
-  .top nav{display:none}
-  .burger{transform:scale(1)}
+  .top nav,.isla{display:none}
+  .burger{display:grid}
+  .fab{display:inline-flex}
   .menu ul{grid-auto-flow:row;grid-template-rows:none}
   .hero-fig{height:min(70svh,150vw);margin-left:calc(min(70svh,150vw) * -0.3344)}
   .hero-copy{position:static;width:auto;gap:.7rem;padding:calc(84px + env(safe-area-inset-top,0px)) calc(max(var(--gut),env(safe-area-inset-right,0px)) + 60px) 0 max(var(--gut),env(safe-area-inset-left,0px))}
@@ -462,16 +513,16 @@ input[type=range]:focus-visible{outline:0}
   .hero-role{display:none}
   .mq{bottom:15%}
   .mq.front{-webkit-text-stroke-color:rgba(255,255,255,.85)}
-  .dolor,.hist .dolor,.hoy{grid-template-columns:minmax(0,1fr)}
+  .quien-grid,.porque,.caso,.con-grid,.directo,.bytes-cab,.bytes-grid,.tarjeta.ana{grid-template-columns:minmax(0,1fr)}
+  .hito,.lectura div,.versus li{grid-template-columns:minmax(0,1fr)}
+  .hito p{grid-column:1}
+  .casos{grid-template-columns:minmax(0,1fr)}
+  .caso-tab{grid-template-columns:auto minmax(0,1fr);align-items:baseline;min-height:0;padding:1rem 1.1rem}
   .gafetes{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:calc(var(--gut) + 8px);border-top:0}
   .gafetes::-webkit-scrollbar{display:none}
   .gafete{scroll-snap-align:center;width:min(68vw,260px)}
   .enlace{font-size:1.05rem}
-  .calc,.porque,.quien-grid,.con-grid,.tarjeta.ana,.bytes-grid{grid-template-columns:minmax(0,1fr)}
-  .calc-res{order:-1}
-  .carta{position:relative;top:auto;min-height:0}
-  .carta .dos{grid-template-columns:minmax(0,1fr)}
-  .ruta{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:34px;gap:2rem}
+  .ruta{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:34px;gap:1.6rem}
   .ruta-linea{left:6px;right:auto;top:6px;bottom:6px;width:1px;height:auto}
   .ruta-linea i{inset:0 -1px;transform:scaleY(var(--p));transform-origin:top}
   .etapa::before{left:-34px;top:.3rem}
@@ -483,17 +534,18 @@ input[type=range]:focus-visible{outline:0}
   .obra-in{position:relative;inset:auto;min-width:0;width:auto;display:none}
   .obra.on .obra-in{display:flex}
   .obra-in h3{margin-top:1.6rem}
-  .conecta li,.versus li,.datos div{grid-template-columns:minmax(0,1fr)}
-  .datos{margin-top:0}
-  .fila2{grid-template-columns:minmax(0,1fr)}
   .con-lado{position:static}
+  .previa{display:none}
+  .fila2{grid-template-columns:minmax(0,1fr)}
+  .seg span svg{display:none}
   .form-pie .btn,.acciones .btn{flex:1 1 100%}
   .pie-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pie-yo{grid-column:1/-1}
   .pie-base{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .pre{animation-delay:0s}
 }
 </style>
 </head>
@@ -504,28 +556,40 @@ input[type=range]:focus-visible{outline:0}
 </svg>
 <script>document.documentElement.classList.add('js')</script>
 
-<!-- ═══ PRELOADER ═══ -->
+<a class="salto" href="#quien">Saltar al contenido</a>
+<div class="avance" id="avance" aria-hidden="true"></div>
+
+<!-- ═══ ENTRADA ═══ -->
 <div class="pre" id="pre" aria-hidden="true">
   <div class="pre-word" id="preWord">Hola</div>
-  <svg class="pre-iso iso" id="preIso" viewBox="0 0 590 832"><use href="#iso"/></svg>
 </div>
 
-<button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+<!-- ═══ NAVEGACIÓN ═══ -->
+<nav class="isla" id="isla" aria-label="Secciones">
+  <a class="isla-marca" href="#inicio" aria-label="Volver al inicio"><svg class="iso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg></a>
+  <div class="isla-links" id="islaLinks">
+    <span class="isla-pill" id="islaPill" aria-hidden="true"></span>
+    <a href="#quien">Quién soy</a>
+    <a href="#pienso">Cómo pienso</a>
+    <a href="#resuelvo">Qué resuelvo</a>
+    <a href="#bytes">Bytes</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#participaciones">Trayectoria</a>
+  </div>
+  <a class="btn" href="#contacto">Hablemos</a>
+</nav>
+<button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 <a class="btn fab" id="fab" href="#contacto">Hablemos <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
 <nav class="menu" id="menu" aria-label="Menú completo">
   <ul>
-    <li><a href="#inicio">Inicio</a></li>
-    <li><a href="#quien">Quién soy</a></li>
-    <li><a href="#historia">Mi historia</a></li>
-    <li><a href="#pienso">Cómo pienso</a></li>
-    <li><a href="#resuelvo">Cómo leo un problema</a></li>
-    <li><a href="#costo">Mi primera pregunta</a></li>
-    <li><a href="#proceso">Cómo trabajo</a></li>
-    <li><a href="#proyectos">Lo que he construido</a></li>
-    <li><a href="#bytes">Bytes Technology</a></li>
-    <li><a href="#participaciones">Participaciones</a></li>
-    <li><a href="#vision">A qué aspiro</a></li>
-    <li><a href="#contacto">Hablemos</a></li>
+    <li><a href="#inicio" style="--n:0">Inicio</a></li>
+    <li><a href="#quien" style="--n:1">Quién soy</a></li>
+    <li><a href="#pienso" style="--n:2">Cómo pienso</a></li>
+    <li><a href="#resuelvo" style="--n:3">Qué resuelvo</a></li>
+    <li><a href="#bytes" style="--n:4">Bytes Technology</a></li>
+    <li><a href="#proyectos" style="--n:5">Lo que he construido</a></li>
+    <li><a href="#participaciones" style="--n:6">Trayectoria</a></li>
+    <li><a href="#contacto" style="--n:7">Hablemos</a></li>
   </ul>
   <div class="menu-pie">
     <span>Economista, solucionador, tecnología aplicada.</span>
@@ -578,7 +642,7 @@ input[type=range]:focus-visible{outline:0}
 <div class="hoja">
 <main>
 
-<!-- ═══ 1 · QUIÉN SOY ═══ -->
+<!-- ═══ 1 · QUIÉN SOY Y MI HISTORIA ═══ -->
 <section class="band b-papel" id="quien" aria-labelledby="t-quien">
   <div class="wrap sec">
     <div class="quien-grid">
@@ -587,46 +651,20 @@ input[type=range]:focus-visible{outline:0}
         <h2 class="sr" id="t-quien">Quién es Aktham Ghanam</h2>
         <p class="stmt" data-fade>Soy Aktham Ghanam, economista en formación y <em>solucionador</em> por oficio. Leo un negocio desde sus números y lo resuelvo con tecnología.</p>
       </div>
-      <dl class="datos">
-        <div data-rise><dt class="mono">Origen</dt><dd>Valencia, Venezuela</dd></div>
-        <div data-rise><dt class="mono">Estudio</dt><dd>Economía, en la Universidad de Carabobo</dd></div>
-        <div data-rise><dt class="mono">Dirijo</dt><dd>Bytes Technology, desde 2024</dd></div>
-        <div data-rise><dt class="mono">Construyo</dt><dd>ANA AI, inteligencia artificial para empresas</dd></div>
-      </dl>
-    </div>
-
-    <div class="creo">
-      <div class="sec-head">
-        <p class="ante">Lo que creo</p>
-        <h2 class="h2" data-split>Cuatro ideas que <em>no negocio.</em></h2>
+      <div id="historia">
+        <h3 class="hitos-t" data-rise>Empecé a los doce, resolviéndole a una tienda.</h3>
+        <ol class="hitos" id="hitos">
+          <li class="hito"><span class="mono">Origen</span><h4>Nací en <em>Valencia.</em></h4><p>Estado Carabobo, Venezuela. De aquí soy y desde aquí trabajo.</p></li>
+          <li class="hito"><span class="mono">A los 12 años</span><h4>Mi primer <em>sistema.</em></h4><p>Uno sencillo, para que las tiendas pequeñas organizaran los procesos que llevaban a mano. Ahí entendí que la economía de un negocio se puede ordenar con tecnología.</p></li>
+          <li class="hito"><span class="mono">2024</span><h4>Nace <em>Bytes Technology.</em></h4><p>Junto a Juan Camilo, como una startup colombo-venezolana.</p></li>
+          <li class="hito"><span class="mono">Hoy</span><h4>Estudio <em>Economía.</em></h4><p>En la Universidad de Carabobo, en primer año, mientras dirijo Bytes. Lo que aprendo en clase lo pruebo en una empresa real.</p></li>
+        </ol>
       </div>
-      <ul class="dolores" id="dolores">
-        <li class="dolor"><span class="mono">01</span><p class="q">Un problema que no se mide <em>no se resuelve.</em></p><p class="c">Por eso lo primero que hago, siempre, es ponerle número.</p></li>
-        <li class="dolor"><span class="mono">02</span><p class="q">La tecnología llega <em>al final.</em></p><p class="c">Primero entiendo el negocio. La herramienta es una consecuencia.</p></li>
-        <li class="dolor"><span class="mono">03</span><p class="q">Lo simple que funciona le gana a <em>lo complejo que impresiona.</em></p><p class="c">Busco la solución más pequeña que resuelva el problema completo.</p></li>
-        <li class="dolor"><span class="mono">04</span><p class="q">Una solución se demuestra <em>en el resultado.</em></p><p class="c">Sigo los números después de entregar. Ahí se sabe si sirvió.</p></li>
-      </ul>
     </div>
   </div>
 </section>
 
-<!-- ═══ MI HISTORIA ═══ -->
-<section class="band b-blanco" id="historia" aria-labelledby="t-historia">
-  <div class="wrap sec">
-    <div class="sec-head">
-      <p class="ante">Mi historia</p>
-      <h2 class="h2" id="t-historia" data-split>Empecé a los doce, <em>resolviéndole a una tienda.</em></h2>
-    </div>
-    <ul class="dolores hist">
-      <li class="dolor"><span class="mono">Origen</span><p class="q">Nací en <em>Valencia.</em></p><p class="c">Estado Carabobo, Venezuela. De aquí soy y desde aquí trabajo.</p></li>
-      <li class="dolor"><span class="mono">A los 12 años</span><p class="q">Mi primer <em>sistema.</em></p><p class="c">Uno sencillo, para que las tiendas pequeñas organizaran los procesos que llevaban a mano. Ahí entendí que la economía de un negocio se puede ordenar con tecnología.</p></li>
-      <li class="dolor"><span class="mono">2024</span><p class="q">Nace <em>Bytes Technology.</em></p><p class="c">Junto a Juan Camilo, como una startup colombo-venezolana.</p></li>
-      <li class="dolor"><span class="mono">Hoy</span><p class="q">Estudio <em>Economía.</em></p><p class="c">En la Universidad de Carabobo, en primer año, mientras dirijo Bytes. Lo que aprendo en clase lo pruebo en una empresa real.</p></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ═══ 2 · CÓMO PIENSO ═══ -->
+<!-- ═══ 2 · CÓMO PIENSO Y CÓMO TRABAJO ═══ -->
 <section class="band b-arena" id="pienso" aria-labelledby="t-pienso">
   <div class="wrap sec">
     <div class="sec-head">
@@ -664,177 +702,108 @@ input[type=range]:focus-visible{outline:0}
         <li class="yo" data-rise><b>El <em>cruce</em></b><span>Ahí me muevo yo. Busco la respuesta que el negocio puede pagar y la tecnología puede sostener.</span></li>
       </ul>
     </div>
-  </div>
-</section>
-
-<!-- ═══ 3 · ASÍ LEO UN PROBLEMA ═══ -->
-<section class="band b-blanco" id="resuelvo" aria-labelledby="t-resuelvo">
-  <div class="wrap sec">
-    <div class="sec-head">
-      <p class="ante">Así leo un problema</p>
-      <h2 class="h2" id="t-resuelvo" data-split>Dame un problema y te muestro <em>cómo lo pienso.</em></h2>
-      <p class="lead" data-rise>Cuatro ejemplos. En cada uno hago lo mismo: primero lo leo como economista, después lo resuelvo con tecnología.</p>
-    </div>
-    <div class="pila" id="pila">
-      <article class="carta c-arena" id="caso-1" style="--i:0">
-        <header><span class="mono">01 / 04</span><p class="cita">«Vendo, pero no sé si estoy ganando.»</p></header>
-        <h3>Análisis económico</h3>
-        <div class="dos">
-          <div><span class="mono">Lo leo como economista</span><p>Separo costos, márgenes y precios producto por producto, hasta ver dónde se queda el dinero.</p></div>
-          <div><span class="mono">Lo resuelvo con tecnología</span><p>Lo dejo en un tablero que se actualiza solo, para que la respuesta esté siempre a la vista.</p></div>
-        </div>
-        <footer><p class="res"><span class="mono">Lo que busco</span>Que sepas qué te deja dinero y qué te lo quita, todos los días.</p></footer>
-      </article>
-      <article class="carta c-niebla" id="caso-2" style="--i:1">
-        <header><span class="mono">02 / 04</span><p class="cita">«Mi equipo pierde horas en tareas que se repiten.»</p></header>
-        <h3>Automatización de procesos</h3>
-        <div class="dos">
-          <div><span class="mono">Lo leo como economista</span><p>Mido cuánto cuesta cada hora perdida y qué tareas conviene dejar de hacer a mano.</p></div>
-          <div><span class="mono">Lo resuelvo con tecnología</span><p>Automatizo esas tareas y las conecto con las herramientas que el equipo ya usa.</p></div>
-        </div>
-        <footer><p class="res"><span class="mono">Lo que busco</span>Que el equipo deje lo mecánico y se dedique a lo que importa.</p></footer>
-      </article>
-      <article class="carta c-carbon" id="caso-3" style="--i:2">
-        <header><span class="mono">03 / 04</span><p class="cita">«Mis clientes escriben y nadie responde a tiempo.»</p></header>
-        <h3>Inteligencia artificial aplicada</h3>
-        <div class="dos">
-          <div><span class="mono">Lo leo como economista</span><p>Cada mensaje sin respuesta es una venta que se enfría. Calculo cuánto se pierde por tardar.</p></div>
-          <div><span class="mono">Lo resuelvo con tecnología</span><p>Para esto construimos ANA AI en Bytes: una inteligencia artificial enfocada únicamente en empresas.</p></div>
-        </div>
-        <footer><p class="res"><span class="mono">Lo que busco</span>Que cada cliente reciba respuesta al momento, a cualquier hora.</p></footer>
-      </article>
-      <article class="carta c-verde" id="caso-4" style="--i:3">
-        <header><span class="mono">04 / 04</span><p class="cita">«Quiero crecer, pero no sé por dónde empezar.»</p></header>
-        <h3>Estrategia y sistemas a la medida</h3>
-        <div class="dos">
-          <div><span class="mono">Lo leo como economista</span><p>Comparo las opciones por lo que cuestan y lo que devuelven, y ordeno qué va primero.</p></div>
-          <div><span class="mono">Lo resuelvo con tecnología</span><p>Diseño con mi equipo el sistema o la web que ese plan necesita, sin tecnología de más.</p></div>
-        </div>
-        <footer><p class="res"><span class="mono">Lo que busco</span>Un plan en orden y la herramienta para ejecutarlo.</p></footer>
-      </article>
+    <div id="proceso">
+      <h3 class="sub" data-split style="margin:clamp(3rem,6vw,6rem) 0 clamp(1.6rem,2.6vw,2.4rem)">Y así trabajo: <em>cinco pasos, siempre en este orden.</em></h3>
+      <ol class="ruta" id="ruta">
+        <li class="ruta-linea" aria-hidden="true"><i></i></li>
+        <li class="etapa"><span class="mono">01</span><h4>Escucho</h4><p>Me siento con quien vive el problema. Primero entiendo el negocio; la tecnología llega al final.</p></li>
+        <li class="etapa"><span class="mono">02</span><h4>Mido</h4><p>Un problema que no se mide no se resuelve. Lo llevo a números: cuánto cuesta hoy y cuánto vale resolverlo.</p></li>
+        <li class="etapa"><span class="mono">03</span><h4>Diseño</h4><p>Lo simple que funciona le gana a lo complejo que impresiona. Busco la solución más pequeña que resuelva el problema completo.</p></li>
+        <li class="etapa"><span class="mono">04</span><h4>Construyo</h4><p>La llevo a producción con mi equipo y la conecto con lo que la empresa ya usa.</p></li>
+        <li class="etapa"><span class="mono">05</span><h4>Acompaño</h4><p>Una solución se demuestra en el resultado. Sigo los números después de entregar, y lo que aprendo me devuelve al primer paso.</p></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<!-- ═══ 4 · MI PRIMERA PREGUNTA ═══ -->
-<section class="band b-onix costo" id="costo" aria-labelledby="t-costo">
+<!-- ═══ 3 · QUÉ RESUELVO ═══ -->
+<section class="band b-onix costo" id="resuelvo" aria-labelledby="t-resuelvo">
   <div class="wrap sec">
     <div class="sec-head">
-      <p class="ante">Mi primera pregunta</p>
-      <h2 class="h2" id="t-costo" data-split>Siempre empiezo por lo mismo: <em>¿cuánto cuesta?</em></h2>
-      <p class="lead" data-rise>Es lo primero que hago con cualquier problema: ponerle número. Así pienso. Pruébalo con uno tuyo.</p>
+      <p class="ante">Qué resuelvo</p>
+      <h2 class="h2" id="t-resuelvo" data-split>Dame un problema y <em>le pongo número.</em></h2>
+      <p class="lead" data-rise>Elige el que más se parezca al tuyo. Primero lo leo como economista, después lo resuelvo con tecnología.</p>
     </div>
-    <div class="calc" id="calc">
-      <div data-rise>
-        <div class="tabs" role="tablist" aria-label="Elige el problema que quieres calcular">
-          <button class="tab" type="button" role="tab" id="tab-tiempo" aria-selected="true" aria-controls="esc-tiempo" data-esc="tiempo">Tiempo perdido</button>
-          <button class="tab" type="button" role="tab" id="tab-ventas" aria-selected="false" aria-controls="esc-ventas" data-esc="ventas" tabindex="-1">Ventas que se enfrían</button>
-          <button class="tab" type="button" role="tab" id="tab-margen" aria-selected="false" aria-controls="esc-margen" data-esc="margen" tabindex="-1">Margen a ciegas</button>
+
+    <div class="casos" id="casos" role="tablist" aria-label="Elige un problema">
+      <button class="caso-tab" type="button" role="tab" id="tab-margen" aria-selected="true" aria-controls="caso-margen" data-caso="margen"><span class="mono">01</span><span class="cita">«Vendo, pero no sé si estoy ganando.»</span></button>
+      <button class="caso-tab" type="button" role="tab" id="tab-tiempo" aria-selected="false" aria-controls="caso-tiempo" data-caso="tiempo"><span class="mono">02</span><span class="cita">«Mi equipo pierde horas en tareas que se repiten.»</span></button>
+      <button class="caso-tab" type="button" role="tab" id="tab-ventas" aria-selected="false" aria-controls="caso-ventas" data-caso="ventas"><span class="mono">03</span><span class="cita">«Mis clientes escriben y nadie responde a tiempo.»</span></button>
+      <button class="caso-tab" type="button" role="tab" id="tab-crecer" aria-selected="false" aria-controls="caso-crecer" data-caso="crecer"><span class="mono">04</span><span class="cita">«Quiero crecer, pero no sé por dónde empezar.»</span></button>
+    </div>
+
+    <div class="caso">
+      <div>
+        <article class="caso-txt" id="caso-margen" role="tabpanel" aria-labelledby="tab-margen">
+          <h3>Análisis económico</h3>
+          <dl class="lectura">
+            <div><dt class="mono">Lo leo como economista</dt><dd>Separo costos, márgenes y precios producto por producto, hasta ver dónde se queda el dinero.</dd></div>
+            <div><dt class="mono">Lo resuelvo con tecnología</dt><dd>Lo dejo en un tablero que se actualiza solo, para que la respuesta esté siempre a la vista.</dd></div>
+            <div class="busco"><dt class="mono">Lo que busco</dt><dd>Que sepas qué te deja dinero y qué te lo quita, todos los días.</dd></div>
+          </dl>
+        </article>
+        <article class="caso-txt" id="caso-tiempo" role="tabpanel" aria-labelledby="tab-tiempo">
+          <h3>Automatización de procesos</h3>
+          <dl class="lectura">
+            <div><dt class="mono">Lo leo como economista</dt><dd>Mido cuánto cuesta cada hora perdida y qué tareas conviene dejar de hacer a mano.</dd></div>
+            <div><dt class="mono">Lo resuelvo con tecnología</dt><dd>Automatizo esas tareas y las conecto con las herramientas que el equipo ya usa.</dd></div>
+            <div class="busco"><dt class="mono">Lo que busco</dt><dd>Que el equipo deje lo mecánico y se dedique a lo que importa.</dd></div>
+          </dl>
+        </article>
+        <article class="caso-txt" id="caso-ventas" role="tabpanel" aria-labelledby="tab-ventas">
+          <h3>Inteligencia artificial aplicada</h3>
+          <dl class="lectura">
+            <div><dt class="mono">Lo leo como economista</dt><dd>Cada mensaje sin respuesta es una venta que se enfría. Calculo cuánto se pierde por tardar.</dd></div>
+            <div><dt class="mono">Lo resuelvo con tecnología</dt><dd>Para esto construimos ANA AI en Bytes: una inteligencia artificial enfocada únicamente en empresas.</dd></div>
+            <div class="busco"><dt class="mono">Lo que busco</dt><dd>Que cada cliente reciba respuesta al momento, a cualquier hora.</dd></div>
+          </dl>
+        </article>
+        <article class="caso-txt" id="caso-crecer" role="tabpanel" aria-labelledby="tab-crecer">
+          <h3>Estrategia y sistemas a la medida</h3>
+          <dl class="lectura">
+            <div><dt class="mono">Lo leo como economista</dt><dd>Comparo las opciones por lo que cuestan y lo que devuelven, y ordeno qué va primero.</dd></div>
+            <div><dt class="mono">Lo resuelvo con tecnología</dt><dd>Diseño con mi equipo el sistema o la web que ese plan necesita, sin tecnología de más.</dd></div>
+            <div class="busco"><dt class="mono">Lo que busco</dt><dd>Un plan en orden y la herramienta para ejecutarlo.</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="calc-res" id="costo" data-rise>
+        <div class="calc-total" id="calcTotal">
+          <span class="mono">Lo que te cuesta cada mes</span>
+          <p class="cifra" aria-hidden="true"><small>$</small><span id="cifra">0</span></p>
+          <p class="sr" id="cifraSr" aria-live="polite"></p>
+          <p class="anual">Al año: <b id="anual">$0</b></p>
         </div>
-        <div class="esc" id="esc-tiempo" role="tabpanel" aria-labelledby="tab-tiempo">
+        <div class="esc" id="esc-margen">
+          <div class="campo"><label for="c-ventas"><span>Ventas del mes</span><output id="o-ventas" for="c-ventas">$10.000</output></label><input type="range" id="c-ventas" min="500" max="200000" step="500" value="10000"></div>
+          <div class="campo"><label for="c-puntos"><span>Puntos de margen que crees tener y no tienes</span><output id="o-puntos" for="c-puntos">5 puntos</output></label><input type="range" id="c-puntos" min="1" max="30" step="1" value="5"></div>
+        </div>
+        <div class="esc" id="esc-tiempo" hidden>
           <div class="campo"><label for="c-personas"><span>Personas con tareas repetitivas</span><output id="o-personas" for="c-personas">5</output></label><input type="range" id="c-personas" min="1" max="50" step="1" value="5"></div>
           <div class="campo"><label for="c-horas"><span>Horas a la semana, cada una</span><output id="o-horas" for="c-horas">6 h</output></label><input type="range" id="c-horas" min="1" max="30" step="1" value="6"></div>
           <div class="campo"><label for="c-costo"><span>Lo que cuesta una hora de trabajo</span><output id="o-costo" for="c-costo">$4</output></label><input type="range" id="c-costo" min="1" max="50" step="1" value="4"></div>
         </div>
-        <div class="esc" id="esc-ventas" role="tabpanel" aria-labelledby="tab-ventas" hidden>
+        <div class="esc" id="esc-ventas" hidden>
           <div class="campo"><label for="c-mensajes"><span>Mensajes sin responder a tiempo, por día</span><output id="o-mensajes" for="c-mensajes">10</output></label><input type="range" id="c-mensajes" min="1" max="100" step="1" value="10"></div>
           <div class="campo"><label for="c-compran"><span>De cada 10, cuántos habrían comprado</span><output id="o-compran" for="c-compran">2 de 10</output></label><input type="range" id="c-compran" min="1" max="10" step="1" value="2"></div>
           <div class="campo"><label for="c-ticket"><span>Compra promedio</span><output id="o-ticket" for="c-ticket">$20</output></label><input type="range" id="c-ticket" min="1" max="500" step="1" value="20"></div>
         </div>
-        <div class="esc" id="esc-margen" role="tabpanel" aria-labelledby="tab-margen" hidden>
-          <div class="campo"><label for="c-ventas"><span>Ventas del mes</span><output id="o-ventas" for="c-ventas">$10.000</output></label><input type="range" id="c-ventas" min="500" max="200000" step="500" value="10000"></div>
-          <div class="campo"><label for="c-puntos"><span>Puntos de margen que crees tener y no tienes</span><output id="o-puntos" for="c-puntos">5 puntos</output></label><input type="range" id="c-puntos" min="1" max="30" step="1" value="5"></div>
+        <div class="esc esc-sin" id="esc-crecer" hidden>
+          <p>Esta cuenta se hace conversando.</p>
+          <p>No cabe en tres números: hay que comparar tus opciones con los datos de la empresa sobre la mesa.</p>
         </div>
-      </div>
-      <div class="calc-res" data-rise>
-        <span class="mono">Lo que cuesta cada mes</span>
-        <p class="cifra" aria-hidden="true"><small>$</small><span id="cifra">0</span></p>
-        <p class="sr" id="cifraSr" aria-live="polite"></p>
-        <p class="anual">Al año: <b id="anual">$0</b></p>
         <p class="formula mono" id="formula"></p>
-        <a class="btn oro" href="#contacto" id="calcCta" data-mag>Cuéntame qué te dio <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-        <p class="nota">Es una estimación con tus propios números. La cuenta de verdad se hace con los datos de la empresa sobre la mesa.</p>
+        <a class="btn oro" href="#contacto" id="calcCta" data-mag><span id="calcCtaT">Cuéntame qué te dio</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+        <p class="nota" id="calcAviso">Es una estimación con tus propios números. La cuenta de verdad se hace con los datos de la empresa sobre la mesa.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 5 · CÓMO TRABAJO ═══ -->
-<section class="band b-arena" id="proceso" aria-labelledby="t-proceso">
-  <div class="wrap sec">
-    <div class="sec-head">
-      <p class="ante">Cómo trabajo</p>
-      <h2 class="h2" id="t-proceso" data-split>Cinco pasos, <em>siempre en este orden.</em></h2>
-    </div>
-    <ol class="ruta" id="ruta">
-      <li class="ruta-linea" aria-hidden="true"><i></i></li>
-      <li class="etapa"><span class="mono">01</span><h3>Escucho</h3><p>Me siento con quien vive el problema. Antes de proponer nada, entiendo cómo opera el negocio.</p></li>
-      <li class="etapa"><span class="mono">02</span><h3>Mido</h3><p>Llevo el problema a números: cuánto cuesta hoy y cuánto vale resolverlo.</p></li>
-      <li class="etapa"><span class="mono">03</span><h3>Diseño</h3><p>Busco la solución más simple que funcione: proceso, personas y la tecnología justa.</p></li>
-      <li class="etapa"><span class="mono">04</span><h3>Construyo</h3><p>La llevo a producción con mi equipo y la conecto con lo que la empresa ya usa.</p></li>
-      <li class="etapa"><span class="mono">05</span><h3>Acompaño</h3><p>Sigo los números después de entregar. Lo que aprendo ahí me devuelve al primer paso.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ═══ 6 · LO QUE HE CONSTRUIDO ═══ -->
-<section class="band b-onix" id="proyectos" aria-labelledby="t-proyectos">
-  <div class="wrap sec">
-    <div class="sec-head">
-      <p class="ante">Hecho, no prometido</p>
-      <h2 class="h2" id="t-proyectos" data-split>Lo que he <em>construido.</em></h2>
-      <p class="lead" data-rise>Proyectos míos, con el código a la vista. Abre cada uno.</p>
-    </div>
-    <div class="obras" id="obras">
-      <article class="obra o-carbon on">
-        <button class="obra-lomo" type="button" aria-expanded="true"><span class="mono">01</span><b>ANA AI</b></button>
-        <div class="obra-in">
-          <span class="mono">Inteligencia artificial para empresas</span>
-          <h3>ANA AI</h3>
-          <p>Una inteligencia artificial enfocada únicamente en empresas. Enlaza el ADN tech del negocio con el empresario.</p>
-        </div>
-      </article>
-      <article class="obra o-verde">
-        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">02</span><b>NIVEL</b></button>
-        <div class="obra-in">
-          <span class="mono">Agente de voz · Hackathon ValenValley 2026</span>
-          <h3>NIVEL</h3>
-          <p>Una plataforma donde trabajadores de oficios se registran hablando con un agente de voz y los contratistas arman su cuadrilla en minutos. En el Hackathon ValenValley 2026 ganó el premio al mejor proyecto usando ElevenLabs.</p>
-          <div class="links"><a class="flecha" href="https://github.com/AkthamGhanam/NIVEL" target="_blank" rel="noopener"><span>Ver el código</span></a></div>
-        </div>
-      </article>
-      <article class="obra o-grafito">
-        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">03</span><b>Education</b></button>
-        <div class="obra-in">
-          <span class="mono">Educación · Universidades</span>
-          <h3>Education</h3>
-          <p>Un sistema de educación para universidades: un ecosistema completo con todos los deberes, los apuntes y los materiales en un solo lugar.</p>
-        </div>
-      </article>
-      <article class="obra o-oro">
-        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">04</span><b>Economía interactiva</b></button>
-        <div class="obra-in">
-          <span class="mono">Economía · Gráficas en tiempo real</span>
-          <h3>Economía interactiva</h3>
-          <p>Así estudio economía: cada tema que aprendo lo convierto en una herramienta. Oferta y demanda, elasticidad, costos, inflación y tipo de cambio, con gráficas que responden al mover cada variable.</p>
-          <div class="links"><a class="btn negro" href="https://akthamghanam.github.io/economia/" target="_blank" rel="noopener">Verla en línea <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a><a class="flecha" href="https://github.com/AkthamGhanam/economia" target="_blank" rel="noopener"><span>Ver el código</span></a></div>
-        </div>
-      </article>
-      <article class="obra o-niebla">
-        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">05</span><b>WebMaind</b></button>
-        <div class="obra-in">
-          <span class="mono">Páginas web</span>
-          <h3>WebMaind</h3>
-          <p>Mi servicio de creación de páginas web.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 7 · BYTES TECHNOLOGY ═══ -->
+<!-- ═══ 4 · BYTES TECHNOLOGY ═══ -->
 <section class="band b-blanco" id="bytes" aria-labelledby="t-bytes">
-  <div class="sec" style="padding-block:clamp(60px,7vw,110px)">
+  <div class="sec" style="padding-block:clamp(56px,6vw,96px)">
     <div class="bytes">
       <div class="bytes-marca" id="bytesMarca" aria-hidden="true"><img src="assets/brand/bytes-isotipo-verde.svg" alt="" loading="lazy" width="992" height="1000"></div>
       <div class="wrap">
@@ -842,8 +811,10 @@ input[type=range]:focus-visible{outline:0}
           <img class="bytes-logo" src="assets/brand/bytes-imagotipo-verde.svg" width="3415" height="1000" alt="Bytes Technology" loading="lazy">
           <span class="bytes-rol">Aktham Ghanam, CEO</span>
         </div>
-        <h2 id="t-bytes" data-split>La empresa que dirijo: <span class="v">Bytes Technology.</span></h2>
-        <p class="bytes-lead" data-rise>Nació en 2024, junto a Juan Camilo, como una startup colombo-venezolana. Creamos tecnología para empresas, y mi parte como CEO es decidir qué problemas resolvemos, para quién, y que cada solución se pague sola.</p>
+        <div class="bytes-cab">
+          <h2 id="t-bytes" data-split>La empresa que dirijo: <span class="v">Bytes Technology.</span></h2>
+          <p class="bytes-lead" data-rise>Nació en 2024, junto a Juan Camilo, como una startup colombo-venezolana. Creamos tecnología para empresas, y mi parte como CEO es decidir qué problemas resolvemos, para quién, y que cada solución se pague sola.</p>
+        </div>
 
         <div class="bytes-grid" id="bytesGrid">
           <article class="tarjeta ana">
@@ -872,7 +843,54 @@ input[type=range]:focus-visible{outline:0}
   </div>
 </section>
 
-<!-- ═══ EN QUÉ HE PARTICIPADO ═══ -->
+<!-- ═══ 5 · LO QUE HE CONSTRUIDO ═══ -->
+<section class="band b-onix" id="proyectos" aria-labelledby="t-proyectos">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <p class="ante">Hecho, no prometido</p>
+      <h2 class="h2" id="t-proyectos" data-split>Lo que he <em>construido.</em></h2>
+      <p class="lead" data-rise>Proyectos míos. Abre cada uno.</p>
+    </div>
+    <div class="obras" id="obras">
+      <article class="obra o-verde on">
+        <button class="obra-lomo" type="button" aria-expanded="true"><span class="mono">01</span><b>NIVEL</b></button>
+        <div class="obra-in">
+          <span class="mono">Agente de voz · Hackathon ValenValley 2026</span>
+          <h3>NIVEL</h3>
+          <p>Una plataforma donde trabajadores de oficios se registran hablando con un agente de voz y los contratistas arman su cuadrilla en minutos. En el Hackathon ValenValley 2026 ganó el premio al mejor proyecto usando ElevenLabs.</p>
+          <div class="links"><a class="flecha" href="https://github.com/AkthamGhanam/NIVEL" target="_blank" rel="noopener"><span>Ver el código</span></a></div>
+        </div>
+      </article>
+      <article class="obra o-grafito">
+        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">02</span><b>Education</b></button>
+        <div class="obra-in">
+          <span class="mono">Educación · Universidades</span>
+          <h3>Education</h3>
+          <p>Un sistema de educación para universidades: un ecosistema completo con todos los deberes, los apuntes y los materiales en un solo lugar.</p>
+        </div>
+      </article>
+      <article class="obra o-oro">
+        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">03</span><b>Economía interactiva</b></button>
+        <div class="obra-in">
+          <span class="mono">Economía · Gráficas en tiempo real</span>
+          <h3>Economía interactiva</h3>
+          <p>Así estudio economía: cada tema que aprendo lo convierto en una herramienta. Oferta y demanda, elasticidad, costos, inflación y tipo de cambio, con gráficas que responden al mover cada variable.</p>
+          <div class="links"><a class="btn negro" href="https://akthamghanam.github.io/economia/" target="_blank" rel="noopener">Verla en línea <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a><a class="flecha" href="https://github.com/AkthamGhanam/economia" target="_blank" rel="noopener"><span>Ver el código</span></a></div>
+        </div>
+      </article>
+      <article class="obra o-niebla">
+        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">04</span><b>WebMaind</b></button>
+        <div class="obra-in">
+          <span class="mono">Páginas web</span>
+          <h3>WebMaind</h3>
+          <p>Mi servicio de creación de páginas web.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6 · DÓNDE HE ESTADO Y A QUÉ ASPIRO ═══ -->
 <section class="band b-papel cred" id="participaciones" aria-labelledby="t-part">
   <div class="wrap sec">
     <div class="sec-head">
@@ -905,118 +923,127 @@ input[type=range]:focus-visible{outline:0}
         <div class="gafete-pie"><span>Aktham Ghanam</span><svg class="iso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg></div>
       </div></article>
     </div>
-  </div>
-</section>
 
-<!-- ═══ 8 · HACIA DÓNDE VOY ═══ -->
-<section class="band b-blanco" id="vision" aria-labelledby="t-vision">
-  <div class="wrap sec">
-    <div class="mision" id="mision" style="margin-top:0">
+    <div class="mision" id="vision">
       <svg class="mision-iso iso" id="misionIso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg>
       <p class="ante">A qué aspiro</p>
-      <h2 class="sr" id="t-vision">A qué aspira Aktham Ghanam</h2>
       <p class="big" data-fade>Que ninguna empresa se quede sin crecer por no tener a quién le resuelva.</p>
-    </div>
-    <div class="hoy">
-      <div class="sec-head" style="margin:0">
-        <p class="ante">Qué hago hoy para lograrlo</p>
-      </div>
-      <dl class="datos" style="margin-top:0">
-        <div data-rise><dt class="mono">Dirijo</dt><dd>Bytes Technology y el desarrollo de ANA AI.</dd></div>
-        <div data-rise><dt class="mono">Estudio</dt><dd>Economía en la Universidad de Carabobo, y cada tema lo convierto en una herramienta que se puede mover.</dd></div>
-        <div data-rise><dt class="mono">Comparto</dt><dd>Doy conferencias en liceos y espacios de emprendimiento.</dd></div>
-        <div data-rise><dt class="mono">Me mido</dt><dd>Llevo lo que construyo a competir. La última vez, premio al mejor proyecto con ElevenLabs.</dd></div>
-      </dl>
     </div>
   </div>
 </section>
 </main>
 
-<!-- ═══ 9 · HABLEMOS ═══ -->
+<!-- ═══ 7 · HABLEMOS ═══ -->
 <div class="cola">
   <section class="band b-verde" id="contacto" aria-labelledby="t-contacto">
     <div class="wrap sec">
       <p class="ante">Hablemos</p>
       <h2 class="cta-t" id="t-contacto" data-split><span class="nw"><span class="q">¿</span>De</span> qué <span class="nw"><em>hablamos</em><span class="q">?</span></span></h2>
       <div class="con-grid">
-        <div class="con-lado" data-rise>
-          <p class="lead" style="opacity:.92">Déjame tus datos y cuéntame qué tienes en mente. El mensaje me llega directo a mí.</p>
-          <div>
-            <h3>Qué pasa después</h3>
-            <ol>
-              <li>Leo tu mensaje yo mismo.</li>
-              <li>Te respondo por el medio y en el horario que prefieras.</li>
-            </ol>
-          </div>
-          <div>
-            <h3>Directo y en redes</h3>
-            <ul class="lista" id="redesLado"><li><a href="https://github.com/AkthamGhanam" target="_blank" rel="noopener">GitHub <small>@AkthamGhanam</small></a></li></ul>
+        <div class="con-lado">
+          <p class="lead" style="opacity:.92" data-rise>Cuéntame qué tienes en mente. El mensaje me llega directo a mí, lo leo yo mismo y te respondo por donde prefieras.</p>
+          <div class="previa" id="previa" aria-hidden="true" data-rise>
+            <div class="previa-top">
+              <span class="previa-yo"><svg class="iso" viewBox="0 0 590 832"><use href="#iso"/></svg></span>
+              <div><b>Aktham Ghanam</b><small id="previaCanal">por WhatsApp</small></div>
+              <span class="mono">Así me llega</span>
+            </div>
+            <p class="burbuja" id="previaTxt">Hola Aktham…</p>
+            <p class="previa-pie mono"><span id="previaEstado"></span><svg viewBox="0 0 18 10"><path d="M1 5.4l3.2 3.2L10.6 1.6M7.4 8.6L14 1.6"/></svg></p>
           </div>
         </div>
 
         <form class="form" id="form" novalidate data-rise>
-          <div id="campos" class="campos">
-            <div class="fila2">
-              <div class="campo-f"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre"><p class="err" id="e-nombre" hidden></p></div>
-              <div class="campo-f"><label for="f-empresa">Empresa o proyecto <small>(opcional)</small></label><input id="f-empresa" name="empresa" type="text" autocomplete="organization"></div>
+          <div id="campos">
+            <div class="form-top">
+              <span class="mono" id="formCuenta">4 pasos</span>
+              <div class="form-barra" aria-hidden="true"><i id="formBarra"></i></div>
             </div>
-            <div class="fila2">
-              <div class="campo-f"><label for="f-correo">Correo</label><input id="f-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" aria-describedby="e-correo"><p class="err" id="e-correo" hidden></p></div>
-              <div class="campo-f"><label for="f-tel">WhatsApp o teléfono</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Con código de país" aria-describedby="e-tel"><p class="err" id="e-tel" hidden></p></div>
-            </div>
+            <div class="pasos-f">
 
-            <fieldset class="grupo">
-              <legend>¿De qué quieres hablar?</legend>
-              <div class="chips" id="temas">
-                <label><input type="radio" name="tema" id="t-problema" value="un problema de mi empresa"><span>Un problema de mi empresa</span></label>
-                <label><input type="radio" name="tema" id="t-proyecto" value="un proyecto o una idea"><span>Un proyecto o una idea</span></label>
-                <label><input type="radio" name="tema" id="t-evento" value="una charla o un evento"><span>Una charla o un evento</span></label>
-                <label><input type="radio" name="tema" id="t-colab" value="una colaboración"><span>Una colaboración</span></label>
-                <label><input type="radio" name="tema" id="t-saludo" value="saludarte"><span>Solo saludar</span></label>
+              <fieldset class="paso" id="p-tema">
+                <legend><span class="paso-t"><span class="num"><span>1</span><svg viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></span>¿De qué quieres hablar?</span></legend>
+                <div class="chips" id="temas">
+                  <label><input type="radio" name="tema" id="tm-problema" value="un problema de mi empresa" aria-describedby="e-tema"><span>Un problema de mi empresa</span></label>
+                  <label><input type="radio" name="tema" id="tm-proyecto" value="un proyecto o una idea"><span>Un proyecto o una idea</span></label>
+                  <label><input type="radio" name="tema" id="tm-evento" value="una charla o un evento"><span>Una charla o un evento</span></label>
+                  <label><input type="radio" name="tema" id="tm-colab" value="una colaboración"><span>Una colaboración</span></label>
+                  <label><input type="radio" name="tema" id="tm-saludo" value="saludarte"><span>Solo saludar</span></label>
+                </div>
+                <p class="err" id="e-tema" hidden></p>
+              </fieldset>
+
+              <div class="paso" id="p-detalle">
+                <label class="paso-t" for="f-detalle"><span class="num"><span>2</span><svg viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></span>Cuéntame</label>
+                <div class="calc-chip" id="calcChip" hidden><span id="calcChipTxt"></span><button type="button" id="calcChipX">Quitar</button></div>
+                <div class="campo-f">
+                  <textarea id="f-detalle" name="detalle" rows="4" maxlength="1200" aria-describedby="pista e-detalle"></textarea>
+                  <div class="bajo"><p class="pista" id="pista">Con tus palabras. Unas líneas bastan.</p><span class="mono cuenta" id="cuenta" hidden></span></div>
+                  <p class="err" id="e-detalle" hidden></p>
+                </div>
               </div>
-            </fieldset>
 
-            <div class="fila2">
-              <fieldset class="grupo">
-                <legend>Prefiero que me respondas por</legend>
-                <div class="chips">
-                  <label><input type="radio" name="canal" id="c-wa" value="WhatsApp" checked><span>WhatsApp</span></label>
-                  <label><input type="radio" name="canal" id="c-correo" value="correo"><span>Correo</span></label>
-                  <label><input type="radio" name="canal" id="c-llamada" value="llamada"><span>Llamada</span></label>
+              <fieldset class="paso" id="p-quien">
+                <legend><span class="paso-t"><span class="num"><span>3</span><svg viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></span>¿Quién eres?</span></legend>
+                <div class="fila2">
+                  <div class="campo-f"><label for="f-nombre">Nombre y apellido</label><div class="caja"><input id="f-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required aria-describedby="e-nombre"><svg class="tic" viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></div><p class="err" id="e-nombre" hidden></p></div>
+                  <div class="campo-f"><label for="f-empresa">Empresa o proyecto <small>(opcional)</small></label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="80"></div>
                 </div>
               </fieldset>
-              <fieldset class="grupo">
-                <legend>Mejor horario</legend>
-                <div class="chips">
-                  <label><input type="radio" name="hora" id="h-manana" value="mañana"><span>Mañana</span></label>
-                  <label><input type="radio" name="hora" id="h-tarde" value="tarde"><span>Tarde</span></label>
-                  <label><input type="radio" name="hora" id="h-noche" value="noche"><span>Noche</span></label>
-                  <label><input type="radio" name="hora" id="h-igual" value="" checked><span>Me da igual</span></label>
+
+              <fieldset class="paso" id="p-canal">
+                <legend><span class="paso-t"><span class="num"><span>4</span><svg viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></span>¿Por dónde te respondo?</span></legend>
+                <div class="seg" id="canales">
+                  <label><input type="radio" name="canal" id="cn-wa" value="WhatsApp" checked><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17l1.2-3.6A7 7 0 1 1 7 16.2z"/></svg>WhatsApp</span></label>
+                  <label><input type="radio" name="canal" id="cn-correo" value="correo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5h15v10h-15zM2.5 5.5l7.5 5.5 7.5-5.5"/></svg>Correo</span></label>
+                  <label><input type="radio" name="canal" id="cn-llamada" value="llamada"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 3l2 4-1.6 1.4a9 9 0 0 0 4.7 4.7L13 11.5l4 2-.6 2.6c-.2.7-.8 1.1-1.5 1C8.300 16.400 3.600 11.700 2.900 5.100c-.1-.7.3-1.300 1-1.500z"/></svg>Llamada</span></label>
+                </div>
+                <div class="fila2">
+                  <div class="campo-f" id="cajaTel"><label for="f-tel" id="l-tel">Tu WhatsApp</label><div class="caja"><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+58 412 000 0000" aria-describedby="e-tel"><svg class="tic" viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></div><p class="err" id="e-tel" hidden></p></div>
+                  <div class="campo-f" id="cajaCorreo" hidden><label for="f-correo">Tu correo</label><div class="caja"><input id="f-correo" name="correo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="tu@correo.com" aria-describedby="e-correo"><svg class="tic" viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></div><p class="err" id="e-correo" hidden></p></div>
+                  <fieldset class="grupo" id="cajaHora">
+                    <legend>Mejor horario</legend>
+                    <div class="chips">
+                      <label><input type="radio" name="hora" id="h-manana" value="mañana"><span>Mañana</span></label>
+                      <label><input type="radio" name="hora" id="h-tarde" value="tarde"><span>Tarde</span></label>
+                      <label><input type="radio" name="hora" id="h-noche" value="noche"><span>Noche</span></label>
+                      <label><input type="radio" name="hora" id="h-igual" value="" checked><span>Me da igual</span></label>
+                    </div>
+                  </fieldset>
                 </div>
               </fieldset>
             </div>
-
-            <div class="calc-chip" id="calcChip" hidden><span id="calcChipTxt"></span><button type="button" id="calcChipX">Quitar</button></div>
-            <div class="campo-f"><label for="f-detalle">Tu mensaje</label><textarea id="f-detalle" name="detalle" rows="5" placeholder="Cuéntame lo que quieras, con tus palabras." aria-describedby="e-detalle"></textarea><p class="err" id="e-detalle" hidden></p></div>
 
             <div class="form-pie">
-              <p>Uso tus datos solo para responderte.</p>
-              <button class="btn sobre-claro" type="submit" id="enviar">Revisar y enviar <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></button>
+              <p>Uso tus datos solo para responderte. <span id="borradorNota" hidden>Tu borrador queda guardado en este dispositivo. <button type="button" id="vaciar">Vaciar</button></span></p>
+              <button class="btn sobre-claro" type="submit" id="enviar"><span id="enviarT">Enviar por WhatsApp</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></button>
             </div>
           </div>
 
           <div class="hecho" id="hecho" hidden>
-            <span class="mono">Tu mensaje</span>
-            <h3 id="hechoT" tabindex="-1">Así me llega.</h3>
+            <span class="hecho-ok" aria-hidden="true"><svg viewBox="0 0 12 10"><path pathLength="1" d="M1 5.2l3.4 3.4L11 1.6"/></svg></span>
+            <h3 id="hechoT" tabindex="-1">Solo falta darle a enviar.</h3>
+            <p class="hecho-p" id="hechoP"></p>
             <p class="vista" id="vista"></p>
             <div class="acciones">
-              <a class="btn sobre-claro" id="enviarWa" href="#contacto" target="_blank" rel="noopener" hidden>Enviar por WhatsApp <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-              <a class="btn sobre-claro" id="enviarCorreo" href="#contacto" hidden>Enviar por correo <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-              <button class="btn sobre-claro" type="button" id="copiarMsg"><span>Copiar mensaje</span></button>
-              <button class="atras" type="button" id="editar">Editar</button>
+              <a class="btn sobre-claro" id="enviarWa" target="_blank" rel="noopener" hidden><span>Abrir WhatsApp</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+              <a class="btn sobre-claro" id="enviarCorreo" hidden><span>Abrir el correo</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+              <button class="btn linea" type="button" id="copiarMsg"><span>Copiar mensaje</span></button>
+              <button class="atras" type="button" id="editar">Editar mensaje</button>
             </div>
           </div>
         </form>
+      </div>
+
+      <div class="directo" data-rise>
+        <div>
+          <span class="mono">O escríbeme directo</span>
+          <p class="redes" id="redesLado"><a href="https://github.com/AkthamGhanam" target="_blank" rel="noopener">GitHub</a></p>
+        </div>
+        <ul class="lista" id="directo">
+          <li><a href="https://wa.me/584121379799" target="_blank" rel="noopener">WhatsApp <small>+58 412 137 9799</small></a></li>
+          <li><a href="mailto:ghanamaktham@gmail.com">Correo <small>ghanamaktham@gmail.com</small></a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1038,17 +1065,16 @@ input[type=range]:focus-visible{outline:0}
         <nav aria-label="Secciones">
           <h3 class="mono">Explora</h3>
           <a href="#quien">Quién soy</a>
-          <a href="#historia">Mi historia</a>
           <a href="#pienso">Cómo pienso</a>
+          <a href="#resuelvo">Qué resuelvo</a>
           <a href="#proyectos">Lo que he construido</a>
-          <a href="#participaciones">En qué he participado</a>
-          <a href="#vision">A qué aspiro</a>
+          <a href="#participaciones">Dónde he estado</a>
         </nav>
         <div>
           <h3 class="mono">Hoy</h3>
           <a href="#bytes">CEO de Bytes Technology</a>
-          <a href="#proyectos">Construyo ANA AI</a>
-          <a href="#costo">Mi primera pregunta</a>
+          <a href="#bytes">Construyo ANA AI</a>
+          <a href="#resuelvo">Ponle número a tu problema</a>
         </div>
         <div>
           <h3 class="mono">Redes</h3>
@@ -1087,131 +1113,375 @@ input[type=range]:focus-visible{outline:0}
   var miles=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
   function dinero(n){ return '$'+miles.format(Math.round(n)); }
 
-  /* ════ calculadora: lo que cuesta no resolverlo ════ */
+  var lenis=null;
+
+  /* ════ navegación: avance de lectura, isla y botón flotante ════
+     Nada de esto depende de las librerías de animación: si no cargan, la página se sigue pudiendo recorrer. */
+  var UMBRAL_PORTADA=.5, UMBRAL_SECCION=.45, UMBRAL_CONTACTO=.6;
+  var isla=$('#isla'), islaPill=$('#islaPill'), islaLinks=$$('#islaLinks a'), fab=$('#fab'), avance=$('#avance');
+  var secciones=islaLinks.map(function(a){ return $(a.getAttribute('href')); });
+  var secQuien=$('#quien'), secContacto=$('#contacto'), activa=-1, navPedido=false;
+  function moverPill(){
+    var a=islaLinks[activa];
+    islaPill.style.setProperty('--o',a?'1':'0');
+    if(a){ islaPill.style.setProperty('--x',a.offsetLeft+'px'); islaPill.style.setProperty('--w',a.offsetWidth+'px'); }
+  }
+  function navegar(){
+    navPedido=false;
+    var alto=innerHeight, max=root.scrollHeight-alto;
+    avance.style.setProperty('--av',max>0?Math.min(1,Math.max(0,scrollY/max)).toFixed(4):'0');
+    var pasoPortada=secQuien.getBoundingClientRect().top<alto*UMBRAL_PORTADA, enContacto=secContacto.getBoundingClientRect().top<alto*UMBRAL_CONTACTO;
+    isla.classList.toggle('ver',pasoPortada);
+    fab.classList.toggle('ver',pasoPortada&&!enContacto);
+    var n=-1;
+    if(!enContacto) secciones.forEach(function(s,i){ if(s&&s.getBoundingClientRect().top<alto*UMBRAL_SECCION) n=i; });
+    if(n===activa) return;
+    activa=n;
+    islaLinks.forEach(function(a,i){ if(i===n) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    moverPill();
+  }
+  function pedirNav(){ if(navPedido) return; navPedido=true; requestAnimationFrame(navegar); }
+  addEventListener('scroll',pedirNav,{passive:true});
+  addEventListener('resize',function(){ moverPill(); pedirNav(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(moverPill);
+  navegar();
+
+  /* ════ menú (pantallas pequeñas) ════ */
+  var burger=$('#burger'), menu=$('#menu'), abierto=false;
+  function abrir(){
+    var r=burger.getBoundingClientRect();
+    menu.style.setProperty('--cx',(r.left+r.width/2)+'px'); menu.style.setProperty('--cy',(r.top+r.height/2)+'px');
+    abierto=true; burger.classList.add('on'); burger.setAttribute('aria-expanded','true'); burger.setAttribute('aria-label','Cerrar menú');
+    menu.classList.add('abierto'); root.classList.add('sin-scroll');
+    if(lenis) lenis.stop();
+  }
+  function cerrar(devolverFoco){
+    if(!abierto) return;
+    abierto=false; burger.classList.remove('on'); burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Abrir menú');
+    menu.classList.remove('abierto'); root.classList.remove('sin-scroll');
+    if(lenis) lenis.start();
+    if(devolverFoco) burger.focus({preventScroll:true});
+  }
+  burger.addEventListener('click',function(){ if(abierto) cerrar(); else abrir(); });
+  addEventListener('keydown',function(e){
+    if(!abierto) return;
+    if(e.key==='Escape'){ cerrar(true); return; }
+    if(e.key!=='Tab') return;
+    /* con el menú abierto, el foco da la vuelta entre el botón y los enlaces */
+    var f=[burger].concat($$('a',menu)), i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); }
+    else if(!e.shiftKey&&(i<0||i===f.length-1)){ e.preventDefault(); f[i<0?1:0].focus(); }
+  });
+  var mqEscritorio=matchMedia('(min-width:901px)');
+  if(mqEscritorio.addEventListener) mqEscritorio.addEventListener('change',function(m){ if(m.matches) cerrar(); });
+
+  /* ════ enlaces internos ════ */
+  function irA(el,margen){
+    /* La portada es fija (sticky) y siempre mide 0 desde arriba: «inicio» va al tope de la página.
+       El destino se calcula aquí, con el scroll real, para no depender de la posición que recuerde la librería. */
+    var y=el.id==='inicio'?0:Math.max(0,el.getBoundingClientRect().top+scrollY+(margen||0));
+    if(lenis) lenis.scrollTo(y,{duration:1.4,easing:function(t){return 1-Math.pow(1-t,4)}});
+    else scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+  }
+  $$('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var h=a.getAttribute('href'), el=h.length>1?$(h):null;
+      if(!el) return;
+      e.preventDefault(); cerrar(); irA(el);
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1');
+      el.focus({preventScroll:true});
+    });
+  });
+
+  /* ════ qué resuelvo: cuatro problemas; tres se pueden calcular ════ */
+  var SEMANAS_MES=4.33, DIAS_MES=30;
   var ESC={
-    tiempo:{ campos:['personas','horas','costo'], tema:'un problema de mi empresa', nombre:'el tiempo perdido en tareas repetitivas me cuesta',
-      calc:function(v){return v.personas*v.horas*v.costo*4.33},
-      txt:function(v){return v.personas+' personas × '+v.horas+' h por semana × $'+v.costo+' la hora × 4,33 semanas'} },
-    ventas:{ campos:['mensajes','compran','ticket'], tema:'un problema de mi empresa', nombre:'no responder a tiempo me cuesta',
-      calc:function(v){return v.mensajes*(v.compran/10)*v.ticket*30},
-      txt:function(v){return v.mensajes+' mensajes al día × '+v.compran+' de cada 10 que comprarían × $'+v.ticket+' × 30 días'} },
-    margen:{ campos:['ventas','puntos'], tema:'un problema de mi empresa', nombre:'el margen que creo tener y no tengo me cuesta',
+    margen:{ campos:['ventas','puntos'], nombre:'el margen que creo tener y no tengo me cuesta',
       calc:function(v){return v.ventas*v.puntos/100},
-      txt:function(v){return dinero(v.ventas)+' de ventas × '+v.puntos+' puntos de margen'} }
+      txt:function(v){return dinero(v.ventas)+' de ventas × '+v.puntos+' puntos de margen'} },
+    tiempo:{ campos:['personas','horas','costo'], nombre:'el tiempo perdido en tareas repetitivas me cuesta',
+      calc:function(v){return v.personas*v.horas*v.costo*SEMANAS_MES},
+      txt:function(v){return v.personas+' personas × '+v.horas+' h por semana × $'+v.costo+' la hora × 4,33 semanas'} },
+    ventas:{ campos:['mensajes','compran','ticket'], nombre:'no responder a tiempo me cuesta',
+      calc:function(v){return v.mensajes*(v.compran/10)*v.ticket*DIAS_MES},
+      txt:function(v){return v.mensajes+' mensajes al día × '+v.compran+' de cada 10 que comprarían × $'+v.ticket+' × 30 días'} }
   };
   var SALIDA={ personas:function(n){return n}, horas:function(n){return n+' h'}, costo:function(n){return '$'+n}, mensajes:function(n){return n},
-    compran:function(n){return n+' de 10'}, ticket:function(n){return '$'+n}, ventas:function(n){return dinero(n)}, puntos:function(n){return n+(n==1?' punto':' puntos')} };
-  var escActivo='tiempo', cifra=$('#cifra'), cifraObj={v:0}, cifraFin=0, srT;
-  function valores(){ var v={}; ESC[escActivo].campos.forEach(function(c){ v[c]=parseFloat($('#c-'+c).value); }); return v; }
+    compran:function(n){return n+' de 10'}, ticket:function(n){return '$'+n}, ventas:function(n){return dinero(n)}, puntos:function(n){return n+(n===1?' punto':' puntos')} };
+  var casoTabs=$$('.caso-tab'), casoActivo='margen', cifra=$('#cifra'), cifraObj={v:0}, cifraFin=0, srT;
+  function valores(){ var v={}; ESC[casoActivo].campos.forEach(function(c){ v[c]=parseFloat($('#c-'+c).value); }); return v; }
   function pintarCampo(c){ var i=$('#c-'+c); i.style.setProperty('--p',((i.value-i.min)/(i.max-i.min)*100)+'%'); $('#o-'+c).textContent=SALIDA[c](parseFloat(i.value)); }
   function recalc(inmediato){
-    var e=ESC[escActivo], v=valores(); cifraFin=e.calc(v);
+    var e=ESC[casoActivo];
+    if(!e){ cifraFin=0; return; }
+    var v=valores(); cifraFin=e.calc(v);
     $('#formula').textContent=e.txt(v);
     $('#anual').textContent=dinero(cifraFin*12);
     if(G&&!reduce&&!inmediato){ G.to(cifraObj,{v:cifraFin,duration:.7,ease:'power3.out',overwrite:true,onUpdate:function(){cifra.textContent=miles.format(Math.round(cifraObj.v))}}); }
     else { cifraObj.v=cifraFin; cifra.textContent=miles.format(Math.round(cifraFin)); }
     clearTimeout(srT); srT=setTimeout(function(){ $('#cifraSr').textContent='Se te escapan cerca de '+dinero(cifraFin)+' al mes, '+dinero(cifraFin*12)+' al año.'; },900);
   }
-  $$('#calc input[type=range]').forEach(function(i){ var c=i.id.slice(2); pintarCampo(c); i.addEventListener('input',function(){ pintarCampo(c); recalc(); }); });
-  var tabs=$$('.tab');
-  function elegirEsc(n,foco){
-    escActivo=n;
-    tabs.forEach(function(t){ var on=t.getAttribute('data-esc')===n; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; $('#esc-'+t.getAttribute('data-esc')).hidden=!on; if(on&&foco) t.focus(); });
-    if(G&&!reduce) G.fromTo('#esc-'+n+' .campo',{y:18,opacity:0},{y:0,opacity:1,duration:.6,ease:'expo.out',stagger:.07});
-    recalc();
+  $$('#costo input[type=range]').forEach(function(i){ var c=i.id.slice(2); pintarCampo(c); i.addEventListener('input',function(){ pintarCampo(c); recalc(); }); });
+  function elegirCaso(n,opciones){
+    var o=opciones||{}, conCuenta=!!ESC[n];
+    casoActivo=n;
+    casoTabs.forEach(function(t){
+      var id=t.getAttribute('data-caso'), on=id===n;
+      t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1;
+      $('#caso-'+id).hidden=!on; $('#esc-'+id).hidden=!on;
+      if(on&&o.foco) t.focus();
+    });
+    $('#calcTotal').hidden=!conCuenta; $('#formula').hidden=!conCuenta; $('#calcAviso').hidden=!conCuenta;
+    $('#calcCtaT').textContent=conCuenta?'Cuéntame qué te dio':'Hablemos de por dónde empezar';
+    if(G&&!reduce&&o.animar) G.fromTo(['#caso-'+n+' h3','#caso-'+n+' .lectura div','#esc-'+n+'>*'],{y:22,opacity:0},{y:0,opacity:1,duration:.7,ease:'expo.out',stagger:.055,overwrite:true});
+    recalc(!o.animar);
   }
-  tabs.forEach(function(t,k){
-    t.addEventListener('click',function(){ elegirEsc(t.getAttribute('data-esc')); });
-    t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); var n=tabs[(k+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; elegirEsc(n.getAttribute('data-esc'),true); } });
+  casoTabs.forEach(function(t,k){
+    t.addEventListener('click',function(){ elegirCaso(t.getAttribute('data-caso'),{animar:true}); });
+    t.addEventListener('keydown',function(e){
+      var paso={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key], destino=e.key==='Home'?0:(e.key==='End'?casoTabs.length-1:(paso?(k+paso+casoTabs.length)%casoTabs.length:-1));
+      if(destino<0) return;
+      e.preventDefault(); elegirCaso(casoTabs[destino].getAttribute('data-caso'),{animar:true,foco:true});
+    });
   });
-  recalc(true);
+  elegirCaso(casoActivo);
 
-  /* ════ formulario de contacto ════ */
-  var form=$('#form'), campos=$('#campos'), hecho=$('#hecho'), vista=$('#vista');
+  /* ════ formulario de contacto: cuatro pasos y un solo envío ════
+     No hay servidor: el mensaje se arma aquí y sale por WhatsApp o por correo, desde la cuenta de quien escribe. */
+  var CORREO_OK=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, TEL_MIN_DIGITOS=7, NOMBRE_MIN=2, CLAVE_BORRADOR='ag-borrador', AVISO_CUENTA=.8, TOTAL_PASOS=4;
+  var PISTA_BASE='Con tus palabras. Unas líneas bastan.';
+  var PISTAS={ 'un problema de mi empresa':'¿Qué pasa, desde cuándo y cuánto crees que te cuesta?', 'un proyecto o una idea':'¿Qué quieres construir y en qué punto está?',
+    'una charla o un evento':'¿Qué evento es, cuándo y para quiénes?', 'una colaboración':'¿Qué tienes en mente y dónde encajo yo?', 'saludarte':'Si quieres, deja unas líneas. No hace falta.' };
+  var FALTA={ tema:'el tema', detalle:'tu mensaje', nombre:'tu nombre', tel:'tu número', correo:'tu correo' };
+  var ORDEN=['tema','detalle','nombre','tel','correo'];
+  var form=$('#form'), campos=$('#campos'), hecho=$('#hecho'), vista=$('#vista'), chip=$('#calcChip');
   var fNombre=$('#f-nombre'), fEmpresa=$('#f-empresa'), fCorreo=$('#f-correo'), fTel=$('#f-tel'), fDetalle=$('#f-detalle');
-  var btnWa=$('#enviarWa'), btnCorreo=$('#enviarCorreo'), btnCopiar=$('#copiarMsg'), calcNota='';
+  var btnWa=$('#enviarWa'), btnCorreo=$('#enviarCorreo'), btnCopiar=$('#copiarMsg'), previa=$('#previa'), previaTxt=$('#previaTxt');
+  var calcNota='', enviando=false, guardaT;
+  var DONDE={
+    tema:{caja:$('#p-tema'),foco:$('#tm-problema'),err:$('#e-tema')},
+    detalle:{caja:fDetalle.closest('.campo-f'),foco:fDetalle,err:$('#e-detalle')},
+    nombre:{caja:fNombre.closest('.campo-f'),foco:fNombre,err:$('#e-nombre')},
+    tel:{caja:$('#cajaTel'),foco:fTel,err:$('#e-tel')},
+    correo:{caja:$('#cajaCorreo'),foco:fCorreo,err:$('#e-correo')}
+  };
+  function unaLinea(s){ return s.replace(/\s+/g,' ').trim(); }
   function marcado(n){ var r=$('input[name="'+n+'"]:checked'); return r?r.value:''; }
-  function componer(){
-    var n=fNombre.value.trim(), e=fEmpresa.value.trim(), c=fCorreo.value.trim(), tel=fTel.value.trim();
-    var t=marcado('tema'), canal=marcado('canal'), hora=marcado('hora'), d=fDetalle.value.trim();
-    var m='Hola Aktham, soy '+n+(e?', de '+e:'')+'.';
-    if(t) m+=(t==='saludarte'?' Te escribo para saludarte.':' Te escribo por '+t+'.');
-    if(calcNota) m+=' '+calcNota;
-    if(d) m+='\n\n'+d;
-    var datos=[]; if(tel) datos.push('WhatsApp o teléfono: '+tel); if(c) datos.push('Correo: '+c);
-    m+='\n\n'+datos.join('\n');
-    m+='\nPrefiero que me respondas por '+canal+(hora?', en la '+hora:'')+'.';
-    return m;
+  function leer(){
+    return { nombre:unaLinea(fNombre.value), empresa:unaLinea(fEmpresa.value), correo:fCorreo.value.trim(), tel:unaLinea(fTel.value),
+      tema:marcado('tema'), canal:marcado('canal')||'WhatsApp', hora:marcado('hora'), detalle:fDetalle.value.trim() };
   }
-  function marcar(inp,texto){
-    var caja=inp.closest('.campo-f'), e=$('#e-'+inp.id.slice(2));
-    caja.classList.toggle('mal',!!texto); inp.setAttribute('aria-invalid',texto?'true':'false');
-    if(e){ e.textContent=texto||''; e.hidden=!texto; }
-    return !texto;
+  var REGLAS={
+    tema:function(d){ return d.tema?'':'Elige una opción para saber de qué hablamos.'; },
+    detalle:function(d){ return d.detalle||d.tema==='saludarte'?'':'Cuéntame al menos una línea.'; },
+    nombre:function(d){ return d.nombre.length>=NOMBRE_MIN?'':'Dime cómo te llamas.'; },
+    tel:function(d){
+      if(d.canal==='correo') return '';
+      if(!d.tel) return 'Déjame tu número para '+(d.canal==='llamada'?'llamarte.':'responderte por WhatsApp.');
+      return d.tel.replace(/\D/g,'').length>=TEL_MIN_DIGITOS?'':'Ese número parece incompleto. Inclúyelo con código de país.';
+    },
+    correo:function(d){
+      if(d.canal!=='correo') return '';
+      if(!d.correo) return 'Déjame tu correo para responderte por ahí.';
+      return CORREO_OK.test(d.correo)?'':'Revisa el correo: le falta algo.';
+    }
+  };
+  function errores(d){ var e={}; ORDEN.forEach(function(k){ var t=REGLAS[k](d); if(t) e[k]=t; }); return e; }
+  /* por dónde sale el mensaje: el canal elegido, o el que esté configurado */
+  function via(d){
+    var v=d.canal==='correo'?'correo':'whatsapp';
+    if(!CONTACTO[v]) v=v==='correo'?'whatsapp':'correo';
+    return CONTACTO[v]?v:'';
   }
-  function validar(){
-    var c=fCorreo.value.trim(), tel=fTel.value.trim(), canal=marcado('canal'), primero=null;
-    function ver(inp,texto){ if(!marcar(inp,texto)&&!primero) primero=inp; }
-    ver(fNombre,fNombre.value.trim()?'':'Dime cómo te llamas.');
-    var correoMal=c&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c);
-    ver(fCorreo,correoMal?'Revisa el correo: le falta algo.':(canal==='correo'&&!c?'Déjame tu correo para responderte por ahí.':(!c&&!tel?'Déjame un correo o un número.':'')));
-    ver(fTel,canal!=='correo'&&!tel?'Déjame tu número para responderte por '+canal+'.':(tel&&tel.replace(/\D/g,'').length<7?'Ese número parece incompleto.':''));
-    ver(fDetalle,fDetalle.value.trim()||marcado('tema')==='saludarte'?'':'Cuéntame al menos una línea.');
-    if(primero) primero.focus();
-    return !primero;
+  function urlWa(m){ return 'https://wa.me/'+CONTACTO.whatsapp+'?text='+encodeURIComponent(m); }
+  function urlCorreo(m){ return 'mailto:'+CONTACTO.correo+'?subject='+encodeURIComponent('Hola Aktham')+'&body='+encodeURIComponent(m); }
+
+  /* el mensaje, por partes: 't' es texto y 'h' un hueco que aún falta llenar */
+  function partes(d){
+    var tema=!d.tema?'':(d.tema==='saludarte'?' Te escribo para saludarte.':' Te escribo por '+d.tema+'.');
+    var p=[['t','Hola Aktham, soy '], d.nombre?['t',d.nombre.replace(/[.\s]+$/,'')]:['h','tu nombre'],
+      ['t',(d.empresa?', de '+d.empresa.replace(/[.\s]+$/,''):'')+'.'+tema+(calcNota?' '+calcNota:'')]];
+    if(d.detalle) p.push(['t','\n\n'+d.detalle]); else if(d.tema!=='saludarte') p.push(['t','\n\n'],['h','tu mensaje']);
+    if(d.canal==='correo') p.push(['t','\n\nRespóndeme por correo a '], d.correo?['t',d.correo]:['h','tu correo'], ['t','.']);
+    else p.push(['t','\n\n'+(d.canal==='llamada'?'Llámame al ':'Respóndeme por WhatsApp al ')], d.tel?['t',d.tel]:['h','tu número'], ['t',(d.hora?', en la '+d.hora:'')+'.']);
+    return p;
   }
-  [fNombre,fCorreo,fTel,fDetalle].forEach(function(i){ i.addEventListener('input',function(){ if(i.closest('.campo-f').classList.contains('mal')) marcar(i,''); }); });
+  function componer(d){ return partes(d).map(function(x){ return x[1]; }).join(''); }
+  function enumerar(l){ return l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l[l.length-1]; }
+
+  function marcar(k,texto){
+    var x=DONDE[k];
+    x.caja.classList.toggle('mal',!!texto);
+    if(k!=='tema') x.foco.setAttribute('aria-invalid',texto?'true':'false');
+    x.err.textContent=texto||''; x.err.hidden=!texto;
+  }
+  function pintarPista(d){ $('#pista').textContent=PISTAS[d.tema]||PISTA_BASE; }
+  function pintarCanal(d,animar){
+    var porCorreo=d.canal==='correo', v=via(d);
+    $('#canales').style.setProperty('--i',String({WhatsApp:0,correo:1,llamada:2}[d.canal]||0));
+    DONDE.tel.caja.hidden=porCorreo; DONDE.correo.caja.hidden=!porCorreo; $('#cajaHora').hidden=porCorreo;
+    $('#l-tel').textContent=d.canal==='llamada'?'Tu teléfono':'Tu WhatsApp';
+    $('#enviarT').textContent=v==='correo'?'Enviar por correo':(v==='whatsapp'?'Enviar por WhatsApp':'Preparar mensaje');
+    $('#previaCanal').textContent=v==='correo'?'por correo':(v==='whatsapp'?'por WhatsApp':'mensaje');
+    if(animar&&G&&!reduce) G.fromTo([porCorreo?DONDE.correo.caja:DONDE.tel.caja,$('#cajaHora')],{y:14,opacity:0},{y:0,opacity:1,duration:.55,ease:'expo.out',stagger:.06,overwrite:true});
+  }
+  function pintar(d){
+    var e=errores(d), faltan=ORDEN.filter(function(k){ return e[k]; });
+    var listos={ 'p-tema':!e.tema, 'p-detalle':!e.detalle, 'p-quien':!e.nombre, 'p-canal':!e.tel&&!e.correo }, n=0;
+    Object.keys(listos).forEach(function(id){ $('#'+id).classList.toggle('ok',listos[id]); if(listos[id]) n++; });
+    $('#formBarra').style.setProperty('--p',String(n/TOTAL_PASOS));
+    $('#formCuenta').textContent=n===TOTAL_PASOS?'Listo para enviar':n+' de '+TOTAL_PASOS;
+    /* un error que ya se mostró se corrige (o se quita) mientras la persona escribe */
+    ORDEN.forEach(function(k){ if(DONDE[k].caja.classList.contains('mal')) marcar(k,e[k]||''); });
+    DONDE.nombre.caja.classList.toggle('bien',!e.nombre);
+    DONDE.tel.caja.classList.toggle('bien',!e.tel&&!!d.tel);
+    DONDE.correo.caja.classList.toggle('bien',!e.correo&&!!d.correo);
+    previaTxt.textContent='';
+    partes(d).forEach(function(x){
+      if(x[0]==='t'){ previaTxt.appendChild(document.createTextNode(x[1])); return; }
+      var h=document.createElement('span'); h.className='hueco'; h.textContent=x[1]; previaTxt.appendChild(h);
+    });
+    previa.classList.toggle('lista',!faltan.length);
+    $('#previaEstado').textContent=faltan.length?'Falta '+enumerar(faltan.map(function(k){ return FALTA[k]; })):'Listo para enviar';
+    var largo=fDetalle.value.length, tope=fDetalle.maxLength, cuenta=$('#cuenta');
+    cuenta.hidden=!(tope>0&&largo>=tope*AVISO_CUENTA);
+    if(!cuenta.hidden) cuenta.textContent='Quedan '+(tope-largo);
+    $('#borradorNota').hidden=!(d.nombre||d.empresa||d.correo||d.tel||d.detalle);
+  }
+  function crecer(){ if(!fDetalle.offsetParent) return; fDetalle.style.height='auto'; fDetalle.style.height=(fDetalle.scrollHeight+2)+'px'; }
+  function refrescar(animarCanal){ var d=leer(); pintarPista(d); pintarCanal(d,animarCanal); pintar(d); return d; }
+
+  /* borrador: se queda en este dispositivo y se borra al enviar */
+  function crudo(){ return { nombre:fNombre.value, empresa:fEmpresa.value, correo:fCorreo.value, tel:fTel.value, detalle:fDetalle.value, tema:marcado('tema'), canal:marcado('canal'), hora:marcado('hora') }; }
+  function guardar(){
+    var b=crudo(), hay=b.nombre||b.empresa||b.correo||b.tel||b.detalle||b.tema;
+    try{ if(hay) localStorage.setItem(CLAVE_BORRADOR,JSON.stringify(b)); else localStorage.removeItem(CLAVE_BORRADOR); }
+    catch(err){ /* sin almacenamiento (modo privado o bloqueado): el formulario funciona igual, solo no recuerda el borrador */ }
+  }
+  function restaurar(){
+    var b=null;
+    try{ b=JSON.parse(localStorage.getItem(CLAVE_BORRADOR)||'null'); }catch(err){ b=null; /* borrador ilegible o sin almacenamiento: se empieza en blanco */ }
+    if(!b||typeof b!=='object') return;
+    [['nombre',fNombre],['empresa',fEmpresa],['correo',fCorreo],['tel',fTel],['detalle',fDetalle]].forEach(function(x){
+      if(typeof b[x[0]]==='string') x[1].value=b[x[0]].slice(0,x[1].maxLength>0?x[1].maxLength:undefined);
+    });
+    ['tema','canal','hora'].forEach(function(n){ $$('input[name="'+n+'"]').forEach(function(r){ if(r.value===b[n]) r.checked=true; }); });
+  }
+  function olvidar(){ clearTimeout(guardaT); try{ localStorage.removeItem(CLAVE_BORRADOR); }catch(err){ /* sin almacenamiento: no había nada que borrar */ } }
+
+  form.addEventListener('input',function(e){
+    var n=e.target&&e.target.name;
+    if(e.target===fDetalle) crecer();
+    refrescar(n==='canal');
+    clearTimeout(guardaT); guardaT=setTimeout(guardar,400);
+  });
+  /* al salir de un campo escrito se avisa si algo no cuadra; los vacíos solo se reclaman al enviar */
+  form.addEventListener('focusout',function(e){
+    var k={ 'f-nombre':'nombre','f-tel':'tel','f-correo':'correo' }[e.target.id];
+    if(!k||!e.target.value.trim()) return;
+    marcar(k,REGLAS[k](leer()));
+  });
+  fDetalle.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); $('#enviar').click(); }
+  });
+
   function mostrar(listo){
     var h0=form.offsetHeight;
-    campos.hidden=listo; hecho.hidden=!listo;
+    campos.hidden=listo; hecho.hidden=!listo; hecho.classList.remove('listo');
+    if(listo) requestAnimationFrame(function(){ requestAnimationFrame(function(){ hecho.classList.add('listo'); }); });
     if(G&&!reduce){
-      G.fromTo(form,{height:h0},{height:form.offsetHeight,duration:.7,ease:'expo.out',clearProps:'height',overwrite:true});
-      G.fromTo((listo?hecho:campos).children,{y:28,opacity:0},{y:0,opacity:1,duration:.8,ease:'expo.out',stagger:.06,overwrite:true});
+      G.fromTo(form,{height:h0,overflow:'hidden'},{height:form.offsetHeight,duration:.7,ease:'expo.out',clearProps:'height,overflow',overwrite:true});
+      G.fromTo(listo?hecho.children:$$('.paso,.form-top,.form-pie',campos),{y:26,opacity:0},{y:0,opacity:1,duration:.8,ease:'expo.out',stagger:.06,overwrite:true,clearProps:'transform,opacity'});
     }
-    if(listo) $('#hechoT').focus({preventScroll:true});
+    if(listo) $('#hechoT').focus({preventScroll:true}); else crecer();
+    if(form.getBoundingClientRect().top<0) irA(form,-110);
+  }
+  function validar(d){
+    var e=errores(d), primero=null;
+    ORDEN.forEach(function(k){ marcar(k,e[k]||''); if(e[k]&&!primero) primero=DONDE[k]; });
+    if(!primero) return true;
+    primero.foco.focus({preventScroll:true});
+    var r=primero.caja.getBoundingClientRect();
+    if(r.top<110||r.bottom>innerHeight-20) irA(primero.caja,-140);
+    return false;
+  }
+  function anunciar(d,v,abrio){
+    var nombre=d.nombre.split(' ')[0], donde=v==='correo'?'tu correo':'WhatsApp';
+    var respuesta=d.canal==='correo'?'por correo':(d.canal==='llamada'?'con una llamada':'por WhatsApp')+(d.canal!=='correo'&&d.hora?', en la '+d.hora:'');
+    $('#hechoT').textContent=abrio?'Solo falta darle a enviar.':'Tu mensaje está listo.';
+    $('#hechoP').textContent=(abrio?'Se abrió '+donde+' con tu mensaje ya escrito, '+nombre+'. ':(v?'El navegador no abrió '+donde+', '+nombre+'. Ábrelo con el botón de abajo. ':'Cópialo y envíamelo por donde prefieras, '+nombre+'. '))+'Lo leo yo mismo y te respondo '+respuesta+'.';
+    btnWa.hidden=!CONTACTO.whatsapp; btnCorreo.hidden=!CONTACTO.correo;
+    [[btnWa,'whatsapp','Abrir WhatsApp otra vez','Enviar por WhatsApp'],[btnCorreo,'correo','Abrir el correo otra vez','Enviar por correo']].forEach(function(x){
+      var principal=x[1]===v;
+      x[0].classList.toggle('sobre-claro',principal); x[0].classList.toggle('linea',!principal);
+      x[0].querySelector('span').textContent=principal&&abrio?x[2]:x[3];
+    });
   }
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(!validar()) return;
-    var m=componer(); vista.textContent=m;
-    if(CONTACTO.whatsapp) btnWa.href='https://wa.me/'+CONTACTO.whatsapp+'?text='+encodeURIComponent(m);
-    if(CONTACTO.correo) btnCorreo.href='mailto:'+CONTACTO.correo+'?subject='+encodeURIComponent('Hola Aktham')+'&body='+encodeURIComponent(m);
-    mostrar(true);
+    if(enviando) return;
+    var d=leer();
+    if(!validar(d)) return;
+    enviando=true; setTimeout(function(){ enviando=false; },1200);
+    var m=componer(d), v=via(d), abrio=false;
+    vista.textContent=m;
+    if(CONTACTO.whatsapp) btnWa.href=urlWa(m);
+    if(CONTACTO.correo) btnCorreo.href=urlCorreo(m);
+    if(v==='whatsapp'){ var w=window.open(urlWa(m),'_blank'); abrio=!!w; if(w) w.opener=null; }
+    else if(v==='correo'){ location.href=urlCorreo(m); abrio=true; }
+    anunciar(d,v,abrio); olvidar(); mostrar(true);
   });
   $('#editar').addEventListener('click',function(){ mostrar(false); fDetalle.focus({preventScroll:true}); });
+  $('#vaciar').addEventListener('click',function(){
+    form.reset(); calcNota=''; chip.hidden=true; olvidar();
+    ORDEN.forEach(function(k){ marcar(k,''); });
+    fDetalle.style.height=''; refrescar(); DONDE.tema.foco.focus({preventScroll:true});
+  });
   function copiar(texto,boton,nodoSel){
     var s=boton.querySelector('span')||boton, antes=s.textContent;
     function ok(){ s.textContent='Mensaje copiado'; setTimeout(function(){s.textContent=antes},1800); }
-    function sel(){ try{ var r=document.createRange(); r.selectNodeContents(nodoSel); var g=getSelection(); g.removeAllRanges(); g.addRange(r); }catch(e){} s.textContent='Seleccionado: cópialo'; setTimeout(function(){s.textContent=antes},2400); }
+    function sel(){
+      /* sin permiso para el portapapeles: se deja el texto seleccionado para copiarlo a mano */
+      var r=document.createRange(); r.selectNodeContents(nodoSel); var g=getSelection(); g.removeAllRanges(); g.addRange(r);
+      s.textContent='Seleccionado: cópialo'; setTimeout(function(){s.textContent=antes},2400);
+    }
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(texto).then(ok).catch(sel); } else sel();
   }
   btnCopiar.addEventListener('click',function(){ copiar(vista.textContent,btnCopiar,vista); });
-  /* canales y redes configurados */
-  function enlace(nombre,href,detalle){ var a=document.createElement('a'); a.href=href; a.target='_blank'; a.rel='noopener'; a.textContent=nombre; if(detalle){ a.appendChild(document.createTextNode(' ')); var sm=document.createElement('small'); sm.textContent=detalle; a.appendChild(sm); } return a; }
-  var redesLado=$('#redesLado'), pieRedes=$('#pieRedes');
-  redesLado.textContent=''; pieRedes.textContent='';
-  if(CONTACTO.whatsapp){ var lw=document.createElement('li'); lw.appendChild(enlace('WhatsApp','https://wa.me/'+CONTACTO.whatsapp,CONTACTO.whatsappVisible||'')); redesLado.appendChild(lw); }
-  if(CONTACTO.correo){ var lc=document.createElement('li'); lc.appendChild(enlace('Correo','mailto:'+CONTACTO.correo,CONTACTO.correo)); redesLado.appendChild(lc); }
+
+  /* llegar al formulario desde «Qué resuelvo», con el cálculo incluido */
+  $('#calcCta').addEventListener('click',function(){
+    var e=ESC[casoActivo];
+    calcNota=e?'Calculé que '+e.nombre+' cerca de '+dinero(cifraFin)+' al mes.':'Quiero crecer y no sé por dónde empezar.';
+    $('#calcChipTxt').textContent=e?'Incluyo tu cálculo: cerca de '+dinero(cifraFin)+' al mes.':'Incluyo tu punto de partida: quieres crecer y no sabes por dónde empezar.';
+    chip.hidden=false; $('#tm-problema').checked=true;
+    if(!hecho.hidden) mostrar(false);
+    refrescar();
+  });
+  $('#calcChipX').addEventListener('click',function(){ calcNota=''; chip.hidden=true; refrescar(); });
+  restaurar(); crecer(); refrescar();
+
+  /* ════ canales y redes configurados ════ */
+  function enlace(nombre,href,detalle){
+    var a=document.createElement('a'); a.href=href; a.textContent=nombre;
+    if(href.indexOf('http')===0){ a.target='_blank'; a.rel='noopener'; }
+    if(detalle){ a.appendChild(document.createTextNode(' ')); var sm=document.createElement('small'); sm.textContent=detalle; a.appendChild(sm); }
+    return a;
+  }
+  var directo=$('#directo'), redesLado=$('#redesLado'), pieRedes=$('#pieRedes');
+  directo.textContent=''; redesLado.textContent=''; pieRedes.textContent='';
+  function fila(a){ var li=document.createElement('li'); li.appendChild(a); directo.appendChild(li); }
+  if(CONTACTO.whatsapp) fila(enlace('WhatsApp','https://wa.me/'+CONTACTO.whatsapp,CONTACTO.whatsappVisible||''));
+  if(CONTACTO.correo) fila(enlace('Correo','mailto:'+CONTACTO.correo,CONTACTO.correo));
+  directo.hidden=!directo.children.length;
   Object.keys(REDES).forEach(function(k){
     if(!REDES[k]) return;
-    var usuario=(REDES[k].replace(/\/+$/,'').split('/').pop()||'').replace(/^@/,'');
-    var li=document.createElement('li'); li.appendChild(enlace(k,REDES[k],usuario?'@'+usuario:'')); redesLado.appendChild(li);
-    pieRedes.appendChild(enlace(k,REDES[k]));
+    redesLado.appendChild(enlace(k,REDES[k])); pieRedes.appendChild(enlace(k,REDES[k]));
   });
-  if(CONTACTO.whatsapp){ btnWa.hidden=false; btnCopiar.classList.add('linea'); btnCopiar.classList.remove('sobre-claro'); pieRedes.appendChild(enlace('WhatsApp','https://wa.me/'+CONTACTO.whatsapp)); }
-  if(CONTACTO.correo){ btnCorreo.hidden=false; if(CONTACTO.whatsapp){ btnCorreo.classList.add('linea'); btnCorreo.classList.remove('sobre-claro'); } btnCopiar.classList.add('linea'); btnCopiar.classList.remove('sobre-claro'); pieRedes.appendChild(enlace('Correo','mailto:'+CONTACTO.correo)); }
-  /* llegar al formulario desde la calculadora, con el cálculo incluido */
-  var chip=$('#calcChip');
-  $('#calcCta').addEventListener('click',function(){
-    var e=ESC[escActivo];
-    calcNota='Calculé que '+e.nombre+' cerca de '+dinero(cifraFin)+' al mes.';
-    $('#calcChipTxt').textContent='Incluyo tu cálculo: cerca de '+dinero(cifraFin)+' al mes.'; chip.hidden=false;
-    var r=$('input[name="tema"][value="'+e.tema+'"]'); if(r) r.checked=true;
-    if(!hecho.hidden) mostrar(false);
-  });
-  $('#calcChipX').addEventListener('click',function(){ calcNota=''; chip.hidden=true; });
+  if(CONTACTO.whatsapp) pieRedes.appendChild(enlace('WhatsApp','https://wa.me/'+CONTACTO.whatsapp));
+  if(CONTACTO.correo) pieRedes.appendChild(enlace('Correo','mailto:'+CONTACTO.correo));
 
-/* ════ lo que ya construí: paneles ════ */
+  /* ════ lo que he construido: paneles ════ */
   var obras=$$('.obra');
   function abrirObra(o){ obras.forEach(function(x){ var on=x===o; x.classList.toggle('on',on); x.querySelector('.obra-lomo').setAttribute('aria-expanded',on?'true':'false'); }); }
   obras.forEach(function(o){
@@ -1220,40 +1490,21 @@ input[type=range]:focus-visible{outline:0}
     o.querySelector('.obra-lomo').addEventListener('focus',function(){ abrirObra(o); });
   });
 
-  /* ════ dudas: abrir y cerrar con altura animada ════ */
-  $$('.faq').forEach(function(d){
-    var s=d.querySelector('summary'), r=d.querySelector('.resp');
-    s.addEventListener('click',function(e){
-      if(!G||reduce) return;
-      e.preventDefault();
-      if(d.open){ G.to(r,{height:0,duration:.5,ease:'power3.inOut',onComplete:function(){ d.open=false; G.set(r,{clearProps:'height'}); }}); }
-      else { d.open=true; G.fromTo(r,{height:0},{height:'auto',duration:.6,ease:'expo.out',clearProps:'height'}); }
-    });
-  });
-
-  if(!G){ if(pre) pre.style.display='none'; root.classList.remove('js'); var f0=$('#fab'); f0.style.opacity=1; f0.style.visibility='visible'; f0.style.transform='none'; return; }
+  /* ════ a partir de aquí, solo animación: sin las librerías la página queda quieta pero completa ════ */
+  if(!G){ if(pre) pre.style.display='none'; root.classList.remove('js'); return; }
   var gsap=G;
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ease:'power3.out'});
 
   /* scroll suave */
-  var lenis=null;
   if(window.Lenis&&!reduce){
     try{
-      lenis=new Lenis({duration:1.25,smoothWheel:true,wheelMultiplier:.95});
+      lenis=new Lenis({duration:1.1,smoothWheel:true,wheelMultiplier:.95});
       lenis.on('scroll',ScrollTrigger.update);
       gsap.ticker.add(function(t){lenis.raf(t*1000)});
       gsap.ticker.lagSmoothing(0);
-    }catch(e){lenis=null}
+    }catch(err){ lenis=null; /* sin scroll suave se usa el del navegador */ }
   }
-  function goTo(sel){
-    var el=$(sel); if(!el) return;
-    if(lenis) lenis.scrollTo(el,{duration:1.7,offset:sel.indexOf('#caso-')===0?-90:0,easing:function(t){return 1-Math.pow(1-t,4)}}); else el.scrollIntoView({behavior:reduce?'auto':'smooth'});
-  }
-  $$('a[href^="#"]').forEach(function(a){
-    if(a.id==='enviarWa'||a.id==='enviarCorreo') return;
-    a.addEventListener('click',function(e){ var h=a.getAttribute('href'); if(h.length<2) return; e.preventDefault(); cerrar(); goTo(h); });
-  });
 
   /* dividir texto en palabras */
   function palabras(el,cls,inner){
@@ -1290,43 +1541,35 @@ input[type=range]:focus-visible{outline:0}
     });
   }
 
-  /* ── entrada ── */
+  /* ── entrada: un saludo breve la primera vez; en las siguientes visitas de la sesión, directo a la portada ── */
   function heroIn(){
     var t=gsap.timeline({defaults:{ease:'expo.out'}});
-    t.from('#heroFig',{yPercent:12,scale:1.06,opacity:0,duration:1.9,transformOrigin:'50% 100%'},0)
-     .from('.mq',{yPercent:60,opacity:0,duration:1.7},.1)
-     .from('#heroBg',{opacity:0,scale:1.12,duration:2.2,ease:'power2.out'},0)
-     .from('[data-hero-in]',{y:46,opacity:0,duration:1.4,stagger:.11},.45)
-     .from('.top .wrap>*',{y:-26,opacity:0,duration:1.2,stagger:.1},.35);
+    t.from('#heroFig',{yPercent:10,scale:1.05,opacity:0,duration:1.5,transformOrigin:'50% 100%'},0)
+     .from('.mq',{yPercent:60,opacity:0,duration:1.4},.05)
+     .from('#heroBg',{opacity:0,scale:1.1,duration:1.8,ease:'power2.out'},0)
+     .from('[data-hero-in]',{y:40,opacity:0,duration:1.15,stagger:.09},.3)
+     .from('.top .wrap>*',{y:-22,opacity:0,duration:1,stagger:.08},.25);
   }
-  if(reduce||!pre){ if(pre) pre.style.display='none'; }
+  var visto=false;
+  try{ visto=sessionStorage.getItem('ag-visto')==='1'; sessionStorage.setItem('ag-visto','1'); }
+  catch(err){ visto=false; /* sin almacenamiento de sesión: el saludo se muestra en cada carga */ }
+  if(reduce){ pre.style.display='none'; }
+  else if(visto||location.hash.length>1){ pre.style.display='none'; heroIn(); }
   else{
-    var saludos=['Hola','مرحبا','Hello','Olá','Bonjour','Ciao','Hallo','Hola'], word=$('#preWord'), k=0;
+    var saludos=['Hola','مرحبا','Hello','Hola'], word=$('#preWord'), k=0;
     if(lenis) lenis.stop();
-    root.style.overflow='hidden';
+    root.classList.add('sin-scroll');
     gsap.set(pre,{clipPath:'inset(0% 0% 0% 0%)'});
-    var tlp=gsap.timeline({onComplete:function(){pre.style.display='none'}});
-    tlp.fromTo(word,{opacity:0,y:18},{opacity:1,y:0,duration:.6,delay:.15});
-    tlp.call(function(){
-      (function next(){ k++; if(k<saludos.length){ word.textContent=saludos[k]; word.dir=(k===1?'rtl':'ltr'); setTimeout(next,165); } })();
-    },null,'+=.5');
-    tlp.to(word,{opacity:0,y:-14,duration:.3,ease:'power2.in'},'+=1.3');
-    tlp.fromTo('#preIso',{opacity:0,scale:.86},{opacity:1,scale:1,duration:.5},'<.12');
-    tlp.addLabel('sale','+=.4');
-    tlp.to('#preIso',{y:function(){return -innerHeight*.62},scale:.6,opacity:0,duration:.95,ease:'power3.in'},'sale');
-    tlp.to(pre,{clipPath:'inset(0% 0% 100% 0%)',duration:1.05,ease:'power4.inOut'},'sale+=.16');
-    tlp.call(function(){ root.style.overflow=''; if(lenis) lenis.start(); heroIn(); },null,'sale+=.4');
+    gsap.timeline({onComplete:function(){pre.style.display='none'}})
+      .fromTo(word,{opacity:0,y:16},{opacity:1,y:0,duration:.35,delay:.05})
+      .call(function(){ (function next(){ k++; if(k<saludos.length){ word.textContent=saludos[k]; word.dir=(k===1?'rtl':'ltr'); setTimeout(next,140); } })(); },null,'+=.15')
+      .to(word,{opacity:0,y:-12,duration:.2,ease:'power2.in'},'+=.55')
+      .addLabel('sale')
+      .to(pre,{clipPath:'inset(0% 0% 100% 0%)',duration:.8,ease:'power4.inOut'},'sale')
+      .call(function(){ root.classList.remove('sin-scroll'); if(lenis&&!abierto) lenis.start(); heroIn(); },null,'sale+=.15');
   }
 
   /* ── portada fija: la hoja sube sobre ella ── */
-  var fab=$('#fab'), fabOn=false, enContacto=false, pasoPortada=false;
-  function fabEstado(){
-    var ver=pasoPortada&&!enContacto;
-    if(ver===fabOn) return; fabOn=ver;
-    gsap.to(fab,{autoAlpha:ver?1:0,y:ver?0:24,duration:.6,ease:ver?'back.out(1.5)':'power2.in',overwrite:true});
-  }
-  ScrollTrigger.create({trigger:'#quien',start:'top 55%',onEnter:function(){pasoPortada=true;fabEstado()},onLeaveBack:function(){pasoPortada=false;fabEstado()}});
-  ScrollTrigger.create({trigger:'#contacto',start:'top 75%',onEnter:function(){enContacto=true;fabEstado()},onLeaveBack:function(){enContacto=false;fabEstado()}});
   ScrollTrigger.create({trigger:'.hoja',start:'top top',onEnter:function(){heroVisible=false;$('.hero').style.visibility='hidden'},onLeaveBack:function(){heroVisible=true;$('.hero').style.visibility=''}});
   if(!reduce){
     var hs={trigger:'.hoja',start:'top bottom',end:'top top',scrub:true};
@@ -1343,33 +1586,6 @@ input[type=range]:focus-visible{outline:0}
     }
   }
 
-  /* ── menú ── */
-  var burger=$('#burger'), menu=$('#menu'), abierto=false;
-  var mm=gsap.matchMedia();
-  mm.add('(min-width:901px)',function(){
-    gsap.set(burger,{scale:0});
-    var st=ScrollTrigger.create({trigger:'.hoja',start:'top 12%',onEnter:function(){gsap.to(burger,{scale:1,duration:.6,ease:'back.out(1.6)'})},onLeaveBack:function(){ if(!abierto) gsap.to(burger,{scale:0,duration:.3,ease:'power2.in'}) }});
-    return function(){ st.kill(); gsap.set(burger,{clearProps:'transform'}); };
-  });
-  function origen(){ var r=burger.getBoundingClientRect(); menu.style.setProperty('--cx',(r.left+r.width/2)+'px'); menu.style.setProperty('--cy',(r.top+r.height/2)+'px'); }
-  function abrir(){
-    abierto=true; origen(); burger.classList.add('on'); burger.setAttribute('aria-expanded','true'); burger.setAttribute('aria-label','Cerrar menú');
-    if(lenis) lenis.stop();
-    gsap.set(menu,{visibility:'visible'});
-    gsap.to(menu,{'--r':Math.hypot(innerWidth,innerHeight)+'px',duration:reduce?0:1.05,ease:'power3.inOut',overwrite:true});
-    if(!reduce){
-      gsap.fromTo('.menu li a',{yPercent:115},{yPercent:0,duration:1,ease:'expo.out',stagger:.04,delay:.32});
-      gsap.fromTo('.menu-pie',{opacity:0,y:20},{opacity:1,y:0,duration:.8,delay:.7});
-    }
-  }
-  function cerrar(){
-    if(!abierto) return; abierto=false; burger.classList.remove('on'); burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Abrir menú');
-    if(lenis) lenis.start();
-    gsap.to(menu,{'--r':'0px',duration:reduce?0:.75,ease:'power3.inOut',overwrite:true,onComplete:function(){gsap.set(menu,{visibility:'hidden'})}});
-  }
-  burger.addEventListener('click',function(){abierto?cerrar():abrir()});
-  addEventListener('keydown',function(e){ if(e.key==='Escape') cerrar(); });
-
   /* ── botones con imán ── */
   if(fine&&!reduce){
     $$('[data-mag]').forEach(function(el){
@@ -1382,61 +1598,50 @@ input[type=range]:focus-visible{outline:0}
   if(!reduce){
     /* cada hoja entra abriéndose desde abajo */
     $$('.hoja .band').forEach(function(b,i){ if(i===0) return; gsap.from(b,{scaleX:.94,transformOrigin:'50% 0',ease:'none',scrollTrigger:{trigger:b,start:'top bottom',end:'top 55%',scrub:.5}}); });
-    $$('.hoja .ante').forEach(function(a){ gsap.from(a,{opacity:0,x:-22,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:a,start:'top 90%'}}); });
+    $$('.hoja .ante').forEach(function(a){ gsap.from(a,{opacity:0,x:-22,duration:1,ease:'expo.out',scrollTrigger:{trigger:a,start:'top 90%'}}); });
     $$('[data-split]').forEach(function(el){
-      gsap.from(palabras(el,'w',true),{yPercent:118,rotate:5,duration:1.25,ease:'expo.out',stagger:.045,scrollTrigger:{trigger:el,start:'top 88%'}});
+      gsap.from(palabras(el,'w',true),{yPercent:118,rotate:5,duration:1.1,ease:'expo.out',stagger:.04,scrollTrigger:{trigger:el,start:'top 90%'}});
     });
     $$('[data-fade]').forEach(function(el){
       gsap.fromTo(palabras(el,'fw',false),{opacity:.13},{opacity:1,ease:'none',stagger:.5,scrollTrigger:{trigger:el,start:'top 84%',end:'bottom 55%',scrub:.4}});
     });
-    gsap.set('[data-rise]',{opacity:0,y:56});
-    ScrollTrigger.batch('[data-rise]',{start:'top 92%',once:true,onEnter:function(els){ gsap.to(els,{y:0,opacity:1,duration:1.3,ease:'expo.out',stagger:.1,overwrite:true}); }});
+    gsap.set('[data-rise]',{opacity:0,y:40});
+    ScrollTrigger.batch('[data-rise]',{start:'top 92%',once:true,onEnter:function(els){ gsap.to(els,{y:0,opacity:1,duration:1.05,ease:'expo.out',stagger:.09,overwrite:true}); }});
 
-    /* 1 · el dolor: cada frase toma el foco al pasar por el centro */
-    $$('.dolores').forEach(function(l){ l.classList.add('foco'); });
-    $$('.dolor').forEach(function(d){
-      ScrollTrigger.create({trigger:d,start:'top 66%',end:'bottom 40%',toggleClass:{targets:d,className:'on'}});
-      gsap.from(d.children,{y:44,opacity:0,duration:1.2,ease:'expo.out',stagger:.07,scrollTrigger:{trigger:d,start:'top 90%'}});
-    });
+    /* 1 · la historia: los hitos suben de uno en uno */
+    gsap.from('.hito',{y:36,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'#hitos',start:'top 86%'}});
 
-    /* 2 · la calculadora se presenta sola: los valores suben hasta el ejemplo */
-    ScrollTrigger.create({trigger:'#calc',start:'top 70%',once:true,onEnter:function(){
-      ESC.tiempo.campos.forEach(function(c,i){
+    /* 2 · la ruta se recorre con el scroll */
+    var ruta=$('#ruta'), etapas=$$('.etapa');
+    ScrollTrigger.create({trigger:ruta,start:'top 80%',end:'bottom 60%',scrub:.5,onUpdate:function(s){
+      ruta.style.setProperty('--p',s.progress.toFixed(3));
+      etapas.forEach(function(e,i){ e.classList.toggle('on',s.progress>=i/(etapas.length-1)-.03); });
+    }});
+    gsap.from(etapas,{y:40,duration:1.1,ease:'expo.out',stagger:.09,scrollTrigger:{trigger:ruta,start:'top 86%'}});
+
+    /* 3 · los problemas entran en fila y la calculadora se presenta sola: los valores suben hasta el ejemplo */
+    gsap.from('.caso-tab',{opacity:0,duration:.9,stagger:.08,scrollTrigger:{trigger:'#casos',start:'top 88%'}});
+    gsap.from('.caso-tab>*',{y:22,duration:1,ease:'expo.out',stagger:.04,scrollTrigger:{trigger:'#casos',start:'top 88%'}});
+    ScrollTrigger.create({trigger:'#costo',start:'top 72%',once:true,onEnter:function(){
+      if(!ESC[casoActivo]) return;
+      ESC[casoActivo].campos.forEach(function(c,i){
         var inp=$('#c-'+c), fin=parseFloat(inp.value), o={v:parseFloat(inp.min)};
         inp.value=o.v; pintarCampo(c);
-        gsap.to(o,{v:fin,duration:1.5,delay:.15+i*.14,ease:'power3.out',onUpdate:function(){ inp.value=Math.round(o.v); pintarCampo(c); recalc(true); }});
+        gsap.to(o,{v:fin,duration:1.4,delay:.1+i*.14,ease:'power3.out',onUpdate:function(){ inp.value=Math.round(o.v); pintarCampo(c); recalc(true); },onComplete:function(){ inp.value=fin; pintarCampo(c); recalc(true); }});
       });
       recalc(true);
     }});
 
-    /* 3 · las cartas se apilan y la de abajo se achica */
-    var cartas=$$('.carta');
-    mm.add('(min-width:901px)',function(){
-      var tws=cartas.slice(0,-1).map(function(c,i){
-        return gsap.fromTo(c,{scale:1,filter:'brightness(1)'},{scale:.9+i*.02,filter:'brightness(.88)',ease:'none',scrollTrigger:{trigger:cartas[i+1],start:'top bottom',end:'top 16%',scrub:true}});
-      });
-      return function(){ tws.forEach(function(t){ t.scrollTrigger&&t.scrollTrigger.kill(); t.kill(); }); gsap.set(cartas,{clearProps:'transform,filter'}); };
-    });
-    cartas.forEach(function(c){ gsap.from(c.children,{y:40,opacity:0,duration:1.2,ease:'expo.out',stagger:.09,scrollTrigger:{trigger:c,start:'top 78%'}}); });
-
-    /* 4 · la ruta se recorre con el scroll */
-    var ruta=$('#ruta'), etapas=$$('.etapa');
-    ScrollTrigger.create({trigger:ruta,start:'top 78%',end:'bottom 58%',scrub:.5,onUpdate:function(s){
-      ruta.style.setProperty('--p',s.progress.toFixed(3));
-      etapas.forEach(function(e,i){ e.classList.toggle('on',s.progress>=i/4-.03); });
-    }});
-    gsap.from(etapas,{y:46,duration:1.3,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:ruta,start:'top 84%'}});
+    /* 4 · Bytes */
+    gsap.from('.bytes',{scale:.93,borderRadius:'80px',duration:1.5,ease:'expo.out',scrollTrigger:{trigger:'#bytes',start:'top 86%'}});
+    gsap.fromTo('#bytesMarca',{yPercent:-12,rotate:-8},{yPercent:26,rotate:8,ease:'none',scrollTrigger:{trigger:'#bytes',start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.from('.bytes-top>*',{y:30,opacity:0,duration:1.1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.bytes-top',start:'top 88%'}});
+    gsap.from('#bytesGrid>.tarjeta',{y:60,opacity:0,duration:1.3,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'#bytesGrid',start:'top 88%'}});
+    gsap.from('#enlace i',{scaleX:0,duration:1.6,ease:'expo.inOut',scrollTrigger:{trigger:'#enlace',start:'top 82%'}});
+    gsap.from('#enlace span',{opacity:0,y:18,duration:1,ease:'expo.out',stagger:.5,scrollTrigger:{trigger:'#enlace',start:'top 82%'}});
 
     /* 5 · paneles */
-    gsap.from('.obra',{yPercent:18,opacity:0,duration:1.4,ease:'expo.out',stagger:.09,scrollTrigger:{trigger:'#obras',start:'top 84%'}});
-
-    /* 6 · Bytes */
-    gsap.from('.bytes',{scale:.93,borderRadius:'80px',duration:1.6,ease:'expo.out',scrollTrigger:{trigger:'#bytes',start:'top 86%'}});
-    gsap.fromTo('#bytesMarca',{yPercent:-12,rotate:-8},{yPercent:26,rotate:8,ease:'none',scrollTrigger:{trigger:'#bytes',start:'top bottom',end:'bottom top',scrub:true}});
-    gsap.from('.bytes-top>*',{y:30,opacity:0,duration:1.2,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.bytes-top',start:'top 88%'}});
-    gsap.from('#bytesGrid>.tarjeta',{y:80,opacity:0,duration:1.5,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'#bytesGrid',start:'top 86%'}});
-    gsap.from('#enlace i',{scaleX:0,duration:1.6,ease:'expo.inOut',scrollTrigger:{trigger:'#enlace',start:'top 78%'}});
-    gsap.from('#enlace span',{opacity:0,y:18,duration:1,ease:'expo.out',stagger:.5,scrollTrigger:{trigger:'#enlace',start:'top 78%'}});
+    gsap.from('.obra',{yPercent:18,opacity:0,duration:1.3,ease:'expo.out',stagger:.09,scrollTrigger:{trigger:'#obras',start:'top 86%'}});
 
     /* 7 · el gráfico: se trazan los ejes, cada curva la dibuja un punto y al cruzarse aparece la solución.
        Después responde al cursor: si la curva de la tecnología se mueve, el punto de equilibrio se mueve con ella. */
@@ -1515,10 +1720,9 @@ input[type=range]:focus-visible{outline:0}
       });
     }
 
-    /* 8 · misión */
-    gsap.from('#mision',{scale:.94,duration:1.5,ease:'expo.out',scrollTrigger:{trigger:'#mision',start:'top 88%'}});
-    gsap.fromTo('#misionIso',{yPercent:-30},{yPercent:-70,ease:'none',scrollTrigger:{trigger:'#mision',start:'top bottom',end:'bottom top',scrub:true}});
-
+    /* la misión */
+    gsap.from('#vision',{scale:.94,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'#vision',start:'top 90%'}});
+    gsap.fromTo('#misionIso',{yPercent:-30},{yPercent:-70,ease:'none',scrollTrigger:{trigger:'#vision',start:'top bottom',end:'bottom top',scrub:true}});
   }
 
   /* si la página cambia de alto (el formulario, un panel que se abre), se recalculan las posiciones */
