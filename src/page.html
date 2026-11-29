@@ -2,24 +2,27 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Aktham Ghanam — economista y solucionador. Une economía y tecnología para resolver problemas de empresas. CEO de Bytes Technology.">
 <link rel="icon" href="assets/brand/favicon-32x32.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,700;1,800&family=Inter:wght@400;500&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;1,800&family=Inter:wght@400;500&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 <style>
-/* Layout: una columna narrativa en bandas a todo el ancho. Cada banda tiene su propia mecánica, sacada del
-   oficio de Aktham: un problema que se traduce (qué sé hacer), un ciclo que gira (método), dos curvas que se
-   cruzan como en un gráfico de economía (economía × tecnología) y credenciales que cuelgan (participaciones). */
+/* Layout: la portada queda fija y el resto de la página sube sobre ella como una hoja. El orden lleva a la
+   conversación: propuesta y botón en la portada, qué resuelvo, cómo, la empresa, y al final un mensaje que se
+   escribe como una frase. El acceso a "Hablemos" acompaña todo el recorrido. */
 :root{
   color-scheme: dark;
   --onix:#0B0B0C; --blanco:#FFFFFF; --platino:#E2E2E4; --grafito:#2A2A2D; --oro:#BD9B60;
   --verde:#509E2F; --verde-bytes:#19510A; --carbon:#101820; --niebla:#E8F0E4;
   --papel:#F4F4F5; --tinta:#0B0B0C; --tinta-2:#55555B; --linea:rgba(11,11,12,.14);
-  --claro-2:rgba(255,255,255,.62); --linea-osc:rgba(255,255,255,.16);
+  --claro-2:rgba(255,255,255,.64); --linea-osc:rgba(255,255,255,.16);
   --serif:"Playfair Display","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans:"Montserrat","Avenir Next","Segoe UI",system-ui,sans-serif;
   --bytes:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --inter:"Inter","Segoe UI",system-ui,sans-serif;
   --gut:clamp(16px,4.2vw,72px);
   --ease:cubic-bezier(.76,0,.24,1);
+  --suave:cubic-bezier(.22,1,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--onix);color:var(--blanco);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html.lenis,html.lenis body{height:auto}
@@ -28,41 +31,53 @@ html.lenis,html.lenis body{height:auto}
 img,svg{display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--verde);outline-offset:4px;border-radius:4px}
 ::selection{background:var(--verde);color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px));max-width:1560px;margin-inline:auto}
 .iso{fill:currentColor}
+.nw{white-space:nowrap}
 
 /* ── tipografía ───────────────────────────────────────── */
-.eyebrow{font-family:var(--sans);font-weight:500;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:.9em;margin:0}
-.eyebrow::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--verde);flex:none}
+/* antetítulo: Playfair itálica con un filete, como los subtítulos del manual */
+.ante{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.2;display:flex;align-items:center;gap:.9em;margin:0;color:inherit}
+.ante::before{content:"";width:clamp(28px,3.4vw,54px);height:1px;background:currentColor;flex:none;opacity:.55}
 .h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.3rem,6vw,5.4rem);line-height:1.06;letter-spacing:-.01em;margin:0;text-wrap:balance}
 .h2 em,.stmt em,.big em{font-style:italic;font-weight:400}
-.lead{font-size:clamp(1rem,1.25vw,1.2rem);max-width:34em;margin:0}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-.w>i{display:inline-block;font-style:inherit;will-change:transform}
-.kick{font-size:.64rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase}
+.lead{font-size:clamp(1.02rem,1.3vw,1.24rem);line-height:1.6;max-width:33em;margin:0;font-weight:400;color:var(--tinta-2)}
+.osc .lead{color:var(--claro-2)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>i{display:inline-block;font-style:inherit;will-change:transform;transform-origin:0 100%}
+.kick{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 
 /* dato pendiente: lo que Aktham todavía tiene que contarme */
-.pend{font-size:.86rem;line-height:1.5;color:var(--tinta-2);border:1px dashed color-mix(in srgb,var(--verde) 65%,transparent);border-radius:10px;padding:.7em .95em;margin:0;max-width:38em}
-.pend::before{content:"Por completar";display:block;font-weight:600;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--verde);margin-bottom:.35em}
-.osc .pend,.bytes .pend{color:rgba(255,255,255,.74)}
+.pend{font-family:var(--serif);font-style:italic;font-size:.95rem;line-height:1.5;color:var(--tinta-2);background:rgba(11,11,12,.045);border-radius:8px;padding:.75em 1em;margin:0;max-width:38em}
+.pend::before{content:"Por completar. ";font-family:var(--sans);font-style:normal;font-weight:600;font-size:.72rem;letter-spacing:.06em;color:var(--tinta)}
+.osc .pend{color:var(--claro-2);background:rgba(255,255,255,.06)}
+.osc .pend::before{color:#fff}
 
-.pill{display:inline-flex;align-items:center;gap:.7em;border:1px solid currentColor;border-radius:99px;padding:.95em 1.5em;font-weight:500;font-size:.88rem;position:relative;overflow:hidden;isolation:isolate;transition:color .4s,border-color .4s}
-.pill::before{content:"";position:absolute;inset:0;background:var(--verde);border-radius:99px;transform:translateY(102%);transition:transform .5s var(--ease);z-index:-1}
-.pill:hover,.pill:focus-visible{color:#fff;border-color:var(--verde)}
-.pill:hover::before,.pill:focus-visible::before{transform:translateY(0)}
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.8em;border-radius:99px;padding:1.05em 1.7em;font-weight:500;font-size:.95rem;line-height:1.1;background:var(--verde);color:#fff;position:relative;overflow:hidden;isolation:isolate;transition:color .45s}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--blanco);transform:translateY(101%);transition:transform .55s var(--suave);z-index:-1}
+.btn:hover,.btn:focus-visible{color:var(--onix)}
+.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn svg{width:1.5em;height:.7em;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform .5s var(--suave)}
+.btn:hover svg{transform:translateX(.35em)}
+.btn.sobre-claro::before{background:var(--onix)}
+.btn.sobre-claro:hover,.btn.sobre-claro:focus-visible{color:#fff}
+.btn.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn.linea::before{background:var(--verde)}
+.btn.linea:hover,.btn.linea:focus-visible{color:#fff;box-shadow:inset 0 0 0 1px var(--verde)}
 .flecha{display:inline-flex;align-items:center;gap:.9em;font-weight:500;font-size:.95rem}
-.flecha svg{width:2.6em;height:.8em;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .5s var(--ease)}
+.flecha svg{width:2.6em;height:.8em;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .5s var(--suave)}
 .flecha:hover svg,.flecha:focus-visible svg{transform:translateX(.6em)}
 .flecha span{border-bottom:1px solid currentColor;padding-bottom:.15em}
 
 /* ── preloader ────────────────────────────────────────── */
 .pre{display:none}
 .js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--onix);color:#fff}
-.pre-word{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,3.6rem);display:flex;align-items:center;gap:.5em;opacity:0}
-.pre-word::before{content:"";width:.26em;height:.26em;border-radius:50%;background:var(--verde)}
+.pre-word{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5.4vw,4rem);opacity:0}
 .pre-iso{position:absolute;width:clamp(44px,5vw,64px);opacity:0}
 
 /* ── cabecera y menú ──────────────────────────────────── */
@@ -70,103 +85,95 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .brand{display:flex;align-items:center;gap:.8em;font-weight:500;letter-spacing:.02em}
 .brand svg{width:22px;height:auto}
-.brand .b2{overflow:hidden;display:inline-grid}
-.brand .b2 span{grid-area:1/1;transition:transform .5s var(--ease)}
-.brand .b2 span+span{transform:translateY(110%);color:var(--verde)}
-.brand:hover .b2 span:first-child{transform:translateY(-110%)}
-.brand:hover .b2 span+span{transform:none}
-.top nav{display:flex;gap:clamp(1rem,2.4vw,2.6rem);font-size:.95rem;font-weight:400}
-.top nav a{position:relative;padding:.5em .2em;display:inline-block}
-.top nav a::after{content:"";position:absolute;left:.2em;right:.2em;bottom:.2em;height:1px;background:var(--verde);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
-.top nav a:hover::after,.top nav a:focus-visible::after{transform:scaleX(1);transform-origin:left}
-.burger{position:fixed;z-index:60;top:calc(clamp(14px,2vw,26px) + env(safe-area-inset-top,0px));right:calc(max(var(--gut),env(safe-area-inset-right,0px)) - 6px);width:clamp(54px,5vw,70px);height:clamp(54px,5vw,70px);border-radius:14px;background:var(--grafito);display:grid;place-items:center;transform:scale(0);transition:background .35s,border-radius .35s;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.top nav{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.4rem);font-size:.95rem;font-weight:400}
+.top nav a.nl{position:relative;padding:.5em .2em;display:inline-block}
+.top nav a.nl::after{content:"";position:absolute;left:.2em;right:.2em;bottom:.2em;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--suave)}
+.top nav a.nl:hover::after,.top nav a.nl:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.top nav .btn{padding:.8em 1.4em;font-size:.9rem}
+.burger{position:fixed;z-index:60;top:calc(clamp(14px,2vw,26px) + env(safe-area-inset-top,0px));right:calc(max(var(--gut),env(safe-area-inset-right,0px)) - 6px);width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px);border-radius:16px;background:var(--grafito);display:grid;place-items:center;transform:scale(0);transition:background .35s,border-radius .45s var(--suave)}
 .burger:hover,.burger.on{background:var(--verde);border-radius:50%}
-.burger i{position:absolute;width:38%;height:1.5px;background:#fff;transition:transform .4s var(--ease)}
+.burger i{position:absolute;width:36%;height:1.5px;background:#fff;transition:transform .45s var(--suave)}
 .burger i:first-child{transform:translateY(-4px)}
 .burger i:last-child{transform:translateY(4px)}
 .burger.on i:first-child{transform:rotate(45deg)}
 .burger.on i:last-child{transform:rotate(-45deg)}
-/* menú: se abre como un círculo que nace del botón */
 .menu{position:fixed;inset:0;z-index:50;background:var(--onix) url(assets/brand/aktham-patron.svg) center/300px;color:#fff;visibility:hidden;--r:0px;--cx:90%;--cy:6%;clip-path:circle(var(--r) at var(--cx) var(--cy));display:flex;flex-direction:column;justify-content:space-between;gap:2rem;overflow-y:auto;padding:calc(clamp(84px,13vh,140px) + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) calc(clamp(24px,4vh,48px) + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px))}
-.menu::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 40%,rgba(11,11,12,.72),rgba(11,11,12,.94));pointer-events:none}
+.menu::before{content:"";position:absolute;inset:0;background:rgba(11,11,12,.86);pointer-events:none}
 .menu>*{position:relative}
 .menu ul{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);grid-auto-columns:minmax(0,1fr);gap:.1em clamp(1.5rem,6vw,7rem);max-width:1240px}
+.menu li{overflow:hidden}
 .menu li a{font-family:var(--serif);font-size:clamp(1.8rem,3.7vw,3.5rem);line-height:1.3;display:inline-block;white-space:nowrap;transition:color .3s}
 .menu li a em{font-style:italic;font-weight:400}
 .menu li a:hover,.menu li a:focus-visible{color:var(--verde)}
-.menu-pie{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;border-top:1px solid var(--linea-osc);padding-top:1.4rem}
+.menu-pie{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;border-top:1px solid var(--linea-osc);padding-top:1.4rem}
 .menu-pie .soc{display:flex;flex-wrap:wrap;gap:.4em 1.8em;font-size:.95rem}
-.menu-pie svg{width:30px}
 .prog{position:fixed;z-index:30;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;background:var(--verde);transform:scaleX(0);transform-origin:left}
+/* acceso permanente a la conversación */
+.fab{position:fixed;z-index:45;right:max(var(--gut),env(safe-area-inset-right,0px));bottom:calc(clamp(16px,2.4vw,30px) + env(safe-area-inset-bottom,0px));box-shadow:0 14px 34px -14px rgba(11,11,12,.55);opacity:0;visibility:hidden;transform:translateY(24px)}
 
-/* ── hero ─────────────────────────────────────────────── */
-.hero{position:relative;height:100svh;min-height:560px;max-height:1200px;overflow:hidden;background:var(--onix)}
-.hero-bg{position:absolute;inset:-12% -4%;background:url(assets/brand/aktham-patron.svg) center/clamp(220px,24vw,360px);opacity:.55;will-change:transform}
-.hero-glow{position:absolute;left:50%;bottom:-10%;width:min(110vh,120vw);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(80,158,47,.34),rgba(80,158,47,.1) 55%,transparent 72%);will-change:transform}
-.hero-vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.7),transparent 26%,transparent 62%,rgba(11,11,12,.92))}
-.mq{position:absolute;left:0;right:0;bottom:clamp(6%,9vh,13%);white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:clamp(5.4rem,17vw,17.5rem);line-height:1;letter-spacing:-.015em;pointer-events:none;user-select:none}
+/* ── portada ──────────────────────────────────────────── */
+.hero{position:sticky;top:0;z-index:0;height:100svh;min-height:580px;max-height:1200px;overflow:hidden;background:var(--onix)}
+.hero-bg{position:absolute;inset:-12% -4%;background:url(assets/brand/aktham-patron.svg) center/clamp(220px,24vw,360px);opacity:.5;will-change:transform}
+.hero-vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.75),rgba(11,11,12,.15) 28%,rgba(11,11,12,.15) 60%,rgba(11,11,12,.94))}
+.hero-velo{position:absolute;inset:0;z-index:6;background:var(--onix);opacity:0;pointer-events:none}
+.mq{position:absolute;left:0;right:0;bottom:clamp(5%,7vh,11%);white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:clamp(5.4rem,17vw,17.5rem);line-height:1;letter-spacing:-.015em;pointer-events:none;user-select:none}
 .mq-track{display:inline-flex;will-change:transform}
 .mq-track span{padding-right:.32em}
 .mq-track span b{font-weight:400;font-style:italic;color:var(--verde);padding-left:.26em}
 .mq.front{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.6);z-index:3}
 .mq.front span b{color:transparent;-webkit-text-stroke:1px rgba(80,158,47,.85)}
-.hero-fig{position:absolute;z-index:2;left:50%;bottom:0;height:min(90svh,128vw);max-height:1080px;aspect-ratio:1321/1975;transform:translateX(-50%);will-change:transform;margin:0}
+.hero-fig{position:absolute;z-index:2;left:50%;bottom:0;height:min(90svh,128vw);max-height:1080px;aspect-ratio:1321/1975;margin:0 0 0 calc(min(90svh,128vw,1080px) * -0.3344);will-change:transform}
 .hero-fig img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%);mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
-.hero-ui{position:absolute;z-index:4;inset:0;pointer-events:none}
-.hero-loc{position:absolute;left:max(var(--gut),env(safe-area-inset-left,0px));top:42%;display:flex;align-items:center;gap:.8em;font-size:.82rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin:0}
-.hero-loc i{width:9px;height:9px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 0 rgba(80,158,47,.7);animation:pulso 2.4s infinite}
-@keyframes pulso{70%{box-shadow:0 0 0 12px rgba(80,158,47,0)}100%{box-shadow:0 0 0 0 rgba(80,158,47,0)}}
-.hero-role{position:absolute;right:max(var(--gut),env(safe-area-inset-right,0px));top:34%;font-size:clamp(1.15rem,1.9vw,1.9rem);line-height:1.32;font-weight:300;text-align:left;margin:0}
-.hero-role svg{width:.8em;height:.8em;margin-bottom:1.6em;stroke:#fff;fill:none;stroke-width:1.4}
+.hero-ui{position:absolute;z-index:4;inset:0}
+.hero-copy{position:absolute;left:max(var(--gut),env(safe-area-inset-left,0px));top:clamp(120px,21svh,220px);width:min(23em,27vw);display:grid;gap:clamp(1rem,1.6vw,1.6rem);justify-items:start}
+.hero-copy h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.25vw,2.3rem);line-height:1.22;margin:0;text-wrap:balance}
+.hero-copy h1 em{font-style:italic;font-weight:400;color:var(--verde)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin-top:.4rem}
+.hero-role{position:absolute;right:max(var(--gut),env(safe-area-inset-right,0px));top:clamp(150px,30svh,300px);font-size:clamp(1.1rem,1.7vw,1.7rem);line-height:1.36;font-weight:300;margin:0;text-align:right}
 .hero-role b{font-weight:300;display:block}
-.hero-role b:last-child{color:var(--verde);font-family:var(--serif);font-style:italic}
-.hero-scroll{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--claro-2);display:flex;flex-direction:column;align-items:center;gap:.7em}
-.hero-scroll::after{content:"";width:1px;height:34px;background:linear-gradient(var(--verde),transparent);animation:cae 1.8s var(--ease) infinite}
-@keyframes cae{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-role b:last-child{font-family:var(--serif);font-style:italic;color:var(--verde)}
 
-/* ── bandas ───────────────────────────────────────────── */
+/* ── la hoja que sube sobre la portada ─────────────────── */
+.hoja{position:relative;z-index:1}
 .band{position:relative}
 .luz{background:var(--papel);color:var(--tinta)}
 .osc{background:var(--onix);color:#fff}
+.hoja>main>.band:first-child{border-radius:clamp(22px,3vw,40px) clamp(22px,3vw,40px) 0 0}
 .sec{padding-block:clamp(84px,13vw,200px)}
-.sec-head{display:grid;gap:clamp(1.4rem,2.6vw,2.6rem);margin-bottom:clamp(2.6rem,6vw,6rem)}
+.sec-head{display:grid;gap:clamp(1.3rem,2.4vw,2.4rem);margin-bottom:clamp(2.6rem,6vw,6rem)}
 
 /* quién soy */
 .quien-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(2rem,6vw,7rem);align-items:start}
 .stmt{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,4.1vw,4.2rem);line-height:1.2;margin:clamp(1.6rem,3vw,3rem) 0 0;letter-spacing:-.005em}
-.quien-side{display:grid;gap:1.8rem;padding-top:clamp(0rem,5vw,5.5rem)}
+.quien-side{display:grid;gap:1.6rem;padding-top:clamp(0rem,5vw,5.5rem);justify-items:start}
+.quien-side .lead{color:var(--tinta)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem clamp(1rem,3vw,3rem);margin:clamp(3.5rem,8vw,8rem) 0 0;border-top:1px solid var(--linea);padding-top:1.6rem}
-.facts dt{font-size:.66rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--tinta-2)}
-.facts dd{margin:.5em 0 0;font-family:var(--serif);font-size:clamp(1.15rem,1.8vw,1.6rem);line-height:1.25}
-
-/* historia */
-.tl{position:relative;display:grid;gap:clamp(2.6rem,5vw,5rem);padding-left:clamp(28px,5vw,80px)}
-.tl-line{position:absolute;left:5px;top:.6rem;bottom:.6rem;width:1px;background:var(--linea)}
-.tl-line i{position:absolute;inset:0;background:var(--verde);transform:scaleY(0);transform-origin:top}
-.tl-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.8rem clamp(1.4rem,4vw,5rem);align-items:start}
-.tl-item::before{content:"";position:absolute;left:calc(clamp(28px,5vw,80px) * -1);top:.75rem;width:11px;height:11px;border-radius:50%;background:var(--papel);border:1px solid var(--tinta);transition:background .4s,border-color .4s,transform .4s}
-.tl-item.on::before{background:var(--verde);border-color:var(--verde);transform:scale(1.25)}
-.tl-item h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,3vw,2.7rem);line-height:1.12;margin:0}
-.tl-item .cuando{font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--oro);display:block;margin-bottom:.7em}
-.tl-item p{margin:0 0 .9em}
+.facts dt{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--tinta-2)}
+.facts dd{margin:.35em 0 0;font-family:var(--serif);font-size:clamp(1.2rem,1.9vw,1.7rem);line-height:1.25}
 
 /* qué sé hacer — el problema, leído y resuelto */
 .casos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:clamp(1.5rem,4vw,5rem);border-top:1px solid var(--tinta)}
 .caso{display:contents}
-.caso-q{grid-column:1;display:flex;align-items:center;gap:1.1em;padding:clamp(1.2rem,2.2vw,2rem) 0;border-bottom:1px solid var(--linea);font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.1vw,1.95rem);line-height:1.25;color:var(--tinta-2);transition:color .35s,padding-left .45s var(--ease)}
-.caso-q::before{content:"";width:10px;height:10px;border-radius:50%;border:1px solid currentColor;flex:none;transition:background .3s,border-color .3s,transform .3s}
-.caso.on .caso-q{color:var(--tinta);padding-left:clamp(.4rem,1.2vw,1.2rem)}
-.caso.on .caso-q::before{background:var(--verde);border-color:var(--verde);transform:scale(1.3)}
-.caso-body{grid-column:2;grid-row:1/span 4;align-self:stretch;margin-top:clamp(1.2rem,2.2vw,2rem);background:var(--onix);color:#fff;border-radius:14px;padding:clamp(1.4rem,2.8vw,2.8rem);display:flex;flex-direction:column;gap:clamp(1.2rem,2vw,2rem);opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .45s,transform .6s var(--ease),visibility 0s .45s}
-.caso.on .caso-body{opacity:1;visibility:visible;transform:none;transition:opacity .45s .08s,transform .6s var(--ease) .08s,visibility 0s}
-.caso-body h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.4vw,3.2rem);line-height:1.05;margin:.35em 0 0}
+.caso-q{grid-column:1;display:flex;align-items:center;gap:0;padding:clamp(1.2rem,2.2vw,2rem) 0;border-bottom:1px solid var(--linea);font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.1vw,1.95rem);line-height:1.25;color:var(--tinta-2);transition:color .4s}
+.caso-q::before{content:"";height:1px;width:0;background:var(--verde);flex:none;transition:width .6s var(--suave),margin-right .6s var(--suave)}
+.caso.on .caso-q{color:var(--tinta)}
+.caso.on .caso-q::before{width:clamp(22px,2.6vw,44px);margin-right:.8em}
+.caso-body{grid-column:2;grid-row:1/span 4;align-self:stretch;margin-top:clamp(1.2rem,2.2vw,2rem);background:var(--onix);color:#fff;border-radius:clamp(16px,1.6vw,24px);padding:clamp(1.4rem,2.8vw,2.8rem);display:flex;flex-direction:column;gap:clamp(1.2rem,2vw,2rem);opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.caso.on .caso-body{opacity:1;visibility:visible;transition:opacity .45s .05s,visibility 0s}
+.caso-body h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.4vw,3.2rem);line-height:1.05;margin:.3em 0 0}
 .caso-body .kick{color:var(--claro-2)}
 .lectura{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem clamp(1rem,2.4vw,2.4rem);border-top:1px solid var(--linea-osc);padding-top:clamp(1.2rem,2vw,2rem)}
-.lectura p{margin:.7em 0 0;font-size:.98rem;color:rgba(255,255,255,.84)}
+.lectura p{margin:.6em 0 0;font-size:1rem;font-weight:400;color:rgba(255,255,255,.86)}
 .lectura .e{color:var(--oro)}
-.lectura .t{color:#7cc95a}
+.lectura .t{color:#8fd36f}
 .caso-pie{display:flex;justify-content:space-between;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap;margin-top:auto}
-.caso-pie .tags{font-size:.64rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--claro-2)}
+.caso-pie .tags{font-family:var(--serif);font-style:italic;font-size:.98rem;color:var(--claro-2)}
+/* invitación a hablar */
+.puente{margin-top:clamp(3rem,7vw,7rem);background:var(--onix) url(assets/brand/aktham-patron.svg) center/260px;color:#fff;border-radius:clamp(18px,2vw,30px);position:relative;overflow:hidden}
+.puente::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.96) 30%,rgba(11,11,12,.72))}
+.puente-in{position:relative;display:flex;justify-content:space-between;align-items:center;gap:1.6rem 3rem;flex-wrap:wrap;padding:clamp(1.8rem,4.4vw,4.4rem)}
+.puente p{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,3.6vw,3.3rem);line-height:1.12;margin:0;max-width:15em;text-wrap:balance}
+.puente p em{font-style:italic;font-weight:400}
 
 /* cómo lo hago — un ciclo que gira */
 .metodo{background:var(--blanco);color:var(--tinta);position:relative}
@@ -175,10 +182,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .dial{display:none}
 .metodo-desc{margin-top:clamp(2rem,5vw,4rem)}
 .desc{padding:1.3rem 0;border-top:1px solid var(--linea);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.4rem 2rem;align-items:baseline}
-.desc .kick{color:var(--verde);grid-column:1/-1}
+.desc .cuenta{font-family:var(--serif);font-style:italic;color:var(--tinta-2);grid-column:1/-1}
 .desc h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.6vw,2.3rem);margin:0}
-.desc p{margin:0;color:var(--tinta-2);max-width:32em}
-/* modo ciclo (lo activa el script) */
+.desc p{margin:0;max-width:32em;font-weight:400}
 .dial-on .metodo{height:440vh}
 .dial-on .metodo-sticky{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;padding:0}
 .dial-on .metodo-head{position:absolute;left:0;right:0;top:clamp(84px,13vh,150px);max-width:none}
@@ -189,58 +195,65 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .dial-ring.in{width:calc(var(--R)*1.36);height:calc(var(--R)*1.36);left:calc(var(--R)*-.68);top:calc(var(--R)*-.68);border-style:dashed;opacity:.22;transform:rotate(calc(var(--rot)*-1.6))}
 .dial-ring.out{width:calc(var(--R)*2.5);height:calc(var(--R)*2.5);left:calc(var(--R)*-1.25);top:calc(var(--R)*-1.25);opacity:.1}
 .nodo{position:absolute;left:0;top:0;transform:rotate(calc(var(--i)*72deg + var(--rot))) translateX(calc(var(--R)*-1)) rotate(calc(var(--i)*-72deg - var(--rot)))}
-.nodo i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;border:1px solid var(--tinta);background:var(--blanco);transition:background .4s,border-color .4s,transform .4s}
-.nodo b{position:absolute;right:clamp(22px,2.6vw,40px);top:0;white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,5.6vw,5.4rem);line-height:1;transform:translateY(-50%) scale(.3);transform-origin:100% 50%;opacity:.4;transition:transform .7s var(--ease),opacity .5s}
-.nodo.on i{background:var(--verde);border-color:var(--verde);transform:scale(1.5)}
+.nodo i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--tinta);transition:background .4s,transform .5s var(--suave)}
+.nodo b{position:absolute;right:clamp(22px,2.6vw,40px);top:0;white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,5.6vw,5.4rem);line-height:1;transform:translateY(-50%) scale(.3);transform-origin:100% 50%;opacity:.4;transition:transform .8s var(--suave),opacity .5s}
+.nodo.on i{background:var(--verde);transform:scale(1.6)}
 .nodo.on b{transform:translateY(-50%) scale(1);opacity:1}
 .dial-num{position:absolute;left:calc(var(--R)*-.5);top:0;font-family:var(--serif);font-style:italic;font-size:clamp(4.5rem,15vw,13rem);line-height:1;color:var(--platino);font-variant-numeric:lining-nums}
 .dial-on .metodo-desc{position:absolute;left:0;right:0;bottom:clamp(28px,8vh,90px);margin:0;display:grid}
-.dial-on .desc{grid-area:1/1;border:0;padding:0;display:block;max-width:min(30em,46vw);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s,transform .5s var(--ease),visibility 0s .4s}
-.dial-on .desc.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .1s,transform .5s var(--ease) .1s,visibility 0s}
+.dial-on .desc{grid-area:1/1;border:0;padding:0;display:block;max-width:min(30em,46vw);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s,transform .6s var(--suave),visibility 0s .4s}
+.dial-on .desc.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .1s,transform .6s var(--suave) .1s,visibility 0s}
 .dial-on .desc h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.dial-on .desc p{margin-top:.8em;font-size:clamp(1rem,1.3vw,1.2rem);color:var(--tinta)}
+.dial-on .desc p{margin-top:.6em;font-size:clamp(1.02rem,1.35vw,1.24rem);color:var(--tinta)}
 
-/* Bytes Technology — su propia identidad dentro de la página */
-.bytes{background:var(--carbon);color:#fff;font-family:"Inter",var(--sans);overflow:hidden}
-.bytes-pat{position:absolute;right:-6%;top:6%;width:min(52vw,640px);aspect-ratio:1;opacity:.07;will-change:transform}
-.bytes-pat img{width:100%;height:100%}
-.bytes-head{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.6rem,6vw,6rem)}
-.bytes-logo{width:clamp(190px,24vw,340px);height:auto}
-.rol{display:inline-flex;align-items:center;gap:.8em;font-family:var(--bytes);font-weight:700;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:.8em 1.3em}
-.rol i{width:8px;height:8px;border-radius:50%;background:var(--verde)}
-.bytes h2{font-family:var(--bytes);font-weight:800;font-style:italic;font-size:clamp(2.4rem,7vw,6.6rem);line-height:.98;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.bytes h2 span.v{color:var(--verde)}
-.bytes-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,6vw,7rem);margin-top:clamp(2.4rem,5vw,5rem);align-items:start}
-.bytes-grid p{margin:0 0 1.2em;color:rgba(255,255,255,.78);font-size:clamp(1rem,1.2vw,1.15rem)}
-.bytes-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea-osc)}
-.bytes-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem 1.2rem;padding:1.3rem 0;border-bottom:1px solid var(--linea-osc)}
-.bytes-list b{font-family:var(--bytes);font-weight:700;font-size:1.25rem;grid-column:2}
-.bytes-list span{grid-column:2;color:rgba(255,255,255,.66);font-size:.95rem}
-.bytes-list li::before{content:"";grid-row:1/3;width:10px;height:10px;border-radius:50%;background:var(--verde);margin-top:.6rem}
-.ana{margin-top:clamp(3rem,7vw,7rem);border-radius:14px;background:var(--verde-bytes) url(assets/brand/bytes-patron.svg) center/300px;padding:clamp(1.4rem,3.4vw,3.4rem);position:relative;overflow:hidden}
-.ana-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;margin-bottom:clamp(1.6rem,3vw,3rem)}
-.ana-top h3{font-family:var(--bytes);font-weight:800;font-style:italic;font-size:clamp(2.6rem,6vw,5rem);line-height:.9;margin:0}
-.ana-top p{margin:0;max-width:30em;color:rgba(255,255,255,.86)}
-.flujo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(.8rem,2vw,2rem)}
-.flujo ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
-.flujo li{background:rgba(16,24,32,.55);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:.9em 1.1em;font-weight:500;font-size:.95rem;display:flex;align-items:center;gap:.8em;position:relative}
-.flujo li small{display:block;font-weight:400;color:rgba(255,255,255,.62);font-size:.78rem}
-.flujo li::before{content:"";width:7px;height:7px;border-radius:50%;background:#8fd36f;flex:none}
-.flujo .in li::after,.flujo .out li::after{content:"";position:absolute;top:50%;height:1px;width:clamp(.8rem,2vw,2rem);background:linear-gradient(90deg,rgba(255,255,255,.1),#fff,rgba(255,255,255,.1));background-size:200% 100%;animation:fluye 1.6s linear infinite}
-.flujo .in li::after{left:100%}
-.flujo .out li::after{right:100%}
-@keyframes fluye{from{background-position:200% 0}to{background-position:0 0}}
-.nucleo{width:clamp(96px,13vw,170px);aspect-ratio:1;border-radius:50%;background:var(--carbon);display:grid;place-items:center;font-family:var(--bytes);font-weight:800;font-style:italic;font-size:clamp(1.3rem,2.6vw,2.4rem);position:relative}
-.nucleo::before,.nucleo::after{content:"";position:absolute;inset:-9%;border-radius:50%;border:1px solid rgba(255,255,255,.4);animation:onda 2.8s ease-out infinite}
-.nucleo::after{animation-delay:1.4s}
-@keyframes onda{from{transform:scale(.92);opacity:.9}to{transform:scale(1.5);opacity:0}}
-.bytes-foot{display:flex;justify-content:flex-end;margin-top:clamp(2.4rem,5vw,4.5rem)}
+/* Bytes Technology — un panel suave con su propia identidad */
+.bytes-band{background:var(--blanco);padding:clamp(8px,1vw,16px)}
+.bytes{position:relative;overflow:hidden;background:var(--niebla);color:var(--carbon);border-radius:clamp(26px,3.4vw,52px);font-family:var(--inter);font-weight:400}
+.bytes-marca{position:absolute;right:-9%;top:-7%;width:min(58vw,760px);opacity:.07;will-change:transform;pointer-events:none}
+.bytes-marca img{width:100%;height:auto}
+.bytes .wrap{position:relative;padding-block:clamp(56px,8vw,130px)}
+.bytes-top{display:flex;justify-content:space-between;align-items:center;gap:1.4rem 2rem;flex-wrap:wrap;margin-bottom:clamp(2.6rem,6vw,6rem)}
+.bytes-logo{width:clamp(180px,20vw,290px);height:auto}
+.bytes-rol{font-family:var(--bytes);font-weight:600;font-size:.95rem;color:var(--verde-bytes);background:rgba(25,81,10,.09);border-radius:99px;padding:.7em 1.2em}
+.bytes h2{font-family:var(--bytes);font-weight:700;font-size:clamp(2.4rem,6.4vw,5.9rem);line-height:1;letter-spacing:-.035em;margin:0;max-width:11em;text-wrap:balance}
+.bytes h2 .v{color:var(--verde-bytes)}
+.bytes-lead{font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.55;max-width:36em;margin:clamp(1.4rem,2.6vw,2.4rem) 0 0;color:rgba(16,24,32,.78)}
+.bytes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(2.6rem,6vw,5.6rem)}
+.tarjeta{border-radius:clamp(20px,2.2vw,32px);padding:clamp(1.4rem,2.6vw,2.4rem);background:var(--blanco);display:flex;flex-direction:column;gap:.9rem;min-height:clamp(200px,19vw,280px);transition:transform .7s var(--suave),box-shadow .7s var(--suave)}
+.tarjeta h3{font-family:var(--bytes);font-weight:700;font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.1;letter-spacing:-.02em;margin:0}
+.tarjeta p{margin:0;color:rgba(16,24,32,.72);font-size:1rem;line-height:1.55}
+.tarjeta .ref{margin-top:auto;font-family:var(--bytes);font-weight:600;font-size:.9rem;color:var(--verde-bytes)}
+@media (hover:hover){.tarjeta:hover{transform:translateY(-6px);box-shadow:0 26px 44px -30px rgba(16,24,32,.4)}}
+.tarjeta.verde{background:var(--verde-bytes);color:#fff}
+.tarjeta.verde p{color:rgba(255,255,255,.82)}
+.tarjeta.verde .ref{color:#fff}
+.tarjeta.ana{grid-column:1/-1;background:var(--carbon);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.6rem,4vw,4.5rem);padding:clamp(1.4rem,3.4vw,3.6rem);align-items:center}
+.tarjeta.ana:hover{transform:none;box-shadow:none}
+.ana-txt{display:grid;gap:1.1rem;align-content:start}
+.ana-txt .sobre{font-family:var(--bytes);font-weight:600;font-size:.9rem;color:#9bd67f}
+.ana-txt h3{font-family:var(--bytes);font-weight:800;font-style:italic;font-size:clamp(3.2rem,7vw,6rem);line-height:.9;letter-spacing:-.02em}
+.ana-txt p{color:rgba(255,255,255,.8);font-size:clamp(1rem,1.25vw,1.15rem);max-width:28em}
+.conecta{list-style:none;margin:.6rem 0 0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.conecta li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:.2rem 1.2rem;padding:.95rem 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.98rem}
+.conecta b{font-family:var(--bytes);font-weight:600}
+.conecta span{color:rgba(255,255,255,.66)}
+/* conversación de ejemplo */
+.chat{background:#18222c;border-radius:clamp(18px,2vw,28px);padding:clamp(1rem,1.8vw,1.6rem);display:grid;gap:.7rem;align-content:end;min-height:clamp(320px,30vw,430px)}
+.chat-cab{display:flex;align-items:center;gap:.8rem;padding-bottom:.9rem;margin-bottom:.3rem;border-bottom:1px solid rgba(255,255,255,.1);font-family:var(--bytes);font-weight:600;font-size:.95rem}
+.chat-cab img{width:30px;height:30px}
+.chat-cab small{display:block;font-family:var(--inter);font-weight:400;font-size:.78rem;color:rgba(255,255,255,.55)}
+.burbuja{max-width:82%;padding:.8em 1.1em;border-radius:20px;font-size:.98rem;line-height:1.45;margin:0}
+.burbuja.cli{justify-self:end;background:var(--verde);color:#fff;border-bottom-right-radius:6px}
+.burbuja.ana{justify-self:start;background:rgba(255,255,255,.09);color:#fff;border-bottom-left-radius:6px}
+.chat-nota{font-size:.8rem;color:rgba(255,255,255,.62);margin:.4rem 0 0;text-align:center}
+.bytes .pend{margin-top:clamp(1.4rem,3vw,2.4rem);font-family:var(--inter);font-style:normal;background:rgba(16,24,32,.06);color:rgba(16,24,32,.7)}
+.bytes .pend::before{font-family:var(--bytes);color:var(--carbon)}
 
 /* economía × tecnología — el punto de equilibrio */
 .eq{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,6vw,7rem);align-items:start}
 .eq-fig{position:sticky;top:clamp(70px,12vh,130px);margin:0}
 .eq-fig svg{width:100%;height:auto;max-height:68svh;overflow:visible}
-.eq-fig figcaption{font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--tinta-2);margin-top:1rem;max-width:34em}
+.eq-fig figcaption{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--tinta-2);margin-top:1rem;max-width:34em}
 .eq-fig figcaption b{font-style:normal;font-weight:600;color:var(--tinta)}
 .ax{fill:none;stroke:var(--tinta);stroke-width:1.4}
 .cv{fill:none;stroke-width:3;stroke-linecap:round}
@@ -250,22 +263,31 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .eq-fig text{font-family:var(--sans);font-size:13px;fill:var(--tinta);letter-spacing:.04em}
 .eq-fig text.nm{font-family:var(--serif);font-style:italic;font-size:22px;letter-spacing:0}
 .eq-fig text.sol{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:0}
-.pt{fill:var(--tinta)}
-.pt-halo{fill:none;stroke:var(--verde);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:halo 2.4s ease-out infinite}
-@keyframes halo{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
+.pt{fill:var(--tinta);transform-box:fill-box;transform-origin:center}
 .eq-pasos{display:grid}
-.eq-paso{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:1.1rem;padding-block:2rem;opacity:.3;transition:opacity .5s}
+.eq-paso{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:1.1rem;padding-block:2rem;opacity:.28;transition:opacity .6s}
 .eq-paso.on{opacity:1}
-.eq-paso .kick{display:flex;align-items:center;gap:.9em}
-.eq-paso .kick::before{content:"";width:2.4em;height:3px;border-radius:3px;background:var(--c,var(--tinta))}
+.eq-paso .curva{font-family:var(--serif);font-style:italic;font-size:1.05rem;display:flex;align-items:center;gap:.9em}
+.eq-paso .curva::before{content:"";width:2.6em;height:3px;border-radius:3px;background:var(--c,var(--tinta))}
 .eq-paso h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3.6vw,3.3rem);line-height:1.08;margin:0}
-.eq-paso p{margin:0;font-size:clamp(1rem,1.25vw,1.18rem);max-width:30em}
+.eq-paso p{margin:0;font-size:clamp(1.02rem,1.3vw,1.2rem);font-weight:400;max-width:30em}
 .camino{margin-top:clamp(4rem,9vw,9rem)}
 .camino ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
 .camino li{display:grid;grid-template-columns:8.5rem minmax(0,1fr) minmax(0,1.3fr);gap:.5rem clamp(1rem,3vw,3rem);align-items:center;padding:1.4rem 0;border-bottom:1px solid var(--linea)}
 .camino li b{font-family:var(--serif);font-weight:500;font-size:clamp(1.25rem,2vw,1.7rem);line-height:1.2}
-.chip{justify-self:start;font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border-radius:99px;padding:.55em 1em;border:1px solid var(--c,var(--tinta));display:inline-flex;align-items:center;gap:.6em}
-.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--tinta))}
+.camino li>span:last-child{font-weight:400}
+.chip{justify-self:start;font-family:var(--serif);font-style:italic;font-size:.95rem;border-bottom:2px solid var(--c,var(--tinta));padding-bottom:.1em}
+
+/* historia */
+.tl{position:relative;display:grid;gap:clamp(2.6rem,5vw,5rem);padding-left:clamp(28px,5vw,80px)}
+.tl-line{position:absolute;left:0;top:.6rem;bottom:.6rem;width:1px;background:var(--linea)}
+.tl-line i{position:absolute;inset:0;background:var(--verde);transform:scaleY(0);transform-origin:top}
+.tl-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.8rem clamp(1.4rem,4vw,5rem);align-items:start}
+.tl-item::before{content:"";position:absolute;left:calc(clamp(28px,5vw,80px) * -1);top:1.05rem;width:clamp(12px,1.8vw,26px);height:1px;background:var(--tinta);transform-origin:left;transition:background .5s,transform .6s var(--suave)}
+.tl-item.on::before{background:var(--verde);transform:scaleX(1.5)}
+.tl-item h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,3vw,2.7rem);line-height:1.12;margin:0}
+.tl-item .cuando{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--oro);display:block;margin-bottom:.4em}
+.tl-item p{margin:0 0 .9em;font-weight:400}
 
 /* participaciones — credenciales que cuelgan */
 .cred{background:var(--blanco);color:var(--tinta);overflow:hidden}
@@ -275,44 +297,68 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .gafete-in{position:absolute;inset:0;border-radius:16px;background:var(--onix);color:#fff;padding:54px 22px 22px;display:flex;flex-direction:column;gap:.9rem;box-shadow:0 30px 50px -28px rgba(11,11,12,.55);overflow:hidden;will-change:transform}
 .gafete-in::before{content:"";position:absolute;left:50%;top:16px;width:56px;height:12px;margin-left:-28px;border-radius:99px;background:var(--blanco)}
 .gafete-in::after{content:"";position:absolute;inset:auto -20% -30% -20%;height:55%;background:url(assets/brand/aktham-patron.svg) center/150px;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
-.gafete .kick{color:#7cc95a;display:flex;justify-content:space-between;gap:1rem}
+.gafete .kick{color:#8fd36f;display:flex;justify-content:space-between;gap:1rem}
 .gafete h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.12;margin:0}
-.gafete .pend{font-size:.76rem;color:rgba(255,255,255,.74);position:relative;z-index:1}
-.gafete-pie{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1;font-size:.6rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.gafete .pend{font-size:.84rem;color:rgba(255,255,255,.74);background:rgba(255,255,255,.07);position:relative;z-index:1}
+.gafete .pend::before{color:#fff}
+.gafete-pie{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1;font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
 .gafete-pie svg{width:22px}
 
-/* visión */
+/* aspiración */
 .vision{position:relative;overflow:hidden}
 .vision-iso{position:absolute;right:max(-4vw,-60px);top:50%;width:min(46vw,560px);color:var(--grafito);will-change:transform}
 .vision .wrap{position:relative;z-index:1}
 .big{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5.4vw,5.2rem);line-height:1.12;margin:clamp(1.6rem,3vw,3rem) 0 0;max-width:15em;text-wrap:balance}
 .hoy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1.6rem,5vw,6rem);margin-top:clamp(4rem,9vw,9rem);border-top:1px solid var(--linea-osc);padding-top:clamp(1.6rem,3vw,3rem)}
 .hoy h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.6vw,2.3rem);margin:0;line-height:1.15}
-.hoy ol{list-style:none;margin:0;padding:0;display:grid;gap:1.2rem}
-.hoy li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.2rem;align-items:start;padding-bottom:1.2rem;border-bottom:1px solid var(--linea-osc)}
-.hoy li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--verde);margin-top:.55em}
-.hoy li p{margin:0;font-size:clamp(1rem,1.3vw,1.2rem)}
+.hoy ol{list-style:none;margin:0;padding:0;display:grid}
+.hoy li{padding:1.2rem 0;border-bottom:1px solid var(--linea-osc)}
+.hoy li:first-child{padding-top:0}
+.hoy li p{margin:0;font-size:clamp(1.02rem,1.35vw,1.24rem);font-weight:400}
 
-/* contacto */
+/* contacto — el mensaje se escribe como una frase */
 .contacto{background:var(--platino);color:var(--tinta)}
 .cta-t{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,8.4vw,8.4rem);line-height:1;margin:clamp(1.4rem,3vw,3rem) 0 0;letter-spacing:-.02em}
-.nw{white-space:nowrap}
 .cta-t em{font-style:italic;font-weight:400}
 .cta-t .q{color:var(--verde)}
-.con-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,6vw,7rem);margin-top:clamp(3rem,7vw,7rem);align-items:start}
-.nota{background:var(--blanco);border-radius:14px;padding:clamp(1.2rem,2.4vw,2.2rem);display:grid;gap:1.1rem}
-.nota label{color:var(--tinta-2)}
-.nota textarea{width:100%;min-height:9.5em;resize:vertical;border:0;border-bottom:1px solid var(--linea);background:transparent;color:var(--tinta);font-family:var(--serif);font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.4;padding:0 0 .8em;color-scheme:light}
-.nota textarea:focus{outline:0;border-bottom-color:var(--verde)}
-.nota-pie{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
-.copy small{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
-.redes{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
-.redes li{border-bottom:1px solid var(--linea)}
-.redes a,.redes span.fila{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.05rem 0;font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.5rem);line-height:1.1;transition:padding-left .45s var(--ease),color .3s}
-.redes small{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--tinta-2)}
-.redes .fila:hover{padding-left:.5em;color:var(--verde-bytes)}
+.contacto .lead{margin-top:clamp(1.2rem,2.2vw,2rem);color:var(--tinta)}
+.con-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(2.4rem,6vw,7rem);margin-top:clamp(3rem,6vw,6rem);align-items:start}
+.form{background:var(--blanco);border-radius:clamp(20px,2.4vw,36px);padding:clamp(1.4rem,3.6vw,3.6rem);display:grid;gap:clamp(1.6rem,2.8vw,2.6rem)}
+.frase{font-family:var(--serif);font-weight:500;font-size:clamp(1.45rem,2.9vw,2.6rem);line-height:1.5;margin:0;padding:0}
+.frase input{font-family:var(--serif);font-style:italic;font-weight:400;font-size:inherit;line-height:1.2;color:var(--verde-bytes);background:transparent;border:0;border-bottom:1.5px solid var(--tinta);border-radius:0;padding:0 .12em .04em;margin:0 .08em;min-width:5.2em;max-width:100%;color-scheme:light;transition:border-color .3s}
+.frase input::placeholder{color:rgba(11,11,12,.34);opacity:1}
+.frase input:focus{outline:0;border-bottom-color:var(--verde);border-bottom-width:2.5px}
+.temas{border:0;margin:0;padding:0;min-width:0}
+.temas legend{float:left;width:100%;margin-bottom:.9rem}
+.opciones{display:flex;flex-wrap:wrap;gap:.6rem;clear:both}
+.opciones label{position:relative;cursor:pointer}
+.opciones input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opciones span{display:block;border-radius:99px;padding:.8em 1.25em;font-weight:500;font-size:.95rem;line-height:1.1;box-shadow:inset 0 0 0 1px var(--linea);background:var(--papel);transition:background .35s,color .35s,box-shadow .35s,transform .45s var(--suave)}
+.opciones label:hover span{box-shadow:inset 0 0 0 1px var(--tinta)}
+.opciones input:checked+span{background:var(--onix);color:#fff;box-shadow:inset 0 0 0 1px var(--onix)}
+.opciones input:focus-visible+span{outline:2px solid var(--verde);outline-offset:3px}
+.linea-campo{display:grid;gap:.6rem}
+.linea-campo>label,.canal legend{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--tinta-2);padding:0}
+.linea-campo textarea,.canal input[type=text]{width:100%;border:0;border-bottom:1.5px solid var(--linea);border-radius:0;background:transparent;font-family:var(--sans);font-weight:400;font-size:1.05rem;line-height:1.5;padding:.3em 0 .6em;color:var(--tinta);color-scheme:light;resize:none;transition:border-color .3s}
+.linea-campo textarea:focus,.canal input[type=text]:focus{outline:0;border-bottom-color:var(--verde)}
+.canal{border:0;margin:0;padding:0;min-width:0;display:grid;gap:.9rem}
+.canal-fila{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem 1.4rem;align-items:end}
+.vista{background:var(--papel);border-radius:clamp(14px,1.4vw,20px);padding:clamp(1rem,1.8vw,1.5rem)}
+.vista .kick{color:var(--tinta-2)}
+.vista p{margin:.5em 0 0;font-size:1.02rem;font-weight:400;line-height:1.55;white-space:pre-wrap}
+.aviso{margin:0;font-weight:500;color:#9a3412}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.acciones .btn{padding:1.15em 1.9em;font-size:1rem}
+.directo{display:grid;gap:clamp(1.8rem,3vw,2.6rem)}
+.directo h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.15;margin:0}
+.directo>div>p{margin:.6rem 0 0;font-weight:400;max-width:24em}
+.lista{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid var(--tinta)}
+.lista li{border-bottom:1px solid var(--linea)}
+.lista .fila{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.95rem 0;font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.15;width:100%;transition:padding-left .5s var(--suave),color .3s}
+.lista .fila small{font-family:var(--sans);font-size:.78rem;font-weight:400;color:var(--tinta-2)}
+.lista .fila:hover{padding-left:.5em;color:var(--verde-bytes)}
 .pie{background:var(--onix);color:#fff}
-.pie .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem 2.5rem;flex-wrap:wrap;padding-block:clamp(20px,2.6vw,34px);padding-bottom:calc(clamp(20px,2.6vw,34px) + env(safe-area-inset-bottom,0px));font-size:.82rem}
+.pie .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem 2.5rem;flex-wrap:wrap;padding-block:clamp(20px,2.6vw,34px);padding-bottom:calc(clamp(20px,2.6vw,34px) + env(safe-area-inset-bottom,0px));font-size:.86rem;font-weight:400}
 .pie svg{width:26px}
 .pie .marca{display:flex;align-items:center;gap:1rem}
 
@@ -320,39 +366,42 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (max-width:900px){
   .top nav{display:none}
   .burger{transform:scale(1)}
-  .quien-grid,.tl-item,.bytes-grid,.hoy,.eq,.con-grid,.lectura{grid-template-columns:minmax(0,1fr)}
+  .quien-grid,.tl-item,.hoy,.eq,.con-grid,.lectura,.tarjeta.ana{grid-template-columns:minmax(0,1fr)}
+  .bytes-grid{grid-template-columns:minmax(0,1fr)}
   .quien-side{padding-top:0}
   .facts{grid-template-columns:minmax(0,1fr)}
   .menu ul{grid-auto-flow:row;grid-template-rows:none}
-  .nodo b{font-size:1.45rem;right:16px}
-  .gafetes{border-top:0}
-  .hero-fig{height:min(74svh,150vw)}
-  .hero-role{top:calc(118px + env(safe-area-inset-top,0px));right:auto;left:max(var(--gut),env(safe-area-inset-left,0px));font-size:1.02rem}
-  .hero-role svg{display:none}
-  .hero-loc{top:calc(84px + env(safe-area-inset-top,0px));font-size:.66rem}
-  .mq{bottom:11%}
+  .hero-fig{height:min(70svh,150vw);margin-left:calc(min(70svh,150vw) * -0.3344)}
+  .hero-copy{position:static;width:auto;gap:.7rem;padding:calc(84px + env(safe-area-inset-top,0px)) calc(max(var(--gut),env(safe-area-inset-right,0px)) + 60px) 0 max(var(--gut),env(safe-area-inset-left,0px))}
+  .hero-copy h1{font-size:1.36rem}
+  .hero-cta{position:absolute;left:max(var(--gut),env(safe-area-inset-left,0px));right:max(var(--gut),env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));margin:0}
+  .hero-cta .btn{flex:1}
+  .hero-cta .flecha{display:none}
+  .hero-role{display:none}
+  .mq{bottom:15%}
   .mq.front{-webkit-text-stroke-color:rgba(255,255,255,.85)}
   .casos{grid-template-columns:minmax(0,1fr)}
   .caso{display:block}
-  .caso-body{display:none;margin:0 0 1.2rem;transform:none;opacity:1;visibility:visible}
+  .caso-body{display:none;margin:0 0 1.2rem;opacity:1;visibility:visible}
   .caso.on .caso-body{display:flex}
   .desc{grid-template-columns:minmax(0,1fr)}
   .dial-on .metodo-head .lead{display:none}
   .dial-on .desc{max-width:none;background:var(--blanco)}
-  .dial-on .metodo-desc{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
-  .dial-on .dial{top:52%}
-  .flujo{grid-template-columns:minmax(0,1fr);justify-items:center}
-  .flujo ul{width:100%}
-  .flujo .in li::after,.flujo .out li::after{display:none}
-  .eq-fig{top:0;z-index:2;background:var(--papel);padding:calc(12px + env(safe-area-inset-top,0px)) 0 10px;margin-inline:calc(var(--gut)*-1);padding-left:var(--gut);padding-right:calc(var(--gut) + 62px);box-shadow:0 14px 18px -16px rgba(11,11,12,.25)}
+  .dial-on .metodo-desc{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .dial-on .dial{top:50%}
+  .nodo b{font-size:1.45rem;right:16px}
+  .conecta li{grid-template-columns:minmax(0,1fr)}
+  .eq-fig{top:0;z-index:2;background:var(--blanco);padding:calc(12px + env(safe-area-inset-top,0px)) 0 10px;margin-inline:calc(var(--gut)*-1);padding-left:var(--gut);padding-right:calc(var(--gut) + 62px);box-shadow:0 14px 18px -16px rgba(11,11,12,.25)}
   .eq-fig svg{max-height:36svh}
   .eq-fig figcaption{display:none}
   .eq-paso{min-height:58vh}
   .camino li{grid-template-columns:minmax(0,1fr)}
-  .gafetes{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:calc(var(--gut) + 8px);padding-bottom:40px}
+  .gafetes{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:calc(var(--gut) + 8px);padding-bottom:40px;border-top:0}
   .gafetes::-webkit-scrollbar{display:none}
   .gafete{scroll-snap-align:center;width:min(70vw,270px)}
   .vision-iso{width:78vw;right:-22vw;opacity:.7}
+  .canal-fila{grid-template-columns:minmax(0,1fr)}
+  .acciones .btn{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -361,6 +410,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="iso" viewBox="0 0 590 832"><path fill-rule="evenodd" d="M253 6C252 9 249 20 246 29C213 145 192 271 186 401L186 415L193 411C221 395 249 370 266 345L269 340L265 323C250 258 246 216 246 147C246 90 248 57 256 12L259 0L257 0C255 0 254 1 253 6ZM334 12C342 57 344 90 344 147C344 216 340 258 325 323L321 340L324 345C341 370 369 395 397 411L404 415L404 401C398 271 377 145 344 29C341 20 338 9 337 6C336 1 335 0 333 0L331 0L334 12ZM0 340C0 371 11 412 26 438C42 468 79 502 112 518C122 522 121 521 128 547C151 628 185 698 220 735L228 743L225 749C211 785 238 824 282 831C336 839 383 794 365 749L362 743L370 735C405 698 439 628 462 547C469 521 468 522 478 518C511 502 548 468 564 438C579 412 590 371 590 340L590 331L584 332C559 334 527 343 505 354C476 369 448 397 427 433C423 440 425 440 406 431C370 413 338 387 306 348C297 338 296 337 294 338C293 338 289 343 284 348C252 387 220 413 184 431C165 440 167 440 163 433C142 397 114 369 85 354C63 343 31 334 6 332L0 331L0 340ZM46 361C93 371 128 398 151 443L155 451L149 452C146 453 140 453 135 454C130 454 125 454 122 455L118 455L118 467C119 473 120 483 120 489C121 494 121 499 121 500C120 500 117 499 113 497C84 485 51 455 39 430C29 412 22 382 22 363L22 358L29 358C32 359 40 360 46 361ZM568 363C568 382 561 412 551 430C539 455 506 485 477 497C473 499 470 500 469 500C469 499 469 494 470 489C470 483 471 473 472 467L472 455L468 455C465 454 460 454 455 454C450 453 444 453 441 452L435 451L439 443C454 413 478 387 504 375C519 367 550 358 564 358L568 358L568 363ZM300 388C318 410 351 440 375 454C396 466 428 478 441 478C445 478 445 484 439 515L437 530L421 541C408 550 364 585 363 588C362 588 364 588 367 588C383 587 421 586 421 586C421 587 409 618 405 628C390 665 369 696 348 714L341 720L337 718C332 716 329 713 327 708C324 703 319 673 318 655C313 592 309 578 295 578C281 578 277 592 272 655C271 673 266 703 263 708C261 713 258 716 253 718L249 720L242 714C221 696 200 665 185 628C181 618 169 587 169 586C169 586 207 587 223 588C226 588 228 588 227 588C226 585 182 550 169 541L153 530L151 515C145 484 145 478 149 478C162 478 194 466 215 454C239 440 272 410 290 388C293 385 295 383 295 383C295 383 297 385 300 388ZM307 734C344 742 357 779 332 802C301 831 246 813 246 774C246 747 275 728 307 734Z"/></symbol>
+  <symbol id="fl" viewBox="0 0 24 11"><path d="M0 5.5h22M17 1l5 4.5-5 4.5" fill="none" stroke="currentColor"/></symbol>
 </svg>
 <script>document.documentElement.classList.add('js')</script>
 
@@ -372,44 +422,44 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <div class="prog" id="prog" aria-hidden="true"></div>
 <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+<a class="btn fab" id="fab" href="#contacto">Hablemos <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
 <nav class="menu" id="menu" aria-label="Menú completo">
   <ul>
     <li><a href="#inicio">Inicio</a></li>
     <li><a href="#quien">Quién soy</a></li>
-    <li><a href="#historia">Mi historia</a></li>
-    <li><a href="#hago">Qué sé hacer</a></li>
+    <li><a href="#hago">Qué resuelvo</a></li>
     <li><a href="#metodo">Cómo lo hago</a></li>
     <li><a href="#bytes">Bytes Technology</a></li>
     <li><a href="#equilibrio">Economía <em>×</em> Tecnología</a></li>
+    <li><a href="#historia">Mi historia</a></li>
     <li><a href="#participaciones">Participaciones</a></li>
     <li><a href="#vision">A qué aspiro</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto">Hablemos</a></li>
   </ul>
   <div class="menu-pie">
-    <div class="soc" data-pendiente="redes"><span>YouTube</span><span>Instagram</span><span>X</span><span>Facebook</span></div>
-    <svg class="iso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg>
+    <div class="soc"><span>YouTube</span><span>Instagram</span><span>X</span><span>Facebook</span></div>
+    <a class="btn" href="#contacto">Hablemos <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
   </div>
 </nav>
 
-<!-- ═══ HERO ═══ -->
+<!-- ═══ PORTADA ═══ -->
 <section class="hero" id="inicio">
   <header class="top">
     <div class="wrap">
       <a class="brand" href="#inicio" aria-label="Aktham Ghanam, inicio">
         <svg class="iso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg>
-        <span class="b2"><span>Aktham Ghanam</span><span>Economía × Tecnología</span></span>
+        <span>Aktham Ghanam</span>
       </a>
       <nav aria-label="Principal">
-        <a href="#quien" data-mag>Quién soy</a>
-        <a href="#hago" data-mag>Qué hago</a>
-        <a href="#bytes" data-mag>Bytes</a>
-        <a href="#contacto" data-mag>Contacto</a>
+        <a class="nl" href="#quien">Quién soy</a>
+        <a class="nl" href="#hago">Qué resuelvo</a>
+        <a class="nl" href="#bytes">Bytes</a>
+        <a class="btn linea" href="#contacto" data-mag>Hablemos</a>
       </nav>
     </div>
   </header>
 
   <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
-  <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
   <div class="hero-vig" aria-hidden="true"></div>
   <div class="mq back" aria-hidden="true"><div class="mq-track" data-mq><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span></div></div>
   <figure class="hero-fig" id="heroFig">
@@ -420,30 +470,34 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </figure>
   <div class="mq front" aria-hidden="true"><div class="mq-track" data-mq><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span></div></div>
 
-  <div class="hero-ui">
-    <h1 class="sr">Aktham Ghanam — economista, solucionador y CEO de Bytes Technology</h1>
-    <p class="hero-loc" data-hero-in><i></i><span>CEO · Bytes Technology</span></p>
-    <p class="hero-role" data-hero-in>
-      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 3v10H3"/></svg>
-      <b>Economista</b><b>Solucionador</b><b>Tecnología aplicada</b>
-    </p>
+  <div class="hero-ui" id="heroUi">
+    <div class="hero-copy">
+      <p class="ante" data-hero-in>CEO de Bytes Technology</p>
+      <h1 data-hero-in>Resuelvo problemas de empresas uniendo <em>economía y tecnología.</em></h1>
+      <div class="hero-cta" data-hero-in>
+        <a class="btn" href="#contacto" data-mag>Hablemos de tu empresa <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+        <a class="flecha" href="#hago"><span>Ver qué resuelvo</span></a>
+      </div>
+    </div>
+    <p class="hero-role" data-hero-in><b>Economista</b><b>Solucionador</b><b>Tecnología aplicada</b></p>
   </div>
-  <div class="hero-scroll" aria-hidden="true">Desliza</div>
+  <div class="hero-velo" id="heroVelo" aria-hidden="true"></div>
 </section>
 
+<div class="hoja">
 <main>
 <!-- ═══ QUIÉN SOY ═══ -->
 <section class="band luz" id="quien">
   <div class="wrap sec">
     <div class="quien-grid">
       <div>
-        <p class="eyebrow">Quién soy</p>
+        <p class="ante">Quién soy</p>
         <p class="stmt" data-fade>Soy economista de formación y <em>solucionador</em> por oficio. Leo un negocio desde sus números y lo resuelvo con tecnología.</p>
       </div>
       <div class="quien-side">
-        <p class="lead" data-rise>Detrás de cada problema de una empresa hay una decisión económica y una oportunidad tecnológica. Mi trabajo es encontrar las dos y unirlas en una solución que funcione.</p>
-        <p class="lead" data-rise>Hoy lo hago desde Bytes Technology, la empresa de tecnología que dirijo como CEO.</p>
-        <a class="flecha" href="#historia" data-rise><span>Conoce mi historia</span><svg viewBox="0 0 42 12" aria-hidden="true"><path d="M0 6h40M35 1l5 5-5 5"/></svg></a>
+        <p class="lead" data-rise>Detrás de cada problema de una empresa hay una decisión económica y una oportunidad tecnológica. Yo busco las dos y las convierto en una solución que funcione.</p>
+        <p class="lead" data-rise>Hoy lo hago desde Bytes Technology, la empresa que dirijo.</p>
+        <a class="btn sobre-claro" href="#contacto" data-rise data-mag>Cuéntame tu caso <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
       </div>
     </div>
     <dl class="facts">
@@ -454,11 +508,216 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 </section>
 
-<!-- ═══ MI HISTORIA ═══ -->
-<section class="band luz" id="historia">
+<!-- ═══ QUÉ RESUELVO ═══ -->
+<section class="band luz" id="hago">
   <div class="wrap sec" style="padding-top:0">
     <div class="sec-head">
-      <p class="eyebrow">Mi historia</p>
+      <p class="ante">Qué resuelvo</p>
+      <h2 class="h2" data-split>Dime qué te duele y te digo <em>cómo lo resuelvo.</em></h2>
+      <p class="lead" data-rise>Elige el problema que más se parece al tuyo y mira cómo lo trabajo: primero con la cabeza de economista, después con tecnología.</p>
+    </div>
+    <div class="casos" id="casos">
+      <article class="caso on">
+        <button class="caso-q" type="button" aria-expanded="true">«Vendo, pero no sé si estoy ganando.»</button>
+        <div class="caso-body">
+          <div><span class="kick">Capacidad</span><h3>Análisis económico</h3></div>
+          <div class="lectura">
+            <div><span class="kick e">Lo leo como economista</span><p>Separo costos, márgenes y precios producto por producto, hasta ver dónde se queda el dinero.</p></div>
+            <div><span class="kick t">Lo resuelvo con tecnología</span><p>Lo dejo en un tablero que se actualiza solo, para que la respuesta esté siempre a la vista.</p></div>
+          </div>
+          <div class="caso-pie"><span class="tags">Costos, precios y rentabilidad</span><a class="btn" href="#contacto" data-tema="costos y rentabilidad">Tengo este problema <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a></div>
+        </div>
+      </article>
+      <article class="caso">
+        <button class="caso-q" type="button" aria-expanded="false">«Mi equipo pierde horas en tareas que se repiten.»</button>
+        <div class="caso-body">
+          <div><span class="kick">Capacidad</span><h3>Automatización de procesos</h3></div>
+          <div class="lectura">
+            <div><span class="kick e">Lo leo como economista</span><p>Mido cuánto cuesta cada hora perdida y qué tareas conviene dejar de hacer a mano.</p></div>
+            <div><span class="kick t">Lo resuelvo con tecnología</span><p>Automatizo esas tareas y las conecto con las herramientas que el equipo ya usa.</p></div>
+          </div>
+          <div class="caso-pie"><span class="tags">Procesos, tiempo y automatización</span><a class="btn" href="#contacto" data-tema="tareas que se repiten">Tengo este problema <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a></div>
+        </div>
+      </article>
+      <article class="caso">
+        <button class="caso-q" type="button" aria-expanded="false">«Mis clientes escriben y nadie responde a tiempo.»</button>
+        <div class="caso-body">
+          <div><span class="kick">Capacidad</span><h3>Inteligencia artificial aplicada</h3></div>
+          <div class="lectura">
+            <div><span class="kick e">Lo leo como economista</span><p>Cada mensaje sin respuesta es una venta que se enfría. Calculo cuánto se pierde por tardar.</p></div>
+            <div><span class="kick t">Lo resuelvo con tecnología</span><p>ANA, la inteligencia artificial de Bytes, conversa con los clientes al momento y pasa al equipo lo que requiere una persona.</p></div>
+          </div>
+          <div class="caso-pie"><span class="tags">ANA, atención y ventas</span><a class="btn" href="#contacto" data-tema="atención a mis clientes">Tengo este problema <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a></div>
+        </div>
+      </article>
+      <article class="caso">
+        <button class="caso-q" type="button" aria-expanded="false">«Quiero crecer, pero no sé por dónde empezar.»</button>
+        <div class="caso-body">
+          <div><span class="kick">Capacidad</span><h3>Estrategia y sistemas a la medida</h3></div>
+          <div class="lectura">
+            <div><span class="kick e">Lo leo como economista</span><p>Comparo las opciones por lo que cuestan y lo que devuelven, y ordeno qué va primero.</p></div>
+            <div><span class="kick t">Lo resuelvo con tecnología</span><p>Diseño con el equipo de Bytes el sistema o la web que ese plan necesita, sin tecnología de más.</p></div>
+          </div>
+          <div class="caso-pie"><span class="tags">Estrategia, sistemas y web</span><a class="btn" href="#contacto" data-tema="crecimiento">Tengo este problema <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+    <p class="pend" style="margin-top:1.6rem">Estos cuatro problemas y sus respuestas son un borrador. Cámbialos por casos reales que hayas resuelto.</p>
+
+    <div class="puente" id="puente">
+      <div class="puente-in">
+        <p>¿Tu problema no está en la lista? <em>Cuéntamelo tal como es.</em></p>
+        <a class="btn" href="#contacto" data-mag>Hablemos <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CÓMO LO HAGO ═══ -->
+<section class="band metodo" id="metodo">
+  <div class="metodo-sticky">
+    <div class="wrap metodo-head">
+      <p class="ante">Cómo lo hago</p>
+      <h2 class="h2">Un ciclo, <em>no una receta.</em></h2>
+      <p class="lead">Cinco pasos que se repiten. La tecnología llega cuando ya sé qué hay que resolver.</p>
+    </div>
+    <div class="dial" id="dial" aria-hidden="true">
+      <div class="dial-ring out"></div>
+      <div class="dial-ring"></div>
+      <div class="dial-ring in"></div>
+      <span class="dial-num" id="dialNum">1</span>
+      <div class="nodo on" style="--i:0"><i></i><b>Escuchar</b></div>
+      <div class="nodo" style="--i:1"><i></i><b>Medir</b></div>
+      <div class="nodo" style="--i:2"><i></i><b>Diseñar</b></div>
+      <div class="nodo" style="--i:3"><i></i><b>Construir</b></div>
+      <div class="nodo" style="--i:4"><i></i><b>Acompañar</b></div>
+    </div>
+    <div class="wrap metodo-desc" id="metodoDesc">
+      <div class="desc on"><span class="cuenta">Paso 1 de 5</span><h3>Escuchar</h3><p>Me siento con quien vive el problema. Antes de proponer nada, entiendo cómo opera el negocio y qué le duele.</p></div>
+      <div class="desc"><span class="cuenta">Paso 2 de 5</span><h3>Medir</h3><p>Llevo el problema a números: cuánto cuesta hoy, a quién afecta y cuánto vale resolverlo.</p></div>
+      <div class="desc"><span class="cuenta">Paso 3 de 5</span><h3>Diseñar</h3><p>Propongo la solución más simple que funcione: proceso, personas y la tecnología justa.</p></div>
+      <div class="desc"><span class="cuenta">Paso 4 de 5</span><h3>Construir</h3><p>La llevamos a producción con el equipo de Bytes y la conectamos con lo que la empresa ya usa.</p></div>
+      <div class="desc"><span class="cuenta">Paso 5 de 5</span><h3>Acompañar</h3><p>Sigo los números después de entregar y ajusto. Lo que aprendo ahí me devuelve a escuchar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BYTES TECHNOLOGY ═══ -->
+<section class="band bytes-band" id="bytes">
+  <div class="bytes">
+    <div class="bytes-marca" id="bytesMarca" aria-hidden="true"><img src="assets/brand/bytes-isotipo-verde.svg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <div class="bytes-top">
+        <img class="bytes-logo" src="assets/brand/bytes-imagotipo-verde.svg" width="3415" height="1000" alt="Bytes Technology">
+        <span class="bytes-rol">Aktham Ghanam, CEO</span>
+      </div>
+      <h2 data-split>Tecnología que hace <span class="v">crecer</span> a las empresas.</h2>
+      <p class="bytes-lead" data-rise>Bytes Technology crea soluciones de tecnología para empresas. Yo dirijo la estrategia: qué problemas resolvemos, para quién, y que cada solución se pague sola en el negocio del cliente.</p>
+
+      <div class="bytes-grid" id="bytesGrid">
+        <article class="tarjeta ana">
+          <div class="ana-txt">
+            <span class="sobre">Producto principal</span>
+            <h3>ANA</h3>
+            <p>Una inteligencia artificial que se conecta a lo que el negocio ya tiene, conversa con sus clientes y se encarga de las tareas que se repiten.</p>
+            <ul class="conecta">
+              <li><b>Redes sociales</b><span>Responde mensajes y comentarios.</span></li>
+              <li><b>Cámaras</b><span>Entiende lo que pasa en el local.</span></li>
+              <li><b>Inventario</b><span>Sabe qué hay y qué falta.</span></li>
+            </ul>
+          </div>
+          <div class="chat" id="chat" aria-label="Ejemplo de una conversación atendida por ANA">
+            <div class="chat-cab"><img src="assets/brand/bytes-isotipo-blanco.svg" alt=""><span>ANA<small>Atiende por la tienda</small></span></div>
+            <p class="burbuja cli">Hola, ¿tienen la cafetera en color negro?</p>
+            <p class="burbuja ana">Hola. Sí, quedan 4 en inventario. ¿Te aparto una?</p>
+            <p class="burbuja cli">Sí, paso a buscarla hoy.</p>
+            <p class="burbuja ana">Listo, queda apartada a tu nombre. Te esperamos hasta las 6 p. m.</p>
+            <p class="chat-nota">Conversación de ejemplo</p>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <h3>Sistemas a la medida</h3>
+          <p>Software construido sobre la operación real de cada empresa, no al revés.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Páginas web</h3>
+          <p>Sitios pensados para vender y para medirse desde el primer día.</p>
+        </article>
+        <article class="tarjeta verde">
+          <h3>¿Tu empresa necesita algo así?</h3>
+          <p>Te digo si Bytes es la herramienta correcta para tu caso.</p>
+          <a class="ref flecha" href="#contacto" data-tema="otra cosa"><span>Hablemos</span><svg viewBox="0 0 42 12" aria-hidden="true"><path d="M0 6h40M35 1l5 5-5 5"/></svg></a>
+        </article>
+      </div>
+      <p class="pend">Cifras de Bytes que quieras mostrar (año de fundación, clientes, equipo, sectores) y el enlace de su sitio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ECONOMÍA × TECNOLOGÍA ═══ -->
+<section class="band luz" id="equilibrio" style="background:var(--blanco)">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <p class="ante">Economía × Tecnología</p>
+      <h2 class="h2" data-split>Dos curvas, <em>un punto de equilibrio.</em></h2>
+      <p class="lead" data-rise>En economía, lo que importa pasa donde dos curvas se cruzan. Mi carrera es ese cruce: una curva viene del negocio y la otra de la tecnología.</p>
+    </div>
+    <div class="eq" id="eq">
+      <figure class="eq-fig">
+        <svg viewBox="0 0 620 500" role="img" aria-label="Gráfico: la curva de la economía baja, la de la tecnología sube y se cruzan en un punto llamado solución">
+          <path class="ax" d="M120 34V450H596M114 44l6-10 6 10M586 444l10 6-10 6"/>
+          <path class="proj" id="proj" d="M120 240H362V450"/>
+          <path class="cv e" id="cvE" pathLength="1" d="M160 80C280 130 390 300 570 400"/>
+          <path class="cv t" id="cvT" pathLength="1" d="M160 400C280 350 390 180 570 80"/>
+          <text class="nm" id="nmE" x="170" y="62">Economía</text>
+          <text class="nm" id="nmT" x="570" y="62" text-anchor="end">Tecnología</text>
+          <g id="eqPt">
+            <circle class="pt" id="eqDot" cx="362" cy="240" r="7"/>
+            <text class="sol" x="382" y="247">Solución</text>
+            <text x="108" y="244" text-anchor="end">el problema</text>
+            <text x="362" y="474" text-anchor="middle">la herramienta</text>
+          </g>
+        </svg>
+        <figcaption><b>Fig. 1.</b> Lo que el negocio necesita y lo que la tecnología puede hacer. Donde se cruzan, trabajo yo.</figcaption>
+      </figure>
+      <div class="eq-pasos">
+        <div class="eq-paso" style="--c:var(--oro)">
+          <span class="curva">Curva E</span>
+          <h3>La economía pregunta</h3>
+          <p>Me enseñó a preguntar antes de construir: cuánto cuesta, a quién le sirve y qué pasa si no se hace.</p>
+          <p class="pend">Tu recorrido en economía y negocios: estudios, empresas, cargos y lo que aprendiste en cada uno.</p>
+        </div>
+        <div class="eq-paso" style="--c:var(--verde)">
+          <span class="curva">Curva T</span>
+          <h3>La tecnología responde</h3>
+          <p>Me dio con qué responder: sistemas, datos, automatización e inteligencia artificial.</p>
+          <p class="pend">Tu recorrido en tecnología: qué aprendiste a construir, productos o sistemas en los que participaste y cuál fue tu parte.</p>
+        </div>
+        <div class="eq-paso" style="--c:var(--tinta)">
+          <span class="curva">El cruce</span>
+          <h3>Ahí está la solución</h3>
+          <p>Una respuesta que el negocio puede pagar y la tecnología puede sostener. Hoy ese punto se llama Bytes Technology.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="camino">
+      <div class="sec-head" style="margin-bottom:1.6rem"><p class="ante">Un mismo camino</p></div>
+      <ol>
+        <li data-rise><span class="chip" style="--c:var(--tinta)">Economía × Tecnología</span><b>Bytes Technology</b><span>CEO. Estrategia, clientes y crecimiento de la empresa.</span></li>
+        <li data-rise><span class="chip" style="--c:var(--verde)">Tecnología</span><b>ANA</b><span>Inteligencia artificial para negocios, desarrollada en Bytes.</span></li>
+        <li data-rise><span class="chip" style="--c:var(--oro)">Economía</span><b>Formación en economía</b><p class="pend">Institución y años.</p></li>
+        <li data-rise><span class="chip" style="--c:var(--tinta)">Economía × Tecnología</span><b>Proyectos propios</b><p class="pend">Sistemas y negocios que hayas creado y quieras mostrar aquí, con una línea de cada uno.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MI HISTORIA ═══ -->
+<section class="band luz" id="historia">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <p class="ante">Mi historia</p>
       <h2 class="h2" data-split>De los números <em>al código.</em></h2>
     </div>
     <div class="tl" id="tl">
@@ -487,201 +746,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 </section>
 
-<!-- ═══ QUÉ SÉ HACER ═══ -->
-<section class="band luz" id="hago">
-  <div class="wrap sec" style="padding-top:0">
-    <div class="sec-head">
-      <p class="eyebrow">Qué sé hacer</p>
-      <h2 class="h2" data-split>Dime qué te duele y te digo <em>cómo lo resuelvo.</em></h2>
-      <p class="lead" data-rise>Elige el problema que más se parece al tuyo. Así lo leo como economista y así lo resuelvo con tecnología.</p>
-    </div>
-    <div class="casos" id="casos">
-      <article class="caso on">
-        <button class="caso-q" type="button" aria-expanded="true">«Vendo, pero no sé si estoy ganando.»</button>
-        <div class="caso-body">
-          <div><span class="kick">Capacidad</span><h3>Análisis económico</h3></div>
-          <div class="lectura">
-            <div><span class="kick e">Lo leo como economista</span><p>Separo costos, márgenes y precios producto por producto, hasta ver dónde se queda el dinero.</p></div>
-            <div><span class="kick t">Lo resuelvo con tecnología</span><p>Lo dejo en un tablero que se actualiza solo, para que la respuesta esté siempre a la vista.</p></div>
-          </div>
-          <div class="caso-pie"><span class="tags">Costos · Precios · Rentabilidad</span><a class="pill" href="#contacto" data-msg="Vendo, pero no sé si estoy ganando.">Tengo este problema</a></div>
-        </div>
-      </article>
-      <article class="caso">
-        <button class="caso-q" type="button" aria-expanded="false">«Mi equipo pierde horas en tareas que se repiten.»</button>
-        <div class="caso-body">
-          <div><span class="kick">Capacidad</span><h3>Automatización de procesos</h3></div>
-          <div class="lectura">
-            <div><span class="kick e">Lo leo como economista</span><p>Mido cuánto cuesta cada hora perdida y qué tareas conviene dejar de hacer a mano.</p></div>
-            <div><span class="kick t">Lo resuelvo con tecnología</span><p>Automatizo esas tareas y las conecto con las herramientas que el equipo ya usa.</p></div>
-          </div>
-          <div class="caso-pie"><span class="tags">Procesos · Tiempo · Automatización</span><a class="pill" href="#contacto" data-msg="Mi equipo pierde horas en tareas que se repiten.">Tengo este problema</a></div>
-        </div>
-      </article>
-      <article class="caso">
-        <button class="caso-q" type="button" aria-expanded="false">«Mis clientes escriben y nadie responde a tiempo.»</button>
-        <div class="caso-body">
-          <div><span class="kick">Capacidad</span><h3>Inteligencia artificial aplicada</h3></div>
-          <div class="lectura">
-            <div><span class="kick e">Lo leo como economista</span><p>Cada mensaje sin respuesta es una venta que se enfría. Calculo cuánto se pierde por tardar.</p></div>
-            <div><span class="kick t">Lo resuelvo con tecnología</span><p>ANA, la inteligencia artificial de Bytes, conversa con los clientes al momento y pasa al equipo lo que requiere una persona.</p></div>
-          </div>
-          <div class="caso-pie"><span class="tags">ANA · Atención · Ventas</span><a class="pill" href="#contacto" data-msg="Mis clientes escriben y nadie responde a tiempo.">Tengo este problema</a></div>
-        </div>
-      </article>
-      <article class="caso">
-        <button class="caso-q" type="button" aria-expanded="false">«Quiero crecer, pero no sé por dónde empezar.»</button>
-        <div class="caso-body">
-          <div><span class="kick">Capacidad</span><h3>Estrategia y sistemas a la medida</h3></div>
-          <div class="lectura">
-            <div><span class="kick e">Lo leo como economista</span><p>Comparo las opciones por lo que cuestan y lo que devuelven, y ordeno qué va primero.</p></div>
-            <div><span class="kick t">Lo resuelvo con tecnología</span><p>Diseño con el equipo de Bytes el sistema o la web que ese plan necesita, sin tecnología de más.</p></div>
-          </div>
-          <div class="caso-pie"><span class="tags">Estrategia · Sistemas · Web</span><a class="pill" href="#contacto" data-msg="Quiero crecer, pero no sé por dónde empezar.">Tengo este problema</a></div>
-        </div>
-      </article>
-    </div>
-    <p class="pend" style="margin-top:2rem">Estos cuatro problemas y sus respuestas son un borrador. Corrígelos con casos reales que hayas resuelto y dime qué herramientas dominas (por ejemplo: Excel, Power BI, Python, SQL, n8n).</p>
-  </div>
-</section>
-
-<!-- ═══ CÓMO LO HAGO ═══ -->
-<section class="band metodo" id="metodo">
-  <div class="metodo-sticky">
-    <div class="wrap metodo-head">
-      <p class="eyebrow">Cómo lo hago</p>
-      <h2 class="h2">Un ciclo, <em>no una receta.</em></h2>
-      <p class="lead">Cinco momentos que giran. La tecnología aparece cuando ya sé qué hay que resolver, y el último paso me devuelve al primero.</p>
-    </div>
-    <div class="dial" id="dial" aria-hidden="true">
-      <div class="dial-ring out"></div>
-      <div class="dial-ring"></div>
-      <div class="dial-ring in"></div>
-      <span class="dial-num" id="dialNum">1</span>
-      <div class="nodo on" style="--i:0"><i></i><b>Escuchar</b></div>
-      <div class="nodo" style="--i:1"><i></i><b>Medir</b></div>
-      <div class="nodo" style="--i:2"><i></i><b>Diseñar</b></div>
-      <div class="nodo" style="--i:3"><i></i><b>Construir</b></div>
-      <div class="nodo" style="--i:4"><i></i><b>Acompañar</b></div>
-    </div>
-    <div class="wrap metodo-desc" id="metodoDesc">
-      <div class="desc on"><span class="kick">Paso 1 de 5</span><h3>Escuchar</h3><p>Me siento con quien vive el problema. Antes de proponer nada, entiendo cómo opera el negocio y qué le duele.</p></div>
-      <div class="desc"><span class="kick">Paso 2 de 5</span><h3>Medir</h3><p>Llevo el problema a números: cuánto cuesta hoy, a quién afecta y cuánto vale resolverlo.</p></div>
-      <div class="desc"><span class="kick">Paso 3 de 5</span><h3>Diseñar</h3><p>Propongo la solución más simple que funcione: proceso, personas y la tecnología justa.</p></div>
-      <div class="desc"><span class="kick">Paso 4 de 5</span><h3>Construir</h3><p>La llevamos a producción con el equipo de Bytes y la conectamos con lo que la empresa ya usa.</p></div>
-      <div class="desc"><span class="kick">Paso 5 de 5</span><h3>Acompañar</h3><p>Sigo los números después de entregar y ajusto. Lo que aprendo ahí me devuelve a escuchar.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ BYTES TECHNOLOGY ═══ -->
-<section class="band bytes" id="bytes">
-  <div class="bytes-pat" data-drift aria-hidden="true"><img src="assets/brand/bytes-isotipo-blanco.svg" alt="" loading="lazy"></div>
-  <div class="wrap sec">
-    <div class="bytes-head">
-      <img class="bytes-logo" src="assets/brand/bytes-imagotipo-blanco.svg" width="3415" height="1000" alt="Bytes Technology">
-      <span class="rol"><i></i>Aktham Ghanam · CEO</span>
-    </div>
-    <h2 data-split>Tecnología que hace <span class="v">crecer</span> a las empresas.</h2>
-    <div class="bytes-grid">
-      <div>
-        <p data-rise>Bytes Technology es una empresa de tecnología dedicada a crear soluciones para empresas.</p>
-        <p data-rise>Como CEO dirijo la estrategia: decido qué problemas resolvemos, para quién, y me aseguro de que cada solución se pague sola en el negocio del cliente.</p>
-        <p class="pend">Cifras que quieras mostrar: año de fundación, número de clientes, tamaño del equipo, sectores que atienden.</p>
-      </div>
-      <ul class="bytes-list">
-        <li data-rise><b>ANA</b><span>Inteligencia artificial que atiende, vende y automatiza.</span></li>
-        <li data-rise><b>Sistemas a la medida</b><span>Software construido sobre la operación real de cada empresa.</span></li>
-        <li data-rise><b>Páginas web</b><span>Sitios pensados para vender y para medirse.</span></li>
-      </ul>
-    </div>
-    <div class="ana" data-rise>
-      <div class="ana-top">
-        <h3>ANA</h3>
-        <p>La inteligencia artificial de Bytes. Se conecta a lo que el negocio ya tiene, conversa con sus clientes y se encarga de las tareas que se repiten.</p>
-      </div>
-      <div class="flujo">
-        <ul class="in">
-          <li><span>Redes sociales<small>Mensajes y comentarios</small></span></li>
-          <li><span>Cámaras<small>Lo que pasa en el local</small></span></li>
-          <li><span>Inventario<small>Qué hay y qué falta</small></span></li>
-        </ul>
-        <div class="nucleo" aria-label="ANA">ANA</div>
-        <ul class="out">
-          <li><span>Conversa con los clientes<small>Responde y atiende</small></span></li>
-          <li><span>Automatiza tareas<small>Sin intervención manual</small></span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="bytes-foot"><span class="pill" data-pendiente="web-bytes">Sitio de Bytes · enlace por completar</span></div>
-  </div>
-</section>
-
-<!-- ═══ ECONOMÍA × TECNOLOGÍA ═══ -->
-<section class="band luz" id="equilibrio">
-  <div class="wrap sec">
-    <div class="sec-head">
-      <p class="eyebrow">Economía × Tecnología</p>
-      <h2 class="h2" data-split>Dos curvas, <em>un punto de equilibrio.</em></h2>
-      <p class="lead" data-rise>En economía, el punto que importa es donde dos curvas se cruzan. Mi carrera es eso: una curva que viene del negocio y otra que viene de la tecnología.</p>
-    </div>
-    <div class="eq" id="eq">
-      <figure class="eq-fig">
-        <svg viewBox="0 0 620 500" role="img" aria-label="Gráfico: la curva de la economía baja, la de la tecnología sube y se cruzan en un punto llamado solución">
-          <path class="ax" d="M120 34V450H596M114 44l6-10 6 10M586 444l10 6-10 6"/>
-          <path class="proj" id="proj" d="M120 240H362V450"/>
-          <path class="cv e" id="cvE" pathLength="1" d="M160 80C280 130 390 300 570 400"/>
-          <path class="cv t" id="cvT" pathLength="1" d="M160 400C280 350 390 180 570 80"/>
-          <text class="nm" id="nmE" x="170" y="62">Economía</text>
-          <text class="nm" id="nmT" x="570" y="62" text-anchor="end">Tecnología</text>
-          <g id="eqPt">
-            <circle class="pt-halo" cx="362" cy="240" r="9"/>
-            <circle class="pt" cx="362" cy="240" r="7"/>
-            <text class="sol" x="382" y="247">Solución</text>
-            <text x="108" y="244" text-anchor="end">el problema</text>
-            <text x="362" y="474" text-anchor="middle">la herramienta</text>
-          </g>
-        </svg>
-        <figcaption><b>Fig. 1.</b> Lo que el negocio necesita y lo que la tecnología puede hacer. Donde se cruzan, trabajo yo.</figcaption>
-      </figure>
-      <div class="eq-pasos">
-        <div class="eq-paso" style="--c:var(--oro)">
-          <span class="kick">Curva E</span>
-          <h3>La economía pregunta</h3>
-          <p>Me enseñó a preguntar antes de construir: cuánto cuesta, a quién le sirve y qué pasa si no se hace.</p>
-          <p class="pend">Tu recorrido en economía y negocios: estudios, empresas, cargos y lo que aprendiste en cada uno.</p>
-        </div>
-        <div class="eq-paso" style="--c:var(--verde)">
-          <span class="kick">Curva T</span>
-          <h3>La tecnología responde</h3>
-          <p>Me dio con qué responder: sistemas, datos, automatización e inteligencia artificial.</p>
-          <p class="pend">Tu recorrido en tecnología: qué aprendiste a construir, productos o sistemas en los que participaste y cuál fue tu parte.</p>
-        </div>
-        <div class="eq-paso" style="--c:var(--tinta)">
-          <span class="kick">El cruce</span>
-          <h3>Ahí está la solución</h3>
-          <p>Una respuesta que el negocio puede pagar y la tecnología puede sostener. Hoy ese punto se llama Bytes Technology.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="camino">
-      <div class="sec-head" style="margin-bottom:1.6rem"><p class="eyebrow">Un mismo camino</p></div>
-      <ol>
-        <li data-rise><span class="chip" style="--c:var(--tinta)">E × T</span><b>Bytes Technology</b><span>CEO. Estrategia, clientes y crecimiento de la empresa.</span></li>
-        <li data-rise><span class="chip" style="--c:var(--verde)">Tecnología</span><b>ANA</b><span>Inteligencia artificial para negocios, desarrollada en Bytes.</span></li>
-        <li data-rise><span class="chip" style="--c:var(--oro)">Economía</span><b>Formación en economía</b><p class="pend">Institución y años.</p></li>
-        <li data-rise><span class="chip" style="--c:var(--tinta)">E × T</span><b>Proyectos propios</b><p class="pend">Sistemas y negocios que hayas creado y quieras mostrar aquí, con una línea de cada uno.</p></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
 <!-- ═══ PARTICIPACIONES ═══ -->
 <section class="band cred" id="participaciones">
   <div class="wrap sec">
     <div class="sec-head">
-      <p class="eyebrow">En qué he participado</p>
+      <p class="ante">En qué he participado</p>
       <h2 class="h2" data-split>Donde he <em>estado presente.</em></h2>
     </div>
     <div class="gafetes" id="gafetes">
@@ -694,7 +763,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <article class="gafete" style="--giro:2deg"><div class="gafete-in">
         <span class="kick"><span>Rol</span><span>Año</span></span>
         <h3>Charla o panel</h3>
-        <p class="pend">Charlas, paneles, ferias o comunidades empresariales y tecnológicas donde participaste.</p>
+        <p class="pend">Charlas, paneles, ferias o comunidades donde participaste.</p>
         <div class="gafete-pie"><span>Aktham Ghanam</span><svg class="iso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg></div>
       </div></article>
       <article class="gafete" style="--giro:-1.5deg"><div class="gafete-in">
@@ -707,11 +776,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 </section>
 
-<!-- ═══ VISIÓN ═══ -->
+<!-- ═══ ASPIRACIÓN ═══ -->
 <section class="band osc vision" id="vision">
   <svg class="vision-iso iso" id="visionIso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg>
   <div class="wrap sec">
-    <p class="eyebrow">A qué aspiro</p>
+    <p class="ante">A qué aspiro</p>
     <p class="big" data-fade>Que ninguna empresa se quede sin crecer por no tener a quién le resuelva.</p>
     <p class="pend" style="margin-top:1.6rem">Esta frase es un borrador. Cuéntame tu aspiración real: dónde quieres estar en 5 y 10 años, y qué quieres construir.</p>
     <div class="hoy">
@@ -730,26 +799,70 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <footer id="contacto">
   <section class="band contacto">
     <div class="wrap sec">
-      <p class="eyebrow">Cómo me conecto</p>
+      <p class="ante">Hablemos</p>
       <h2 class="cta-t" data-split><span class="nw"><span class="q">¿</span>Qué</span> hay que <span class="nw"><em>resolver</em><span class="q">?</span></span></h2>
+      <p class="lead" data-rise>Completa la frase y me llega tu mensaje listo. Hablas directamente conmigo.</p>
       <div class="con-grid">
-        <div class="nota" data-rise>
-          <label class="kick" for="mensaje">Empieza por el problema</label>
-          <textarea id="mensaje" spellcheck="false">Hola Aktham, quiero resolver algo en mi empresa: </textarea>
-          <div class="nota-pie">
-            <button class="pill copy" type="button" id="copiarMsg"><span>Copiar mensaje</span></button>
-            <button class="pill copy" type="button" data-copy="correo@por-completar.com" data-pendiente="correo"><span>correo@por-completar.com</span><small>Copiar</small></button>
+        <form class="form" id="form" novalidate data-rise>
+          <p class="frase">Hola Aktham, soy <label class="sr" for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" type="text" placeholder="tu nombre" autocomplete="name" data-auto> y trabajo en <label class="sr" for="f-empresa">Tu empresa</label><input id="f-empresa" name="empresa" type="text" placeholder="tu empresa" autocomplete="organization" data-auto>.</p>
+
+          <fieldset class="temas">
+            <legend class="frase">Quiero resolver un problema de</legend>
+            <div class="opciones" id="temas">
+              <label><input type="radio" name="tema" id="t-costos" value="costos y rentabilidad"><span>Costos y rentabilidad</span></label>
+              <label><input type="radio" name="tema" id="t-tareas" value="tareas que se repiten"><span>Tareas que se repiten</span></label>
+              <label><input type="radio" name="tema" id="t-atencion" value="atención a mis clientes"><span>Atención a mis clientes</span></label>
+              <label><input type="radio" name="tema" id="t-crecer" value="crecimiento"><span>Crecimiento</span></label>
+              <label><input type="radio" name="tema" id="t-otro" value="otra cosa"><span>Otra cosa</span></label>
+            </div>
+          </fieldset>
+
+          <div class="linea-campo">
+            <label for="f-detalle">Lo esencial, en una o dos líneas (opcional)</label>
+            <textarea id="f-detalle" name="detalle" rows="2" placeholder="Qué pasa hoy y qué te gustaría que pasara."></textarea>
           </div>
-          <p class="pend">Tu correo y tu WhatsApp. Con el número, este botón abrirá el chat con el mensaje ya escrito.</p>
-        </div>
-        <div data-rise>
-          <span class="kick" style="display:block;margin-bottom:1rem;color:var(--tinta-2)">Encuéntrame en</span>
-          <ul class="redes" data-pendiente="enlaces-redes">
-            <li><span class="fila">YouTube <small>Enlace por completar</small></span></li>
-            <li><span class="fila">Instagram <small>Enlace por completar</small></span></li>
-            <li><span class="fila">X <small>Enlace por completar</small></span></li>
-            <li><span class="fila">Facebook <small>Enlace por completar</small></span></li>
-          </ul>
+
+          <fieldset class="canal">
+            <legend>Respóndeme por</legend>
+            <div class="canal-fila">
+              <div class="opciones">
+                <label><input type="radio" name="canal" id="c-wa" value="whatsapp" checked><span>WhatsApp</span></label>
+                <label><input type="radio" name="canal" id="c-correo" value="correo"><span>Correo</span></label>
+              </div>
+              <div><label class="sr" for="f-contacto">Tu número o correo</label><input id="f-contacto" name="contacto" type="text" placeholder="Tu número, con código de país" autocomplete="tel"></div>
+            </div>
+          </fieldset>
+
+          <div class="vista">
+            <span class="kick">Así me llega</span>
+            <p id="vista" aria-live="polite"></p>
+          </div>
+          <p class="aviso" id="aviso" role="alert" hidden></p>
+          <div class="acciones">
+            <a class="btn sobre-claro" id="enviarWa" href="#contacto" target="_blank" rel="noopener" hidden>Enviar por WhatsApp <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+            <a class="btn sobre-claro" id="enviarCorreo" href="#contacto" hidden>Enviar por correo <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+            <button class="btn sobre-claro" type="button" id="copiarMsg"><span>Copiar mensaje</span></button>
+          </div>
+          <p class="pend" id="pendCanal">Falta tu WhatsApp y tu correo. En cuanto me los pases, aquí aparecen los botones «Enviar por WhatsApp» y «Enviar por correo» con el mensaje ya escrito.</p>
+        </form>
+
+        <div class="directo" data-rise>
+          <div>
+            <h3>Si prefieres escribir directo</h3>
+            <ul class="lista" id="directos">
+              <li><span class="fila">WhatsApp <small>Número por completar</small></span></li>
+              <li><span class="fila">Correo <small>Dirección por completar</small></span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Dónde encontrarme</h3>
+            <ul class="lista">
+              <li><span class="fila">YouTube <small>Enlace por completar</small></span></li>
+              <li><span class="fila">Instagram <small>Enlace por completar</small></span></li>
+              <li><span class="fila">X <small>Enlace por completar</small></span></li>
+              <li><span class="fila">Facebook <small>Enlace por completar</small></span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -762,47 +875,103 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
   </div>
 </footer>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
 (function(){
+  /* Datos de contacto: al completarlos se activan los botones de envío.
+     whatsapp: solo dígitos con código de país (ej. 584121234567). */
+  var CONTACTO={ whatsapp:'', correo:'' };
+
   var root=document.documentElement, $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   var pre=$('#pre');
 
-  /* ── copiar ── */
+  /* ── formulario: la frase arma el mensaje ── */
+  var fNombre=$('#f-nombre'), fEmpresa=$('#f-empresa'), fDetalle=$('#f-detalle'), fContacto=$('#f-contacto');
+  var vista=$('#vista'), aviso=$('#aviso'), btnWa=$('#enviarWa'), btnCorreo=$('#enviarCorreo'), btnCopiar=$('#copiarMsg');
+  var medidor=document.createElement('span');
+  medidor.style.cssText='position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0';
+  document.body.appendChild(medidor);
+  function ajustar(inp){
+    var cs=getComputedStyle(inp);
+    medidor.style.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+    medidor.textContent=inp.value||inp.placeholder;
+    inp.style.width=Math.ceil(medidor.getBoundingClientRect().width+14)+'px';
+  }
+  function crecer(){ fDetalle.style.height='auto'; fDetalle.style.height=fDetalle.scrollHeight+'px'; }
+  function marcado(n){ var r=$('input[name="'+n+'"]:checked'); return r?r.value:''; }
+  function componer(){
+    var n=fNombre.value.trim(), e=fEmpresa.value.trim(), t=marcado('tema'), d=fDetalle.value.trim(), c=fContacto.value.trim(), canal=marcado('canal');
+    var m='Hola Aktham'+(n?', soy '+n:'')+(e?(n?' y trabajo en ':', escribo de ')+e:'')+'.';
+    if(t) m+=(t==='otra cosa'?' Quiero hablar contigo de un problema en mi empresa.':' Quiero resolver un problema de '+t+'.');
+    if(d) m+=' '+d.replace(/\s+/g,' ');
+    if(c) m+=' Puedes responderme '+(canal==='correo'?'al correo ':'al ')+c+'.';
+    return m;
+  }
+  function refrescar(){
+    var m=componer(); vista.textContent=m;
+    if(CONTACTO.whatsapp) btnWa.href='https://wa.me/'+CONTACTO.whatsapp+'?text='+encodeURIComponent(m);
+    if(CONTACTO.correo) btnCorreo.href='mailto:'+CONTACTO.correo+'?subject='+encodeURIComponent('Quiero resolver algo en mi empresa')+'&body='+encodeURIComponent(m);
+  }
+  function validar(ev){
+    if(fNombre.value.trim()){ aviso.hidden=true; return true; }
+    if(ev) ev.preventDefault();
+    aviso.textContent='Falta tu nombre para saber con quién hablo.'; aviso.hidden=false; fNombre.focus(); return false;
+  }
   function copiar(texto,boton,nodoSel){
-    var s=boton.querySelector('small')||boton.querySelector('span'), antes=s.textContent;
-    function ok(){ s.textContent='Copiado'; setTimeout(function(){s.textContent=antes},1600); }
-    function sel(){ try{ if(nodoSel.select) nodoSel.select(); else { var r=document.createRange(); r.selectNodeContents(nodoSel); var g=getSelection(); g.removeAllRanges(); g.addRange(r); } }catch(e){} s.textContent='Seleccionado'; setTimeout(function(){s.textContent=antes},2200); }
+    var s=boton.querySelector('span')||boton, antes=s.textContent;
+    function ok(){ s.textContent='Mensaje copiado'; setTimeout(function(){s.textContent=antes},1800); }
+    function sel(){ try{ var r=document.createRange(); r.selectNodeContents(nodoSel); var g=getSelection(); g.removeAllRanges(); g.addRange(r); }catch(e){} s.textContent='Seleccionado: cópialo'; setTimeout(function(){s.textContent=antes},2400); }
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(texto).then(ok).catch(sel); } else sel();
   }
-  $$('[data-copy]').forEach(function(b){ b.addEventListener('click',function(){ copiar(b.getAttribute('data-copy'),b,b.querySelector('span')); }); });
-  var mensaje=$('#mensaje');
-  $('#copiarMsg').addEventListener('click',function(){ copiar(mensaje.value,this,mensaje); });
+  if(CONTACTO.whatsapp){ btnWa.hidden=false; btnCopiar.classList.add('linea'); btnCopiar.classList.remove('sobre-claro'); }
+  if(CONTACTO.correo){ btnCorreo.hidden=false; if(CONTACTO.whatsapp){ btnCorreo.classList.add('linea'); btnCorreo.classList.remove('sobre-claro'); } btnCopiar.classList.add('linea'); btnCopiar.classList.remove('sobre-claro'); }
+  if(CONTACTO.whatsapp||CONTACTO.correo) $('#pendCanal').hidden=true;
+  $$('[data-auto]').forEach(function(i){ ajustar(i); i.addEventListener('input',function(){ajustar(i)}); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ $$('[data-auto]').forEach(ajustar); });
+  $('#form').addEventListener('input',function(e){ if(e.target===fDetalle) crecer(); if(e.target===fNombre&&fNombre.value.trim()) aviso.hidden=true; refrescar(); });
+  $('#form').addEventListener('change',function(e){
+    if(e.target.name==='canal'){ var co=e.target.value==='correo'; fContacto.placeholder=co?'Tu correo':'Tu número, con código de país'; fContacto.autocomplete=co?'email':'tel'; }
+    refrescar();
+  });
+  $('#form').addEventListener('submit',function(e){e.preventDefault()});
+  btnWa.addEventListener('click',validar); btnCorreo.addEventListener('click',validar);
+  btnCopiar.addEventListener('click',function(){ if(validar()) copiar(componer(),btnCopiar,vista); });
+  refrescar();
+  /* llegar al formulario con el tema ya elegido */
+  $$('[data-tema]').forEach(function(a){ a.addEventListener('click',function(){
+    var r=$('input[name="tema"][value="'+a.getAttribute('data-tema')+'"]'); if(r){ r.checked=true; refrescar(); }
+    setTimeout(function(){ try{ fNombre.focus({preventScroll:true}); }catch(e){} },1700);
+  }); });
 
-  /* ── qué sé hacer: elegir un problema ── */
-  var casos=$$('.caso');
-  function elegir(i){ casos.forEach(function(c,j){ c.classList.toggle('on',j===i); c.querySelector('.caso-q').setAttribute('aria-expanded',j===i?'true':'false'); }); }
+  /* ── qué resuelvo: elegir un problema ── */
+  var casos=$$('.caso'), casoActivo=0;
+  function elegir(i){
+    if(i===casoActivo) return; casoActivo=i;
+    casos.forEach(function(c,j){ c.classList.toggle('on',j===i); c.querySelector('.caso-q').setAttribute('aria-expanded',j===i?'true':'false'); });
+    if(window.gsap&&!reduce) gsap.fromTo(casos[i].querySelector('.caso-body').children,{y:26,opacity:0},{y:0,opacity:1,duration:.8,ease:'expo.out',stagger:.07,overwrite:true});
+  }
   casos.forEach(function(c,i){
     var q=c.querySelector('.caso-q');
     q.addEventListener('click',function(){elegir(i)});
     if(fine) q.addEventListener('mouseenter',function(){elegir(i)});
     q.addEventListener('focus',function(){elegir(i)});
   });
-  $$('[data-msg]').forEach(function(a){ a.addEventListener('click',function(){ mensaje.value='Hola Aktham, quiero resolver algo en mi empresa: '+a.getAttribute('data-msg').toLowerCase()+' '; }); });
 
-  if(!window.gsap||!window.ScrollTrigger){ if(pre) pre.style.display='none'; root.classList.remove('js'); return; }
+  if(!window.gsap||!window.ScrollTrigger){ if(pre) pre.style.display='none'; root.classList.remove('js'); var f0=$('#fab'); f0.style.opacity=1; f0.style.visibility='visible'; f0.style.transform='none'; return; }
   gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ease:'power3.out'});
 
   /* scroll suave */
   var lenis=null;
   if(window.Lenis&&!reduce){
     try{
-      lenis=new Lenis({duration:1.15,smoothWheel:true});
+      lenis=new Lenis({duration:1.25,smoothWheel:true,wheelMultiplier:.95});
       lenis.on('scroll',ScrollTrigger.update);
       gsap.ticker.add(function(t){lenis.raf(t*1000)});
       gsap.ticker.lagSmoothing(0);
@@ -810,9 +979,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   }
   function goTo(sel){
     var el=$(sel); if(!el) return;
-    if(lenis) lenis.scrollTo(el,{duration:1.6}); else el.scrollIntoView({behavior:reduce?'auto':'smooth'});
+    if(lenis) lenis.scrollTo(el,{duration:1.7,easing:function(t){return 1-Math.pow(1-t,4)}}); else el.scrollIntoView({behavior:reduce?'auto':'smooth'});
   }
   $$('a[href^="#"]').forEach(function(a){
+    if(a.id==='enviarWa'||a.id==='enviarCorreo') return;
     a.addEventListener('click',function(e){ var h=a.getAttribute('href'); if(h.length<2) return; e.preventDefault(); cerrar(); goTo(h); });
   });
 
@@ -838,14 +1008,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   }
 
   /* ── nombre en movimiento: cambia de sentido con el scroll ── */
-  var tracks=$$('[data-mq]'), mqX=0, mqDir=-1, mqW=0, mqBoost=0;
+  var tracks=$$('[data-mq]'), mqX=0, mqDir=-1, mqW=0, mqBoost=0, heroVisible=true;
   function mqMeasure(){ var s=tracks[0]&&tracks[0].children[0]; mqW=s?s.getBoundingClientRect().width:0; }
   mqMeasure(); addEventListener('resize',mqMeasure);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){mqMeasure();ScrollTrigger.refresh()});
   if(!reduce){
     gsap.ticker.add(function(){
-      if(!mqW) return;
-      mqX+=mqDir*(innerWidth/1500*1.25+mqBoost); mqBoost*=.92;
+      if(!mqW||!heroVisible) return;
+      mqX+=mqDir*(innerWidth/1500*1.15+mqBoost); mqBoost*=.93;
       if(mqX<=-mqW) mqX+=mqW; if(mqX>0) mqX-=mqW;
       for(var i=0;i<tracks.length;i++) tracks[i].style.transform='translate3d('+mqX+'px,0,0)';
     });
@@ -853,10 +1023,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
   /* ── entrada ── */
   function heroIn(){
-    gsap.from('#heroFig',{yPercent:9,opacity:0,duration:1.5,ease:'expo.out'});
-    gsap.from('.mq',{yPercent:38,opacity:0,duration:1.5,ease:'expo.out',delay:.05});
-    gsap.from('[data-hero-in]',{y:40,opacity:0,duration:1.2,ease:'expo.out',stagger:.1,delay:.25});
-    gsap.from('.top .wrap>*',{y:-24,opacity:0,duration:1,ease:'expo.out',stagger:.08,delay:.2});
+    var t=gsap.timeline({defaults:{ease:'expo.out'}});
+    t.from('#heroFig',{yPercent:12,scale:1.06,opacity:0,duration:1.9,transformOrigin:'50% 100%'},0)
+     .from('.mq',{yPercent:60,opacity:0,duration:1.7},.1)
+     .from('#heroBg',{opacity:0,scale:1.12,duration:2.2,ease:'power2.out'},0)
+     .from('[data-hero-in]',{y:46,opacity:0,duration:1.4,stagger:.11},.45)
+     .from('.top .wrap>*',{y:-26,opacity:0,duration:1.2,stagger:.1},.35);
   }
   if(reduce||!pre){ if(pre) pre.style.display='none'; }
   else{
@@ -865,29 +1037,36 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     root.style.overflow='hidden';
     gsap.set(pre,{clipPath:'inset(0% 0% 0% 0%)'});
     var tlp=gsap.timeline({onComplete:function(){pre.style.display='none'}});
-    tlp.to(word,{opacity:1,duration:.5,delay:.15});
+    tlp.fromTo(word,{opacity:0,y:18},{opacity:1,y:0,duration:.6,delay:.15});
     tlp.call(function(){
-      (function next(){ k++; if(k<saludos.length){ word.textContent=saludos[k]; word.dir=(k===1?'rtl':'ltr'); setTimeout(next,170); } })();
-    },null,'+=.55');
-    tlp.to(word,{opacity:0,duration:.25},'+=1.35');
-    tlp.to('#preIso',{opacity:1,duration:.35},'<.1');
-    tlp.addLabel('sale','+=.45');
-    /* la cortina se abre desde el isotipo: los cuernos señalan hacia arriba */
+      (function next(){ k++; if(k<saludos.length){ word.textContent=saludos[k]; word.dir=(k===1?'rtl':'ltr'); setTimeout(next,165); } })();
+    },null,'+=.5');
+    tlp.to(word,{opacity:0,y:-14,duration:.3,ease:'power2.in'},'+=1.3');
+    tlp.fromTo('#preIso',{opacity:0,scale:.86},{opacity:1,scale:1,duration:.5},'<.12');
+    tlp.addLabel('sale','+=.4');
     tlp.to('#preIso',{y:function(){return -innerHeight*.62},scale:.6,opacity:0,duration:.95,ease:'power3.in'},'sale');
-    tlp.to(pre,{clipPath:'inset(0% 0% 100% 0%)',duration:1,ease:'power4.inOut'},'sale+=.18');
+    tlp.to(pre,{clipPath:'inset(0% 0% 100% 0%)',duration:1.05,ease:'power4.inOut'},'sale+=.16');
     tlp.call(function(){ root.style.overflow=''; if(lenis) lenis.start(); heroIn(); },null,'sale+=.4');
   }
 
-  /* ── hero: el fondo corre más rápido que el primer plano ── */
+  /* ── portada fija: la hoja sube sobre ella ── */
   var gafetes=$$('.gafete'), giros=gafetes.map(function(g){return parseFloat(getComputedStyle(g).getPropertyValue('--giro'))||0});
+  var fab=$('#fab'), fabOn=false, enContacto=false, pasoPortada=false;
+  function fabEstado(){
+    var ver=pasoPortada&&!enContacto;
+    if(ver===fabOn) return; fabOn=ver;
+    gsap.to(fab,{autoAlpha:ver?1:0,y:ver?0:24,duration:.6,ease:ver?'back.out(1.5)':'power2.in',overwrite:true});
+  }
+  ScrollTrigger.create({trigger:'#quien',start:'top 55%',onEnter:function(){pasoPortada=true;fabEstado()},onLeaveBack:function(){pasoPortada=false;fabEstado()}});
+  ScrollTrigger.create({trigger:'#contacto',start:'top 75%',onEnter:function(){enContacto=true;fabEstado()},onLeaveBack:function(){enContacto=false;fabEstado()}});
+  ScrollTrigger.create({trigger:'.hoja',start:'top top',onEnter:function(){heroVisible=false;$('.hero').style.visibility='hidden'},onLeaveBack:function(){heroVisible=true;$('.hero').style.visibility=''}});
   if(!reduce){
-    var hs={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
-    gsap.to('#heroBg',{yPercent:-22,ease:'none',scrollTrigger:hs});
-    gsap.to('#heroGlow',{yPercent:-30,ease:'none',scrollTrigger:hs});
-    gsap.to('.mq',{yPercent:-58,ease:'none',scrollTrigger:hs});
-    gsap.to('#heroFig',{yPercent:13,ease:'none',scrollTrigger:hs});
-    gsap.to('.hero-ui',{yPercent:-22,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'60% top',scrub:true}});
-    gsap.to('.hero-scroll',{opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'12% top',scrub:true}});
+    var hs={trigger:'.hoja',start:'top bottom',end:'top top',scrub:true};
+    gsap.to('#heroBg',{yPercent:-16,ease:'none',scrollTrigger:hs});
+    gsap.to('.mq',{yPercent:-70,ease:'none',scrollTrigger:hs});
+    gsap.to('#heroFig',{scale:.9,yPercent:4,transformOrigin:'50% 100%',ease:'none',scrollTrigger:hs});
+    gsap.to('#heroVelo',{opacity:.6,ease:'none',scrollTrigger:hs});
+    gsap.to('#heroUi',{yPercent:-16,opacity:0,ease:'none',scrollTrigger:{trigger:'.hoja',start:'top bottom',end:'top 45%',scrub:true}});
     var vistaGaf=false;
     ScrollTrigger.create({trigger:'#gafetes',start:'top bottom',end:'bottom top',onToggle:function(s){vistaGaf=s.isActive}});
     ScrollTrigger.create({onUpdate:function(self){
@@ -895,13 +1074,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       mqDir=self.direction===1?-1:1; mqBoost=Math.min(Math.abs(v)/260,9);
       if(vistaGaf&&Math.abs(v)>120){
         var empuje=gsap.utils.clamp(-7,7,v/-320);
-        gsap.to(gafetes,{rotation:function(i){return giros[i]+empuje*(1+i*.25)},duration:.35,ease:'power2.out',overwrite:true,onComplete:function(){ gsap.to(gafetes,{rotation:function(i){return giros[i]},duration:2.4,ease:'elastic.out(1,.22)'}); }});
+        gsap.to(gafetes,{rotation:function(i){return giros[i]+empuje*(1+i*.25)},duration:.35,ease:'power2.out',overwrite:true,onComplete:function(){ gsap.to(gafetes,{rotation:function(i){return giros[i]},duration:2.6,ease:'elastic.out(1,.22)'}); }});
       }
     }});
     if(fine){
-      var bx=gsap.quickTo('#heroBg','x',{duration:1.1,ease:'power3'}), by=gsap.quickTo('#heroBg','y',{duration:1.1,ease:'power3'});
-      var fx=gsap.quickTo('#heroFig','x',{duration:1.3,ease:'power3'});
-      $('.hero').addEventListener('mousemove',function(e){ var nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5; bx(nx*-46); by(ny*-30); fx(nx*14); });
+      var bx=gsap.quickTo('#heroBg','x',{duration:1.4,ease:'power3'}), by=gsap.quickTo('#heroBg','y',{duration:1.4,ease:'power3'});
+      var fx=gsap.quickTo('#heroFig','x',{duration:1.6,ease:'power3'});
+      $('.hero').addEventListener('mousemove',function(e){ var nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5; bx(nx*-50); by(ny*-32); fx(nx*16); });
     }
   }
 
@@ -913,7 +1092,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   var mm=gsap.matchMedia();
   mm.add('(min-width:901px)',function(){
     gsap.set(burger,{scale:0});
-    var st=ScrollTrigger.create({trigger:'.hero',start:'25% top',onEnter:function(){gsap.to(burger,{scale:1,duration:.45,ease:'back.out(1.6)'})},onLeaveBack:function(){ if(!abierto) gsap.to(burger,{scale:0,duration:.3}) }});
+    var st=ScrollTrigger.create({trigger:'.hoja',start:'top 12%',onEnter:function(){gsap.to(burger,{scale:1,duration:.6,ease:'back.out(1.6)'})},onLeaveBack:function(){ if(!abierto) gsap.to(burger,{scale:0,duration:.3,ease:'power2.in'}) }});
     return function(){ st.kill(); gsap.set(burger,{clearProps:'transform'}); };
   });
   function origen(){ var r=burger.getBoundingClientRect(); menu.style.setProperty('--cx',(r.left+r.width/2)+'px'); menu.style.setProperty('--cy',(r.top+r.height/2)+'px'); }
@@ -921,94 +1100,116 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     abierto=true; origen(); burger.classList.add('on'); burger.setAttribute('aria-expanded','true'); burger.setAttribute('aria-label','Cerrar menú');
     if(lenis) lenis.stop();
     gsap.set(menu,{visibility:'visible'});
-    gsap.to(menu,{'--r':Math.hypot(innerWidth,innerHeight)+'px',duration:reduce?0:.95,ease:'power3.inOut',overwrite:true});
-    if(!reduce) gsap.fromTo('.menu li',{y:46,opacity:0},{y:0,opacity:1,duration:.8,ease:'expo.out',stagger:.04,delay:.3});
+    gsap.to(menu,{'--r':Math.hypot(innerWidth,innerHeight)+'px',duration:reduce?0:1.05,ease:'power3.inOut',overwrite:true});
+    if(!reduce){
+      gsap.fromTo('.menu li a',{yPercent:115},{yPercent:0,duration:1,ease:'expo.out',stagger:.045,delay:.32});
+      gsap.fromTo('.menu-pie',{opacity:0,y:20},{opacity:1,y:0,duration:.8,delay:.7});
+    }
   }
   function cerrar(){
     if(!abierto) return; abierto=false; burger.classList.remove('on'); burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Abrir menú');
     if(lenis) lenis.start();
-    gsap.to(menu,{'--r':'0px',duration:reduce?0:.7,ease:'power3.inOut',overwrite:true,onComplete:function(){gsap.set(menu,{visibility:'hidden'})}});
+    gsap.to(menu,{'--r':'0px',duration:reduce?0:.75,ease:'power3.inOut',overwrite:true,onComplete:function(){gsap.set(menu,{visibility:'hidden'})}});
   }
   burger.addEventListener('click',function(){abierto?cerrar():abrir()});
   addEventListener('keydown',function(e){ if(e.key==='Escape') cerrar(); });
 
-  /* ── imanes suaves en enlaces ── */
+  /* ── botones con imán ── */
   if(fine&&!reduce){
     $$('[data-mag]').forEach(function(el){
-      el.addEventListener('mousemove',function(e){ var r=el.getBoundingClientRect(); gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.28,y:(e.clientY-r.top-r.height/2)*.28,duration:.5,ease:'power3.out'}); });
-      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:1.1,ease:'elastic.out(1,.35)'}); });
+      var qx=gsap.quickTo(el,'x',{duration:.6,ease:'power3'}), qy=gsap.quickTo(el,'y',{duration:.6,ease:'power3'});
+      el.addEventListener('mousemove',function(e){ var r=el.getBoundingClientRect(); qx((e.clientX-r.left-r.width/2)*.3); qy((e.clientY-r.top-r.height/2)*.4); });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:1.2,ease:'elastic.out(1,.4)',overwrite:true}); });
     });
   }
 
   if(!reduce){
-    /* titulares que suben palabra a palabra */
+    /* antetítulos: el filete se traza y el texto entra */
+    $$('.hoja .ante').forEach(function(a){
+      gsap.from(a,{opacity:0,x:-22,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:a,start:'top 90%'}});
+    });
+    /* titulares: cada palabra sube girando apenas */
     $$('[data-split]').forEach(function(el){
-      gsap.from(palabras(el,'w',true),{yPercent:112,duration:1.05,ease:'expo.out',stagger:.045,scrollTrigger:{trigger:el,start:'top 88%'}});
+      gsap.from(palabras(el,'w',true),{yPercent:118,rotate:5,duration:1.25,ease:'expo.out',stagger:.05,scrollTrigger:{trigger:el,start:'top 88%'}});
     });
     /* frases que se encienden al leer */
     $$('[data-fade]').forEach(function(el){
-      gsap.fromTo(palabras(el,'fw',false),{opacity:.14},{opacity:1,ease:'none',stagger:.5,scrollTrigger:{trigger:el,start:'top 82%',end:'bottom 52%',scrub:true}});
+      gsap.fromTo(palabras(el,'fw',false),{opacity:.13},{opacity:1,ease:'none',stagger:.5,scrollTrigger:{trigger:el,start:'top 84%',end:'bottom 55%',scrub:.4}});
     });
     /* bloques que suben */
-    gsap.set('[data-rise]',{opacity:0,y:44});
-    ScrollTrigger.batch('[data-rise]',{start:'top 92%',once:true,onEnter:function(els){ gsap.to(els,{y:0,opacity:1,duration:1.1,ease:'expo.out',stagger:.09,overwrite:true}); }});
+    gsap.set('[data-rise]',{opacity:0,y:56});
+    ScrollTrigger.batch('[data-rise]',{start:'top 92%',once:true,onEnter:function(els){ gsap.to(els,{y:0,opacity:1,duration:1.3,ease:'expo.out',stagger:.1,overwrite:true}); }});
 
-    $$('[data-drift]').forEach(function(b){ gsap.fromTo(b,{yPercent:-30},{yPercent:45,ease:'none',scrollTrigger:{trigger:b.parentNode,start:'top bottom',end:'bottom top',scrub:true}}); });
-
-    /* línea de la historia */
-    gsap.to('#tlLine',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 62%',end:'bottom 62%',scrub:true}});
-    $$('.tl-item').forEach(function(it){
-      ScrollTrigger.create({trigger:it,start:'top 62%',onEnter:function(){it.classList.add('on')},onLeaveBack:function(){it.classList.remove('on')}});
-      gsap.from(it.children,{y:50,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:it,start:'top 86%'}});
-    });
-
-    /* qué sé hacer */
-    gsap.from('.caso-q',{x:-40,opacity:0,duration:1,ease:'expo.out',stagger:.09,scrollTrigger:{trigger:'#casos',start:'top 84%'}});
+    /* qué resuelvo */
+    gsap.from('.caso-q',{x:-46,opacity:0,duration:1.2,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'#casos',start:'top 84%'}});
+    gsap.from('.caso.on .caso-body',{clipPath:'inset(0% 0% 100% 0% round 24px)',duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'#casos',start:'top 80%'}});
+    gsap.from('#puente',{scale:.94,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'#puente',start:'top 90%'}});
+    gsap.fromTo('#puente',{backgroundPositionX:'0px'},{backgroundPositionX:'-160px',ease:'none',scrollTrigger:{trigger:'#puente',start:'top bottom',end:'bottom top',scrub:true}});
 
     /* ── método: el ciclo gira con el scroll ── */
     root.classList.add('dial-on');
     var dial=$('#dial'), nodos=$$('.nodo',dial), descs=$$('.desc'), num=$('#dialNum'), paso=0;
     gsap.set(num,{xPercent:-50,yPercent:-50});
     function activar(i){
-      if(i===paso) return; paso=i;
+      if(i===paso) return; var sube=i>paso; paso=i;
       nodos.forEach(function(n,j){n.classList.toggle('on',j===i)});
       descs.forEach(function(d,j){d.classList.toggle('on',j===i)});
-      gsap.fromTo(num,{opacity:0,yPercent:-34},{opacity:1,yPercent:-50,duration:.5,ease:'power3.out',overwrite:true,onStart:function(){num.textContent=i+1}});
+      gsap.fromTo(num,{opacity:0,yPercent:sube?-28:-72},{opacity:1,yPercent:-50,duration:.7,ease:'expo.out',overwrite:true,onStart:function(){num.textContent=i+1}});
     }
-    /* cinco tramos: en cada uno el ciclo se detiene en su paso y al final gira hacia el siguiente */
     ScrollTrigger.create({trigger:'#metodo',start:'top top',end:'bottom bottom',onUpdate:function(s){
       var x=Math.min(s.progress*5,4.999), i=Math.floor(x), f=x-i, e=0;
-      if(i<4&&f>.62){ e=(f-.62)/.38; e=e*e*(3-2*e); }
-      gsap.to(dial,{'--rot':(-(i+e)*72)+'deg',duration:.55,ease:'power3.out',overwrite:true});
+      if(i<4&&f>.6){ e=(f-.6)/.4; e=e*e*(3-2*e); }
+      gsap.to(dial,{'--rot':(-(i+e)*72)+'deg',duration:.7,ease:'power3.out',overwrite:true});
       activar(e>.5?i+1:i);
     }});
+    gsap.from('.dial-ring',{scale:.7,opacity:0,duration:1.8,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'#metodo',start:'top 60%'}});
+
+    /* ── Bytes: el panel se abre, las tarjetas llegan y la conversación ocurre ── */
+    gsap.from('.bytes',{scale:.93,borderRadius:'80px',duration:1.6,ease:'expo.out',scrollTrigger:{trigger:'#bytes',start:'top 88%'}});
+    gsap.fromTo('#bytesMarca',{yPercent:-12,rotate:-8},{yPercent:26,rotate:8,ease:'none',scrollTrigger:{trigger:'#bytes',start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.from('.bytes-top>*',{y:30,opacity:0,duration:1.2,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.bytes-top',start:'top 88%'}});
+    gsap.from('#bytesGrid>.tarjeta',{y:80,opacity:0,duration:1.5,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'#bytesGrid',start:'top 86%'}});
+    gsap.from('.conecta li',{opacity:0,x:-24,duration:1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.conecta',start:'top 88%'}});
+    gsap.from('#chat .burbuja',{opacity:0,y:22,scale:.94,transformOrigin:function(i,el){return el.classList.contains('cli')?'100% 100%':'0% 100%'},duration:.7,ease:'back.out(1.4)',stagger:.75,scrollTrigger:{trigger:'#chat',start:'top 72%'}});
 
     /* ── economía × tecnología: las curvas se dibujan y se cruzan ── */
     gsap.set(['#cvE','#cvT'],{strokeDasharray:1,strokeDashoffset:1});
     gsap.set(['#nmE','#nmT','#eqPt','#proj'],{opacity:0});
-    var tq=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.eq-pasos',start:'top 72%',end:'bottom 82%',scrub:.5}});
+    gsap.set('#eqDot',{scale:0});
+    var tq=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.eq-pasos',start:'top 72%',end:'bottom 82%',scrub:.6}});
     tq.to('#nmE',{opacity:1,duration:.12}).to('#cvE',{strokeDashoffset:0,duration:.9},'<')
       .to('#nmT',{opacity:1,duration:.12},'+=.08').to('#cvT',{strokeDashoffset:0,duration:.9},'<')
-      .to('#proj',{opacity:1,duration:.3},'+=.05').to('#eqPt',{opacity:1,duration:.3},'<');
+      .to('#proj',{opacity:1,duration:.3},'+=.05').to('#eqPt',{opacity:1,duration:.3},'<').to('#eqDot',{scale:1,duration:.3,ease:'back.out(3)'},'<');
     $$('.eq-paso').forEach(function(p){ ScrollTrigger.create({trigger:p,start:'top 62%',end:'bottom 38%',toggleClass:{targets:p,className:'on'}}); });
+
+    /* línea de la historia */
+    gsap.to('#tlLine',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 62%',end:'bottom 62%',scrub:.4}});
+    $$('.tl-item').forEach(function(it){
+      ScrollTrigger.create({trigger:it,start:'top 62%',onEnter:function(){it.classList.add('on')},onLeaveBack:function(){it.classList.remove('on')}});
+      gsap.from(it.children,{y:56,opacity:0,duration:1.3,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:it,start:'top 86%'}});
+    });
 
     /* ── credenciales: caen, se balancean y se inclinan hacia el cursor ── */
     gsap.set(gafetes,{rotation:function(i){return giros[i]}});
-    gsap.from(gafetes,{y:-260,rotation:function(i){return giros[i]+(i%2?-16:16)},opacity:0,duration:1.9,ease:'elastic.out(1,.45)',stagger:.14,scrollTrigger:{trigger:'#gafetes',start:'top 78%'}});
+    gsap.from(gafetes,{y:-260,rotation:function(i){return giros[i]+(i%2?-16:16)},opacity:0,duration:2,ease:'elastic.out(1,.45)',stagger:.14,scrollTrigger:{trigger:'#gafetes',start:'top 78%'}});
     if(fine){
       gafetes.forEach(function(g){
         var inn=g.querySelector('.gafete-in');
-        g.addEventListener('mousemove',function(e){ var r=g.getBoundingClientRect(), nx=(e.clientX-r.left)/r.width-.5, ny=(e.clientY-r.top)/r.height-.5; gsap.to(inn,{rotationY:nx*16,rotationX:ny*-12,duration:.5,ease:'power3.out'}); });
-        g.addEventListener('mouseleave',function(){ gsap.to(inn,{rotationY:0,rotationX:0,duration:1.2,ease:'elastic.out(1,.4)'}); });
+        g.addEventListener('mousemove',function(e){ var r=g.getBoundingClientRect(), nx=(e.clientX-r.left)/r.width-.5, ny=(e.clientY-r.top)/r.height-.5; gsap.to(inn,{rotationY:nx*16,rotationX:ny*-12,duration:.6,ease:'power3.out'}); });
+        g.addEventListener('mouseleave',function(){ gsap.to(inn,{rotationY:0,rotationX:0,duration:1.3,ease:'elastic.out(1,.4)'}); });
       });
     }
 
-    /* visión: el isotipo sube */
-    gsap.fromTo('#visionIso',{yPercent:-32},{yPercent:-68,ease:'none',scrollTrigger:{trigger:'#vision',start:'top bottom',end:'bottom top',scrub:true}});
+    /* aspiración: el isotipo asciende */
+    gsap.fromTo('#visionIso',{yPercent:-28},{yPercent:-72,ease:'none',scrollTrigger:{trigger:'#vision',start:'top bottom',end:'bottom top',scrub:true}});
+
+    /* contacto: la frase aparece por partes */
+    gsap.from('#form>*',{y:34,opacity:0,duration:1.1,ease:'expo.out',stagger:.09,scrollTrigger:{trigger:'#form',start:'top 80%'}});
+    gsap.from('.lista li',{opacity:0,y:20,duration:1,ease:'expo.out',stagger:.07,scrollTrigger:{trigger:'.directo',start:'top 82%'}});
   } else {
     $$('.eq-paso').forEach(function(p){p.classList.add('on')});
   }
 
-  addEventListener('load',function(){ mqMeasure(); ScrollTrigger.refresh(); });
+  addEventListener('load',function(){ mqMeasure(); $$('[data-auto]').forEach(ajustar); ScrollTrigger.refresh(); });
 })();
 </script>
