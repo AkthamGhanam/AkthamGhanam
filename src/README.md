@@ -35,6 +35,18 @@ Luego abre `http://localhost:8000` en el navegador.
     └── readme/           Capturas que usan los README
 ```
 
+## Propuesta alternativa
+
+`src/propuesta.html` es una segunda versión del sitio, con otra identidad y otro recorrido. Se publica como `propuesta.html`, al lado de la página actual, y `build.py` genera las dos.
+
+- **Inicio.** Una escena dibujada en `<canvas>` que se recorre con el scroll: el isotipo queda partido por el horizonte delante de un sol, la cámara pasa entre los cuernos y sigue dos curvas (economía y tecnología) hasta cruzar el sol.
+- **Calculadora.** En «Qué resuelvo» el visitante mueve controles con sus datos y ve cuánto le cuesta su problema. Esa cuenta se puede enviar al formulario.
+- **ANA.** Una conversación de demostración que el visitante responde como cliente.
+- **Formulario por pasos.** Cuatro preguntas, vista previa del mensaje y borrador guardado en el navegador. Usa el mismo objeto `CONTACTO` al inicio del script.
+- **Sin dependencias.** No carga GSAP ni Lenis; las animaciones son JavaScript propio. Tipografías: Bricolage Grotesque, Instrument Sans y Martian Mono. Colores: cobalto `#0049D8`, azul hondo `#04124F`, azafrán `#FFB627` y papel `#EEF1F8`.
+
+Para que la propuesta pase a ser la página principal, en `build.py` cambia el destino de `propuesta.html` a `index.html` y el de `page.html` a otro nombre.
+
 ## Datos que faltan por completar
 
 La página marca con una nota «Por completar» cada dato que todavía no está. Se encuentran buscando `class="pend"` en `src/page.html`.
