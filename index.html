@@ -40,7 +40,7 @@
    personal, así que todo va en primera persona y en lo esencial: quién soy, qué hago, la empresa que dirijo,
    lo que he construido y cómo hablar conmigo. El contacto cabe en una pantalla, sus mensajes llegan al correo,
    y el pie reúne las redes.
-   La barra de desplazamiento del navegador va oculta: la línea verde de arriba marca el avance. */
+   La barra de desplazamiento del navegador va oculta. */
 :root{
   color-scheme: dark;
   --onix:#0B0B0C; --blanco:#FFFFFF; --platino:#E2E2E4; --grafito:#2A2A2D; --oro:#BD9B60; --arena:#F3ECDF;
@@ -124,7 +124,6 @@ ul,ol{list-style:none}
 .salto{position:fixed;left:12px;top:12px;z-index:120;background:#fff;color:var(--onix);padding:.8em 1.2em;border-radius:99px;font-weight:600;transform:translateY(-220%);transition:transform .3s}
 .salto:focus{transform:none}
 [tabindex="-1"]:focus{outline:0}
-.avance{position:fixed;inset:0 0 auto;height:3px;z-index:70;background:var(--verde);transform:scaleX(var(--av,0));transform-origin:left;pointer-events:none}
 .top{position:absolute;inset:0 0 auto;z-index:20;padding-top:clamp(18px,2.6vw,34px)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .brand{display:flex;align-items:center;gap:.8em;font-weight:500;letter-spacing:.02em}
@@ -438,7 +437,6 @@ ul,ol{list-style:none}
 <script>document.documentElement.classList.add('js')</script>
 
 <a class="salto" href="#quien">Saltar al contenido</a>
-<div class="avance" id="avance" aria-hidden="true"></div>
 
 <!-- ═══ ENTRADA ═══ -->
 <div class="pre" id="pre" aria-hidden="true">
@@ -759,10 +757,10 @@ ul,ol{list-style:none}
   
   var lenis=null;
 
-  /* ════ navegación: avance de lectura, isla y botón flotante ════
+  /* ════ navegación: isla y botón flotante ════
      Nada de esto depende de las librerías de animación: si no cargan, la página se sigue pudiendo recorrer. */
   var UMBRAL_PORTADA=.5, UMBRAL_SECCION=.45, UMBRAL_CONTACTO=.6;
-  var isla=$('#isla'), islaPill=$('#islaPill'), islaLinks=$$('#islaLinks a'), fab=$('#fab'), avance=$('#avance');
+  var isla=$('#isla'), islaPill=$('#islaPill'), islaLinks=$$('#islaLinks a'), fab=$('#fab');
   var secciones=islaLinks.map(function(a){ return $(a.getAttribute('href')); });
   var secQuien=$('#quien'), secContacto=$('#contacto'), activa=-1, navPedido=false;
   var pie=$('#pie'), FRACCION_REVELADO=.7;
@@ -775,8 +773,7 @@ ul,ol{list-style:none}
   }
   function navegar(){
     navPedido=false;
-    var alto=innerHeight, max=root.scrollHeight-alto;
-    avance.style.setProperty('--av',max>0?Math.min(1,Math.max(0,scrollY/max)).toFixed(4):'0');
+    var alto=innerHeight;
     var pasoPortada=secQuien.getBoundingClientRect().top<alto*UMBRAL_PORTADA, enContacto=secContacto.getBoundingClientRect().top<alto*UMBRAL_CONTACTO;
     isla.classList.toggle('ver',pasoPortada);
     fab.classList.toggle('ver',pasoPortada&&!enContacto);
