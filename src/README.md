@@ -2,7 +2,22 @@
 
 El sitio publicado en [akthamghanam.github.io/AkthamGhanam](https://akthamghanam.github.io/AkthamGhanam/) es una sola página en HTML, CSS y JavaScript, sin framework y sin dependencias que instalar.
 
-<img src="../assets/readme/resuelvo.jpg" alt="Sección «Qué resuelvo» del sitio: una lista de problemas y el panel que explica cómo se trabaja cada uno" width="100%">
+<img src="../assets/readme/sitio.jpg" alt="Primera sección del sitio: «Tu empresa trabaja todos los días. ¿Sabes cuánto se le escapa?», seguida de los problemas que resuelve" width="100%">
+
+## Cómo está organizada
+
+La página sigue el orden de una venta. Después de la portada vienen:
+
+1. **Lo que duele.** Cuatro problemas, cada uno con su consecuencia.
+2. **Lo que cuesta.** Una calculadora donde el visitante pone sus números y ve cuánto pierde al mes.
+3. **Cómo lo resuelvo.** Cada problema, leído como economista y resuelto con tecnología.
+4. **Qué pasa al escribirme.** Los cinco pasos, del mensaje a la solución.
+5. **Lo que ya construí.** Proyectos reales con enlace a la demo y al código.
+6. **Bytes Technology** y ANA.
+7. **Economía × Tecnología.** Por qué las dos cosas juntas.
+8. **Quién soy** y a qué aspiro.
+9. **Preguntas frecuentes.**
+10. **Contacto.** Un formulario de tres preguntas que arma el mensaje.
 
 ## Cómo se edita
 
@@ -25,7 +40,8 @@ Luego abre `http://localhost:8000` en el navegador.
 ```
 ├── README.md             Presentación que aparece en el perfil de GitHub
 ├── index.html            Página publicada (se genera, no se edita a mano)
-├── build.py              Arma index.html a partir de src/page.html
+├── sitemap.xml           Mapa del sitio (se genera)
+├── build.py              Arma index.html y sitemap.xml a partir de src/page.html
 ├── src/
 │   ├── page.html         Fuente de la página: estilos, contenido y animaciones
 │   └── README.md         Este documento
@@ -37,16 +53,21 @@ Luego abre `http://localhost:8000` en el navegador.
 
 ## Datos que faltan por completar
 
-La página marca con una nota «Por completar» cada dato que todavía no está. Se encuentran buscando `class="pend"` en `src/page.html`.
+Están al inicio del script, al final de `src/page.html`. Mientras estén vacíos, la página no los muestra.
 
-- **Contacto.** Al inicio del script hay un objeto `CONTACTO` con `whatsapp` y `correo`. Al llenarlo aparecen los botones «Enviar por WhatsApp» y «Enviar por correo» con el mensaje ya escrito. El número va solo con dígitos y código de país.
-- **Redes.** Los enlaces de YouTube, Instagram, X y Facebook van en las listas de la sección de contacto.
-- **Historia, recorrido y participaciones.** Cada nota indica qué dato va en su lugar.
+- **`CONTACTO`**, con `whatsapp` y `correo`. Al llenarlo aparecen los botones «Enviar por WhatsApp» y «Enviar por correo» con el mensaje ya escrito, y la lista «Si prefieres, directo». El número va solo con dígitos y código de país.
+- **`REDES`**, con la dirección completa de YouTube, Instagram, X y Facebook.
+
+## SEO
+
+`build.py` añade a `index.html` lo que leen los buscadores y las redes: título y descripción, dirección canónica, tarjetas para compartir (Open Graph y Twitter) con `assets/img/og.jpg`, y datos estructurados de persona, servicio y preguntas frecuentes. Las preguntas se toman de la propia página, así que basta editarlas ahí. También genera `sitemap.xml`.
+
+Si cambia el dominio, se actualiza `URL` al inicio de `build.py`.
 
 ## Cómo está hecho
 
 - **Animaciones:** [GSAP](https://gsap.com/) 3.12 con ScrollTrigger y scroll suave con [Lenis](https://lenis.darkroom.engineering/), cargados desde CDN.
-- **Tipografías:** Playfair Display y Montserrat (identidad AKTHAM), Archivo e Inter (identidad Bytes), desde Google Fonts.
+- **Tipografías:** Playfair Display y Montserrat (identidad AKTHAM), IBM Plex Mono para cifras y etiquetas, Archivo e Inter (identidad Bytes), desde Google Fonts.
 - **Sin JavaScript** el contenido se sigue leyendo completo; las animaciones solo se activan cuando cargan las librerías.
 - **Movimiento reducido:** si el sistema lo pide (`prefers-reduced-motion`), la página se muestra sin animaciones.
 - **Adaptable:** una sola hoja de estilos cubre escritorio y móvil.

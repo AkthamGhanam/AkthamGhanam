@@ -1,20 +1,90 @@
 #!/usr/bin/env python3
-"""Arma index.html (documento completo, listo para subir a un hosting) a partir de src/page.html."""
-import pathlib, re
+"""Arma index.html (la página publicada) a partir de src/page.html.
+
+Además del documento completo, añade lo que necesitan los buscadores y las redes:
+título y descripción, dirección canónica, tarjetas para compartir, datos estructurados
+(persona, sitio y preguntas frecuentes) y la precarga de la foto de portada.
+"""
+import html
+import json
+import pathlib
+import re
+
+URL = 'https://akthamghanam.github.io/AkthamGhanam/'
+TITULO = 'Aktham Ghanam | Economía y tecnología para resolver tu empresa'
+DESCRIPCION = ('Economista y CEO de Bytes Technology. Mido cuánto le cuesta a tu empresa cada problema '
+               'y lo resuelvo con análisis económico, automatización e inteligencia artificial.')
+IMAGEN = URL + 'assets/img/og.jpg'
+
 root = pathlib.Path(__file__).parent
 src = (root / 'src' / 'page.html').read_text(encoding='utf-8')
 i = src.index('</style>') + len('</style>')
 head, body = src[:i], src[i:]
 head = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\n', '', head)
+head = re.sub(r'<title>.*?</title>\n', '', head, count=1)
+
+
+def texto(fragmento):
+    """Texto plano de un fragmento HTML."""
+    return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', fragmento))).strip()
+
+
+# Las preguntas frecuentes salen de la propia página, para que nunca se desincronicen.
+faqs = [
+    {'@type': 'Question', 'name': texto(p),
+     'acceptedAnswer': {'@type': 'Answer', 'text': texto(r)}}
+    for p, r in re.findall(r'<details class="faq"[^>]*><summary>(.*?)</summary><div class="resp">(.*?)</div></details>', body, re.S)
+]
+
+datos = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {'@type': 'WebSite', '@id': URL + '#sitio', 'url': URL, 'name': 'Aktham Ghanam', 'inLanguage': 'es'},
+        {'@type': 'Person', '@id': URL + '#aktham', 'name': 'Aktham Ghanam', 'url': URL, 'image': IMAGEN,
+         'jobTitle': 'CEO de Bytes Technology', 'description': DESCRIPCION,
+         'worksFor': {'@type': 'Organization', 'name': 'Bytes Technology'},
+         'knowsAbout': ['Economía', 'Análisis económico para empresas', 'Automatización de procesos',
+                        'Inteligencia artificial aplicada a negocios', 'Sistemas a la medida'],
+         'sameAs': ['https://github.com/AkthamGhanam']},
+        {'@type': 'ProfessionalService', '@id': URL + '#servicio', 'name': 'Aktham Ghanam · Economía y tecnología para empresas',
+         'url': URL, 'image': IMAGEN, 'description': DESCRIPCION, 'founder': {'@id': URL + '#aktham'},
+         'serviceType': ['Análisis económico', 'Automatización de procesos', 'Inteligencia artificial para empresas',
+                         'Sistemas a la medida', 'Páginas web']},
+        {'@type': 'FAQPage', '@id': URL + '#preguntas', 'mainEntity': faqs},
+    ],
+}
+
 doc = f'''<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{TITULO}</title>
+<meta name="description" content="{DESCRIPCION}">
+<meta name="author" content="Aktham Ghanam">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{URL}">
 <meta name="theme-color" content="#0B0B0C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Aktham Ghanam">
+<meta property="og:title" content="{TITULO}">
+<meta property="og:description" content="{DESCRIPCION}">
+<meta property="og:url" content="{URL}">
+<meta property="og:image" content="{IMAGEN}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Aktham Ghanam, CEO de Bytes Technology: resuelvo problemas de empresas uniendo economía y tecnología">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{TITULO}">
+<meta name="twitter:description" content="{DESCRIPCION}">
+<meta name="twitter:image" content="{IMAGEN}">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/img/aktham-hero.webp" media="(min-width:701px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/aktham-hero-sm.webp" media="(max-width:700px)" fetchpriority="high">
+<script type="application/ld+json">{json.dumps(datos, ensure_ascii=False)}</script>
 {head.strip()}
 </head>
 <body>
@@ -23,4 +93,9 @@ doc = f'''<!DOCTYPE html>
 </html>
 '''
 (root / 'index.html').write_text(doc, encoding='utf-8')
-print('index.html', len(doc), 'bytes')
+(root / 'sitemap.xml').write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    f'  <url><loc>{URL}</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>\n'
+    '</urlset>\n', encoding='utf-8')
+print('index.html', len(doc), 'bytes ·', len(faqs), 'preguntas en los datos estructurados')
