@@ -100,14 +100,13 @@ ul,ol{list-style:none}
 .menu{position:fixed;inset:0;z-index:50;background:var(--onix) url(assets/brand/aktham-patron.svg) center/300px;color:#fff;visibility:hidden;--r:0px;--cx:90%;--cy:6%;clip-path:circle(var(--r) at var(--cx) var(--cy));display:flex;flex-direction:column;justify-content:space-between;gap:2rem;overflow-y:auto;padding:calc(clamp(84px,12vh,130px) + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) calc(clamp(24px,4vh,48px) + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px))}
 .menu::before{content:"";position:absolute;inset:0;background:rgba(11,11,12,.86);pointer-events:none}
 .menu>*{position:relative}
-.menu ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);grid-auto-columns:minmax(0,1fr);gap:.1em clamp(1.5rem,6vw,7rem);max-width:1240px}
+.menu ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,auto);grid-auto-columns:minmax(0,1fr);gap:.1em clamp(1.5rem,6vw,7rem);max-width:1240px}
 .menu li{overflow:hidden}
 .menu li a{font-family:var(--serif);font-size:clamp(1.6rem,3.3vw,3.1rem);line-height:1.32;display:inline-block;white-space:nowrap;transition:color .3s}
 .menu li a em{font-style:italic;font-weight:400}
 .menu li a:hover,.menu li a:focus-visible{color:var(--verde)}
 .menu-pie{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;border-top:1px solid var(--linea-osc);padding-top:1.4rem}
 .menu-pie span{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--claro-2)}
-.prog{position:fixed;z-index:30;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;background:var(--verde);transform:scaleX(0);transform-origin:left}
 .fab{position:fixed;z-index:45;right:max(var(--gut),env(safe-area-inset-right,0px));bottom:calc(clamp(16px,2.4vw,30px) + env(safe-area-inset-bottom,0px));box-shadow:0 14px 34px -14px rgba(11,11,12,.55);opacity:0;visibility:hidden;transform:translateY(24px)}
 
 /* ── portada ──────────────────────────────────────────── */
@@ -156,6 +155,8 @@ ul,ol{list-style:none}
 .dolor .q{font-family:var(--serif);font-weight:500;font-size:clamp(1.55rem,3.5vw,3.3rem);line-height:1.12;text-wrap:balance}
 .dolor .q em{font-style:italic;font-weight:400;color:var(--verde-bytes)}
 .creo{margin-top:clamp(4rem,9vw,9rem)}
+.hist .dolor{grid-template-columns:8.5rem minmax(0,1.25fr) minmax(0,1.25fr)}
+.hist .dolor .mono{color:#8a6d3b}
 .hoy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1.6rem,5vw,6rem);margin-top:clamp(3rem,6vw,6rem);align-items:start}
 .dolor .c{font-size:clamp(.98rem,1.15vw,1.1rem);color:var(--tinta-2);max-width:24em}
 .dolor .ir{width:clamp(40px,3.6vw,54px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--linea);transition:background .4s,color .4s,transform .6s var(--suave)}
@@ -265,18 +266,23 @@ input[type=range]:focus-visible{outline:0}
 .ana-txt .sobre{font-family:var(--bytes);font-weight:600;font-size:.9rem;color:#9bd67f}
 .ana-txt h3{font-family:var(--bytes);font-weight:800;font-style:italic;font-size:clamp(3.2rem,7vw,6rem);line-height:.9;letter-spacing:-.02em}
 .ana-txt>p{color:rgba(255,255,255,.8);font-size:clamp(1rem,1.25vw,1.15rem);max-width:28em}
-.conecta{margin-top:.6rem;border-top:1px solid rgba(255,255,255,.14)}
-.conecta li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:.2rem 1.2rem;padding:.95rem 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.98rem}
-.conecta b{font-family:var(--bytes);font-weight:600}
-.conecta span{color:rgba(255,255,255,.66)}
-.chat{background:#18222c;border-radius:clamp(18px,2vw,28px);padding:clamp(1rem,1.8vw,1.6rem);display:grid;gap:.7rem;align-content:end;min-height:clamp(320px,30vw,430px)}
-.chat-cab{display:flex;align-items:center;gap:.8rem;padding-bottom:.9rem;margin-bottom:.3rem;border-bottom:1px solid rgba(255,255,255,.1);font-family:var(--bytes);font-weight:600;font-size:.95rem}
-.chat-cab img{width:30px;height:30px}
-.chat-cab small{display:block;font-family:var(--inter);font-weight:400;font-size:.78rem;color:rgba(255,255,255,.55)}
-.burbuja{max-width:82%;padding:.8em 1.1em;border-radius:20px;font-size:.98rem;line-height:1.45}
-.burbuja.cli{justify-self:end;background:var(--verde);color:#fff;border-bottom-right-radius:6px}
-.burbuja.ana{justify-self:start;background:rgba(255,255,255,.09);color:#fff;border-bottom-left-radius:6px}
-.chat .chat-nota{font-size:.8rem;color:rgba(255,255,255,.62);margin-top:.4rem;text-align:center}
+
+.enlace{display:grid;grid-template-columns:auto minmax(2rem,1fr) auto;align-items:center;gap:clamp(.8rem,1.6vw,1.4rem);background:#18222c;border-radius:clamp(18px,2vw,28px);padding:clamp(2rem,5vw,5rem) clamp(1.2rem,2.6vw,2.6rem);font-family:var(--bytes);font-weight:700;font-size:clamp(1.15rem,2.2vw,2rem);letter-spacing:-.02em;line-height:1}
+.enlace i{display:block;height:2px;border-radius:2px;background:linear-gradient(90deg,#9bd67f,var(--verde));transform-origin:left}
+
+/* participaciones: credenciales que cuelgan de un riel */
+.cred{overflow:hidden}
+.gafetes{--cuerda:clamp(80px,8vw,120px);display:flex;justify-content:center;gap:clamp(1rem,3vw,3.4rem);padding-top:var(--cuerda);padding-bottom:36px;border-top:2px solid var(--tinta)}
+.gafete{flex:none;width:clamp(210px,19.5vw,270px);aspect-ratio:54/82;position:relative;transform-origin:50% calc(var(--cuerda) * -1);transform:rotate(var(--giro,0deg));perspective:900px}
+.gafete::before{content:"";position:absolute;left:50%;bottom:calc(100% - 22px);width:2px;margin-left:-1px;height:calc(var(--cuerda) + 22px);background:linear-gradient(var(--verde-bytes),var(--verde));border-radius:2px}
+.gafete-in{position:absolute;inset:0;border-radius:18px;background:var(--onix);color:#fff;padding:56px 22px 22px;display:flex;flex-direction:column;gap:.8rem;box-shadow:0 30px 50px -28px rgba(11,11,12,.6);overflow:hidden;will-change:transform}
+.gafete-in::before{content:"";position:absolute;left:50%;top:16px;width:56px;height:12px;margin-left:-28px;border-radius:99px;background:var(--papel)}
+.gafete-in::after{content:"";position:absolute;inset:auto -20% -30% -20%;height:55%;background:url(assets/brand/aktham-patron.svg) center/150px;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+.gafete .mono{color:#8fd36f;display:flex;justify-content:space-between;gap:1rem}
+.gafete h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.45rem,2vw,1.85rem);line-height:1.1}
+.gafete p{font-size:.95rem;line-height:1.45;color:rgba(255,255,255,.8);position:relative;z-index:1}
+.gafete-pie{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1;font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.gafete-pie svg{width:22px}
 
 /* 7 · por qué yo */
 .porque{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,6vw,7rem);align-items:center}
@@ -397,7 +403,7 @@ input[type=range]:focus-visible{outline:0}
 .arriba:hover svg{transform:translateY(-18%)}
 .pie-cols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:2.4rem clamp(1.4rem,4vw,5rem);margin-top:clamp(2rem,3.2vw,3rem);padding-top:clamp(1.8rem,2.6vw,2.4rem);border-top:1px solid var(--linea-osc)}
 .pie-cols h3{color:var(--claro-2);margin-bottom:1rem;font-weight:400}
-.pie-cols nav a,.pie-cols div:not(.pie-yo) a{display:block;width:fit-content;padding:.32em 0;font-size:1.05rem;position:relative;transition:color .3s,transform .5s var(--suave)}
+.pie-cols nav a,.pie-cols div:not(.pie-yo) a{display:block;width:fit-content;padding:.2em 0;font-size:1rem;line-height:1.4;position:relative;transition:color .3s,transform .5s var(--suave)}
 .pie-cols nav a:hover,.pie-cols div:not(.pie-yo) a:hover{color:#8fd36f;transform:translateX(.35em)}
 .pie-yo{display:grid;gap:1.2rem;justify-items:start;align-content:start}
 .pie-yo .brand{font-size:1.15rem}
@@ -423,7 +429,11 @@ input[type=range]:focus-visible{outline:0}
   .hero-role{display:none}
   .mq{bottom:15%}
   .mq.front{-webkit-text-stroke-color:rgba(255,255,255,.85)}
-  .dolor,.hoy{grid-template-columns:minmax(0,1fr)}
+  .dolor,.hist .dolor,.hoy{grid-template-columns:minmax(0,1fr)}
+  .gafetes{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:calc(var(--gut) + 8px);border-top:0}
+  .gafetes::-webkit-scrollbar{display:none}
+  .gafete{scroll-snap-align:center;width:min(68vw,260px)}
+  .enlace{font-size:1.05rem}
   .calc,.porque,.quien-grid,.con-grid,.tarjeta.ana,.bytes-grid{grid-template-columns:minmax(0,1fr)}
   .calc-res{order:-1}
   .carta{position:relative;top:auto;min-height:0}
@@ -466,19 +476,20 @@ input[type=range]:focus-visible{outline:0}
   <svg class="pre-iso iso" id="preIso" viewBox="0 0 590 832"><use href="#iso"/></svg>
 </div>
 
-<div class="prog" id="prog" aria-hidden="true"></div>
 <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 <a class="btn fab" id="fab" href="#contacto">Hablemos <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
 <nav class="menu" id="menu" aria-label="Menú completo">
   <ul>
     <li><a href="#inicio">Inicio</a></li>
     <li><a href="#quien">Quién soy</a></li>
+    <li><a href="#historia">Mi historia</a></li>
     <li><a href="#pienso">Cómo pienso</a></li>
     <li><a href="#resuelvo">Cómo leo un problema</a></li>
     <li><a href="#costo">Mi primera pregunta</a></li>
     <li><a href="#proceso">Cómo trabajo</a></li>
     <li><a href="#proyectos">Lo que he construido</a></li>
     <li><a href="#bytes">Bytes Technology</a></li>
+    <li><a href="#participaciones">Participaciones</a></li>
     <li><a href="#vision">A qué aspiro</a></li>
     <li><a href="#contacto">Hablemos</a></li>
   </ul>
@@ -540,13 +551,13 @@ input[type=range]:focus-visible{outline:0}
       <div>
         <p class="ante">Quién soy</p>
         <h2 class="sr" id="t-quien">Quién es Aktham Ghanam</h2>
-        <p class="stmt" data-fade>Soy Aktham Ghanam, economista de formación y <em>solucionador</em> por oficio. Leo un negocio desde sus números y lo resuelvo con tecnología.</p>
+        <p class="stmt" data-fade>Soy Aktham Ghanam, economista en formación y <em>solucionador</em> por oficio. Leo un negocio desde sus números y lo resuelvo con tecnología.</p>
       </div>
       <dl class="datos">
-        <div data-rise><dt class="mono">Formación</dt><dd>Economía</dd></div>
-        <div data-rise><dt class="mono">Hoy</dt><dd>CEO de Bytes Technology</dd></div>
-        <div data-rise><dt class="mono">Construyo</dt><dd>ANA, inteligencia artificial para negocios</dd></div>
-        <div data-rise><dt class="mono">Participé</dt><dd>Hackathon ValenValley 2026, con NIVEL</dd></div>
+        <div data-rise><dt class="mono">Origen</dt><dd>Valencia, Venezuela</dd></div>
+        <div data-rise><dt class="mono">Estudio</dt><dd>Economía, en la Universidad de Carabobo</dd></div>
+        <div data-rise><dt class="mono">Dirijo</dt><dd>Bytes Technology, desde 2024</dd></div>
+        <div data-rise><dt class="mono">Construyo</dt><dd>ANA AI, inteligencia artificial para empresas</dd></div>
       </dl>
     </div>
 
@@ -562,6 +573,22 @@ input[type=range]:focus-visible{outline:0}
         <li class="dolor"><span class="mono">04</span><p class="q">Una solución se demuestra <em>en el resultado.</em></p><p class="c">Sigo los números después de entregar. Ahí se sabe si sirvió.</p></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- ═══ MI HISTORIA ═══ -->
+<section class="band b-blanco" id="historia" aria-labelledby="t-historia">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <p class="ante">Mi historia</p>
+      <h2 class="h2" id="t-historia" data-split>Empecé a los doce, <em>resolviéndole a una tienda.</em></h2>
+    </div>
+    <ul class="dolores hist">
+      <li class="dolor"><span class="mono">Origen</span><p class="q">Nací en <em>Valencia.</em></p><p class="c">Estado Carabobo, Venezuela. De aquí soy y desde aquí trabajo.</p></li>
+      <li class="dolor"><span class="mono">A los 12 años</span><p class="q">Mi primer <em>sistema.</em></p><p class="c">Uno sencillo, para que las tiendas pequeñas organizaran los procesos que llevaban a mano. Ahí entendí que la economía de un negocio se puede ordenar con tecnología.</p></li>
+      <li class="dolor"><span class="mono">2024</span><p class="q">Nace <em>Bytes Technology.</em></p><p class="c">Junto a Juan Camilo, como una startup colombo-venezolana.</p></li>
+      <li class="dolor"><span class="mono">Hoy</span><p class="q">Estudio <em>Economía.</em></p><p class="c">En la Universidad de Carabobo, en primer año, mientras dirijo Bytes. Lo que aprendo en clase lo pruebo en una empresa real.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -638,7 +665,7 @@ input[type=range]:focus-visible{outline:0}
         <h3>Inteligencia artificial aplicada</h3>
         <div class="dos">
           <div><span class="mono">Lo leo como economista</span><p>Cada mensaje sin respuesta es una venta que se enfría. Calculo cuánto se pierde por tardar.</p></div>
-          <div><span class="mono">Lo resuelvo con tecnología</span><p>Para esto construimos ANA en Bytes: conversa con los clientes al momento y pasa al equipo lo que requiere una persona.</p></div>
+          <div><span class="mono">Lo resuelvo con tecnología</span><p>Para esto construimos ANA AI en Bytes: una inteligencia artificial enfocada únicamente en empresas.</p></div>
         </div>
         <footer><p class="res"><span class="mono">Lo que busco</span>Que cada cliente reciba respuesta al momento, a cualquier hora.</p></footer>
       </article>
@@ -728,10 +755,9 @@ input[type=range]:focus-visible{outline:0}
       <article class="obra o-carbon on">
         <button class="obra-lomo" type="button" aria-expanded="true"><span class="mono">01</span><b>ANA AI</b></button>
         <div class="obra-in">
-          <span class="mono">Inteligencia artificial · Voz · Inventario</span>
+          <span class="mono">Inteligencia artificial para empresas</span>
           <h3>ANA AI</h3>
-          <p>La inteligencia artificial que construimos en Bytes. Se conecta a las redes, las cámaras y el inventario de un negocio, conversa con sus clientes y se encarga de lo que se repite. Puedes probarla atendiendo un kiosko.</p>
-          <div class="links"><a class="btn" href="https://kiosko-eta.vercel.app" target="_blank" rel="noopener">Probar la demo <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a><a class="flecha" href="https://github.com/AkthamGhanam/kiosko" target="_blank" rel="noopener"><span>Ver el código</span></a></div>
+          <p>Una inteligencia artificial enfocada únicamente en empresas. Enlaza el ADN tech del negocio con el empresario.</p>
         </div>
       </article>
       <article class="obra o-verde">
@@ -739,16 +765,16 @@ input[type=range]:focus-visible{outline:0}
         <div class="obra-in">
           <span class="mono">Agente de voz · Hackathon ValenValley 2026</span>
           <h3>NIVEL</h3>
-          <p>Una plataforma donde trabajadores de oficios se registran hablando con un agente de voz y los contratistas arman su cuadrilla en minutos. La presentamos en el Hackathon ValenValley 2026.</p>
+          <p>Una plataforma donde trabajadores de oficios se registran hablando con un agente de voz y los contratistas arman su cuadrilla en minutos. En el Hackathon ValenValley 2026 ganó el premio al mejor proyecto usando ElevenLabs.</p>
           <div class="links"><a class="flecha" href="https://github.com/AkthamGhanam/NIVEL" target="_blank" rel="noopener"><span>Ver el código</span></a></div>
         </div>
       </article>
       <article class="obra o-grafito">
         <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">03</span><b>Education</b></button>
         <div class="obra-in">
-          <span class="mono">Sistema de educación</span>
+          <span class="mono">Educación · Universidades</span>
           <h3>Education</h3>
-          <p>Mi sistema de educación: una plataforma para organizar cómo se enseña y cómo se aprende.</p>
+          <p>Un sistema de educación para universidades: un ecosistema completo con todos los deberes, los apuntes y los materiales en un solo lugar.</p>
         </div>
       </article>
       <article class="obra o-oro">
@@ -763,9 +789,9 @@ input[type=range]:focus-visible{outline:0}
       <article class="obra o-niebla">
         <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">05</span><b>WebMaind</b></button>
         <div class="obra-in">
-          <span class="mono">Páginas web · Optimización</span>
+          <span class="mono">Páginas web</span>
           <h3>WebMaind</h3>
-          <p>Mi servicio de creación de páginas web: sitios rápidos, optimizados y pensados para que los encuentren.</p>
+          <p>Mi servicio de creación de páginas web.</p>
         </div>
       </article>
     </div>
@@ -783,28 +809,16 @@ input[type=range]:focus-visible{outline:0}
           <span class="bytes-rol">Aktham Ghanam, CEO</span>
         </div>
         <h2 id="t-bytes" data-split>La empresa que dirijo: <span class="v">Bytes Technology.</span></h2>
-        <p class="bytes-lead" data-rise>Bytes es donde todo lo anterior se vuelve trabajo de todos los días. Creamos tecnología para empresas, y mi parte como CEO es decidir qué problemas resolvemos, para quién, y que cada solución se pague sola.</p>
+        <p class="bytes-lead" data-rise>Nació en 2024, junto a Juan Camilo, como una startup colombo-venezolana. Creamos tecnología para empresas, y mi parte como CEO es decidir qué problemas resolvemos, para quién, y que cada solución se pague sola.</p>
 
         <div class="bytes-grid" id="bytesGrid">
           <article class="tarjeta ana">
             <div class="ana-txt">
               <span class="sobre">Lo que más me ocupa hoy</span>
-              <h3>ANA</h3>
-              <p>La inteligencia artificial que construimos en Bytes. Se conecta a lo que un negocio ya tiene, conversa con sus clientes y se encarga de las tareas que se repiten.</p>
-              <ul class="conecta">
-                <li><b>Redes sociales</b><span>Responde mensajes y comentarios.</span></li>
-                <li><b>Cámaras</b><span>Entiende lo que pasa en el local.</span></li>
-                <li><b>Inventario</b><span>Sabe qué hay y qué falta.</span></li>
-              </ul>
+              <h3>ANA AI</h3>
+              <p>Una inteligencia artificial enfocada únicamente en empresas. Enlaza el ADN tech del negocio con el empresario.</p>
             </div>
-            <div class="chat" id="chat" aria-label="Ejemplo de una conversación atendida por ANA">
-              <div class="chat-cab"><img src="assets/brand/bytes-isotipo-blanco.svg" alt="" width="30" height="30" loading="lazy"><span>ANA<small>Atiende por la tienda</small></span></div>
-              <p class="burbuja cli">Hola, ¿tienen la cafetera en color negro?</p>
-              <p class="burbuja ana">Hola. Sí, quedan 4 en inventario. ¿Te aparto una?</p>
-              <p class="burbuja cli">Sí, paso a buscarla hoy.</p>
-              <p class="burbuja ana">Listo, queda apartada a tu nombre. Te esperamos hasta las 6 p. m.</p>
-              <p class="chat-nota">Conversación de ejemplo</p>
-            </div>
+            <div class="enlace" id="enlace" aria-hidden="true"><span>ADN tech</span><i></i><span>Empresario</span></div>
           </article>
           <article class="tarjeta verde">
             <h3>Mi rol</h3>
@@ -824,8 +838,44 @@ input[type=range]:focus-visible{outline:0}
   </div>
 </section>
 
+<!-- ═══ EN QUÉ HE PARTICIPADO ═══ -->
+<section class="band b-papel cred" id="participaciones" aria-labelledby="t-part">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <p class="ante">En qué he participado</p>
+      <h2 class="h2" id="t-part" data-split>Donde he <em>estado presente.</em></h2>
+    </div>
+    <div class="gafetes" id="gafetes">
+      <article class="gafete" style="--giro:-3deg"><div class="gafete-in">
+        <span class="mono"><span>Ganador</span><span>2026</span></span>
+        <h3>Hackathon ValenValley</h3>
+        <p>Premio al mejor proyecto usando ElevenLabs, con NIVEL.</p>
+        <div class="gafete-pie"><span>Aktham Ghanam</span><svg class="iso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg></div>
+      </div></article>
+      <article class="gafete" style="--giro:2deg"><div class="gafete-in">
+        <span class="mono"><span>Asistente</span></span>
+        <h3>AJE Venezuela</h3>
+        <p>Eventos empresariales.</p>
+        <div class="gafete-pie"><span>Aktham Ghanam</span><svg class="iso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg></div>
+      </div></article>
+      <article class="gafete" style="--giro:-1.5deg"><div class="gafete-in">
+        <span class="mono"><span>Conferencista</span></span>
+        <h3>Linko Cowork</h3>
+        <p>Conferencia junto a su CEO.</p>
+        <div class="gafete-pie"><span>Aktham Ghanam</span><svg class="iso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg></div>
+      </div></article>
+      <article class="gafete" style="--giro:2.5deg"><div class="gafete-in">
+        <span class="mono"><span>Conferencista</span></span>
+        <h3>Liceos</h3>
+        <p>Varias conferencias para estudiantes.</p>
+        <div class="gafete-pie"><span>Aktham Ghanam</span><svg class="iso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg></div>
+      </div></article>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ 8 · HACIA DÓNDE VOY ═══ -->
-<section class="band b-papel" id="vision" aria-labelledby="t-vision">
+<section class="band b-blanco" id="vision" aria-labelledby="t-vision">
   <div class="wrap sec">
     <div class="mision" id="mision" style="margin-top:0">
       <svg class="mision-iso iso" id="misionIso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg>
@@ -838,9 +888,10 @@ input[type=range]:focus-visible{outline:0}
         <p class="ante">Qué hago hoy para lograrlo</p>
       </div>
       <dl class="datos" style="margin-top:0">
-        <div data-rise><dt class="mono">Dirijo</dt><dd>Bytes Technology y el desarrollo de ANA.</dd></div>
-        <div data-rise><dt class="mono">Estudio</dt><dd>Economía, construyendo mis propias herramientas: cada tema termina en una gráfica que se puede mover.</dd></div>
-        <div data-rise><dt class="mono">Me mido</dt><dd>Llevo lo que construyo a competir. La última vez, el Hackathon ValenValley 2026.</dd></div>
+        <div data-rise><dt class="mono">Dirijo</dt><dd>Bytes Technology y el desarrollo de ANA AI.</dd></div>
+        <div data-rise><dt class="mono">Estudio</dt><dd>Economía en la Universidad de Carabobo, y cada tema lo convierto en una herramienta que se puede mover.</dd></div>
+        <div data-rise><dt class="mono">Comparto</dt><dd>Doy conferencias en liceos y espacios de emprendimiento.</dd></div>
+        <div data-rise><dt class="mono">Me mido</dt><dd>Llevo lo que construyo a competir. La última vez, premio al mejor proyecto con ElevenLabs.</dd></div>
       </dl>
     </div>
   </div>
@@ -864,7 +915,7 @@ input[type=range]:focus-visible{outline:0}
             </ol>
           </div>
           <div>
-            <h3>También estoy en</h3>
+            <h3>Directo y en redes</h3>
             <ul class="lista" id="redesLado"><li><a href="https://github.com/AkthamGhanam" target="_blank" rel="noopener">GitHub <small>@AkthamGhanam</small></a></li></ul>
           </div>
         </div>
@@ -947,15 +998,16 @@ input[type=range]:focus-visible{outline:0}
       <div class="pie-cols">
         <div class="pie-yo">
           <a class="brand" href="#inicio"><svg class="iso" viewBox="0 0 590 832" role="img" aria-label="Isotipo AKTHAM"><use href="#iso"/></svg><span>Aktham Ghanam</span></a>
-          <p>Economista y solucionador. Uno economía y tecnología para resolver problemas de empresas.</p>
+          <p>Uno economía y tecnología para resolver problemas de empresas. Desde Valencia, Venezuela.</p>
           <a class="btn" href="#contacto">Escríbeme <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
         </div>
         <nav aria-label="Secciones">
           <h3 class="mono">Explora</h3>
           <a href="#quien">Quién soy</a>
+          <a href="#historia">Mi historia</a>
           <a href="#pienso">Cómo pienso</a>
-          <a href="#resuelvo">Cómo leo un problema</a>
           <a href="#proyectos">Lo que he construido</a>
+          <a href="#participaciones">En qué he participado</a>
           <a href="#vision">A qué aspiro</a>
         </nav>
         <div>
@@ -990,8 +1042,8 @@ input[type=range]:focus-visible{outline:0}
   /* Datos de contacto. Al completarlos se activan los botones de envío y la lista "directo".
      whatsapp: solo dígitos con código de país (ej. 584121234567). Las redes llevan la dirección completa;
      las que queden vacías no se muestran. */
-  var CONTACTO={ whatsapp:'', correo:'' };
-  var REDES={ GitHub:'https://github.com/AkthamGhanam', YouTube:'', Instagram:'', X:'', Facebook:'' };
+  var CONTACTO={ whatsapp:'584121379799', whatsappVisible:'+58 412 137 9799', correo:'ghanamaktham@gmail.com' };
+  var REDES={ GitHub:'https://github.com/AkthamGhanam', YouTube:'https://www.youtube.com/@AkthamGhanam', Instagram:'https://www.instagram.com/aktham.abel/', X:'https://x.com/AkthamGhan14658', Facebook:'https://www.facebook.com/aktham.ghanam.2025/' };
 
   var root=document.documentElement, $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1104,6 +1156,8 @@ input[type=range]:focus-visible{outline:0}
   function enlace(nombre,href,detalle){ var a=document.createElement('a'); a.href=href; a.target='_blank'; a.rel='noopener'; a.textContent=nombre; if(detalle){ a.appendChild(document.createTextNode(' ')); var sm=document.createElement('small'); sm.textContent=detalle; a.appendChild(sm); } return a; }
   var redesLado=$('#redesLado'), pieRedes=$('#pieRedes');
   redesLado.textContent=''; pieRedes.textContent='';
+  if(CONTACTO.whatsapp){ var lw=document.createElement('li'); lw.appendChild(enlace('WhatsApp','https://wa.me/'+CONTACTO.whatsapp,CONTACTO.whatsappVisible||'')); redesLado.appendChild(lw); }
+  if(CONTACTO.correo){ var lc=document.createElement('li'); lc.appendChild(enlace('Correo','mailto:'+CONTACTO.correo,CONTACTO.correo)); redesLado.appendChild(lc); }
   Object.keys(REDES).forEach(function(k){
     if(!REDES[k]) return;
     var usuario=(REDES[k].replace(/\/+$/,'').split('/').pop()||'').replace(/^@/,'');
@@ -1255,9 +1309,6 @@ input[type=range]:focus-visible{outline:0}
     }
   }
 
-  /* progreso de lectura */
-  gsap.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
-
   /* ── menú ── */
   var burger=$('#burger'), menu=$('#menu'), abierto=false;
   var mm=gsap.matchMedia();
@@ -1308,7 +1359,7 @@ input[type=range]:focus-visible{outline:0}
     ScrollTrigger.batch('[data-rise]',{start:'top 92%',once:true,onEnter:function(els){ gsap.to(els,{y:0,opacity:1,duration:1.3,ease:'expo.out',stagger:.1,overwrite:true}); }});
 
     /* 1 · el dolor: cada frase toma el foco al pasar por el centro */
-    $('#dolores').classList.add('foco');
+    $$('.dolores').forEach(function(l){ l.classList.add('foco'); });
     $$('.dolor').forEach(function(d){
       ScrollTrigger.create({trigger:d,start:'top 66%',end:'bottom 40%',toggleClass:{targets:d,className:'on'}});
       gsap.from(d.children,{y:44,opacity:0,duration:1.2,ease:'expo.out',stagger:.07,scrollTrigger:{trigger:d,start:'top 90%'}});
@@ -1350,8 +1401,8 @@ input[type=range]:focus-visible{outline:0}
     gsap.fromTo('#bytesMarca',{yPercent:-12,rotate:-8},{yPercent:26,rotate:8,ease:'none',scrollTrigger:{trigger:'#bytes',start:'top bottom',end:'bottom top',scrub:true}});
     gsap.from('.bytes-top>*',{y:30,opacity:0,duration:1.2,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.bytes-top',start:'top 88%'}});
     gsap.from('#bytesGrid>.tarjeta',{y:80,opacity:0,duration:1.5,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'#bytesGrid',start:'top 86%'}});
-    gsap.from('.conecta li',{opacity:0,x:-24,duration:1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.conecta',start:'top 88%'}});
-    gsap.from('#chat .burbuja',{opacity:0,y:22,scale:.94,transformOrigin:function(i,el){return el.classList.contains('cli')?'100% 100%':'0% 100%'},duration:.7,ease:'back.out(1.4)',stagger:.75,scrollTrigger:{trigger:'#chat',start:'top 72%'}});
+    gsap.from('#enlace i',{scaleX:0,duration:1.6,ease:'expo.inOut',scrollTrigger:{trigger:'#enlace',start:'top 78%'}});
+    gsap.from('#enlace span',{opacity:0,y:18,duration:1,ease:'expo.out',stagger:.5,scrollTrigger:{trigger:'#enlace',start:'top 78%'}});
 
     /* 7 · el gráfico: se trazan los ejes, cada curva la dibuja un punto y al cruzarse aparece la solución.
        Después responde al cursor: si la curva de la tecnología se mueve, el punto de equilibrio se mueve con ella. */
@@ -1413,7 +1464,24 @@ input[type=range]:focus-visible{outline:0}
     gsap.from('.pie-top>*',{y:60,opacity:0,ease:'none',stagger:.1,scrollTrigger:{trigger:pie,start:pieST.start,end:function(){return ScrollTrigger.maxScroll(window)-pie.offsetHeight*.35},scrub:.6,invalidateOnRefresh:true}});
     gsap.from('.pie-cols>*',{y:50,opacity:0,ease:'none',stagger:.12,scrollTrigger:{trigger:pie,start:function(){return ScrollTrigger.maxScroll(window)-pie.offsetHeight*.75},end:function(){return ScrollTrigger.maxScroll(window)-pie.offsetHeight*.15},scrub:.6,invalidateOnRefresh:true}});
 
-/* 8 · misión */
+/* credenciales: caen, se balancean con el scroll y se inclinan hacia el cursor */
+    var gafetes=$$('.gafete'), giros=gafetes.map(function(g){return parseFloat(getComputedStyle(g).getPropertyValue('--giro'))||0}), vistaGaf=false;
+    gsap.set(gafetes,{rotation:function(i){return giros[i]}});
+    gsap.from(gafetes,{y:-260,rotation:function(i){return giros[i]+(i%2?-16:16)},opacity:0,duration:2,ease:'elastic.out(1,.45)',stagger:.13,scrollTrigger:{trigger:'#gafetes',start:'top 80%'}});
+    ScrollTrigger.create({trigger:'#gafetes',start:'top bottom',end:'bottom top',onToggle:function(st){vistaGaf=st.isActive},onUpdate:function(st){
+      var v=st.getVelocity(); if(!vistaGaf||Math.abs(v)<140) return;
+      var empuje=gsap.utils.clamp(-7,7,v/-320);
+      gsap.to(gafetes,{rotation:function(i){return giros[i]+empuje*(1+i*.22)},duration:.35,ease:'power2.out',overwrite:true,onComplete:function(){ gsap.to(gafetes,{rotation:function(i){return giros[i]},duration:2.6,ease:'elastic.out(1,.22)'}); }});
+    }});
+    if(fine){
+      gafetes.forEach(function(g){
+        var inn=g.querySelector('.gafete-in');
+        g.addEventListener('mousemove',function(e){ var r=g.getBoundingClientRect(), nx=(e.clientX-r.left)/r.width-.5, ny=(e.clientY-r.top)/r.height-.5; gsap.to(inn,{rotationY:nx*16,rotationX:ny*-12,duration:.6,ease:'power3.out'}); });
+        g.addEventListener('mouseleave',function(){ gsap.to(inn,{rotationY:0,rotationX:0,duration:1.3,ease:'elastic.out(1,.4)'}); });
+      });
+    }
+
+    /* 8 · misión */
     gsap.from('#mision',{scale:.94,duration:1.5,ease:'expo.out',scrollTrigger:{trigger:'#mision',start:'top 88%'}});
     gsap.fromTo('#misionIso',{yPercent:-30},{yPercent:-70,ease:'none',scrollTrigger:{trigger:'#mision',start:'top bottom',end:'bottom top',scrub:true}});
 

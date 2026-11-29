@@ -9,15 +9,17 @@ El sitio publicado en [akthamghanam.github.io/AkthamGhanam](https://akthamghanam
 Es una marca personal, así que todo va en primera persona. Después de la portada vienen:
 
 1. **Quién soy** y lo que creo: cuatro ideas que guían cómo trabajo.
-2. **Cómo pienso.** El gráfico donde se cruzan economía y tecnología.
-3. **Así leo un problema.** Cuatro ejemplos, leídos como economista y resueltos con tecnología.
-4. **Mi primera pregunta.** Una calculadora para ponerle número a un problema.
-5. **Cómo trabajo.** Cinco pasos.
-6. **Lo que he construido.** Proyectos con enlace a la demo y al código.
-7. **Bytes Technology**, la empresa que dirijo, y ANA.
-8. **A qué aspiro** y qué hago hoy para lograrlo.
-9. **Hablemos.** Un formulario con los datos de la persona, de qué quiere hablar y cómo prefiere que le respondan.
-10. **Pie de página.** Queda debajo y se revela cuando la sección de contacto se levanta.
+2. **Mi historia.** De Valencia y el primer sistema a los 12 años, a Bytes y la universidad.
+3. **Cómo pienso.** El gráfico donde se cruzan economía y tecnología.
+4. **Así leo un problema.** Cuatro ejemplos, leídos como economista y resueltos con tecnología.
+5. **Mi primera pregunta.** Una calculadora para ponerle número a un problema.
+6. **Cómo trabajo.** Cinco pasos.
+7. **Lo que he construido.** ANA AI, NIVEL, Education, Economía interactiva y WebMaind.
+8. **Bytes Technology**, la empresa que dirijo.
+9. **En qué he participado.** Credenciales de eventos y conferencias.
+10. **A qué aspiro** y qué hago hoy para lograrlo.
+11. **Hablemos.** Un formulario con los datos de la persona, de qué quiere hablar y cómo prefiere que le respondan.
+12. **Pie de página.** Queda debajo y se revela cuando la sección de contacto se levanta.
 
 ## Cómo se edita
 
@@ -51,12 +53,14 @@ Luego abre `http://localhost:8000` en el navegador.
     └── readme/           Capturas que usan los README
 ```
 
-## Datos que faltan por completar
+## Contacto y redes
 
-Están al inicio del script, al final de `src/page.html`. Mientras estén vacíos, la página no los muestra.
+Están al inicio del script, al final de `src/page.html`. Si alguno queda vacío, la página no lo muestra.
 
-- **`CONTACTO`**, con `whatsapp` y `correo`. Al llenarlo aparecen los botones «Enviar por WhatsApp» y «Enviar por correo» con el mensaje ya escrito, y la lista «Si prefieres, directo». El número va solo con dígitos y código de país.
-- **`REDES`**, con la dirección completa de GitHub (ya está), YouTube, Instagram, X y Facebook. Aparecen en el contacto y en el pie.
+- **`CONTACTO`**, con `whatsapp` (solo dígitos, con código de país), `whatsappVisible` (como se lee en pantalla) y `correo`. De ahí salen los botones «Enviar por WhatsApp» y «Enviar por correo» del formulario.
+- **`REDES`**, con la dirección completa de GitHub, YouTube, Instagram, X y Facebook. Aparecen en el contacto y en el pie.
+
+Si cambian las redes, se actualiza también la lista `REDES` al inicio de `build.py`, que es la que leen los buscadores.
 
 ## SEO
 

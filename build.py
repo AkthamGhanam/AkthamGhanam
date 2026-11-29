@@ -12,9 +12,12 @@ import pathlib
 import re
 
 URL = 'https://akthamghanam.github.io/AkthamGhanam/'
-TITULO = 'Aktham Ghanam | Economista, solucionador y CEO de Bytes Technology'
-DESCRIPCION = ('Soy Aktham Ghanam, economista y CEO de Bytes Technology. Uno economía y tecnología para resolver '
-               'problemas de empresas. Conoce cómo pienso, qué he construido y hablemos.')
+TITULO = 'Aktham Ghanam | Economía y tecnología · CEO de Bytes Technology'
+DESCRIPCION = ('Soy Aktham Ghanam, CEO de Bytes Technology y estudiante de Economía en Valencia, Venezuela. '
+               'Uno economía y tecnología para resolver problemas de empresas. Conoce mi historia y hablemos.')
+REDES = ['https://github.com/AkthamGhanam', 'https://www.youtube.com/@AkthamGhanam',
+         'https://www.instagram.com/aktham.abel/', 'https://x.com/AkthamGhan14658',
+         'https://www.facebook.com/aktham.ghanam.2025/']
 IMAGEN = URL + 'assets/img/og.jpg'
 
 root = pathlib.Path(__file__).parent
@@ -43,10 +46,14 @@ datos = {
         {'@type': 'WebSite', '@id': URL + '#sitio', 'url': URL, 'name': 'Aktham Ghanam', 'inLanguage': 'es'},
         {'@type': 'Person', '@id': URL + '#aktham', 'name': 'Aktham Ghanam', 'url': URL, 'image': IMAGEN,
          'jobTitle': 'CEO de Bytes Technology', 'description': DESCRIPCION,
-         'worksFor': {'@type': 'Organization', 'name': 'Bytes Technology'},
+         'worksFor': {'@type': 'Organization', 'name': 'Bytes Technology', 'foundingDate': '2024'},
+         'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Universidad de Carabobo'},
+         'birthPlace': {'@type': 'Place', 'name': 'Valencia, Carabobo, Venezuela'},
+         'homeLocation': {'@type': 'Place', 'name': 'Valencia, Venezuela'},
          'knowsAbout': ['Economía', 'Análisis económico para empresas', 'Automatización de procesos',
-                        'Inteligencia artificial aplicada a negocios', 'Sistemas a la medida'],
-         'sameAs': ['https://github.com/AkthamGhanam']},
+                        'Inteligencia artificial para empresas', 'Sistemas a la medida', 'Páginas web'],
+         'award': 'Premio al mejor proyecto usando ElevenLabs, Hackathon ValenValley 2026',
+         'sameAs': REDES},
         {'@type': 'ProfilePage', '@id': URL + '#perfil', 'url': URL, 'name': TITULO, 'inLanguage': 'es',
          'mainEntity': {'@id': URL + '#aktham'}, 'isPartOf': {'@id': URL + '#sitio'}},
     ],
@@ -68,7 +75,9 @@ doc = f'''<!DOCTYPE html>
 <meta property="og:type" content="profile">
 <meta property="profile:first_name" content="Aktham">
 <meta property="profile:last_name" content="Ghanam">
-<meta property="og:locale" content="es_ES">
+<meta property="og:locale" content="es_VE">
+<meta name="geo.region" content="VE-G">
+<meta name="geo.placename" content="Valencia, Venezuela">
 <meta property="og:site_name" content="Aktham Ghanam">
 <meta property="og:title" content="{TITULO}">
 <meta property="og:description" content="{DESCRIPCION}">

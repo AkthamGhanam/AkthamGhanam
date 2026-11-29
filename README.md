@@ -4,36 +4,45 @@
 
 # Hola, soy Aktham Ghanam
 
-**Economista y solucionador.** Leo un negocio desde sus números y lo resuelvo con tecnología. Soy CEO de **Bytes Technology**.
+**Economista en formación y solucionador.** Leo un negocio desde sus números y lo resuelvo con tecnología. Soy CEO de **Bytes Technology** y escribo desde Valencia, Venezuela.
 
 **[Mi sitio](https://akthamghanam.github.io/AkthamGhanam/)** · **[Hablemos](https://akthamghanam.github.io/AkthamGhanam/#contacto)**
 
 ## En qué estoy
 
-- Dirijo **Bytes Technology**, donde creamos soluciones de tecnología para empresas: sistemas a la medida, páginas web e inteligencia artificial.
-- Construyo **ANA**, la inteligencia artificial de Bytes. Se conecta a lo que un negocio ya tiene, conversa con sus clientes y se encarga de las tareas que se repiten.
-- Armo **Economía interactiva**, mis herramientas para estudiar economía con tablas y gráficas que responden al mover cada variable.
+- Dirijo **Bytes Technology**, una startup colombo-venezolana que nació en 2024 junto a Juan Camilo. Creamos tecnología para empresas.
+- Construyo **ANA AI**, una inteligencia artificial enfocada únicamente en empresas. Enlaza el ADN tech del negocio con el empresario.
+- Estudio **Economía** en la Universidad de Carabobo, y cada tema que aprendo lo convierto en una herramienta.
 
-## Proyectos
+## Mi historia, en corto
+
+Empecé con la tecnología a los 12 años, con un sistema sencillo para que las tiendas pequeñas organizaran los procesos que llevaban a mano. Ahí entendí que la economía de un negocio se puede ordenar con tecnología, y desde entonces hago eso mismo, a otra escala.
+
+## Lo que he construido
 
 | Proyecto | Qué es |
 | --- | --- |
-| **[Kiosko con ANA](https://github.com/AkthamGhanam/kiosko)** | Kiosko de autoservicio para una tienda de especias. Lo atiende ANA, una asistente virtual en 3D que habla, escucha y toma pedidos; al confirmar, el inventario se descuenta solo. |
-| **[NIVEL](https://github.com/AkthamGhanam/NIVEL)** | Plataforma donde trabajadores de oficios se registran hablando con un agente de voz y los contratistas arman su cuadrilla en minutos. Demo de Bytes Technology para el Hackathon ValenValley 2026. |
-| **[Economía interactiva](https://github.com/AkthamGhanam/economia)** | Oferta y demanda, elasticidad, costos, inflación y más, con fórmulas que se modifican con sliders y gráficas en tiempo real. [Verla en línea](https://akthamghanam.github.io/economia/). |
-| **[Economía 02](https://github.com/AkthamGhanam/sistema-de-economia-02)** | Portal académico universitario: materias por semestre, clases, materiales de apoyo y calendario de evaluaciones. |
-| **[WebTorama](https://github.com/AkthamGhanam/WebTorama)** | Página de inicio inmersiva para Torama Agency: al bajar, la cámara cruza un túnel de torii que va de la noche al amanecer. |
+| **ANA AI** | Inteligencia artificial enfocada únicamente en empresas. |
+| **[NIVEL](https://github.com/AkthamGhanam/NIVEL)** | Plataforma donde trabajadores de oficios se registran hablando con un agente de voz y los contratistas arman su cuadrilla en minutos. Premio al mejor proyecto usando ElevenLabs en el Hackathon ValenValley 2026. |
+| **Education** | Sistema de educación para universidades: un ecosistema completo con todos los deberes, los apuntes y los materiales en un solo lugar. |
+| **[Economía interactiva](https://github.com/AkthamGhanam/economia)** | Oferta y demanda, elasticidad, costos, inflación y más, con gráficas que responden al mover cada variable. [Verla en línea](https://akthamghanam.github.io/economia/). |
+| **WebMaind** | Mi servicio de creación de páginas web. |
+
+## Dónde he estado
+
+- **Hackathon ValenValley 2026.** Premio al mejor proyecto usando ElevenLabs, con NIVEL.
+- **AJE Venezuela.** Eventos empresariales.
+- **Linko Cowork.** Conferencia junto a su CEO.
+- **Liceos.** Varias conferencias para estudiantes.
 
 ## Cómo trabajo
 
-**Escuchar → Medir → Diseñar → Construir → Acompañar.** La tecnología llega cuando ya sé qué hay que resolver, y lo que aprendo al acompañar me devuelve al primer paso.
-
-## Con qué construyo
-
-Next.js y Node.js, 3D en el navegador, agentes de voz con ElevenLabs, modelos de lenguaje, SQLite y mucho HTML, CSS y JavaScript sin framework.
+**Escucho → Mido → Diseño → Construyo → Acompaño.** La tecnología llega cuando ya sé qué hay que resolver, y lo que aprendo al acompañar me devuelve al primer paso.
 
 ## Hablemos
 
-Si tu empresa tiene un problema que resolver, cuéntamelo en dos líneas desde el [formulario de mi sitio](https://akthamghanam.github.io/AkthamGhanam/#contacto). Hablas directamente conmigo.
+Escríbeme desde el [formulario de mi sitio](https://akthamghanam.github.io/AkthamGhanam/#contacto), por [WhatsApp](https://wa.me/584121379799) o a ghanamaktham@gmail.com.
+
+[YouTube](https://www.youtube.com/@AkthamGhanam) · [Instagram](https://www.instagram.com/aktham.abel/) · [X](https://x.com/AkthamGhan14658) · [Facebook](https://www.facebook.com/aktham.ghanam.2025/)
 
 <sub>Este repositorio también guarda el código de mi sitio. Cómo editarlo está en <a href="src/README.md">src/README.md</a>.</sub>
