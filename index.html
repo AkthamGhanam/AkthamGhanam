@@ -318,11 +318,18 @@ input[type=range]:focus-visible{outline:0}
 .cv{fill:none;stroke-width:3.4;stroke-linecap:round}
 .cv.e{stroke:var(--oro)}
 .cv.t{stroke:var(--verde)}
-.proj{fill:none;stroke:var(--tinta);stroke-width:1;stroke-dasharray:4 5}
+.proj{fill:none;stroke:var(--tinta);stroke-width:1;opacity:.55}
+.pen.e{fill:var(--oro)}
+.pen.t{fill:var(--verde)}
+.anillo{fill:none;stroke:var(--verde);stroke-width:2;transform-box:fill-box;transform-origin:center}
+.ticks path{fill:none;stroke:var(--tinta);stroke-width:1;opacity:.4}
+.eq-pista{margin-top:.7rem;color:var(--tinta-2)}
+#eqSvg{touch-action:pan-y}
 .eq-fig text{font-family:var(--mono);font-size:12.5px;fill:var(--tinta)}
 .eq-fig text.nm{font-family:var(--serif);font-style:italic;font-size:22px}
 .eq-fig text.sol{font-family:var(--serif);font-weight:600;font-size:24px}
 .pt{fill:var(--tinta);transform-box:fill-box;transform-origin:center}
+.eq-fig text.sol,.eq-fig .pt{pointer-events:none}
 .versus{border-top:1px solid var(--tinta)}
 .versus li{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:.4rem clamp(1rem,2.4vw,2.4rem);padding:clamp(1.2rem,2vw,1.8rem) 0;border-bottom:1px solid var(--linea);align-items:baseline}
 .versus b{font-family:var(--serif);font-weight:500;font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.15}
@@ -357,66 +364,81 @@ input[type=range]:focus-visible{outline:0}
 .faq .resp{overflow:hidden}
 .faq .resp p{padding:0 clamp(0px,6vw,5rem) clamp(1.3rem,2.2vw,2rem) 0;font-size:clamp(1.02rem,1.25vw,1.16rem);color:var(--tinta-2);max-width:44em}
 
-/* 10 · contacto: tres preguntas */
+/* 9 · hablemos: un formulario de los de siempre, bien hecho */
+.cola{position:relative}
+.cola>.band{z-index:1;border-radius:var(--R);padding-bottom:0}
 .cta-t{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,8.2vw,8.2rem);line-height:1;margin-top:clamp(1.2rem,2.6vw,2.6rem);letter-spacing:-.02em}
 .cta-t em{font-style:italic;font-weight:400}
 .cta-t .q{color:#9bd67f}
-.con-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(2.4rem,6vw,7rem);margin-top:clamp(2.6rem,5vw,5rem);align-items:start}
-.asis{background:var(--blanco);color:var(--tinta);border-radius:var(--R);padding:clamp(1.3rem,3.2vw,3.2rem);display:grid;gap:clamp(1.3rem,2.4vw,2.2rem)}
-.asis-top{display:flex;align-items:center;gap:1.2rem}
-.asis-top .mono{color:var(--tinta-2);white-space:nowrap}
-.barra{flex:1;height:3px;border-radius:3px;background:var(--platino);overflow:hidden}
-.barra i{display:block;height:100%;width:100%;background:var(--verde);transform:scaleX(.333);transform-origin:left;transition:transform .7s var(--suave)}
-.paso-f{display:none}
-.paso-f.on{display:grid;gap:clamp(1.1rem,2vw,1.7rem)}
-.paso-f h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3.4vw,3rem);line-height:1.08}
-.paso-f h3 em{font-style:italic;font-weight:400}
-.paso-f .ayuda{color:var(--tinta-2);margin-top:-.5rem}
-.elige{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
-.elige label{position:relative;cursor:pointer;display:block}
-.elige label:last-child{grid-column:1/-1}
-.elige input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.elige span{display:flex;flex-direction:column;gap:.25rem;height:100%;border-radius:clamp(14px,1.4vw,20px);padding:1.05em 1.2em;background:var(--papel);box-shadow:inset 0 0 0 1px transparent;transition:background .35s,color .35s,box-shadow .35s,transform .5s var(--suave)}
-.elige span b{font-weight:600;font-size:1.02rem;line-height:1.25}
-.elige span small{font-size:.9rem;opacity:.7;line-height:1.35}
-.elige label:hover span{box-shadow:inset 0 0 0 1px var(--tinta)}
-.elige input:checked+span{background:var(--onix);color:#fff}
-.elige input:focus-visible+span{outline:2px solid var(--verde);outline-offset:3px}
-.campo-f{display:grid;gap:.5rem}
-.campo-f label,.canal legend{font-size:.95rem;font-weight:500;padding:0}
-.campo-f input,.campo-f textarea{width:100%;border:0;border-radius:clamp(12px,1.2vw,16px);background:var(--papel);padding:1em 1.1em;font-size:1.05rem;line-height:1.45;color:var(--tinta);color-scheme:light;resize:none;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .3s,background .3s}
-.campo-f input::placeholder,.campo-f textarea::placeholder{color:rgba(11,11,12,.42)}
-.campo-f input:focus,.campo-f textarea:focus{outline:0;background:#fff;box-shadow:inset 0 0 0 2px var(--verde)}
-.dos-campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
-.canal{border:0;margin:0;padding:0;min-width:0;display:grid;gap:.6rem}
-.segm{display:inline-flex;background:var(--papel);border-radius:99px;padding:4px;justify-self:start}
-.segm label{position:relative;cursor:pointer}
-.segm input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.segm span{display:block;border-radius:99px;padding:.65em 1.3em;font-weight:500;font-size:.95rem;line-height:1.1;transition:background .35s,color .35s}
-.segm input:checked+span{background:var(--onix);color:#fff}
-.segm input:focus-visible+span{outline:2px solid var(--verde);outline-offset:2px}
-.calc-chip{display:flex;align-items:flex-start;gap:.8rem;background:var(--arena);border-radius:clamp(12px,1.2vw,16px);padding:.9em 1.1em;font-size:.95rem}
-.calc-chip button{margin-left:auto;font-weight:600;text-decoration:underline;white-space:nowrap}
-.vista{background:var(--papel);border-radius:clamp(14px,1.4vw,20px);padding:clamp(1rem,1.8vw,1.5rem);font-size:1.05rem;line-height:1.6;white-space:pre-wrap}
-.aviso{font-weight:500;color:#9a3412}
-.asis-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.asis-nav .atras{font-weight:500;text-decoration:underline;text-underline-offset:.3em;padding:.6em 0}
-.acciones{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
-.acciones .btn,.asis-nav .btn{padding:1.15em 1.9em;font-size:1rem}
-.despues{display:grid;gap:clamp(1.6rem,3vw,2.6rem)}
-.despues h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.15}
-.despues ol{margin-top:1rem;border-top:1px solid var(--linea-osc);counter-reset:d}
-.despues ol li{counter-increment:d;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.4rem;padding:1rem 0;border-bottom:1px solid var(--linea-osc)}
-.despues ol li::before{content:"0" counter(d);font-family:var(--mono);font-size:.8rem;color:#9bd67f;padding-top:.3em}
+.con-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(2.4rem,6vw,7rem);margin-top:clamp(2.6rem,5vw,5rem);align-items:start}
+.con-lado{display:grid;gap:clamp(1.8rem,3vw,2.8rem);position:sticky;top:clamp(90px,14vh,140px)}
+.con-lado h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.15}
+.con-lado ol{margin-top:1rem;border-top:1px solid var(--linea-osc);counter-reset:d}
+.con-lado ol li{counter-increment:d;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.4rem;padding:1rem 0;border-bottom:1px solid var(--linea-osc)}
+.con-lado ol li::before{content:"0" counter(d);font-family:var(--mono);font-size:.8rem;color:#9bd67f;padding-top:.3em}
 .lista{margin-top:1rem;border-top:1px solid var(--linea-osc)}
 .lista li{border-bottom:1px solid var(--linea-osc)}
-.lista a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.95rem 0;font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.15;transition:padding-left .5s var(--suave),color .3s}
+.lista a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.9rem 0;font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.15;transition:padding-left .5s var(--suave),color .3s}
 .lista a small{font-family:var(--mono);font-size:.8rem;opacity:.75}
-.lista a:hover{padding-left:.5em;color:#9bd67f}
-.pie{position:relative;z-index:1;background:var(--onix);color:#fff;border-radius:var(--R) var(--R) 0 0;margin-top:calc(var(--R) * -1)}
-.pie .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem 2.5rem;flex-wrap:wrap;padding-block:clamp(22px,2.8vw,38px);padding-bottom:calc(clamp(22px,2.8vw,38px) + env(safe-area-inset-bottom,0px));font-size:.88rem}
-.pie svg{width:26px}
-.pie .marca{display:flex;align-items:center;gap:1rem}
+.lista a:hover,.lista a:focus-visible{padding-left:.5em;color:#9bd67f}
+.form{background:var(--blanco);color:var(--tinta);border-radius:var(--R);padding:clamp(1.3rem,3.4vw,3.4rem)}
+.campos{display:grid;gap:clamp(1.3rem,2.2vw,2rem)}
+.fila2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.3rem,2.2vw,2rem) clamp(.9rem,1.6vw,1.4rem);align-items:start}
+.campo-f{display:grid;gap:.5rem}
+.campo-f label,.grupo legend{font-size:.92rem;font-weight:600;padding:0;line-height:1.3}
+.campo-f label small{font-weight:400;color:var(--tinta-2);font-size:inherit}
+.campo-f input,.campo-f textarea{width:100%;border:0;border-radius:clamp(12px,1.2vw,16px);background:var(--papel);padding:1em 1.1em;font-size:1.05rem;line-height:1.45;color:var(--tinta);color-scheme:light;resize:vertical;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .3s,background .3s}
+.campo-f textarea{min-height:8.5em}
+.campo-f input::placeholder,.campo-f textarea::placeholder{color:rgba(11,11,12,.42)}
+.campo-f input:hover,.campo-f textarea:hover{box-shadow:inset 0 0 0 1px var(--linea)}
+.campo-f input:focus,.campo-f textarea:focus{outline:0;background:#fff;box-shadow:inset 0 0 0 2px var(--verde)}
+.campo-f.mal input,.campo-f.mal textarea{box-shadow:inset 0 0 0 2px #b45309;background:#fff}
+.err{font-size:.86rem;font-weight:500;color:#9a3412}
+.grupo{border:0;margin:0;padding:0;min-width:0;display:grid;gap:.7rem;align-content:start}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:block;border-radius:99px;padding:.75em 1.15em;font-weight:500;font-size:.93rem;line-height:1.1;background:var(--papel);box-shadow:inset 0 0 0 1px transparent;transition:background .35s,color .35s,box-shadow .35s}
+.chips label:hover span{box-shadow:inset 0 0 0 1px var(--tinta)}
+.chips input:checked+span{background:var(--onix);color:#fff;box-shadow:none}
+.chips input:focus-visible+span{outline:2px solid var(--verde);outline-offset:3px}
+.calc-chip{display:flex;align-items:flex-start;gap:.8rem;background:var(--arena);border-radius:clamp(12px,1.2vw,16px);padding:.9em 1.1em;font-size:.95rem}
+.calc-chip button{margin-left:auto;font-weight:600;text-decoration:underline;white-space:nowrap}
+.form-pie{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap;padding-top:clamp(1.1rem,2vw,1.6rem);border-top:1px solid var(--linea)}
+.form-pie p{font-size:.88rem;color:var(--tinta-2)}
+.form .btn{padding:1.15em 1.9em;font-size:1rem}
+.hecho{display:grid;gap:clamp(1rem,1.8vw,1.5rem)}
+.hecho .mono{color:var(--tinta-2)}
+.hecho h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.08}
+.vista{background:var(--papel);border-radius:clamp(14px,1.4vw,20px);padding:clamp(1rem,1.8vw,1.5rem);font-size:1.05rem;line-height:1.6;white-space:pre-wrap}
+.acciones{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:center}
+.atras{font-weight:500;text-decoration:underline;text-underline-offset:.3em;padding:.6em 0}
+
+/* pie de página: queda debajo y la sección de contacto se levanta para mostrarlo */
+.pie{position:relative;z-index:0;background:var(--onix);color:#fff;overflow:hidden;margin-top:calc(var(--R) * -1);padding-top:var(--R)}
+.pie.revela{position:sticky;bottom:0}
+.pie-pat{position:absolute;inset:0;background:url(assets/brand/aktham-patron.svg) center/300px;opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000,transparent 62%);mask-image:linear-gradient(180deg,#000,transparent 62%)}
+.pie-in{position:relative;padding-top:clamp(40px,4.6vw,72px)}
+.pie-top{display:flex;justify-content:space-between;align-items:center;gap:1.6rem 3rem;padding-right:clamp(0px,7vw,104px)}
+.pie-frase{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3.5vw,3.2rem);line-height:1.12;max-width:20em;text-wrap:balance}
+.pie-frase em{font-style:italic;font-weight:400;color:var(--verde)}
+.arriba{flex:none;width:clamp(62px,6vw,92px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--linea-osc);transition:background .45s,box-shadow .45s}
+.arriba svg{width:26%;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .6s var(--suave)}
+.arriba:hover,.arriba:focus-visible{background:var(--verde);box-shadow:none}
+.arriba:hover svg{transform:translateY(-18%)}
+.pie-cols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:2.4rem clamp(1.4rem,4vw,5rem);margin-top:clamp(2rem,3.2vw,3rem);padding-top:clamp(1.8rem,2.6vw,2.4rem);border-top:1px solid var(--linea-osc)}
+.pie-cols h3{color:var(--claro-2);margin-bottom:1rem;font-weight:400}
+.pie-cols nav a,.pie-cols div:not(.pie-yo) a{display:block;width:fit-content;padding:.32em 0;font-size:1.05rem;position:relative;transition:color .3s,transform .5s var(--suave)}
+.pie-cols nav a:hover,.pie-cols div:not(.pie-yo) a:hover{color:#8fd36f;transform:translateX(.35em)}
+.pie-yo{display:grid;gap:1.2rem;justify-items:start;align-content:start}
+.pie-yo .brand{font-size:1.15rem}
+.pie-yo .brand svg{width:26px}
+.pie-yo p{color:var(--claro-2);max-width:23em}
+.pie-nombre{position:relative;font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,12.1vw,13.6rem);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-align:center;margin-top:clamp(1.4rem,2.2vw,2.2rem);user-select:none}
+.pie-nombre .hueco{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.42)}
+.pie-nombre .lleno{position:absolute;inset:0;color:#fff}
+.js .pie-nombre .lleno{clip-path:inset(0 100% 0 0)}
+.pie-base{display:flex;justify-content:space-between;align-items:center;gap:.6rem 2rem;flex-wrap:wrap;margin-top:clamp(.6rem,1.4vw,1.4rem);padding-block:clamp(18px,2vw,28px) calc(clamp(18px,2vw,28px) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--linea-osc);font-size:.86rem;color:var(--claro-2)}
 
 /* ── adaptación ───────────────────────────────────────── */
 @media (max-width:900px){
@@ -451,8 +473,12 @@ input[type=range]:focus-visible{outline:0}
   .obra-in h3{margin-top:1.6rem}
   .conecta li,.versus li,.datos div{grid-template-columns:minmax(0,1fr)}
   .datos{margin-top:0}
-  .elige,.dos-campos{grid-template-columns:minmax(0,1fr)}
-  .asis-nav .btn,.acciones .btn{flex:1 1 100%}
+  .fila2{grid-template-columns:minmax(0,1fr)}
+  .con-lado{position:static}
+  .form-pie .btn,.acciones .btn{flex:1 1 100%}
+  .pie-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pie-yo{grid-column:1/-1}
+  .pie-base{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -581,21 +607,27 @@ input[type=range]:focus-visible{outline:0}
     </div>
     <div class="porque">
       <figure class="eq-fig" id="eqFig">
-        <svg viewBox="0 0 620 500" role="img" aria-label="Gráfico: la curva de la economía baja, la de la tecnología sube y se cruzan en un punto llamado solución">
-          <path class="ax" d="M120 34V450H596M114 44l6-10 6 10M586 444l10 6-10 6"/>
-          <path class="proj" id="proj" d="M120 240H362V450"/>
+        <svg id="eqSvg" viewBox="0 0 620 500" role="img" aria-label="Gráfico: la curva de la economía baja, la de la tecnología sube y se cruzan en un punto llamado solución">
+          <g id="eqTicks" class="ticks" aria-hidden="true">
+            <path d="M120 390h-7M120 330h-7M120 270h-7M120 210h-7M120 150h-7M120 90h-7M180 450v7M240 450v7M300 450v7M360 450v7M420 450v7M480 450v7M540 450v7"/>
+          </g>
+          <path class="ax" id="eqAx" pathLength="1" d="M120 34V450H596"/>
+          <path class="ax" id="eqFl" d="M114 44l6-10 6 10M586 444l10 6-10 6"/>
+          <path class="proj" id="proj" pathLength="1" d="M120 240H362V450"/>
           <path class="cv e" id="cvE" pathLength="1" d="M160 80C280 130 390 300 570 400"/>
           <path class="cv t" id="cvT" pathLength="1" d="M160 400C280 350 390 180 570 80"/>
+          <circle class="pen e" id="penE" r="6.5" cx="160" cy="80"/>
+          <circle class="pen t" id="penT" r="6.5" cx="160" cy="400"/>
           <text class="nm" id="nmE" x="170" y="62">Economía</text>
           <text class="nm" id="nmT" x="570" y="62" text-anchor="end">Tecnología</text>
-          <g id="eqPt">
-            <circle class="pt" id="eqDot" cx="362" cy="240" r="8"/>
-            <text class="sol" x="384" y="247">Solución</text>
-            <text x="108" y="244" text-anchor="end">el problema</text>
-            <text x="362" y="474" text-anchor="middle">la herramienta</text>
-          </g>
+          <circle class="anillo" id="eqRing" cx="362" cy="240" r="9"/>
+          <circle class="pt" id="eqDot" cx="362" cy="240" r="8"/>
+          <text class="sol" id="lblSol" x="384" y="247">Solución</text>
+          <text id="lblProb" x="108" y="244" text-anchor="end">el problema</text>
+          <text id="lblHerr" x="362" y="474" text-anchor="middle">la herramienta</text>
         </svg>
         <figcaption><b>Fig. 1.</b> Lo que el negocio necesita y lo que la tecnología puede hacer. Donde se cruzan, trabajo yo.</figcaption>
+        <p class="eq-pista mono" id="eqPista" hidden>Mueve el cursor sobre el gráfico: cuando la tecnología cambia, la solución se mueve.</p>
       </figure>
       <ul class="versus">
         <li data-rise><b>La economía pregunta</b><span>Me enseñó a preguntar antes de construir: cuánto cuesta, a quién le sirve y qué pasa si no se hace.</span></li>
@@ -726,11 +758,11 @@ input[type=range]:focus-visible{outline:0}
     </div>
     <div class="obras" id="obras">
       <article class="obra o-carbon on">
-        <button class="obra-lomo" type="button" aria-expanded="true"><span class="mono">01</span><b>Kiosko con ANA</b></button>
+        <button class="obra-lomo" type="button" aria-expanded="true"><span class="mono">01</span><b>ANA AI</b></button>
         <div class="obra-in">
           <span class="mono">Inteligencia artificial · Voz · Inventario</span>
-          <h3>Kiosko con ANA</h3>
-          <p>Un kiosko de autoservicio para una tienda de especias. Lo atiende ANA, una asistente virtual en 3D que habla, escucha y toma pedidos. Al confirmar, el inventario se descuenta solo.</p>
+          <h3>ANA AI</h3>
+          <p>La inteligencia artificial que construimos en Bytes. Se conecta a las redes, las cámaras y el inventario de un negocio, conversa con sus clientes y se encarga de lo que se repite. Puedes probarla atendiendo un kiosko.</p>
           <div class="links"><a class="btn" href="https://kiosko-eta.vercel.app" target="_blank" rel="noopener">Probar la demo <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a><a class="flecha" href="https://github.com/AkthamGhanam/kiosko" target="_blank" rel="noopener"><span>Ver el código</span></a></div>
         </div>
       </article>
@@ -743,8 +775,16 @@ input[type=range]:focus-visible{outline:0}
           <div class="links"><a class="flecha" href="https://github.com/AkthamGhanam/NIVEL" target="_blank" rel="noopener"><span>Ver el código</span></a></div>
         </div>
       </article>
+      <article class="obra o-grafito">
+        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">03</span><b>Education</b></button>
+        <div class="obra-in">
+          <span class="mono">Sistema de educación</span>
+          <h3>Education</h3>
+          <p>Mi sistema de educación: una plataforma para organizar cómo se enseña y cómo se aprende.</p>
+        </div>
+      </article>
       <article class="obra o-oro">
-        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">03</span><b>Economía interactiva</b></button>
+        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">04</span><b>Economía interactiva</b></button>
         <div class="obra-in">
           <span class="mono">Economía · Gráficas en tiempo real</span>
           <h3>Economía interactiva</h3>
@@ -752,22 +792,12 @@ input[type=range]:focus-visible{outline:0}
           <div class="links"><a class="btn negro" href="https://akthamghanam.github.io/economia/" target="_blank" rel="noopener">Verla en línea <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a><a class="flecha" href="https://github.com/AkthamGhanam/economia" target="_blank" rel="noopener"><span>Ver el código</span></a></div>
         </div>
       </article>
-      <article class="obra o-grafito">
-        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">04</span><b>Economía 02</b></button>
-        <div class="obra-in">
-          <span class="mono">Sistema a la medida · Portal académico</span>
-          <h3>Economía 02</h3>
-          <p>Un portal universitario donde los estudiantes encuentran sus materias por semestre, el contenido de cada clase, los materiales de apoyo y el calendario de evaluaciones.</p>
-          <div class="links"><a class="flecha" href="https://github.com/AkthamGhanam/sistema-de-economia-02" target="_blank" rel="noopener"><span>Ver el código</span></a></div>
-        </div>
-      </article>
       <article class="obra o-niebla">
-        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">05</span><b>WebTorama</b></button>
+        <button class="obra-lomo" type="button" aria-expanded="false"><span class="mono">05</span><b>WebMaind</b></button>
         <div class="obra-in">
-          <span class="mono">Página web · Experiencia inmersiva</span>
-          <h3>WebTorama</h3>
-          <p>La página de inicio de Torama Agency. Al bajar, la cámara cruza un túnel de torii sobre el agua que va de la noche al amanecer.</p>
-          <div class="links"><a class="flecha" href="https://github.com/AkthamGhanam/WebTorama" target="_blank" rel="noopener"><span>Ver el código</span></a></div>
+          <span class="mono">Páginas web · Optimización</span>
+          <h3>WebMaind</h3>
+          <p>Mi servicio de creación de páginas web: sitios rápidos, optimizados y pensados para que los encuentren.</p>
         </div>
       </article>
     </div>
@@ -850,94 +880,138 @@ input[type=range]:focus-visible{outline:0}
 </main>
 
 <!-- ═══ 9 · HABLEMOS ═══ -->
-<footer>
+<div class="cola">
   <section class="band b-verde" id="contacto" aria-labelledby="t-contacto">
     <div class="wrap sec">
       <p class="ante">Hablemos</p>
       <h2 class="cta-t" id="t-contacto" data-split><span class="nw"><span class="q">¿</span>De</span> qué <span class="nw"><em>hablamos</em><span class="q">?</span></span></h2>
-      <p class="lead" data-rise style="margin-top:clamp(1.2rem,2.2vw,2rem);opacity:.9">Escríbeme. El mensaje me llega directo a mí.</p>
       <div class="con-grid">
-        <form class="asis" id="form" novalidate data-rise>
-          <div class="asis-top"><span class="mono" id="pasoTxt">Pregunta 1 de 3</span><div class="barra" aria-hidden="true"><i id="barra"></i></div></div>
-
-          <div class="pasos" id="pasos">
-            <fieldset class="paso-f on" data-paso="0" style="border:0;margin:0;padding:0;min-width:0">
-              <legend class="sr">De qué quieres hablar</legend>
-              <h3 aria-hidden="true">¿De qué quieres <em>hablar?</em></h3>
-              <div class="elige" id="temas">
-                <label><input type="radio" name="tema" id="t-problema" value="un problema de mi empresa"><span><b>Un problema de mi empresa</b><small>Quiero que lo veas</small></span></label>
-                <label><input type="radio" name="tema" id="t-proyecto" value="un proyecto o una idea"><span><b>Un proyecto o una idea</b><small>Construir algo juntos</small></span></label>
-                <label><input type="radio" name="tema" id="t-evento" value="una charla o un evento"><span><b>Una charla o un evento</b><small>Invitarte a participar</small></span></label>
-                <label><input type="radio" name="tema" id="t-colab" value="una colaboración"><span><b>Una colaboración</b><small>Medios, alianzas, contenido</small></span></label>
-                <label><input type="radio" name="tema" id="t-saludo" value="saludarte"><span><b>Solo saludar</b><small>También vale</small></span></label>
-              </div>
-            </fieldset>
-
-            <div class="paso-f" data-paso="1">
-              <h3>Cuéntame <em>lo esencial.</em></h3>
-              <p class="ayuda">Una o dos líneas bastan. Si prefieres contarlo hablando, sáltate este paso.</p>
-              <div class="calc-chip" id="calcChip" hidden><span id="calcChipTxt"></span><button type="button" id="calcChipX">Quitar</button></div>
-              <div class="campo-f"><label for="f-detalle">Tu mensaje</label><textarea id="f-detalle" name="detalle" rows="4" placeholder="Lo que quieras contarme."></textarea></div>
-            </div>
-
-            <div class="paso-f" data-paso="2">
-              <h3>¿Quién me <em>escribe?</em></h3>
-              <div class="dos-campos">
-                <div class="campo-f"><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellido"></div>
-                <div class="campo-f"><label for="f-empresa">Tu empresa o proyecto (opcional)</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder="De dónde me escribes"></div>
-              </div>
-              <fieldset class="canal">
-                <legend>¿Por dónde te respondo?</legend>
-                <div class="segm">
-                  <label><input type="radio" name="canal" id="c-wa" value="whatsapp" checked><span>WhatsApp</span></label>
-                  <label><input type="radio" name="canal" id="c-correo" value="correo"><span>Correo</span></label>
-                </div>
-                <div class="campo-f"><label class="sr" for="f-contacto">Tu número o correo</label><input id="f-contacto" name="contacto" type="text" inputmode="tel" autocomplete="tel" placeholder="Tu número, con código de país"></div>
-              </fieldset>
-            </div>
-
-            <div class="paso-f" data-paso="3">
-              <h3>Listo. <em>Así me llega.</em></h3>
-              <p class="vista" id="vista" aria-live="polite"></p>
-              <div class="acciones">
-                <a class="btn sobre-claro" id="enviarWa" href="#contacto" target="_blank" rel="noopener" hidden>Enviar por WhatsApp <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-                <a class="btn sobre-claro" id="enviarCorreo" href="#contacto" hidden>Enviar por correo <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-                <button class="btn sobre-claro" type="button" id="copiarMsg"><span>Copiar mensaje</span></button>
-              </div>
-            </div>
-          </div>
-
-          <p class="aviso" id="aviso" role="alert" hidden></p>
-          <div class="asis-nav" id="asisNav">
-            <button class="atras" type="button" id="atras" hidden>Volver</button>
-            <button class="btn sobre-claro" type="button" id="sig" style="margin-left:auto">Continuar <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></button>
-          </div>
-        </form>
-
-        <div class="despues" data-rise>
+        <div class="con-lado" data-rise>
+          <p class="lead" style="opacity:.92">Déjame tus datos y cuéntame qué tienes en mente. El mensaje me llega directo a mí.</p>
           <div>
             <h3>Qué pasa después</h3>
             <ol>
               <li>Leo tu mensaje yo mismo.</li>
-              <li>Te respondo por el canal que elijas.</li>
+              <li>Te respondo por el medio y en el horario que prefieras.</li>
             </ol>
           </div>
-          <div id="directosCaja" hidden>
-            <h3>Dónde encontrarme</h3>
-            <ul class="lista" id="directos"></ul>
+          <div>
+            <h3>También estoy en</h3>
+            <ul class="lista" id="redesLado"><li><a href="https://github.com/AkthamGhanam" target="_blank" rel="noopener">GitHub <small>@AkthamGhanam</small></a></li></ul>
           </div>
         </div>
+
+        <form class="form" id="form" novalidate data-rise>
+          <div id="campos" class="campos">
+            <div class="fila2">
+              <div class="campo-f"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre"><p class="err" id="e-nombre" hidden></p></div>
+              <div class="campo-f"><label for="f-empresa">Empresa o proyecto <small>(opcional)</small></label><input id="f-empresa" name="empresa" type="text" autocomplete="organization"></div>
+            </div>
+            <div class="fila2">
+              <div class="campo-f"><label for="f-correo">Correo</label><input id="f-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" aria-describedby="e-correo"><p class="err" id="e-correo" hidden></p></div>
+              <div class="campo-f"><label for="f-tel">WhatsApp o teléfono</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Con código de país" aria-describedby="e-tel"><p class="err" id="e-tel" hidden></p></div>
+            </div>
+
+            <fieldset class="grupo">
+              <legend>¿De qué quieres hablar?</legend>
+              <div class="chips" id="temas">
+                <label><input type="radio" name="tema" id="t-problema" value="un problema de mi empresa"><span>Un problema de mi empresa</span></label>
+                <label><input type="radio" name="tema" id="t-proyecto" value="un proyecto o una idea"><span>Un proyecto o una idea</span></label>
+                <label><input type="radio" name="tema" id="t-evento" value="una charla o un evento"><span>Una charla o un evento</span></label>
+                <label><input type="radio" name="tema" id="t-colab" value="una colaboración"><span>Una colaboración</span></label>
+                <label><input type="radio" name="tema" id="t-saludo" value="saludarte"><span>Solo saludar</span></label>
+              </div>
+            </fieldset>
+
+            <div class="fila2">
+              <fieldset class="grupo">
+                <legend>Prefiero que me respondas por</legend>
+                <div class="chips">
+                  <label><input type="radio" name="canal" id="c-wa" value="WhatsApp" checked><span>WhatsApp</span></label>
+                  <label><input type="radio" name="canal" id="c-correo" value="correo"><span>Correo</span></label>
+                  <label><input type="radio" name="canal" id="c-llamada" value="llamada"><span>Llamada</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="grupo">
+                <legend>Mejor horario</legend>
+                <div class="chips">
+                  <label><input type="radio" name="hora" id="h-manana" value="mañana"><span>Mañana</span></label>
+                  <label><input type="radio" name="hora" id="h-tarde" value="tarde"><span>Tarde</span></label>
+                  <label><input type="radio" name="hora" id="h-noche" value="noche"><span>Noche</span></label>
+                  <label><input type="radio" name="hora" id="h-igual" value="" checked><span>Me da igual</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="calc-chip" id="calcChip" hidden><span id="calcChipTxt"></span><button type="button" id="calcChipX">Quitar</button></div>
+            <div class="campo-f"><label for="f-detalle">Tu mensaje</label><textarea id="f-detalle" name="detalle" rows="5" placeholder="Cuéntame lo que quieras, con tus palabras." aria-describedby="e-detalle"></textarea><p class="err" id="e-detalle" hidden></p></div>
+
+            <div class="form-pie">
+              <p>Uso tus datos solo para responderte.</p>
+              <button class="btn sobre-claro" type="submit" id="enviar">Revisar y enviar <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></button>
+            </div>
+          </div>
+
+          <div class="hecho" id="hecho" hidden>
+            <span class="mono">Tu mensaje</span>
+            <h3 id="hechoT" tabindex="-1">Así me llega.</h3>
+            <p class="vista" id="vista"></p>
+            <div class="acciones">
+              <a class="btn sobre-claro" id="enviarWa" href="#contacto" target="_blank" rel="noopener" hidden>Enviar por WhatsApp <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+              <a class="btn sobre-claro" id="enviarCorreo" href="#contacto" hidden>Enviar por correo <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+              <button class="btn sobre-claro" type="button" id="copiarMsg"><span>Copiar mensaje</span></button>
+              <button class="atras" type="button" id="editar">Editar</button>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
   </section>
-  <div class="pie">
-    <div class="wrap">
-      <div class="marca"><svg class="iso" viewBox="0 0 590 832" role="img" aria-label="Isotipo AKTHAM"><use href="#iso"/></svg><span>2026 © Aktham Ghanam</span></div>
-      <span>Economía × Tecnología</span>
-      <a class="flecha" href="#inicio"><span>Volver arriba</span></a>
+
+  <footer class="pie" id="pie">
+    <div class="pie-pat" aria-hidden="true"></div>
+    <div class="wrap pie-in">
+      <div class="pie-top">
+        <p class="pie-frase">Gracias por llegar hasta aquí. <em>Sigamos la conversación.</em></p>
+        <a class="arriba" href="#inicio" aria-label="Volver arriba" data-mag><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"/></svg></a>
+      </div>
+
+      <div class="pie-cols">
+        <div class="pie-yo">
+          <a class="brand" href="#inicio"><svg class="iso" viewBox="0 0 590 832" role="img" aria-label="Isotipo AKTHAM"><use href="#iso"/></svg><span>Aktham Ghanam</span></a>
+          <p>Economista y solucionador. Uno economía y tecnología para resolver problemas de empresas.</p>
+          <a class="btn" href="#contacto">Escríbeme <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+        </div>
+        <nav aria-label="Secciones">
+          <h3 class="mono">Explora</h3>
+          <a href="#quien">Quién soy</a>
+          <a href="#pienso">Cómo pienso</a>
+          <a href="#resuelvo">Cómo leo un problema</a>
+          <a href="#proyectos">Lo que he construido</a>
+          <a href="#vision">A qué aspiro</a>
+        </nav>
+        <div>
+          <h3 class="mono">Hoy</h3>
+          <a href="#bytes">CEO de Bytes Technology</a>
+          <a href="#proyectos">Construyo ANA AI</a>
+          <a href="#costo">Mi primera pregunta</a>
+        </div>
+        <div>
+          <h3 class="mono">Redes</h3>
+          <div id="pieRedes"><a href="https://github.com/AkthamGhanam" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+      </div>
+
+      <p class="pie-nombre" id="pieNombre" aria-hidden="true"><span class="hueco">Aktham Ghanam</span><span class="lleno" id="pieLleno">Aktham Ghanam</span></p>
+
+      <div class="pie-base">
+        <span>© 2026 Aktham Ghanam</span>
+        <span>Economía × Tecnología</span>
+        <span>Todos los derechos reservados</span>
+      </div>
     </div>
-  </div>
-</footer>
+  </footer>
+</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -946,9 +1020,10 @@ input[type=range]:focus-visible{outline:0}
 <script>
 (function(){
   /* Datos de contacto. Al completarlos se activan los botones de envío y la lista "directo".
-     whatsapp: solo dígitos con código de país (ej. 584121234567). Las redes llevan la dirección completa. */
+     whatsapp: solo dígitos con código de país (ej. 584121234567). Las redes llevan la dirección completa;
+     las que queden vacías no se muestran. */
   var CONTACTO={ whatsapp:'', correo:'' };
-  var REDES={ YouTube:'', Instagram:'', X:'', Facebook:'' };
+  var REDES={ GitHub:'https://github.com/AkthamGhanam', YouTube:'', Instagram:'', X:'', Facebook:'' };
 
   var root=document.documentElement, $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -997,83 +1072,90 @@ input[type=range]:focus-visible{outline:0}
   });
   recalc(true);
 
-  /* ════ formulario en tres preguntas ════ */
-  var fNombre=$('#f-nombre'), fEmpresa=$('#f-empresa'), fDetalle=$('#f-detalle'), fContacto=$('#f-contacto');
-  var vista=$('#vista'), aviso=$('#aviso'), btnWa=$('#enviarWa'), btnCorreo=$('#enviarCorreo'), btnCopiar=$('#copiarMsg');
-  var pasosCaja=$('#pasos'), pasosF=$$('.paso-f'), sig=$('#sig'), atras=$('#atras'), barra=$('#barra'), pasoTxt=$('#pasoTxt'), paso=0, calcNota='';
+  /* ════ formulario de contacto ════ */
+  var form=$('#form'), campos=$('#campos'), hecho=$('#hecho'), vista=$('#vista');
+  var fNombre=$('#f-nombre'), fEmpresa=$('#f-empresa'), fCorreo=$('#f-correo'), fTel=$('#f-tel'), fDetalle=$('#f-detalle');
+  var btnWa=$('#enviarWa'), btnCorreo=$('#enviarCorreo'), btnCopiar=$('#copiarMsg'), calcNota='';
   function marcado(n){ var r=$('input[name="'+n+'"]:checked'); return r?r.value:''; }
   function componer(){
-    var n=fNombre.value.trim(), e=fEmpresa.value.trim(), t=marcado('tema'), d=fDetalle.value.trim(), c=fContacto.value.trim(), canal=marcado('canal');
-    var m='Hola Aktham'+(n?', soy '+n:'')+(e?(n?' y trabajo en ':', escribo de ')+e:'')+'.';
+    var n=fNombre.value.trim(), e=fEmpresa.value.trim(), c=fCorreo.value.trim(), tel=fTel.value.trim();
+    var t=marcado('tema'), canal=marcado('canal'), hora=marcado('hora'), d=fDetalle.value.trim();
+    var m='Hola Aktham, soy '+n+(e?', de '+e:'')+'.';
     if(t) m+=(t==='saludarte'?' Te escribo para saludarte.':' Te escribo por '+t+'.');
     if(calcNota) m+=' '+calcNota;
-    if(d) m+=' '+d.replace(/\s+/g,' ');
-    if(c) m+=' Puedes responderme '+(canal==='correo'?'al correo ':'al ')+c+'.';
+    if(d) m+='\n\n'+d;
+    var datos=[]; if(tel) datos.push('WhatsApp o teléfono: '+tel); if(c) datos.push('Correo: '+c);
+    m+='\n\n'+datos.join('\n');
+    m+='\nPrefiero que me respondas por '+canal+(hora?', en la '+hora:'')+'.';
     return m;
   }
-  function refrescar(){
+  function marcar(inp,texto){
+    var caja=inp.closest('.campo-f'), e=$('#e-'+inp.id.slice(2));
+    caja.classList.toggle('mal',!!texto); inp.setAttribute('aria-invalid',texto?'true':'false');
+    if(e){ e.textContent=texto||''; e.hidden=!texto; }
+    return !texto;
+  }
+  function validar(){
+    var c=fCorreo.value.trim(), tel=fTel.value.trim(), canal=marcado('canal'), primero=null;
+    function ver(inp,texto){ if(!marcar(inp,texto)&&!primero) primero=inp; }
+    ver(fNombre,fNombre.value.trim()?'':'Dime cómo te llamas.');
+    var correoMal=c&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c);
+    ver(fCorreo,correoMal?'Revisa el correo: le falta algo.':(canal==='correo'&&!c?'Déjame tu correo para responderte por ahí.':(!c&&!tel?'Déjame un correo o un número.':'')));
+    ver(fTel,canal!=='correo'&&!tel?'Déjame tu número para responderte por '+canal+'.':(tel&&tel.replace(/\D/g,'').length<7?'Ese número parece incompleto.':''));
+    ver(fDetalle,fDetalle.value.trim()||marcado('tema')==='saludarte'?'':'Cuéntame al menos una línea.');
+    if(primero) primero.focus();
+    return !primero;
+  }
+  [fNombre,fCorreo,fTel,fDetalle].forEach(function(i){ i.addEventListener('input',function(){ if(i.closest('.campo-f').classList.contains('mal')) marcar(i,''); }); });
+  function mostrar(listo){
+    var h0=form.offsetHeight;
+    campos.hidden=listo; hecho.hidden=!listo;
+    if(G&&!reduce){
+      G.fromTo(form,{height:h0},{height:form.offsetHeight,duration:.7,ease:'expo.out',clearProps:'height',overwrite:true});
+      G.fromTo((listo?hecho:campos).children,{y:28,opacity:0},{y:0,opacity:1,duration:.8,ease:'expo.out',stagger:.06,overwrite:true});
+    }
+    if(listo) $('#hechoT').focus({preventScroll:true});
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!validar()) return;
     var m=componer(); vista.textContent=m;
     if(CONTACTO.whatsapp) btnWa.href='https://wa.me/'+CONTACTO.whatsapp+'?text='+encodeURIComponent(m);
     if(CONTACTO.correo) btnCorreo.href='mailto:'+CONTACTO.correo+'?subject='+encodeURIComponent('Hola Aktham')+'&body='+encodeURIComponent(m);
-  }
-  function avisar(t){ aviso.textContent=t; aviso.hidden=!t; }
-  function irPaso(n,sinFoco){
-    n=Math.max(0,Math.min(3,n)); if(n===paso) return;
-    var h0=pasosCaja.offsetHeight, adelante=n>paso; paso=n; avisar('');
-    pasosF.forEach(function(p,k){p.classList.toggle('on',k===n)});
-    barra.style.transform='scaleX('+Math.min((n+1)/3,1)+')';
-    pasoTxt.textContent=n<3?'Pregunta '+(n+1)+' de 3':'Tu mensaje';
-    atras.hidden=n===0; sig.hidden=n===3;
-    sig.firstChild.textContent=(n===2?'Ver mi mensaje ':'Continuar ');
-    if(n===3) refrescar();
-    if(G&&!reduce){
-      var h1=pasosCaja.offsetHeight;
-      G.fromTo(pasosCaja,{height:h0},{height:h1,duration:.6,ease:'expo.out',clearProps:'height',overwrite:true});
-      G.fromTo(pasosF[n].children,{x:adelante?36:-36,opacity:0},{x:0,opacity:1,duration:.7,ease:'expo.out',stagger:.06,overwrite:true});
-    }
-    if(!sinFoco){ var f=n===1?fDetalle:n===2?fNombre:null; if(f) setTimeout(function(){ try{f.focus({preventScroll:true})}catch(e){} },260); }
-  }
-  function avanzar(){
-    if(paso===0&&!marcado('tema')){ avisar('Elige de qué quieres hablar.'); return; }
-    if(paso===2&&!fNombre.value.trim()){ avisar('Falta tu nombre, para saber con quién hablo.'); fNombre.focus(); return; }
-    irPaso(paso+1);
-  }
-  sig.addEventListener('click',avanzar);
-  atras.addEventListener('click',function(){irPaso(paso-1)});
-  $$('input[name="tema"]').forEach(function(r){ r.addEventListener('change',function(){ avisar(''); setTimeout(function(){ if(paso===0) irPaso(1); },380); }); });
-  $('#form').addEventListener('input',function(){ if(fNombre.value.trim()) avisar(''); if(paso===3) refrescar(); });
-  $('#form').addEventListener('change',function(e){
-    if(e.target.name==='canal'){ var co=e.target.value==='correo'; fContacto.placeholder=co?'Tu correo':'Tu número, con código de país'; fContacto.autocomplete=co?'email':'tel'; fContacto.inputMode=co?'email':'tel'; }
+    mostrar(true);
   });
-  $('#form').addEventListener('submit',function(e){e.preventDefault()});
-  $('#form').addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type==='text'){ e.preventDefault(); avanzar(); } });
+  $('#editar').addEventListener('click',function(){ mostrar(false); fDetalle.focus({preventScroll:true}); });
   function copiar(texto,boton,nodoSel){
     var s=boton.querySelector('span')||boton, antes=s.textContent;
     function ok(){ s.textContent='Mensaje copiado'; setTimeout(function(){s.textContent=antes},1800); }
     function sel(){ try{ var r=document.createRange(); r.selectNodeContents(nodoSel); var g=getSelection(); g.removeAllRanges(); g.addRange(r); }catch(e){} s.textContent='Seleccionado: cópialo'; setTimeout(function(){s.textContent=antes},2400); }
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(texto).then(ok).catch(sel); } else sel();
   }
-  btnCopiar.addEventListener('click',function(){ copiar(componer(),btnCopiar,vista); });
-  /* canales configurados */
-  var directos=$('#directos'), hayDirecto=false;
-  function fila(nombre,detalle,href){ var li=document.createElement('li'), a=document.createElement('a'), sm=document.createElement('small'); a.href=href; a.target='_blank'; a.rel='noopener'; a.textContent=nombre+' '; sm.textContent=detalle; a.appendChild(sm); li.appendChild(a); directos.appendChild(li); hayDirecto=true; }
-  if(CONTACTO.whatsapp){ btnWa.hidden=false; btnCopiar.classList.add('linea'); btnCopiar.classList.remove('sobre-claro'); fila('WhatsApp','+'+CONTACTO.whatsapp,'https://wa.me/'+CONTACTO.whatsapp); }
-  if(CONTACTO.correo){ btnCorreo.hidden=false; if(CONTACTO.whatsapp){ btnCorreo.classList.add('linea'); btnCorreo.classList.remove('sobre-claro'); } btnCopiar.classList.add('linea'); btnCopiar.classList.remove('sobre-claro'); fila('Correo',CONTACTO.correo,'mailto:'+CONTACTO.correo); }
-  Object.keys(REDES).forEach(function(k){ if(REDES[k]) fila(k,'Abrir',REDES[k]); });
-  if(hayDirecto) $('#directosCaja').hidden=false;
-  /* llegar al formulario con el tema ya elegido */
-  function conTema(tema){ var r=$('input[name="tema"][value="'+tema+'"]'); if(r) r.checked=true; irPaso(1,true); }
-  $$('[data-tema]').forEach(function(a){ a.addEventListener('click',function(){ conTema(a.getAttribute('data-tema')); }); });
+  btnCopiar.addEventListener('click',function(){ copiar(vista.textContent,btnCopiar,vista); });
+  /* canales y redes configurados */
+  function enlace(nombre,href,detalle){ var a=document.createElement('a'); a.href=href; a.target='_blank'; a.rel='noopener'; a.textContent=nombre; if(detalle){ a.appendChild(document.createTextNode(' ')); var sm=document.createElement('small'); sm.textContent=detalle; a.appendChild(sm); } return a; }
+  var redesLado=$('#redesLado'), pieRedes=$('#pieRedes');
+  redesLado.textContent=''; pieRedes.textContent='';
+  Object.keys(REDES).forEach(function(k){
+    if(!REDES[k]) return;
+    var usuario=(REDES[k].replace(/\/+$/,'').split('/').pop()||'').replace(/^@/,'');
+    var li=document.createElement('li'); li.appendChild(enlace(k,REDES[k],usuario?'@'+usuario:'')); redesLado.appendChild(li);
+    pieRedes.appendChild(enlace(k,REDES[k]));
+  });
+  if(CONTACTO.whatsapp){ btnWa.hidden=false; btnCopiar.classList.add('linea'); btnCopiar.classList.remove('sobre-claro'); pieRedes.appendChild(enlace('WhatsApp','https://wa.me/'+CONTACTO.whatsapp)); }
+  if(CONTACTO.correo){ btnCorreo.hidden=false; if(CONTACTO.whatsapp){ btnCorreo.classList.add('linea'); btnCorreo.classList.remove('sobre-claro'); } btnCopiar.classList.add('linea'); btnCopiar.classList.remove('sobre-claro'); pieRedes.appendChild(enlace('Correo','mailto:'+CONTACTO.correo)); }
+  /* llegar al formulario desde la calculadora, con el cálculo incluido */
   var chip=$('#calcChip');
   $('#calcCta').addEventListener('click',function(){
     var e=ESC[escActivo];
     calcNota='Calculé que '+e.nombre+' cerca de '+dinero(cifraFin)+' al mes.';
     $('#calcChipTxt').textContent='Incluyo tu cálculo: cerca de '+dinero(cifraFin)+' al mes.'; chip.hidden=false;
-    conTema(e.tema);
+    var r=$('input[name="tema"][value="'+e.tema+'"]'); if(r) r.checked=true;
+    if(!hecho.hidden) mostrar(false);
   });
   $('#calcChipX').addEventListener('click',function(){ calcNota=''; chip.hidden=true; });
 
-  /* ════ lo que ya construí: paneles ════ */
+/* ════ lo que ya construí: paneles ════ */
   var obras=$$('.obra');
   function abrirObra(o){ obras.forEach(function(x){ var on=x===o; x.classList.toggle('on',on); x.querySelector('.obra-lomo').setAttribute('aria-expanded',on?'true':'false'); }); }
   obras.forEach(function(o){
@@ -1303,21 +1385,80 @@ input[type=range]:focus-visible{outline:0}
     gsap.from('.conecta li',{opacity:0,x:-24,duration:1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.conecta',start:'top 88%'}});
     gsap.from('#chat .burbuja',{opacity:0,y:22,scale:.94,transformOrigin:function(i,el){return el.classList.contains('cli')?'100% 100%':'0% 100%'},duration:.7,ease:'back.out(1.4)',stagger:.75,scrollTrigger:{trigger:'#chat',start:'top 72%'}});
 
-    /* 7 · las dos curvas se dibujan y se cruzan */
-    gsap.set(['#cvE','#cvT'],{strokeDasharray:1,strokeDashoffset:1});
-    gsap.set(['#nmE','#nmT','#eqPt','#proj'],{opacity:0});
-    gsap.set('#eqDot',{scale:0});
-    gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#eqFig',start:'top 78%',end:'bottom 62%',scrub:.6}})
-      .to('#nmE',{opacity:1,duration:.12}).to('#cvE',{strokeDashoffset:0,duration:.9},'<')
-      .to('#nmT',{opacity:1,duration:.12},'+=.05').to('#cvT',{strokeDashoffset:0,duration:.9},'<')
-      .to('#proj',{opacity:1,duration:.3},'+=.05').to('#eqPt',{opacity:1,duration:.3},'<').to('#eqDot',{scale:1,duration:.3,ease:'back.out(3)'},'<');
+    /* 7 · el gráfico: se trazan los ejes, cada curva la dibuja un punto y al cruzarse aparece la solución.
+       Después responde al cursor: si la curva de la tecnología se mueve, el punto de equilibrio se mueve con ella. */
+    var cvE=$('#cvE'), cvT=$('#cvT'), penE=$('#penE'), penT=$('#penT'), eqDot=$('#eqDot'), eqRing=$('#eqRing'), projEl=$('#proj');
+    var lblSol=$('#lblSol'), lblProb=$('#lblProb'), lblHerr=$('#lblHerr'), nmT=$('#nmT');
+    var PE=[[160,80],[280,130],[390,300],[570,400]], PT=[[160,400],[280,350],[390,180],[570,80]];
+    function bez(P,t,k){ var u=1-t; return u*u*u*P[0][k]+3*u*u*t*P[1][k]+3*u*t*t*P[2][k]+t*t*t*P[3][k]; }
+    function cruce(dy){ var a=0,b=1,m=.5; for(var i=0;i<26;i++){ m=(a+b)/2; if(bez(PE,m,1)-(bez(PT,m,1)+dy)<0) a=m; else b=m; } return {x:bez(PE,m,0),y:bez(PE,m,1)}; }
+    var eqS={dy:0}, eqListo=false;
+    function pintarEq(){
+      var dy=eqS.dy, c=cruce(dy);
+      cvT.setAttribute('d','M160 '+(400+dy)+'C280 '+(350+dy)+' 390 '+(180+dy)+' 570 '+(80+dy));
+      nmT.setAttribute('y',62+dy);
+      eqDot.setAttribute('cx',c.x); eqDot.setAttribute('cy',c.y); eqRing.setAttribute('cx',c.x); eqRing.setAttribute('cy',c.y);
+      projEl.setAttribute('d','M120 '+c.y+'H'+c.x+'V450');
+      lblSol.setAttribute('x',c.x+22); lblSol.setAttribute('y',c.y+7);
+      lblProb.setAttribute('y',c.y+4); lblHerr.setAttribute('x',c.x);
+    }
+    function trazo(curva,pluma){ var o={p:0}; return {o:o,pinta:function(){
+      curva.style.strokeDashoffset=1-o.p;
+      var pt=curva.getPointAtLength(o.p*curva.getTotalLength());
+      pluma.setAttribute('cx',pt.x); pluma.setAttribute('cy',pt.y);
+      pluma.style.opacity=(o.p>.004&&o.p<.996)?1:0;
+    }}; }
+    var tE=trazo(cvE,penE), tT=trazo(cvT,penT);
+    gsap.set(['#eqAx','#cvE','#cvT','#proj'],{strokeDasharray:1,strokeDashoffset:1});
+    gsap.set(['#eqFl','#eqTicks','#nmE','#nmT','#lblSol','#lblProb','#lblHerr','#penE','#penT','#eqRing'],{opacity:0});
+    gsap.set('#eqDot',{attr:{r:0}});
+    gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#eqFig',start:'top 84%',end:'bottom 92%',scrub:.7,onUpdate:function(s){ eqListo=s.progress>.985; }}})
+      .to('#eqAx',{strokeDashoffset:0,duration:.55,ease:'power2.inOut'})
+      .to('#eqFl',{opacity:1,duration:.1})
+      .to('#eqTicks',{opacity:1,duration:.25},'<')
+      .fromTo('#nmE',{opacity:0,x:-14},{opacity:1,x:0,duration:.2})
+      .to(tE.o,{p:1,duration:1,ease:'power1.inOut',onUpdate:tE.pinta},'<')
+      .fromTo('#nmT',{opacity:0,x:14},{opacity:1,x:0,duration:.2},'-=.45')
+      .to(tT.o,{p:1,duration:1,ease:'power1.inOut',onUpdate:tT.pinta},'<')
+      .to('#eqDot',{attr:{r:8},duration:.3,ease:'back.out(3)'})
+      .fromTo('#eqRing',{attr:{r:9},opacity:.9},{attr:{r:44},opacity:0,duration:.55,ease:'power2.out',immediateRender:false},'<')
+      .to('#proj',{strokeDashoffset:0,duration:.45,ease:'power2.out'},'<.05')
+      .fromTo('#lblSol',{opacity:0,x:-10},{opacity:1,x:0,duration:.25},'<.1')
+      .fromTo(['#lblProb','#lblHerr'],{opacity:0},{opacity:1,duration:.25,stagger:.1},'<.1');
+    if(fine){
+      var eqSvg=$('#eqSvg'); $('#eqPista').hidden=false;
+      eqSvg.addEventListener('pointermove',function(e){
+        if(!eqListo) return;
+        var r=eqSvg.getBoundingClientRect(), ny=(e.clientY-r.top)/r.height;
+        gsap.to(eqS,{dy:gsap.utils.clamp(-42,72,(ny-.45)*190),duration:.7,ease:'power3.out',overwrite:true,onUpdate:pintarEq});
+      });
+      eqSvg.addEventListener('pointerleave',function(){ gsap.to(eqS,{dy:0,duration:1.4,ease:'elastic.out(1,.5)',overwrite:true,onUpdate:pintarEq}); });
+    }
 
-    /* 8 · misión */
+    /* pie de página: se revela bajo la sección de contacto y el nombre se va llenando */
+    var pie=$('#pie');
+    function pieModo(){ pie.classList.toggle('revela',pie.offsetHeight<=innerHeight); }
+    pieModo(); addEventListener('resize',pieModo);
+    var pieST={trigger:pie,start:function(){return ScrollTrigger.maxScroll(window)-pie.offsetHeight*.92},end:'max',scrub:.6,invalidateOnRefresh:true};
+    gsap.fromTo('#pieLleno',{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:pieST});
+    gsap.from('#pieNombre',{yPercent:38,ease:'none',scrollTrigger:pieST});
+    gsap.from('.pie-top>*',{y:60,opacity:0,ease:'none',stagger:.1,scrollTrigger:{trigger:pie,start:pieST.start,end:function(){return ScrollTrigger.maxScroll(window)-pie.offsetHeight*.35},scrub:.6,invalidateOnRefresh:true}});
+    gsap.from('.pie-cols>*',{y:50,opacity:0,ease:'none',stagger:.12,scrollTrigger:{trigger:pie,start:function(){return ScrollTrigger.maxScroll(window)-pie.offsetHeight*.75},end:function(){return ScrollTrigger.maxScroll(window)-pie.offsetHeight*.15},scrub:.6,invalidateOnRefresh:true}});
+
+/* 8 · misión */
     gsap.from('#mision',{scale:.94,duration:1.5,ease:'expo.out',scrollTrigger:{trigger:'#mision',start:'top 88%'}});
     gsap.fromTo('#misionIso',{yPercent:-30},{yPercent:-70,ease:'none',scrollTrigger:{trigger:'#mision',start:'top bottom',end:'bottom top',scrub:true}});
 
   }
 
+  /* si la página cambia de alto (el formulario, un panel que se abre), se recalculan las posiciones */
+  if(window.ResizeObserver){
+    var roT, roH=0;
+    new ResizeObserver(function(){
+      var h=document.documentElement.scrollHeight; if(Math.abs(h-roH)<4) return; roH=h;
+      clearTimeout(roT); roT=setTimeout(function(){ if(typeof pieModo==='function') pieModo(); ScrollTrigger.refresh(); },260);
+    }).observe($('.hoja'));
+  }
   addEventListener('load',function(){ mqMeasure(); ScrollTrigger.refresh(); });
 })();
 </script>

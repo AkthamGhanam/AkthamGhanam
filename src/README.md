@@ -16,7 +16,8 @@ Es una marca personal, así que todo va en primera persona. Después de la porta
 6. **Lo que he construido.** Proyectos con enlace a la demo y al código.
 7. **Bytes Technology**, la empresa que dirijo, y ANA.
 8. **A qué aspiro** y qué hago hoy para lograrlo.
-9. **Hablemos.** Tres preguntas que arman el mensaje.
+9. **Hablemos.** Un formulario con los datos de la persona, de qué quiere hablar y cómo prefiere que le respondan.
+10. **Pie de página.** Queda debajo y se revela cuando la sección de contacto se levanta.
 
 ## Cómo se edita
 
@@ -55,7 +56,7 @@ Luego abre `http://localhost:8000` en el navegador.
 Están al inicio del script, al final de `src/page.html`. Mientras estén vacíos, la página no los muestra.
 
 - **`CONTACTO`**, con `whatsapp` y `correo`. Al llenarlo aparecen los botones «Enviar por WhatsApp» y «Enviar por correo» con el mensaje ya escrito, y la lista «Si prefieres, directo». El número va solo con dígitos y código de país.
-- **`REDES`**, con la dirección completa de YouTube, Instagram, X y Facebook.
+- **`REDES`**, con la dirección completa de GitHub (ya está), YouTube, Instagram, X y Facebook. Aparecen en el contacto y en el pie.
 
 ## SEO
 
