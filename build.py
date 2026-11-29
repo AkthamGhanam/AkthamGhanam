@@ -11,7 +11,7 @@ import json
 import pathlib
 import re
 
-URL = 'https://akthamghanam.github.io/AkthamGhanam/'
+URL = 'https://akthamghanam.vercel.app/'
 TITULO = 'Aktham Ghanam | Economía y tecnología · CEO de Bytes Technology'
 DESCRIPCION = ('Soy Aktham Ghanam, CEO de Bytes Technology y estudiante de Economía en Valencia, Venezuela. '
                'Uno economía y tecnología para resolver problemas de empresas. Conoce mi historia y hablemos.')

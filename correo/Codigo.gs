@@ -6,7 +6,7 @@
  */
 
 var DESTINO = 'ghanamaktham@gmail.com';
-var SITIO = 'https://akthamghanam.github.io/AkthamGhanam/';
+var SITIO = 'https://akthamghanam.vercel.app/';
 var LOGO = SITIO + 'assets/brand/aktham-isotipo-correo.png';
 var ZONA = 'America/Caracas';
 
