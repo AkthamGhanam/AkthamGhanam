@@ -3,7 +3,8 @@
 
 Además del documento completo, añade lo que necesitan los buscadores y las redes:
 título y descripción, dirección canónica, tarjetas para compartir, datos estructurados
-(persona, sitio y preguntas frecuentes) y la precarga de la foto de portada.
+de persona y perfil (y de preguntas frecuentes, si la página las tiene) y la precarga
+de la foto de portada.
 """
 import html
 import json
@@ -11,9 +12,9 @@ import pathlib
 import re
 
 URL = 'https://akthamghanam.github.io/AkthamGhanam/'
-TITULO = 'Aktham Ghanam | Economía y tecnología para resolver tu empresa'
-DESCRIPCION = ('Economista y CEO de Bytes Technology. Mido cuánto le cuesta a tu empresa cada problema '
-               'y lo resuelvo con análisis económico, automatización e inteligencia artificial.')
+TITULO = 'Aktham Ghanam | Economista, solucionador y CEO de Bytes Technology'
+DESCRIPCION = ('Soy Aktham Ghanam, economista y CEO de Bytes Technology. Uno economía y tecnología para resolver '
+               'problemas de empresas. Conoce cómo pienso, qué he construido y hablemos.')
 IMAGEN = URL + 'assets/img/og.jpg'
 
 root = pathlib.Path(__file__).parent
@@ -46,13 +47,12 @@ datos = {
          'knowsAbout': ['Economía', 'Análisis económico para empresas', 'Automatización de procesos',
                         'Inteligencia artificial aplicada a negocios', 'Sistemas a la medida'],
          'sameAs': ['https://github.com/AkthamGhanam']},
-        {'@type': 'ProfessionalService', '@id': URL + '#servicio', 'name': 'Aktham Ghanam · Economía y tecnología para empresas',
-         'url': URL, 'image': IMAGEN, 'description': DESCRIPCION, 'founder': {'@id': URL + '#aktham'},
-         'serviceType': ['Análisis económico', 'Automatización de procesos', 'Inteligencia artificial para empresas',
-                         'Sistemas a la medida', 'Páginas web']},
-        {'@type': 'FAQPage', '@id': URL + '#preguntas', 'mainEntity': faqs},
+        {'@type': 'ProfilePage', '@id': URL + '#perfil', 'url': URL, 'name': TITULO, 'inLanguage': 'es',
+         'mainEntity': {'@id': URL + '#aktham'}, 'isPartOf': {'@id': URL + '#sitio'}},
     ],
 }
+if faqs:
+    datos['@graph'].append({'@type': 'FAQPage', '@id': URL + '#preguntas', 'mainEntity': faqs})
 
 doc = f'''<!DOCTYPE html>
 <html lang="es">
@@ -65,7 +65,9 @@ doc = f'''<!DOCTYPE html>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{URL}">
 <meta name="theme-color" content="#0B0B0C">
-<meta property="og:type" content="website">
+<meta property="og:type" content="profile">
+<meta property="profile:first_name" content="Aktham">
+<meta property="profile:last_name" content="Ghanam">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Aktham Ghanam">
 <meta property="og:title" content="{TITULO}">
@@ -98,4 +100,4 @@ doc = f'''<!DOCTYPE html>
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     f'  <url><loc>{URL}</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>\n'
     '</urlset>\n', encoding='utf-8')
-print('index.html', len(doc), 'bytes ·', len(faqs), 'preguntas en los datos estructurados')
+print('index.html', len(doc), 'bytes')

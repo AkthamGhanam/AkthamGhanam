@@ -2,22 +2,21 @@
 
 El sitio publicado en [akthamghanam.github.io/AkthamGhanam](https://akthamghanam.github.io/AkthamGhanam/) es una sola página en HTML, CSS y JavaScript, sin framework y sin dependencias que instalar.
 
-<img src="../assets/readme/sitio.jpg" alt="Primera sección del sitio: «Tu empresa trabaja todos los días. ¿Sabes cuánto se le escapa?», seguida de los problemas que resuelve" width="100%">
+<img src="../assets/readme/sitio.jpg" alt="Sección «Lo que creo» del sitio: cuatro ideas que no negocio" width="100%">
 
 ## Cómo está organizada
 
-La página sigue el orden de una venta. Después de la portada vienen:
+Es una marca personal, así que todo va en primera persona. Después de la portada vienen:
 
-1. **Lo que duele.** Cuatro problemas, cada uno con su consecuencia.
-2. **Lo que cuesta.** Una calculadora donde el visitante pone sus números y ve cuánto pierde al mes.
-3. **Cómo lo resuelvo.** Cada problema, leído como economista y resuelto con tecnología.
-4. **Qué pasa al escribirme.** Los cinco pasos, del mensaje a la solución.
-5. **Lo que ya construí.** Proyectos reales con enlace a la demo y al código.
-6. **Bytes Technology** y ANA.
-7. **Economía × Tecnología.** Por qué las dos cosas juntas.
-8. **Quién soy** y a qué aspiro.
-9. **Preguntas frecuentes.**
-10. **Contacto.** Un formulario de tres preguntas que arma el mensaje.
+1. **Quién soy** y lo que creo: cuatro ideas que guían cómo trabajo.
+2. **Cómo pienso.** El gráfico donde se cruzan economía y tecnología.
+3. **Así leo un problema.** Cuatro ejemplos, leídos como economista y resueltos con tecnología.
+4. **Mi primera pregunta.** Una calculadora para ponerle número a un problema.
+5. **Cómo trabajo.** Cinco pasos.
+6. **Lo que he construido.** Proyectos con enlace a la demo y al código.
+7. **Bytes Technology**, la empresa que dirijo, y ANA.
+8. **A qué aspiro** y qué hago hoy para lograrlo.
+9. **Hablemos.** Tres preguntas que arman el mensaje.
 
 ## Cómo se edita
 
@@ -60,7 +59,7 @@ Están al inicio del script, al final de `src/page.html`. Mientras estén vacío
 
 ## SEO
 
-`build.py` añade a `index.html` lo que leen los buscadores y las redes: título y descripción, dirección canónica, tarjetas para compartir (Open Graph y Twitter) con `assets/img/og.jpg`, y datos estructurados de persona, servicio y preguntas frecuentes. Las preguntas se toman de la propia página, así que basta editarlas ahí. También genera `sitemap.xml`.
+`build.py` añade a `index.html` lo que leen los buscadores y las redes: título y descripción, dirección canónica, tarjetas para compartir (Open Graph y Twitter) con `assets/img/og.jpg`, y datos estructurados de persona y página de perfil. También genera `sitemap.xml`.
 
 Si cambia el dominio, se actualiza `URL` al inicio de `build.py`.
 
