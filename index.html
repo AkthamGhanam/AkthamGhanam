@@ -61,7 +61,9 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scrollbar-width:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
-body{background:var(--onix);color:var(--blanco);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* El marco de 8 px a los lados es parte del diseño (las hojas no tocan el borde). Arriba y abajo no hay margen:
+   si lo hubiera, la portada se movería esos píxeles antes de quedar fija y se notaría un salto al empezar. */
+body{margin:0 8px;background:var(--onix);color:var(--blanco);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
@@ -174,12 +176,14 @@ ul,ol{list-style:none}
 .hero-vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.75),rgba(11,11,12,.15) 28%,rgba(11,11,12,.15) 60%,rgba(11,11,12,.94))}
 .hero-velo{position:absolute;inset:0;z-index:6;background:var(--onix);opacity:0;pointer-events:none}
 .mq{position:absolute;left:0;right:0;bottom:clamp(5%,7vh,11%);white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:clamp(5.4rem,17vw,17.5rem);line-height:1;letter-spacing:-.015em;pointer-events:none;user-select:none}
+.mq-in{will-change:transform}
 .mq-track{display:inline-flex;will-change:transform}
 .mq-track span{padding-right:.32em}
 .mq-track span b{font-weight:400;font-style:italic;color:var(--verde);padding-left:.26em}
 .mq.front{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.6);z-index:3}
 .mq.front span b{color:transparent;-webkit-text-stroke:1px rgba(80,158,47,.85)}
 .hero-fig{position:absolute;z-index:2;left:50%;bottom:0;height:min(90svh,128vw);max-height:1080px;aspect-ratio:1321/1975;margin:0 0 0 calc(min(90svh,128vw,1080px) * -0.3344);will-change:transform}
+.hero-fig picture{display:block;width:100%;height:100%;transform-origin:50% 100%;will-change:transform}
 .hero-fig img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%);mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
 .hero-ui{position:absolute;z-index:4;inset:0}
 .hero-copy{position:absolute;left:max(var(--gut),env(safe-area-inset-left,0px));top:clamp(120px,21svh,220px);width:min(23em,27vw);display:grid;gap:clamp(1rem,1.6vw,1.6rem);justify-items:start}
@@ -356,9 +360,12 @@ ul,ol{list-style:none}
 .red:hover,.red:focus-visible{background:var(--verde);box-shadow:none;transform:translateY(-5px)}
 .red:hover small,.red:focus-visible small{color:#fff}
 .red:hover .red-fl,.red:focus-visible .red-fl{transform:translate(2px,-2px);opacity:1}
-.pie-nombre{position:relative;font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,12.1vw,13.6rem);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-align:center;margin-top:clamp(1.2rem,2vw,2rem);user-select:none}
+/* El contorno y el relleno van apilados en la misma celda, así miden lo mismo y el blanco cubre el nombre entero.
+   El tamaño sale del ancho disponible (el nombre mide unas 7,35 veces su tamaño de letra) para que nunca se salga. */
+.pie-nombre{display:grid;justify-content:center;font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,11.4vw,11.9rem);line-height:1;letter-spacing:-.02em;white-space:nowrap;margin-top:clamp(1.2rem,2vw,2rem);user-select:none}
 .pie-nombre .hueco{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.42)}
-.pie-nombre .lleno{position:absolute;inset:0;color:#fff}
+.pie-nombre>span{grid-area:1/1}
+.pie-nombre .lleno{color:#fff}
 /* El pie se va mostrando según cuánto se ha descubierto (--rev, de 0 a 1, lo calcula el script con la posición
    real en pantalla). El nombre termina de llenarse antes del final, para que siempre quede completo. */
 .pie{--rev:1}
@@ -487,14 +494,14 @@ ul,ol{list-style:none}
 
   <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
   <div class="hero-vig" aria-hidden="true"></div>
-  <div class="mq back" aria-hidden="true"><div class="mq-track" data-mq><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span></div></div>
+  <div class="mq back" aria-hidden="true"><div class="mq-in"><div class="mq-track" data-mq><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span></div></div></div>
   <figure class="hero-fig" id="heroFig">
     <picture>
       <source media="(max-width:700px)" srcset="assets/img/aktham-hero-sm.webp">
       <img src="assets/img/aktham-hero.webp" width="1200" height="1794" alt="Aktham Ghanam, economista y CEO de Bytes Technology" fetchpriority="high">
     </picture>
   </figure>
-  <div class="mq front" aria-hidden="true"><div class="mq-track" data-mq><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span></div></div>
+  <div class="mq front" aria-hidden="true"><div class="mq-in"><div class="mq-track" data-mq><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span></div></div></div>
 
   <div class="hero-ui" id="heroUi">
     <div class="hero-copy">
@@ -1053,11 +1060,11 @@ ul,ol{list-style:none}
      La portada queda preparada (oculta) desde el primer instante y debajo de la cortina, así al subir no hay
      ningún salto. La secuencia espera a la tipografía para que el saludo no cambie de letra a mitad de camino,
      y la cortina se mueve con transform, que no obliga al navegador a repintar la página en cada cuadro. */
-  var PASO_SALUDO_MS=150, ESPERA_FUENTES_MS=900;
+  var PASO_SALUDO_MS=150, ESPERA_FUENTES_MS=900, ESPERA_FOTO_MS=6000;
   function heroIn(){
     return gsap.timeline({paused:true,defaults:{ease:'expo.out'}})
-      .from('#heroFig',{yPercent:10,scale:1.05,opacity:0,duration:1.6,transformOrigin:'50% 100%'},0)
-      .from('.mq',{yPercent:60,opacity:0,duration:1.5},.05)
+      .from('#heroFig picture',{yPercent:10,scale:1.05,opacity:0,duration:1.6},0)
+      .from('.mq-in',{yPercent:60,opacity:0,duration:1.5},.05)
       .from('#heroBg',{opacity:0,scale:1.1,duration:1.9,ease:'power2.out'},0)
       .from('[data-hero-in]',{y:40,opacity:0,duration:1.2,stagger:.1},.3)
       .from('.top .wrap>*',{y:-22,opacity:0,duration:1.05,stagger:.08},.25);
@@ -1069,17 +1076,24 @@ ul,ol{list-style:none}
     if(location.hash.length>1){ pre.style.display='none'; tlHero.progress(1); }
     else{
       var saludos=['Hola','مرحبا','Hello','Olá','Bonjour','Ciao','Hallo','Hola'], word=$('#preWord'), k=0, arrancado=false;
+      /* la cortina espera a que la foto de la portada esté descargada y decodificada (con un tope), para que
+         no aparezca ni se trabe a mitad de la subida */
+      var foto=$('#heroFig img'), fotoLista=false, alEstarLista=null, tlEntrada=null;
+      var marcarFoto=function(){ fotoLista=true; if(alEstarLista) alEstarLista(); };
+      if(foto&&foto.decode) foto.decode().then(marcarFoto,marcarFoto); else marcarFoto();
+      setTimeout(marcarFoto,ESPERA_FOTO_MS);
       if(lenis) lenis.stop();
       root.classList.add('sin-scroll');
       var arrancar=function(){
         if(arrancado) return;
         arrancado=true;
-        gsap.timeline({onComplete:function(){ pre.style.display='none'; }})
+        tlEntrada=gsap.timeline({onComplete:function(){ pre.style.display='none'; }})
           .fromTo(word,{opacity:0,y:18},{opacity:1,y:0,duration:.5})
           .call(function(){ (function next(){ k++; if(k<saludos.length){ word.textContent=saludos[k]; word.dir=(k===1?'rtl':'ltr'); setTimeout(next,PASO_SALUDO_MS); } })(); },null,'+=.3')
           .to(word,{opacity:0,y:-14,duration:.28,ease:'power2.in'},'+=1.2')
           .fromTo('#preIso',{opacity:0,scale:.86},{opacity:1,scale:1,duration:.5},'<.12')
           .addLabel('sale','+=.35')
+          .call(function(){ if(fotoLista) return; tlEntrada.pause(); alEstarLista=function(){ alEstarLista=null; tlEntrada.play(); }; },null,'sale')
           .to('#preIso',{scale:.7,opacity:0,duration:.55,ease:'power2.in'},'sale')
           .to(pre,{yPercent:-100,duration:1.05,ease:'power4.inOut'},'sale+=.1')
           .call(function(){ root.classList.remove('sin-scroll'); if(lenis&&!abierto) lenis.start(); tlHero.play(); },null,'sale+=.35');
@@ -1093,11 +1107,14 @@ ul,ol{list-style:none}
   ScrollTrigger.create({trigger:'.hoja',start:'top top',onEnter:function(){heroVisible=false;$('.hero').style.visibility='hidden'},onLeaveBack:function(){heroVisible=true;$('.hero').style.visibility=''}});
   if(!reduce){
     var hs={trigger:'.hoja',start:'top bottom',end:'top top',scrub:true};
-    gsap.to('#heroBg',{yPercent:-16,ease:'none',scrollTrigger:hs});
-    gsap.to('.mq',{yPercent:-70,ease:'none',scrollTrigger:hs});
-    gsap.to('#heroFig',{scale:.9,yPercent:4,transformOrigin:'50% 100%',ease:'none',scrollTrigger:hs});
-    gsap.to('#heroVelo',{opacity:.6,ease:'none',scrollTrigger:hs});
-    gsap.to('#heroUi',{yPercent:-16,opacity:0,ease:'none',scrollTrigger:{trigger:'.hoja',start:'top bottom',end:'top 45%',scrub:true}});
+    /* Cada movimiento de scroll declara de dónde parte, y la entrada anima otras capas (la imagen dentro de la
+       figura, el interior del nombre). Si ambas tocaran lo mismo, el primer scroll arrancaría desde la posición
+       inicial de la entrada y la portada daría un salto. */
+    gsap.fromTo('#heroBg',{yPercent:0},{yPercent:-16,ease:'none',scrollTrigger:hs});
+    gsap.fromTo('.mq',{yPercent:0},{yPercent:-70,ease:'none',scrollTrigger:hs});
+    gsap.fromTo('#heroFig',{scale:1,yPercent:0},{scale:.9,yPercent:4,transformOrigin:'50% 100%',ease:'none',scrollTrigger:hs});
+    gsap.fromTo('#heroVelo',{opacity:0},{opacity:.6,ease:'none',scrollTrigger:hs});
+    gsap.fromTo('#heroUi',{yPercent:0,opacity:1},{yPercent:-16,opacity:0,ease:'none',scrollTrigger:{trigger:'.hoja',start:'top bottom',end:'top 45%',scrub:true}});
     ScrollTrigger.create({onUpdate:function(self){ mqDir=self.direction===1?-1:1; mqBoost=Math.min(Math.abs(self.getVelocity())/260,9); }});
     if(fine){
       var bx=gsap.quickTo('#heroBg','x',{duration:1.4,ease:'power3'}), by=gsap.quickTo('#heroBg','y',{duration:1.4,ease:'power3'});
