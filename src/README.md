@@ -6,12 +6,13 @@ El sitio publicado en [akthamghanam.github.io/AkthamGhanam](https://akthamghanam
 
 ## Cómo está organizada
 
-Presenta lo que ofrezco: páginas web y sistemas para empresas. Después de la portada vienen cuatro secciones:
+Presenta lo que ofrezco: páginas web y sistemas para empresas. Después de la portada vienen cinco secciones:
 
 1. **Servicios.** Los dos principales, **páginas web** y **sistemas a la medida**, cada uno con un gráfico que se arma solo (una página que se construye, un panel con sus barras). Debajo, como **servicio aparte**, el **análisis económico**, con una gráfica de punto de equilibrio que se traza al llegar. Cada servicio lleva al formulario con su tema ya elegido.
-2. **Muestras.** Capturas de seis trabajos publicados, cada una con su enlace para abrirlo, y un índice con NIVEL, ANA AI y Education.
-3. **Cifras y proceso.** Cuatro datos que cuentan hasta su valor y los cinco pasos de cómo trabajo, que se encienden con el scroll.
-4. **Hablemos.** El formulario de contacto. Ocupa una pantalla.
+2. **Bytes Technology**, la empresa que dirijo como CEO: mi rol, lo que hacemos, de dónde somos y ANA AI.
+3. **Muestras.** Capturas de seis trabajos publicados, cada una con su enlace para abrirlo, y un índice con NIVEL, ANA AI y Education.
+4. **Cifras y proceso.** Cuatro datos que cuentan hasta su valor y los cinco pasos de cómo trabajo, que se encienden con el scroll.
+5. **Hablemos.** El formulario de contacto. Ocupa una pantalla.
 
 Abajo queda el **pie de página**, que se revela cuando la sección de contacto se levanta. Ahí están el correo y las redes, cada una con su icono y su usuario.
 
@@ -84,7 +85,7 @@ Si cambia el dominio, se actualiza `URL` al inicio de `build.py`. Si cambian los
 ## Cómo está hecho
 
 - **Animaciones:** [GSAP](https://gsap.com/) 3.12 con ScrollTrigger y scroll suave con [Lenis](https://lenis.darkroom.engineering/), cargados desde CDN.
-- **Tipografías:** Playfair Display y Montserrat (identidad AKTHAM) e IBM Plex Mono para cifras y etiquetas, desde Google Fonts.
+- **Tipografías:** Playfair Display y Montserrat (identidad AKTHAM), IBM Plex Mono para cifras y etiquetas, Archivo e Inter (identidad Bytes), desde Google Fonts.
 - **Sin JavaScript** el contenido se sigue leyendo completo. Si las librerías de animación no cargan, el menú y el formulario funcionan igual; solo se pierde el movimiento.
 - **Movimiento reducido:** si el sistema lo pide (`prefers-reduced-motion`), la página se muestra sin animaciones y con los gráficos ya armados.
 - **Adaptable:** una sola hoja de estilos cubre escritorio y móvil.
@@ -100,9 +101,11 @@ Si cambia el dominio, se actualiza `URL` al inicio de `build.py`. Si cambian los
 | Arena | `#F3ECDF` | Tarjeta del servicio aparte |
 | Oro Desierto | `#BD9B60` | Acento puntual |
 | Verde Señal | `#509E2F` | Acento y botones |
-| Verde Bytes | `#19510A` | Sección de contacto, fondo de los gráficos y acentos sobre claro |
+| Verde Bytes | `#19510A` | Sección de Bytes y de contacto, fondo de los gráficos y acentos sobre claro |
+| Carbón | `#101820` | Sección de Bytes Technology |
+| Verde Niebla | `#E8F0E4` | Fondo de la sección de Bytes |
 
-Los titulares van en Playfair Display y los textos en Montserrat.
+Los titulares van en Playfair Display y los textos en Montserrat. La sección de Bytes usa Archivo e Inter, como indica su manual de marca.
 
 ## Derechos
 

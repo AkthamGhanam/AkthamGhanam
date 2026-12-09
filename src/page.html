@@ -1,22 +1,26 @@
 <title>Aktham Ghanam</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="assets/brand/favicon-32x32.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 <style>
 /* Layout: la portada queda fija y la página sube sobre ella en hojas de color que se apilan. Presenta lo que
    ofrezco: páginas web y sistemas a la medida, con el análisis económico como servicio aparte. Cada servicio
-   lleva un gráfico que se arma solo; después vienen capturas de trabajos publicados, cifras, el proceso y el
+   lleva un gráfico que se arma solo; después vienen Bytes Technology, la empresa que dirijo como CEO, capturas
+   de trabajos publicados, cifras, el proceso y el
    formulario, que cabe en una pantalla. El pie reúne las redes.
    La barra de desplazamiento del navegador va oculta. */
 :root{
   color-scheme: dark;
   --onix:#0B0B0C; --blanco:#FFFFFF; --platino:#E2E2E4; --grafito:#2A2A2D; --oro:#BD9B60; --arena:#F3ECDF;
   --verde:#509E2F; --verde-claro:#9BD67F; --verde-bytes:#19510A; --oro-tinta:#7A5F30; --trazo:#D4D4D8;
+  --carbon:#101820; --niebla:#E8F0E4;
   --papel:#F4F4F5; --tinta:#0B0B0C; --tinta-2:#55555B; --linea:rgba(11,11,12,.14);
   --claro-2:rgba(255,255,255,.66); --linea-osc:rgba(255,255,255,.16);
   --serif:"Playfair Display","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans:"Montserrat","Avenir Next","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  --bytes:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --inter:"Inter","Segoe UI",system-ui,sans-serif;
   --gut:clamp(16px,4.2vw,72px);
   --R:clamp(22px,3vw,44px);
   --ease:cubic-bezier(.76,0,.24,1);
@@ -257,7 +261,41 @@ ul,ol{list-style:none}
 .econ text{font-family:var(--mono);font-size:10px;fill:var(--tinta-2)}
 .econ .t-fuerte{fill:var(--tinta);font-weight:500}
 
-/* 2 · muestras: capturas de sitios y sistemas publicados, y un índice con el resto */
+/* 2 · Bytes Technology: la empresa que dirijo, con su propia identidad (Archivo e Inter, verde y carbón) */
+.bytes{position:relative;overflow:hidden;background:var(--niebla);color:var(--carbon);border-radius:clamp(26px,3.4vw,52px);font-family:var(--inter);font-weight:400;margin-inline:clamp(8px,1vw,16px)}
+.bytes-marca{position:absolute;right:-9%;top:-7%;width:min(58vw,760px);opacity:.07;will-change:transform;pointer-events:none}
+.bytes-marca img{width:100%;height:auto}
+.bytes .wrap{position:relative;padding-block:clamp(44px,5.4vw,84px)}
+.bytes-top{display:flex;justify-content:space-between;align-items:center;gap:1.4rem 2rem;flex-wrap:wrap;margin-bottom:clamp(2rem,3.6vw,3.4rem)}
+.bytes-cab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.6rem clamp(2rem,5vw,6rem);align-items:center}
+.bytes-logo{width:clamp(170px,17vw,250px);height:auto}
+.bytes-rol{font-family:var(--bytes);font-weight:600;font-size:.95rem;color:var(--verde-bytes);background:rgba(25,81,10,.09);border-radius:99px;padding:.7em 1.2em}
+.bytes h2{font-family:var(--bytes);font-weight:700;font-size:clamp(2.2rem,4.8vw,4.5rem);line-height:1;letter-spacing:-.035em;max-width:11em;text-wrap:balance}
+.bytes h2 .v{color:var(--verde-bytes)}
+.bytes-lead{font-size:clamp(1.02rem,1.25vw,1.18rem);line-height:1.55;max-width:36em;margin-top:clamp(1.1rem,2vw,1.8rem);color:rgba(16,24,32,.78)}
+.bytes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(1.6rem,2.8vw,2.6rem)}
+.tarjeta{border-radius:clamp(18px,2vw,28px);padding:clamp(1.1rem,1.8vw,1.7rem);background:var(--blanco);display:flex;flex-direction:column;gap:.7rem;transition:transform .7s var(--suave),box-shadow .7s var(--suave)}
+.tarjeta h3{font-family:var(--bytes);font-weight:700;font-size:clamp(1.2rem,1.55vw,1.45rem);line-height:1.1;letter-spacing:-.02em}
+.tarjeta>p{color:rgba(16,24,32,.72);font-size:1rem;line-height:1.55}
+.sec-bytes{padding-block:clamp(48px,5vw,80px)}
+.tarjeta .ref{display:inline-flex;align-items:center;gap:.7em;margin-top:auto;padding-top:.6rem;font-family:var(--bytes);font-weight:600;font-size:.95rem;color:var(--verde-bytes)}
+.tarjeta .ref svg{width:1.5em;height:.7em;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform .5s var(--suave)}
+.tarjeta .ref:hover svg,.tarjeta .ref:focus-visible svg{transform:translateX(.35em)}
+@media (hover:hover){.tarjeta:hover{transform:translateY(-6px);box-shadow:0 26px 44px -30px rgba(16,24,32,.4)}}
+.tarjeta.verde{background:var(--verde-bytes);color:#fff}
+.tarjeta.verde>p{color:rgba(255,255,255,.84)}
+.tarjeta.ana{background:var(--carbon);color:#fff;gap:clamp(1.4rem,2.4vw,2.2rem);padding:clamp(1.4rem,2.4vw,2.4rem)}
+.tarjeta.ana:hover{transform:none;box-shadow:none}
+.ana-txt{display:grid;gap:1.1rem;align-content:start}
+.tarjeta.ana h3{font-size:clamp(3rem,5.4vw,4.8rem)}
+.ana-txt .sobre{font-family:var(--bytes);font-weight:600;font-size:.9rem;color:var(--verde-claro)}
+.ana-txt h3{font-family:var(--bytes);font-weight:800;font-style:italic;font-size:clamp(3rem,5.4vw,4.8rem);line-height:.9;letter-spacing:-.02em}
+.ana-txt>p{color:rgba(255,255,255,.8);font-size:clamp(1rem,1.25vw,1.15rem);max-width:28em}
+
+.enlace{display:grid;grid-template-columns:auto minmax(2rem,1fr) auto;align-items:center;gap:clamp(.8rem,1.6vw,1.4rem);background:#18222c;border-radius:clamp(18px,2vw,28px);padding:clamp(1.2rem,2vw,1.9rem) clamp(1.1rem,2vw,1.8rem);font-family:var(--bytes);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.5rem);letter-spacing:-.02em;line-height:1}
+.enlace i{display:block;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--verde-claro),var(--verde));transform-origin:left}
+
+/* 3 · muestras: capturas de sitios y sistemas publicados, y un índice con el resto */
 .muestras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.6rem,2.8vw,2.8rem) clamp(10px,1.4vw,20px)}
 .muestra{display:grid;gap:.9rem}
 .m-marco{position:relative;display:block;border-radius:clamp(12px,1.2vw,18px);overflow:hidden;background:var(--grafito);box-shadow:0 0 0 1px var(--linea-osc);transition:transform .7s var(--suave),box-shadow .7s var(--suave)}
@@ -292,7 +330,7 @@ ul,ol{list-style:none}
 .proy-links a:hover,.proy-links a:focus-visible{background:var(--verde);color:var(--onix);box-shadow:none}
 .proy-links a:hover svg{transform:translateX(.3em)}
 
-/* 3 · cifras y proceso */
+/* 4 · cifras y proceso */
 .cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.4rem,2.4vw,2.4rem);margin-bottom:clamp(4rem,8vw,7.5rem)}
 .cifra{display:grid;gap:.6rem;align-content:start;border-top:1px solid var(--tinta);padding-top:clamp(1rem,1.6vw,1.5rem)}
 .cifra b{font-family:var(--serif);font-weight:500;font-size:clamp(2.8rem,5.6vw,5.2rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums}
@@ -312,7 +350,7 @@ ul,ol{list-style:none}
 .mov .paso:not(.on)::before{background:var(--trazo);transform:scale(.6)}
 .mov .paso:not(.on)>*{opacity:.3}
 
-/* 4 · hablemos: un formulario clásico que cabe en una pantalla; el mensaje llega al correo */
+/* 5 · hablemos: un formulario clásico que cabe en una pantalla; el mensaje llega al correo */
 .cola{position:relative}
 .cola>.band{z-index:1;border-radius:var(--R);padding-bottom:0}
 .con{min-height:100svh;display:grid;align-content:center;padding-block:clamp(76px,10svh,108px) clamp(28px,5svh,56px)}
@@ -423,7 +461,8 @@ ul,ol{list-style:none}
   .hero-role{display:none}
   .mq{bottom:15%}
   .mq.front{-webkit-text-stroke-color:rgba(255,255,255,.85)}
-  .servs,.aparte,.con-grid,.pie-top{grid-template-columns:minmax(0,1fr)}
+  .servs,.aparte,.con-grid,.bytes-cab,.bytes-grid,.pie-top{grid-template-columns:minmax(0,1fr)}
+  .enlace{font-size:1.05rem}
   .muestras{grid-template-columns:repeat(2,minmax(0,1fr))}
   .m-ver{display:none}
   .cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -477,6 +516,7 @@ ul,ol{list-style:none}
   <div class="isla-links" id="islaLinks">
     <span class="isla-pill" id="islaPill" aria-hidden="true"></span>
     <a href="#servicios">Servicios</a>
+    <a href="#bytes">Bytes</a>
     <a href="#muestras">Muestras</a>
     <a href="#proceso">Proceso</a>
   </div>
@@ -488,9 +528,10 @@ ul,ol{list-style:none}
   <ul>
     <li><a href="#inicio" style="--n:0">Inicio</a></li>
     <li><a href="#servicios" style="--n:1">Servicios</a></li>
-    <li><a href="#muestras" style="--n:2">Muestras</a></li>
-    <li><a href="#proceso" style="--n:3">Proceso</a></li>
-    <li><a href="#contacto" style="--n:4">Hablemos</a></li>
+    <li><a href="#bytes" style="--n:2">Bytes Technology</a></li>
+    <li><a href="#muestras" style="--n:3">Muestras</a></li>
+    <li><a href="#proceso" style="--n:4">Proceso</a></li>
+    <li><a href="#contacto" style="--n:5">Hablemos</a></li>
   </ul>
   <div class="menu-pie">
     <span>Páginas web y sistemas para empresas.</span>
@@ -508,8 +549,8 @@ ul,ol{list-style:none}
       </a>
       <nav aria-label="Principal">
         <a class="nl" href="#servicios">Servicios</a>
+        <a class="nl" href="#bytes">Bytes</a>
         <a class="nl" href="#muestras">Muestras</a>
-        <a class="nl" href="#proceso">Proceso</a>
         <a class="btn linea" href="#contacto" data-mag>Hablemos</a>
       </nav>
     </div>
@@ -628,7 +669,51 @@ ul,ol{list-style:none}
   </div>
 </section>
 
-<!-- ═══ 2 · MUESTRAS ═══ -->
+<!-- ═══ 2 · BYTES TECHNOLOGY ═══ -->
+<section class="band b-blanco" id="bytes" aria-labelledby="t-bytes">
+  <div class="sec sec-bytes">
+    <div class="bytes">
+      <div class="bytes-marca" id="bytesMarca" aria-hidden="true"><img src="assets/brand/bytes-isotipo-verde.svg" alt="" loading="lazy" width="992" height="1000"></div>
+      <div class="wrap">
+        <div class="bytes-top">
+          <img class="bytes-logo" src="assets/brand/bytes-imagotipo-verde.svg" width="3415" height="1000" alt="Bytes Technology" loading="lazy">
+          <span class="bytes-rol">Aktham Ghanam, CEO</span>
+        </div>
+        <div class="bytes-cab">
+          <div>
+            <h2 id="t-bytes" data-split>La empresa que dirijo: <span class="v">Bytes Technology.</span></h2>
+            <p class="bytes-lead" data-rise>Creamos tecnología para empresas. Mi parte como CEO es decidir qué problemas resolvemos, para quién, y que cada solución se pague sola.</p>
+          </div>
+          <article class="tarjeta ana" id="ana">
+            <div class="ana-txt">
+              <span class="sobre">Lo que más me ocupa hoy</span>
+              <h3>ANA AI</h3>
+              <p>Una inteligencia artificial enfocada únicamente en empresas. Enlaza el ADN tech del negocio con el empresario.</p>
+            </div>
+            <div class="enlace" id="enlace" aria-hidden="true"><span>ADN tech</span><i></i><span>Empresario</span></div>
+          </article>
+        </div>
+        <div class="bytes-grid" id="bytesGrid">
+          <article class="tarjeta verde">
+            <h3>Mi rol: CEO</h3>
+            <p>Dirijo la estrategia: qué construimos, para quién y por qué vale la pena.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Lo que hacemos</h3>
+            <p>Sitios web, sistemas empresariales e inteligencia artificial propia.</p>
+            <a class="ref" href="https://akthamghanam.github.io/Bytes/" target="_blank" rel="noopener">Ver el sitio de Bytes <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+          </article>
+          <article class="tarjeta">
+            <h3>Colombia y Venezuela</h3>
+            <p>Una startup colombo-venezolana, fundada en 2024 junto a Juan Camilo.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3 · MUESTRAS ═══ -->
 <section class="band b-onix" id="muestras" aria-labelledby="t-muestras">
   <div class="wrap sec">
     <div class="sec-head">
@@ -686,7 +771,7 @@ ul,ol{list-style:none}
   </div>
 </section>
 
-<!-- ═══ 3 · CIFRAS Y PROCESO ═══ -->
+<!-- ═══ 4 · CIFRAS Y PROCESO ═══ -->
 <section class="band b-blanco" id="proceso" aria-labelledby="t-proceso">
   <div class="wrap sec">
     <ul class="cifras" id="cifras" aria-label="En cifras">
@@ -713,7 +798,7 @@ ul,ol{list-style:none}
 </section>
 </main>
 
-<!-- ═══ 4 · HABLEMOS ═══ -->
+<!-- ═══ 5 · HABLEMOS ═══ -->
 <div class="cola">
   <section class="band b-verde" id="contacto" aria-labelledby="t-contacto">
     <div class="wrap con">
@@ -797,6 +882,7 @@ ul,ol{list-style:none}
         <a class="brand" href="#inicio"><svg class="iso" viewBox="0 0 590 832" role="img" aria-label="Isotipo AKTHAM"><use href="#iso"/></svg><span>© 2026 Aktham Ghanam</span></a>
         <nav aria-label="Secciones">
           <a href="#servicios">Servicios</a>
+          <a href="#bytes">Bytes Technology</a>
           <a href="#muestras">Muestras</a>
           <a href="#proceso">Proceso</a>
           <a href="#contacto">Hablemos</a>
@@ -1269,7 +1355,16 @@ ul,ol{list-style:none}
     gsap.fromTo('#econ .halo',{scale:1,opacity:.55},{scale:3,opacity:0,svgOrigin:EQUILIBRIO,duration:1.8,ease:'power1.out',repeat:-1,
       scrollTrigger:{trigger:'#econ',start:'top 60%',end:'bottom top',toggleActions:'play pause resume pause'}});
 
-    /* 2 · muestras: las capturas suben por filas y se acomodan dentro de su marco al pasar */
+    /* 2 · Bytes: la tarjeta crece, el isotipo gira de fondo y la línea une «ADN tech» con «Empresario» */
+    gsap.from('.bytes',{scale:.93,borderRadius:'80px',duration:1.5,ease:'expo.out',scrollTrigger:{trigger:'#bytes',start:'top 86%'}});
+    gsap.fromTo('#bytesMarca',{yPercent:-12,rotate:-8},{yPercent:26,rotate:8,ease:'none',scrollTrigger:{trigger:'#bytes',start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.from('.bytes-top>*',{y:30,opacity:0,duration:1.1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.bytes-top',start:'top 88%'}});
+    gsap.from('#ana>*',{y:36,opacity:0,duration:1.2,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'#ana',start:'top 86%'}});
+    gsap.from('#bytesGrid>.tarjeta>*',{y:30,opacity:0,duration:1.1,ease:'expo.out',stagger:.05,scrollTrigger:{trigger:'#bytesGrid',start:'top 90%'}});
+    gsap.from('#enlace i',{scaleX:0,duration:1.6,ease:'expo.inOut',scrollTrigger:{trigger:'#enlace',start:'top 86%'}});
+    gsap.from('#enlace span',{opacity:0,y:18,duration:1,ease:'expo.out',stagger:.5,scrollTrigger:{trigger:'#enlace',start:'top 86%'}});
+
+    /* 3 · muestras: las capturas suben por filas y se acomodan dentro de su marco al pasar */
     gsap.set('.muestra',{opacity:0,y:70});
     ScrollTrigger.batch('.muestra',{start:'top 92%',once:true,onEnter:function(els){ gsap.to(els,{y:0,opacity:1,duration:1.2,ease:'expo.out',stagger:.1,overwrite:true}); }});
     $$('.muestra').forEach(function(m){
@@ -1277,7 +1372,7 @@ ul,ol{list-style:none}
     });
     gsap.from('.proy',{y:36,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'#indice',start:'top 86%'}});
 
-    /* 3 · cifras que cuentan hasta su valor y el proceso, que se enciende paso a paso con el scroll */
+    /* 4 · cifras que cuentan hasta su valor y el proceso, que se enciende paso a paso con el scroll */
     gsap.from('.cifra',{y:40,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'#cifras',start:'top 86%'}});
     $$('[data-cuenta]').forEach(function(el){
       var fin=Number(el.getAttribute('data-cuenta')), cuenta={v:Number(el.getAttribute('data-desde')||0)};
