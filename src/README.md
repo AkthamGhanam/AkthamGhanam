@@ -2,30 +2,28 @@
 
 El sitio publicado en [akthamghanam.github.io/AkthamGhanam](https://akthamghanam.github.io/AkthamGhanam/) es una sola página en HTML, CSS y JavaScript, sin framework y sin dependencias que instalar.
 
-<img src="../assets/readme/sitio.jpg" alt="Sección «Hablemos» del sitio: el formulario de contacto, en una sola pantalla" width="100%">
+<img src="../assets/readme/sitio.jpg" alt="Sección «Servicios» del sitio: páginas web y sistemas a la medida y, aparte, análisis económico" width="100%">
 
 ## Cómo está organizada
 
-Es una marca personal, así que todo va en primera persona y en lo esencial. Después de la portada vienen cinco secciones:
+Es una página corta, con poco texto. Presenta lo que ofrezco: páginas web y sistemas para empresas. Después de la portada vienen tres secciones:
 
-1. **Quién soy.** La frase que me presenta y, al lado, mi historia en cuatro hitos.
-2. **Qué hago.** Cuatro problemas que resuelvo, cada uno con lo que dice el cliente y lo que hago yo.
-3. **Bytes Technology**, la empresa que dirijo, con ANA AI.
-4. **Proyectos.** Un índice con NIVEL, Education, Economía interactiva y WebMaind: qué es cada uno, su reconocimiento y sus enlaces.
-5. **Hablemos.** El formulario de contacto. Ocupa exactamente una pantalla.
+1. **Servicios.** Los dos principales, **páginas web** y **sistemas a la medida**, y debajo, como **servicio aparte**, el **análisis económico**. Cada uno lleva al formulario con su tema ya elegido.
+2. **Trabajos.** Una fila por proyecto: NIVEL, ANA AI, Education y Economía interactiva.
+3. **Hablemos.** El formulario de contacto y el correo directo.
 
-Abajo queda el **pie de página**, que se revela cuando la sección de contacto se levanta. Ahí están el correo y las redes, cada una con su icono y su usuario.
-
-La página abre con un saludo en varios idiomas y el isotipo, y una cortina que sube para mostrar la portada. Al dejar la portada aparece una barra flotante que marca en qué sección estás (en el teléfono, un menú a pantalla completa). La barra de desplazamiento del navegador va oculta; en su lugar, una línea verde arriba muestra cuánto llevas leído.
+Arriba queda fija una barra con el nombre, las secciones y el botón «Hablemos». Abajo, un pie de una línea con las redes.
 
 ## El formulario
 
-Es un formulario clásico: nombre, correo, teléfono y empresa (opcionales), tema y mensaje. Ocupa una sola pantalla, también en el teléfono.
+Pide nombre, correo, teléfono (opcional), qué necesita la persona y su mensaje.
 
 - Cada mensaje llega a mi correo con mi isotipo, el asunto y los datos de quien escribe. De eso se encarga un programa pequeño de Google Apps Script; cómo publicarlo está en [`correo/README.md`](../correo/README.md).
 - Mientras ese programa no esté publicado, el formulario abre el correo de quien escribe con el mensaje ya redactado.
 - Avisa de los errores mientras la persona escribe y, si el envío falla, conserva lo escrito y ofrece el correo directo.
 - Guarda un borrador en el navegador de la persona (`localStorage`) y lo borra al enviar. No sale de su dispositivo.
+
+Las opciones de «¿Qué necesitas?» están en dos sitios que deben coincidir: el `<select>` de `src/page.html` y la lista `TEMAS` de `correo/Codigo.gs`. Un tema que el programa no conozca llega como «Un mensaje nuevo».
 
 ## Cómo se edita
 
@@ -57,31 +55,27 @@ Luego abre `http://localhost:8000` en el navegador.
 │   ├── page.html         Fuente de la página: estilos, contenido y animaciones
 │   └── README.md         Este documento
 └── assets/
-    ├── img/              Fotografía de la portada (recortada, en WebP)
+    ├── img/              Fotografía de la portada (recortada, en WebP) e imagen para compartir
     ├── brand/            Isotipo y patrón AKTHAM, logos de Bytes, favicons
     └── readme/           Capturas que usan los README
 ```
 
 ## Contacto y redes
 
-Están al inicio del script, al final de `src/page.html`. Si alguno queda vacío, la página no lo muestra.
-
-- **`CONTACTO`**, con `correo` (mi buzón, que aparece en el contacto y en el pie) y `servicio` (la dirección del programa que envía los mensajes del formulario; ver [`correo/README.md`](../correo/README.md)).
-- **`REDES`**, con la dirección completa de GitHub, YouTube, Instagram, X y Facebook. Aparecen en el pie, cada una con su icono.
-
-Si cambian las redes, se actualiza también la lista `REDES` al inicio de `build.py`, que es la que leen los buscadores.
+- **Correo y servicio de envío:** `CONTACTO`, al inicio del script, al final de `src/page.html`. `correo` es mi buzón y `servicio` es la dirección del programa que envía los mensajes del formulario (ver [`correo/README.md`](../correo/README.md)).
+- **Redes:** los enlaces del pie, en `src/page.html`. Si cambian, se actualiza también la lista `REDES` al inicio de `build.py`, que es la que leen los buscadores.
 
 ## SEO
 
-`build.py` añade a `index.html` lo que leen los buscadores y las redes: título y descripción, dirección canónica, tarjetas para compartir (Open Graph y Twitter) con `assets/img/og.jpg`, y datos estructurados de persona y página de perfil. También genera `sitemap.xml`.
+`build.py` añade a `index.html` lo que leen los buscadores y las redes: título y descripción, dirección canónica, tarjetas para compartir (Open Graph y Twitter) con `assets/img/og.jpg`, y datos estructurados de persona, página de perfil y servicios ofrecidos. También genera `sitemap.xml`.
 
-Si cambia el dominio, se actualiza `URL` al inicio de `build.py`.
+Si cambia el dominio, se actualiza `URL` al inicio de `build.py`. Si cambian los servicios, se actualiza `SERVICIOS` ahí mismo.
 
 ## Cómo está hecho
 
-- **Animaciones:** [GSAP](https://gsap.com/) 3.12 con ScrollTrigger y scroll suave con [Lenis](https://lenis.darkroom.engineering/), cargados desde CDN.
-- **Tipografías:** Playfair Display y Montserrat (identidad AKTHAM), IBM Plex Mono para cifras y etiquetas, Archivo e Inter (identidad Bytes), desde Google Fonts.
-- **Sin JavaScript** el contenido se sigue leyendo completo. Si las librerías de animación no cargan, el menú y el formulario funcionan igual; solo se pierde el movimiento.
+- **Sin librerías.** Solo HTML, CSS y un script propio. El único movimiento es una entrada suave de cada bloque al desplazarse.
+- **Tipografías:** Playfair Display y Montserrat (identidad AKTHAM) e IBM Plex Mono para las etiquetas, desde Google Fonts.
+- **Sin JavaScript** el contenido se lee completo; solo el formulario necesita el script para enviar.
 - **Movimiento reducido:** si el sistema lo pide (`prefers-reduced-motion`), la página se muestra sin animaciones.
 - **Adaptable:** una sola hoja de estilos cubre escritorio y móvil.
 
@@ -90,16 +84,14 @@ Si cambia el dominio, se actualiza `URL` al inicio de `build.py`.
 | Color | HEX | Uso |
 | --- | --- | --- |
 | Negro Ónix | `#0B0B0C` | Fondo principal y texto |
-| Blanco Puro | `#FFFFFF` | Texto sobre oscuro, isotipo |
-| Gris Platino | `#E2E2E4` | Fondos claros |
-| Grafito | `#2A2A2D` | Apoyo sobre negro |
+| Blanco Puro | `#FFFFFF` | Texto sobre oscuro, tarjetas |
+| Papel | `#F4F4F5` | Fondo de la sección de servicios |
+| Arena | `#F3ECDF` | Tarjeta del servicio aparte |
 | Oro Desierto | `#BD9B60` | Acento puntual |
 | Verde Señal | `#509E2F` | Acento y botones |
-| Verde Bytes | `#19510A` | Sección de Bytes Technology |
-| Carbón | `#101820` | Sección de Bytes Technology |
-| Verde Niebla | `#E8F0E4` | Fondo de la sección de Bytes |
+| Verde Bytes | `#19510A` | Sección de contacto y acentos sobre claro |
 
-Los titulares van en Playfair Display y los textos en Montserrat. La sección de Bytes usa Archivo e Inter, como indica su manual de marca.
+Los titulares van en Playfair Display y los textos en Montserrat.
 
 ## Derechos
 

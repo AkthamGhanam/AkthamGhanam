@@ -12,9 +12,17 @@ import pathlib
 import re
 
 URL = 'https://akthamghanam.vercel.app/'
-TITULO = 'Aktham Ghanam | Economía y tecnología · CEO de Bytes Technology'
-DESCRIPCION = ('Soy Aktham Ghanam, CEO de Bytes Technology y estudiante de Economía en Valencia, Venezuela. '
-               'Uno economía y tecnología para resolver problemas de empresas. Conoce mi historia y hablemos.')
+TITULO = 'Aktham Ghanam | Páginas web y sistemas a la medida para empresas'
+DESCRIPCION = ('Aktham Ghanam, CEO de Bytes Technology. Creo páginas web y sistemas a la medida para empresas '
+               'desde Valencia, Venezuela. Aparte, análisis económico.')
+IMAGEN_ALT = 'Aktham Ghanam, CEO de Bytes Technology: creo páginas web y sistemas para empresas'
+# Lo que ofrezco, en el orden en que aparece en la página: los dos servicios principales y el que va aparte.
+SERVICIOS = [
+    ('Páginas web', 'Sitios rápidos y claros, pensados para vender y medirse desde el primer día.'),
+    ('Sistemas a la medida', 'Software construido sobre la operación real de cada empresa, con automatización e '
+                             'inteligencia artificial cuando hace falta.'),
+    ('Análisis económico', 'Revisión de costos, márgenes y precios de un negocio.'),
+]
 REDES = ['https://github.com/AkthamGhanam', 'https://www.youtube.com/@AkthamGhanam',
          'https://www.instagram.com/aktham.abel/', 'https://x.com/AkthamGhan14658',
          'https://www.facebook.com/aktham.ghanam.2025/']
@@ -50,8 +58,11 @@ datos = {
          'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Universidad de Carabobo'},
          'birthPlace': {'@type': 'Place', 'name': 'Valencia, Carabobo, Venezuela'},
          'homeLocation': {'@type': 'Place', 'name': 'Valencia, Venezuela'},
-         'knowsAbout': ['Economía', 'Análisis económico para empresas', 'Automatización de procesos',
-                        'Inteligencia artificial para empresas', 'Sistemas a la medida', 'Páginas web'],
+         'knowsAbout': ['Páginas web', 'Sistemas a la medida', 'Automatización de procesos',
+                        'Inteligencia artificial para empresas', 'Análisis económico para empresas', 'Economía'],
+         'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': nombre, 'description': detalle,
+                                                           'provider': {'@id': URL + '#aktham'}}}
+                        for nombre, detalle in SERVICIOS],
          'award': 'Premio al mejor proyecto usando ElevenLabs, Hackathon ValenValley 2026',
          'sameAs': REDES},
         {'@type': 'ProfilePage', '@id': URL + '#perfil', 'url': URL, 'name': TITULO, 'inLanguage': 'es',
@@ -85,11 +96,12 @@ doc = f'''<!DOCTYPE html>
 <meta property="og:image" content="{IMAGEN}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Aktham Ghanam, CEO de Bytes Technology: resuelvo problemas de empresas uniendo economía y tecnología">
+<meta property="og:image:alt" content="{IMAGEN_ALT}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{TITULO}">
 <meta name="twitter:description" content="{DESCRIPCION}">
 <meta name="twitter:image" content="{IMAGEN}">
+<meta name="twitter:image:alt" content="{IMAGEN_ALT}">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

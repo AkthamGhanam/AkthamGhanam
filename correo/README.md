@@ -2,7 +2,7 @@
 
 El formulario del sitio envía cada mensaje a `Codigo.gs`, un programa pequeño que corre en tu cuenta de Google y te lo hace llegar a **ghanamaktham@gmail.com** con tu isotipo, el asunto y los datos de quien escribe.
 
-- **Asunto:** `Nuevo mensaje de María Pérez · Un proyecto o una idea`.
+- **Asunto:** `Nuevo mensaje de María Pérez · Una página web`.
 - **Responder:** al darle «Responder», tu respuesta va directo al correo de la persona.
 - **Costo:** ninguno. Google permite unos 100 correos al día con una cuenta gratuita.
 

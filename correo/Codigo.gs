@@ -11,7 +11,10 @@ var LOGO = SITIO + 'assets/brand/aktham-isotipo-correo.png';
 var ZONA = 'America/Caracas';
 
 var MAXIMO = { nombre: 80, correo: 120, tel: 24, empresa: 80, tema: 60, mensaje: 1200 };
-var TEMAS = ['un problema de mi empresa', 'un proyecto o una idea', 'una charla o un evento', 'una colaboración', 'saludarte'];
+/* Los temas que ofrece hoy el formulario y, después, los de la versión anterior de la página, para que un mensaje
+   enviado desde una copia vieja no pierda su tema. */
+var TEMAS = ['una página web', 'un sistema a la medida', 'un análisis económico', 'otra cosa',
+  'un problema de mi empresa', 'un proyecto o una idea', 'una charla o un evento', 'una colaboración', 'saludarte'];
 var CORREO_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 var NOMBRE_MIN = 2;
 var TEL_MIN_DIGITOS = 7;
