@@ -178,7 +178,7 @@ ul,ol{list-style:none}
 .hero-bg{position:absolute;inset:-12% -4%;background:url(assets/brand/aktham-patron.svg) center/clamp(220px,24vw,360px);opacity:.5;will-change:transform}
 .hero-vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.75),rgba(11,11,12,.15) 28%,rgba(11,11,12,.15) 60%,rgba(11,11,12,.94))}
 .hero-velo{position:absolute;inset:0;z-index:6;background:var(--onix);opacity:0;pointer-events:none}
-.mq{position:absolute;left:0;right:0;bottom:clamp(5%,7vh,11%);white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:clamp(5.4rem,17vw,17.5rem);line-height:1;letter-spacing:-.015em;pointer-events:none;user-select:none}
+.mq{position:absolute;left:0;right:0;bottom:var(--logos,clamp(148px,18vh,176px));white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:clamp(5.4rem,17vw,17.5rem);line-height:1;letter-spacing:-.015em;pointer-events:none;user-select:none}
 .mq-in{will-change:transform}
 .mq-track{display:inline-flex;will-change:transform}
 .mq-track span{padding-right:.32em}
@@ -365,28 +365,25 @@ ul,ol{list-style:none}
 .proy-links a:hover,.proy-links a:focus-visible{background:var(--verde);color:var(--onix);box-shadow:none}
 .proy-links a:hover svg{transform:translateX(.3em)}
 
-/* 3b · cinta de logos. Reusa .mq-track y data-mq (el mismo bucle que el nombre de la portada).
-   Fondo ónix: sobre papel, el naranja de Ronac (#ffa726, 1.8:1) y el blanco de Torama no se leen.
-   Bytes, SpaceX, Servitécnica y Mini Market van en blanco porque su tinta oscura se perdía aquí
-   (el verde de Bytes quedaba en 2.3:1). Se conservan los naranjas y la franja azul de Torama. */
-#con-quien .sec{padding-bottom:clamp(1.2rem,2.2vw,1.8rem)}
-.cinta{--hueco:clamp(2rem,4.4vw,4.6rem);background:var(--onix);color:#fff;overflow:hidden}
+/* Cinta de logos dentro del hero, debajo del nombre. Sin franja: el fondo ya es ónix
+   y la viñeta oscurece el pie. Mismos archivos en blanco; Ronac conserva #0077b6 y #ffa726
+   (4:1 y 10:1 sobre ónix). Altos en la misma proporción óptica, más bajos para caber. */
+.cinta{--hueco:clamp(.9rem,1.65vw,1.7rem);position:absolute;z-index:3;left:0;right:0;bottom:0;color:#fff;overflow:hidden;pointer-events:none}
 .cinta .mq-track{display:flex;width:100%}
-.cinta-set{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--hueco);width:100%;padding:clamp(1.45rem,2.6vw,2.3rem) clamp(1rem,3vw,1.6rem)}
-/* Alto propio por logo, para un área parecida: Torama es cuadrado y SpaceX y Servitécnica son muy anchos. */
+.cinta-set{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--hueco);width:100%;padding:clamp(10px,1.6vh,16px) clamp(12px,3vw,28px)}
 .cinta-set li{display:flex;align-items:center;justify-content:center;flex:none;height:var(--alto)}
-.logo-bytes{--alto:clamp(50px,5.2vw,66px)}
-.logo-spacex{--alto:clamp(34px,3.4vw,44px)}
-.logo-torama{--alto:clamp(120px,13vw,160px)}
-.logo-servi{--alto:clamp(34px,3.6vw,46px)}
-.logo-mini{--alto:clamp(42px,4.4vw,56px)}
+.logo-bytes{--alto:clamp(34px,3.6vw,46px)}
+.logo-spacex{--alto:clamp(22px,2.3vw,31px)}
+.logo-torama{--alto:clamp(76px,8.5vw,112px)}
+.logo-servi{--alto:clamp(22px,2.4vw,32px)}
+.logo-mini{--alto:clamp(28px,3vw,40px)}
 .logo-ronac{--alto:auto}
 .cinta-set img{height:100%;width:auto}
-.cinta-nombre{font-family:var(--manrope);font-weight:700;font-size:clamp(1.9rem,3.6vw,2.95rem);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.cinta-nombre{font-family:var(--manrope);font-weight:700;font-size:clamp(1.15rem,2.15vw,1.85rem);letter-spacing:-.03em;line-height:1;white-space:nowrap}
 .cinta-nombre .ronac{color:#0077b6}
 .cinta-nombre .manrique{color:#ffa726}
 .cinta.mueve .mq-track{width:max-content}
-.cinta.mueve .cinta-set{flex-wrap:nowrap;justify-content:flex-start;width:auto;padding:clamp(1.45rem,2.6vw,2.3rem) var(--hueco) clamp(1.45rem,2.6vw,2.3rem) 0}
+.cinta.mueve .cinta-set{flex-wrap:nowrap;justify-content:flex-start;width:auto;padding:clamp(10px,1.6vh,16px) var(--hueco) clamp(10px,1.6vh,16px) 0}
 
 /* 4 · cifras y proceso */
 .cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.4rem,2.4vw,2.4rem);margin-bottom:clamp(4rem,8vw,7.5rem)}
@@ -517,7 +514,9 @@ ul,ol{list-style:none}
   .hero-cta .btn{flex:1}
   .hero-cta .flecha{display:none}
   .hero-role{display:none}
-  .mq{bottom:15%}
+  .hero{--logos:calc(76px + env(safe-area-inset-bottom,0px) + clamp(100px,28vw,136px))}
+  .cinta{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .mq{bottom:var(--logos)}
   .mq.front{-webkit-text-stroke-color:rgba(255,255,255,.85)}
   .servs,.aparte,.con-grid,.bytes-cab,.bytes-grid,.pie-top{grid-template-columns:minmax(0,1fr)}
   .enlace{font-size:1.05rem}
@@ -551,7 +550,8 @@ ul,ol{list-style:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .pre{animation-delay:0s}
-  .cinta .mq-track{transform:none!important}
+  .cinta .mq-track{transform:none!important;width:max-content}
+  .cinta-set{flex-wrap:nowrap;justify-content:flex-start;width:max-content}
   .cinta-set[aria-hidden="true"]{display:none!important}
 }
 </style>
@@ -579,7 +579,6 @@ ul,ol{list-style:none}
     <a href="#servicios">Servicios</a>
     <a href="#bytes">Bytes</a>
     <a href="#muestras">Muestras</a>
-    <a href="#con-quien">Con quién</a>
     <a href="#proceso">Proceso</a>
   </div>
   <a class="btn" href="#contacto">Hablemos</a>
@@ -592,9 +591,8 @@ ul,ol{list-style:none}
     <li><a href="#servicios" style="--n:1">Servicios</a></li>
     <li><a href="#bytes" style="--n:2">Bytes Technology</a></li>
     <li><a href="#muestras" style="--n:3">Muestras</a></li>
-    <li><a href="#con-quien" style="--n:4">Con quién</a></li>
-    <li><a href="#proceso" style="--n:5">Proceso</a></li>
-    <li><a href="#contacto" style="--n:6">Hablemos</a></li>
+    <li><a href="#proceso" style="--n:4">Proceso</a></li>
+    <li><a href="#contacto" style="--n:5">Hablemos</a></li>
   </ul>
   <div class="menu-pie">
     <span>Páginas web y sistemas para empresas.</span>
@@ -629,6 +627,18 @@ ul,ol{list-style:none}
     </picture>
   </figure>
   <div class="mq front" aria-hidden="true"><div class="mq-in"><div class="mq-track" data-mq><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span></div></div></div>
+  <div class="cinta" id="cinta" aria-label="Dónde y con quién he trabajado">
+    <div class="mq-track" data-mq>
+      <ul class="cinta-set">
+        <li class="logo-bytes"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="Bytes Technology" decoding="async"></li>
+        <li class="logo-spacex"><img src="assets/logos/spacex.webp" width="713" height="90" alt="SpaceXAI Venezuela" decoding="async"></li>
+        <li class="logo-ronac"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
+        <li class="logo-torama"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="Torama Agency" decoding="async"></li>
+        <li class="logo-servi"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="Servitécnica J&amp;A" decoding="async"></li>
+        <li class="logo-mini"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="Mini Market J&amp;A" decoding="async"></li>
+      </ul>
+    </div>
+  </div>
 
   <div class="hero-ui" id="heroUi">
     <div class="hero-copy">
@@ -834,28 +844,6 @@ ul,ol{list-style:none}
   </div>
 </section>
 
-<!-- ═══ 3b · DÓNDE Y CON QUIÉN HE TRABAJADO ═══ -->
-<section class="band b-papel" id="con-quien" aria-labelledby="t-conquien">
-  <div class="wrap sec">
-    <div class="sec-head">
-      <p class="ante">Con quién</p>
-      <h2 class="h2" id="t-conquien" data-split>Dónde y con quién <em>he trabajado.</em></h2>
-    </div>
-  </div>
-  <div class="cinta" id="cinta">
-    <div class="mq-track" data-mq>
-      <ul class="cinta-set">
-          <li class="logo-bytes"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="Bytes Technology" decoding="async"></li>
-          <li class="logo-spacex"><img src="assets/logos/spacex.webp" width="713" height="90" alt="SpaceXAI Venezuela" decoding="async"></li>
-          <li class="logo-ronac"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
-          <li class="logo-torama"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="Torama Agency" decoding="async"></li>
-          <li class="logo-servi"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="Servitécnica J&amp;A" decoding="async"></li>
-          <li class="logo-mini"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="Mini Market J&amp;A" decoding="async"></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <!-- ═══ 4 · CIFRAS Y PROCESO ═══ -->
 <section class="band b-blanco" id="proceso" aria-labelledby="t-proceso">
   <div class="wrap sec">
@@ -969,7 +957,6 @@ ul,ol{list-style:none}
           <a href="#servicios">Servicios</a>
           <a href="#bytes">Bytes Technology</a>
           <a href="#muestras">Muestras</a>
-          <a href="#con-quien">Con quién</a>
           <a href="#proceso">Proceso</a>
           <a href="#contacto">Hablemos</a>
         </nav>
