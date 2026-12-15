@@ -339,9 +339,16 @@ ul,ol{list-style:none}
 .cinta{--hueco:clamp(2rem,4.4vw,4.6rem);background:var(--onix);color:#fff;overflow:hidden}
 .cinta .mq-track{display:flex;width:100%}
 .cinta-set{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--hueco);width:100%;padding:clamp(1.45rem,2.6vw,2.3rem) clamp(1rem,3vw,1.6rem)}
-.cinta-set li{display:flex;align-items:center;justify-content:center;flex:none;height:clamp(42px,4.8vw,58px)}
+/* Alto propio por logo, para un área parecida: Torama es cuadrado y SpaceX y Servitécnica son muy anchos. */
+.cinta-set li{display:flex;align-items:center;justify-content:center;flex:none;height:var(--alto)}
+.logo-bytes{--alto:clamp(50px,5.2vw,66px)}
+.logo-spacex{--alto:clamp(34px,3.4vw,44px)}
+.logo-torama{--alto:clamp(120px,13vw,160px)}
+.logo-servi{--alto:clamp(34px,3.6vw,46px)}
+.logo-mini{--alto:clamp(42px,4.4vw,56px)}
+.logo-ronac{--alto:auto}
 .cinta-set img{height:100%;width:auto}
-.cinta-nombre{font-family:var(--manrope);font-weight:700;font-size:clamp(1.65rem,2.7vw,2.35rem);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.cinta-nombre{font-family:var(--manrope);font-weight:700;font-size:clamp(1.9rem,3.6vw,2.95rem);letter-spacing:-.03em;line-height:1;white-space:nowrap}
 .cinta-nombre .ronac{color:#0077b6}
 .cinta-nombre .manrique{color:#ffa726}
 .cinta.mueve .mq-track{width:max-content}
@@ -803,12 +810,12 @@ ul,ol{list-style:none}
   <div class="cinta" id="cinta">
     <div class="mq-track" data-mq>
       <ul class="cinta-set">
-        <li><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="Bytes Technology" decoding="async"></li>
-        <li><img src="assets/logos/spacex.webp" width="713" height="90" alt="SpaceXAI Venezuela" decoding="async"></li>
-        <li><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
-        <li><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="Torama Agency" decoding="async"></li>
-        <li><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="Servitécnica J&amp;A" decoding="async"></li>
-        <li><img src="assets/logos/mini-market.webp" width="828" height="160" alt="Mini Market J&amp;A" decoding="async"></li>
+          <li class="logo-bytes"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="Bytes Technology" decoding="async"></li>
+          <li class="logo-spacex"><img src="assets/logos/spacex.webp" width="713" height="90" alt="SpaceXAI Venezuela" decoding="async"></li>
+          <li class="logo-ronac"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
+          <li class="logo-torama"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="Torama Agency" decoding="async"></li>
+          <li class="logo-servi"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="Servitécnica J&amp;A" decoding="async"></li>
+          <li class="logo-mini"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="Mini Market J&amp;A" decoding="async"></li>
       </ul>
     </div>
   </div>
