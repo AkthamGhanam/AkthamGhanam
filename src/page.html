@@ -1,7 +1,7 @@
 <title>Aktham Ghanam</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="assets/brand/favicon-32x32.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Manrope:wght@700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 <style>
 /* Layout: la portada queda fija y la página sube sobre ella en hojas de color que se apilan. Presenta lo que
    ofrezco: páginas web y sistemas a la medida, con el análisis económico como servicio aparte. Cada servicio
@@ -21,6 +21,7 @@
   --mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;
   --bytes:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
   --inter:"Inter","Segoe UI",system-ui,sans-serif;
+  --manrope:"Manrope","Avenir Next","Segoe UI",system-ui,sans-serif;
   --gut:clamp(16px,4.2vw,72px);
   --R:clamp(22px,3vw,44px);
   --ease:cubic-bezier(.76,0,.24,1);
@@ -330,11 +331,21 @@ ul,ol{list-style:none}
 .proy-links a:hover,.proy-links a:focus-visible{background:var(--verde);color:var(--onix);box-shadow:none}
 .proy-links a:hover svg{transform:translateX(.3em)}
 
-/* 3b · dónde y con quién he trabajado: solo el nombre, y una etiqueta cuando hace falta */
-.lugares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
-.lugares article{height:100%;display:grid;gap:.85rem;align-content:start;background:var(--blanco);border-radius:clamp(20px,2.2vw,30px);padding:clamp(1.4rem,2.4vw,2.2rem)}
-.lugares h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.55rem,2.4vw,2.2rem);line-height:1.12;text-wrap:balance}
-.lugares .etiqueta{justify-self:start;font-family:var(--mono);font-size:.78rem;line-height:1.3;color:var(--verde-bytes);background:rgba(25,81,10,.09);border-radius:99px;padding:.45em .9em}
+/* 3b · cinta de logos. Reusa .mq-track y data-mq (el mismo bucle que el nombre de la portada).
+   Fondo ónix: sobre papel, el naranja de Ronac (#ffa726, 1.8:1) y el blanco de Torama no se leen.
+   Bytes, SpaceX, Servitécnica y Mini Market van en blanco porque su tinta oscura se perdía aquí
+   (el verde de Bytes quedaba en 2.3:1). Se conservan los naranjas y la franja azul de Torama. */
+#con-quien .sec{padding-bottom:clamp(1.2rem,2.2vw,1.8rem)}
+.cinta{--hueco:clamp(2rem,4.4vw,4.6rem);background:var(--onix);color:#fff;overflow:hidden}
+.cinta .mq-track{display:flex;width:100%}
+.cinta-set{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--hueco);width:100%;padding:clamp(1.45rem,2.6vw,2.3rem) clamp(1rem,3vw,1.6rem)}
+.cinta-set li{display:flex;align-items:center;justify-content:center;flex:none;height:clamp(42px,4.8vw,58px)}
+.cinta-set img{height:100%;width:auto}
+.cinta-nombre{font-family:var(--manrope);font-weight:700;font-size:clamp(1.65rem,2.7vw,2.35rem);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.cinta-nombre .ronac{color:#0077b6}
+.cinta-nombre .manrique{color:#ffa726}
+.cinta.mueve .mq-track{width:max-content}
+.cinta.mueve .cinta-set{flex-wrap:nowrap;justify-content:flex-start;width:auto;padding:clamp(1.45rem,2.6vw,2.3rem) var(--hueco) clamp(1.45rem,2.6vw,2.3rem) 0}
 
 /* 4 · cifras y proceso */
 .cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.4rem,2.4vw,2.4rem);margin-bottom:clamp(4rem,8vw,7.5rem)}
@@ -470,7 +481,6 @@ ul,ol{list-style:none}
   .servs,.aparte,.con-grid,.bytes-cab,.bytes-grid,.pie-top{grid-template-columns:minmax(0,1fr)}
   .enlace{font-size:1.05rem}
   .muestras{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lugares{grid-template-columns:minmax(0,1fr)}
   .m-ver{display:none}
   .cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pasos{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-left:2.6rem}
@@ -500,6 +510,8 @@ ul,ol{list-style:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .pre{animation-delay:0s}
+  .cinta .mq-track{transform:none!important}
+  .cinta-set[aria-hidden="true"]{display:none!important}
 }
 </style>
 
@@ -787,11 +799,18 @@ ul,ol{list-style:none}
       <p class="ante">Con quién</p>
       <h2 class="h2" id="t-conquien" data-split>Dónde y con quién <em>he trabajado.</em></h2>
     </div>
-    <ul class="lugares">
-      <li><article><h3>Torama Agency</h3></article></li>
-      <li><article><h3>Ronac Manrique</h3><p class="etiqueta">marca personal</p></article></li>
-      <li><article><h3>SpaceXAI Venezuela</h3></article></li>
-    </ul>
+  </div>
+  <div class="cinta" id="cinta">
+    <div class="mq-track" data-mq>
+      <ul class="cinta-set">
+        <li><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="Bytes Technology" decoding="async"></li>
+        <li><img src="assets/logos/spacex.webp" width="713" height="90" alt="SpaceXAI Venezuela" decoding="async"></li>
+        <li><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
+        <li><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="Torama Agency" decoding="async"></li>
+        <li><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="Servitécnica J&amp;A" decoding="async"></li>
+        <li><img src="assets/logos/mini-market.webp" width="828" height="160" alt="Mini Market J&amp;A" decoding="async"></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -1233,17 +1252,36 @@ ul,ol{list-style:none}
     return out;
   }
 
-  /* ── nombre en movimiento ── */
-  var tracks=$$('[data-mq]'), mqX=0, mqDir=-1, mqW=0, mqBoost=0, heroVisible=true;
-  function mqMeasure(){ var s=tracks[0]&&tracks[0].children[0]; mqW=s?s.getBoundingClientRect().width:0; }
-  mqMeasure(); addEventListener('resize',mqMeasure);
+  /* ── cintas en bucle: el nombre de la portada y los logos, con el mismo paso ──
+     Cada pista mide su primera repetición. La de la portada se detiene cuando ya no se ve.
+     Sin movimiento, la de logos queda quieta y en varias líneas, con una sola copia. */
+  var cintaEl=$('#cinta');
+  if(cintaEl&&!reduce){
+    cintaEl.classList.add('mueve');
+    var origen=cintaEl.querySelector('.cinta-set');
+    for(var nCinta=0;nCinta<3;nCinta++){
+      var copia=origen.cloneNode(true);
+      copia.setAttribute('aria-hidden','true');
+      [].forEach.call(copia.querySelectorAll('img'),function(img){ img.alt=''; });
+      origen.parentNode.appendChild(copia);
+    }
+  }
+  var tracks=$$('[data-mq]').map(function(el){ return {el:el,x:0,w:0,hero:!!el.closest('.hero')}; }), mqDir=-1, mqBoost=0, heroVisible=true;
+  function mqMeasure(){
+    tracks.forEach(function(t){ var s=t.el.children[0]; t.w=s?s.getBoundingClientRect().width:0; });
+  }
+  mqMeasure(); addEventListener('resize',mqMeasure); addEventListener('load',mqMeasure);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){mqMeasure();ScrollTrigger.refresh()});
   if(!reduce){
     gsap.ticker.add(function(){
-      if(!mqW||!heroVisible) return;
-      mqX+=mqDir*(innerWidth/1500*1.15+mqBoost); mqBoost*=.93;
-      if(mqX<=-mqW) mqX+=mqW; if(mqX>0) mqX-=mqW;
-      for(var i=0;i<tracks.length;i++) tracks[i].style.transform='translate3d('+mqX+'px,0,0)';
+      var paso=mqDir*(innerWidth/1500*1.15+mqBoost); mqBoost*=.93;
+      for(var i=0;i<tracks.length;i++){
+        var t=tracks[i];
+        if(!t.w||(t.hero&&!heroVisible)) continue;
+        t.x+=paso;
+        if(t.x<=-t.w) t.x+=t.w; if(t.x>0) t.x-=t.w;
+        t.el.style.transform='translate3d('+t.x+'px,0,0)';
+      }
     });
   }
 
