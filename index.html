@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-v="a">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,7 +34,6 @@
 <link rel="preload" as="image" href="assets/img/aktham-hero.webp" media="(min-width:701px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/aktham-hero-sm.webp" media="(max-width:700px)" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://akthamghanam.vercel.app/#sitio", "url": "https://akthamghanam.vercel.app/", "name": "Aktham Ghanam", "inLanguage": "es"}, {"@type": "Person", "@id": "https://akthamghanam.vercel.app/#aktham", "name": "Aktham Ghanam", "url": "https://akthamghanam.vercel.app/", "image": "https://akthamghanam.vercel.app/assets/img/og.jpg", "jobTitle": "CEO de Bytes Technology", "description": "Aktham Ghanam, CEO de Bytes Technology. Creo páginas web y sistemas a la medida para empresas desde Valencia, Venezuela. Aparte, análisis económico.", "worksFor": {"@type": "Organization", "name": "Bytes Technology", "foundingDate": "2024"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad de Carabobo"}, "birthPlace": {"@type": "Place", "name": "Valencia, Carabobo, Venezuela"}, "homeLocation": {"@type": "Place", "name": "Valencia, Venezuela"}, "knowsAbout": ["Páginas web", "Sistemas a la medida", "Automatización de procesos", "Inteligencia artificial para empresas", "Análisis económico para empresas", "Economía"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Páginas web", "description": "Sitios rápidos y claros, pensados para vender y medirse desde el primer día.", "provider": {"@id": "https://akthamghanam.vercel.app/#aktham"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sistemas a la medida", "description": "Software construido sobre la operación real de cada empresa, con automatización e inteligencia artificial cuando hace falta.", "provider": {"@id": "https://akthamghanam.vercel.app/#aktham"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Análisis económico", "description": "Revisión de costos, márgenes y precios de un negocio.", "provider": {"@id": "https://akthamghanam.vercel.app/#aktham"}}}], "award": "Premio al mejor proyecto usando ElevenLabs, Hackathon ValenValley 2026", "sameAs": ["https://github.com/AkthamGhanam", "https://www.youtube.com/@AkthamGhanam", "https://www.instagram.com/aktham.abel/", "https://x.com/AkthamGhanam", "https://www.facebook.com/aktham.ghanam.2025/"]}, {"@type": "ProfilePage", "@id": "https://akthamghanam.vercel.app/#perfil", "url": "https://akthamghanam.vercel.app/", "name": "Aktham Ghanam | Páginas web y sistemas a la medida para empresas", "inLanguage": "es", "mainEntity": {"@id": "https://akthamghanam.vercel.app/#aktham"}, "isPartOf": {"@id": "https://akthamghanam.vercel.app/#sitio"}}]}</script>
-<script>/* ?v=b estudio; cualquier otro valor, o ninguno, es la editorial. Corre antes de pintar. */(function(){var q=new URLSearchParams(location.search).get("v");document.documentElement.setAttribute("data-v",String(q).toLowerCase()==="b"?"b":"a")})();</script>
 <link rel="icon" href="assets/brand/favicon-32x32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Manrope:wght@700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 <style>
@@ -174,25 +173,23 @@ ul,ol{list-style:none}
 .fab{display:none;position:fixed;z-index:45;right:max(var(--gut),env(safe-area-inset-right,0px));bottom:calc(clamp(16px,2.4vw,30px) + env(safe-area-inset-bottom,0px));box-shadow:0 14px 34px -14px rgba(11,11,12,.55);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s,transform .6s var(--suave),visibility 0s .6s,color .45s}
 .fab.ver{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .6s var(--suave),visibility 0s,color .45s}
 
-/* ── portada ────────────────────────────────────────────
-   Común a las dos variantes. A (editorial) y B (estudio) viven en sus bloques
-   [data-v], para poder borrar la que no se elija sin desarmar la otra. */
+/* ── portada ──────────────────────────────────────────── */
 .hero{position:sticky;top:0;z-index:0;height:100svh;min-height:680px;max-height:1100px;display:flex;flex-direction:column;overflow:hidden;background:var(--onix)}
 /* Patrón solo en los laterales: tesela grande y opacidad baja, el centro queda limpio. */
 .hero-bg{position:absolute;inset:-6% 0;background:url(assets/brand/aktham-patron.svg) center/clamp(560px,68vw,920px);opacity:.13;-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 16%,transparent 84%,#000 100%);mask-image:linear-gradient(90deg,#000 0%,transparent 16%,transparent 84%,#000 100%);will-change:transform}
-.hero-grid{display:none}
-.hero-vig{position:absolute;inset:0;pointer-events:none}
+.hero-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 42% at 50% 46%, rgba(243,236,223,.16), transparent 70%)}
 .hero-velo{position:absolute;inset:0;z-index:6;background:var(--onix);opacity:0;pointer-events:none}
-.hero-stage{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.3rem,1vh,.7rem);padding:calc(78px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) .2rem max(var(--gut),env(safe-area-inset-left,0px))}
-.hero-kicker{display:none;margin:0}
-.hero-name{position:relative;z-index:3;margin:0;max-width:100%;text-align:center}
-.hero-name span{display:block;font-family:var(--serif);font-weight:500;color:#fff;line-height:.88}
-.hero-fig{position:relative;z-index:2;height:clamp(168px,28vh,300px);width:min(320px,44vw);margin:0 auto;flex:none}
+.hero-stage{position:relative;z-index:2;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;justify-items:center;justify-content:center;column-gap:clamp(8px,1.6vw,22px);row-gap:clamp(.55rem,1.5vh,1rem);padding:calc(78px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) .2rem max(var(--gut),env(safe-area-inset-left,0px))}
+.hero-name{position:relative;z-index:3;grid-column:1 / -1;grid-row:1;display:grid;grid-template-columns:subgrid;align-items:center;margin:0;max-width:100%;text-align:center;pointer-events:none}
+.hero-name span{display:block;font-family:var(--serif);font-weight:500;color:#fff;line-height:.9}
+.hn-a{grid-column:1;justify-self:end;text-align:right;font-weight:500;font-style:normal;font-size:clamp(2rem,4.4vw,5.2rem);letter-spacing:-.045em;line-height:.9;white-space:nowrap;padding-right:clamp(12px,1.8vw,28px);min-width:0}
+.hn-b{grid-column:3;justify-self:start;text-align:left;font-weight:400;font-style:italic;font-size:clamp(2rem,4.4vw,5.2rem);letter-spacing:-.03em;line-height:.9;white-space:nowrap;padding-left:clamp(12px,1.8vw,28px);min-width:0}
+.hero-fig{position:relative;z-index:2;grid-column:2;grid-row:1;height:clamp(230px,44vh,480px);width:min(268px,24vw);margin:0;flex:none}
 .hero-fig-in{position:relative;height:100%;width:100%}
-.hero-fig-in::before{content:"";position:absolute;left:50%;top:46%;width:118%;height:72%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center, rgba(255,255,255,.06), transparent 68%);pointer-events:none;z-index:0}
+.hero-fig-in::before{content:"";position:absolute;left:50%;top:46%;width:168%;height:96%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center, rgba(243,236,223,.22), transparent 62%);pointer-events:none;z-index:0}
 .hero-fig picture{position:relative;z-index:1;display:block;height:100%;width:100%}
 .hero-fig img{height:100%;width:100%;object-fit:contain;object-position:bottom center;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 97%);mask-image:linear-gradient(180deg,#000 58%,transparent 97%)}
-.hero-actions{position:relative;z-index:3;display:grid;justify-items:center;gap:.7rem;text-align:center}
+.hero-actions{position:relative;z-index:3;grid-column:1 / -1;grid-row:2;display:grid;justify-items:center;gap:.7rem;text-align:center}
 .hero-sub{margin:0;font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.35;color:rgba(255,255,255,.86)}
 .hero .btn{transition:transform .4s var(--suave),color .45s}
 .hero .btn:hover{transform:translateY(-3px)}
@@ -204,24 +201,6 @@ ul,ol{list-style:none}
 .js .hero-fig{animation:entra 1.05s var(--suave) .42s forwards}
 .js .hero-actions{animation:entra .85s var(--suave) .74s forwards}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-/* A · editorial. El nombre va en el flujo, encima de la foto: no puede montarse sobre ella. */
-[data-v="a"] .hero-grid{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:clamp(72px,8vw,104px) clamp(72px,8vw,104px);-webkit-mask-image:radial-gradient(ellipse 78% 64% at 50% 40%,#000 10%,transparent 76%);mask-image:radial-gradient(ellipse 78% 64% at 50% 40%,#000 10%,transparent 76%)}
-[data-v="a"] .hero-kicker{display:flex;align-items:center;gap:.8rem;font-family:var(--sans);font-weight:500;font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.58);line-height:1}
-[data-v="a"] .hero-kicker::before,[data-v="a"] .hero-kicker::after{content:"";width:clamp(16px,2.4vw,32px);height:1px;background:rgba(255,255,255,.4);flex:none}
-[data-v="a"] .hero-name span{font-size:clamp(2.7rem,7vw,6.25rem);letter-spacing:-.04em}
-[data-v="a"] .hn-b{margin-top:.02em}
-[data-v="a"] .hero-fig{height:clamp(190px,30vh,340px);width:min(360px,40vw);margin-top:.15rem}
-
-/* B · estudio. En escritorio cada palabra ocupa su columna, a un lado de la foto, sin tocarla. */
-[data-v="b"] .hero-vig{background:radial-gradient(ellipse 34% 42% at 50% 46%, rgba(243,236,223,.16), transparent 70%)}
-[data-v="b"] .hero-stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;justify-items:center;column-gap:clamp(8px,1.6vw,22px);row-gap:clamp(.55rem,1.5vh,1rem)}
-[data-v="b"] .hero-name{grid-column:1 / -1;grid-row:1;display:grid;grid-template-columns:subgrid;align-items:center;pointer-events:none}
-[data-v="b"] .hn-a{grid-column:1;justify-self:end;text-align:right;font-weight:500;font-style:normal;font-size:clamp(2rem,4.4vw,5.2rem);letter-spacing:-.045em;line-height:.9;white-space:nowrap;padding-right:clamp(12px,1.8vw,28px);min-width:0}
-[data-v="b"] .hero-fig{grid-column:2;grid-row:1;height:clamp(230px,44vh,480px);width:min(268px,24vw);margin:0}
-[data-v="b"] .hn-b{grid-column:3;justify-self:start;text-align:left;font-weight:400;font-style:italic;font-size:clamp(2rem,4.4vw,5.2rem);letter-spacing:-.03em;line-height:.9;white-space:nowrap;padding-left:clamp(12px,1.8vw,28px);min-width:0}
-[data-v="b"] .hero-actions{grid-column:1 / -1;grid-row:2}
-[data-v="b"] .hero-fig-in::before{width:168%;height:96%;background:radial-gradient(ellipse at center, rgba(243,236,223,.22), transparent 62%)}
 
 /* ── hojas que se apilan ──────────────────────────────── */
 .hoja{position:relative;z-index:1}
@@ -391,12 +370,12 @@ ul,ol{list-style:none}
 .proy-links a:hover,.proy-links a:focus-visible{background:var(--verde);color:var(--onix);box-shadow:none}
 .proy-links a:hover svg{transform:translateX(.3em)}
 
-/* Franja de logos: neutro en reposo, color original al pasar o enfocar. La pista se mueve solo con transform. */
+/* Franja de logos. En puntero fino van neutros y pasan a color al pasar o enfocar; la pausa es solo ahí.
+   En táctil van siempre a color y la cinta no se detiene. La pista se mueve solo con transform. */
 .cinta{--hueco:clamp(2.2rem,4vw,4.2rem);position:relative;z-index:2;flex:none;padding:clamp(8px,1.4vh,14px) 0 calc(clamp(14px,2vh,22px) + var(--R))}
 .cinta-etiq{margin:0 0 clamp(10px,1.4vh,16px);text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(.98rem,1.15vw,1.12rem);color:rgba(255,255,255,.82)}
 .cinta-ventana{overflow:hidden}
 .cinta-pista{display:flex;width:max-content;animation:cinta 46s linear infinite}
-.cinta:hover .cinta-pista,.cinta:focus-within .cinta-pista{animation-play-state:paused}
 @keyframes cinta{to{transform:translateX(-50%)}}
 .cinta-set{display:flex;align-items:center;gap:var(--hueco);margin:0;padding:0 var(--hueco) 0 0}
 .cinta-set li{display:flex;align-items:center;justify-content:center;flex:none;height:var(--alto);border-radius:8px}
@@ -408,10 +387,19 @@ ul,ol{list-style:none}
 .logo-mini{--alto:clamp(24px,2.4vw,32px)}
 .logo-ronac{--alto:auto}
 .cinta-set img{height:100%;width:auto;filter:brightness(0) invert(1);opacity:.5;transition:filter .45s var(--suave),opacity .45s}
-.cinta-set li:hover img,.cinta-set li:focus-visible img{filter:none;opacity:1}
 .cinta-nombre{font-family:var(--manrope);font-weight:700;font-size:clamp(1rem,1.35vw,1.25rem);letter-spacing:-.03em;line-height:1;white-space:nowrap;color:rgba(255,255,255,.5);transition:color .45s var(--suave)}
-.logo-ronac:hover .ronac,.logo-ronac:focus-visible .ronac{color:#0077b6}
-.logo-ronac:hover .manrique,.logo-ronac:focus-visible .manrique{color:#ffa726}
+@media (hover:hover) and (pointer:fine){
+  .cinta:hover .cinta-pista,.cinta:focus-within .cinta-pista{animation-play-state:paused}
+  .cinta-set li:hover img,.cinta-set li:focus-visible img{filter:none;opacity:1}
+  .logo-ronac:hover .ronac,.logo-ronac:focus-visible .ronac{color:#0077b6}
+  .logo-ronac:hover .manrique,.logo-ronac:focus-visible .manrique{color:#ffa726}
+}
+@media (hover:none),(pointer:coarse){
+  .cinta-set img{filter:none;opacity:1}
+  .logo-ronac .ronac{color:#0077b6}
+  .logo-ronac .manrique{color:#ffa726}
+  .cinta:hover .cinta-pista,.cinta:active .cinta-pista,.cinta:focus-within .cinta-pista{animation-play-state:running}
+}
 
 /* 4 · cifras y proceso */
 .cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.4rem,2.4vw,2.4rem);margin-bottom:clamp(4rem,8vw,7.5rem)}
@@ -538,19 +526,15 @@ ul,ol{list-style:none}
   /* En móvil la portada sigue ocupando la pantalla: si se encoge, la hoja de abajo
      entra en el primer vistazo y el velo apaga el nombre antes de hacer scroll. */
   .hero{height:100svh;min-height:100svh;max-height:none}
-  .hero-stage{flex:1;justify-content:center;gap:.35rem;padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:.15rem}
+  .hero-stage{display:flex;flex-direction:column;align-items:center;flex:1;justify-content:center;padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:.15rem}
   .hero-actions{gap:.45rem;margin-top:.1rem}
-  [data-v="a"] .hero-name span{font-size:clamp(2.15rem,10.4vw,3.15rem)}
-  [data-v="a"] .hero-fig{height:min(24svh,200px);width:min(196px,52vw);margin-top:.05rem}
-  [data-v="a"] .hero-kicker{font-size:.58rem;letter-spacing:.18em;gap:.55rem}
-  /* B en móvil: la foto arriba y el nombre completo en una sola línea debajo, sin partir palabras. */
-  [data-v="b"] .hero-stage{display:flex;flex-direction:column;align-items:center}
-  [data-v="b"] .hero-name{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:baseline;gap:.28em;order:2;grid-column:auto;grid-row:auto;width:100%;white-space:nowrap;pointer-events:none}
-  [data-v="b"] .hn-a,[data-v="b"] .hn-b{grid-column:auto;grid-row:auto;justify-self:auto;padding:0;font-size:clamp(1.55rem,6.6vw,2.15rem);letter-spacing:-.03em;line-height:1}
-  [data-v="b"] .hn-a{font-weight:500;font-style:normal}
-  [data-v="b"] .hn-b{font-weight:400;font-style:italic}
-  [data-v="b"] .hero-fig{order:1;grid-column:auto;grid-row:auto;height:min(26svh,210px);width:min(200px,54vw)}
-  [data-v="b"] .hero-actions{order:3;grid-column:auto;grid-row:auto}
+  /* En móvil la foto va arriba y el nombre completo en una sola línea debajo. */
+  .hero-name{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:baseline;gap:.28em;order:2;grid-column:auto;grid-row:auto;width:100%;white-space:nowrap;pointer-events:none}
+  .hn-a,.hn-b{grid-column:auto;grid-row:auto;justify-self:auto;padding:0;font-size:clamp(1.55rem,6.6vw,2.15rem);letter-spacing:-.03em;line-height:1}
+  .hn-a{font-weight:500;font-style:normal}
+  .hn-b{font-weight:400;font-style:italic}
+  .hero-fig{order:1;grid-column:auto;grid-row:auto;height:min(26svh,210px);width:min(200px,54vw)}
+  .hero-actions{order:3;grid-column:auto;grid-row:auto}
   .cinta{padding-top:.35rem;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   .cinta-etiq{margin-bottom:.4rem}
   .servs,.aparte,.con-grid,.bytes-cab,.bytes-grid,.pie-top{grid-template-columns:minmax(0,1fr)}
@@ -654,10 +638,8 @@ ul,ol{list-style:none}
   </header>
 
   <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
-  <div class="hero-grid" aria-hidden="true"></div>
   <div class="hero-vig" aria-hidden="true"></div>
   <div class="hero-stage" id="heroUi">
-    <p class="hero-kicker">Portafolio</p>
     <h1 class="hero-name"><span class="hn-a">Aktham</span><span class="hn-b">Ghanam</span></h1>
     <figure class="hero-fig" id="heroFig">
       <div class="hero-fig-in" id="heroParallax">
