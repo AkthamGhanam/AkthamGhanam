@@ -43,6 +43,6 @@ Empecé con la tecnología a los 12 años, con un sistema sencillo para que las 
 
 Escríbeme desde el [formulario de mi sitio](https://akthamghanam.github.io/AkthamGhanam/#contacto) o a ghanamaktham@gmail.com.
 
-[YouTube](https://www.youtube.com/@AkthamGhanam) · [Instagram](https://www.instagram.com/aktham.abel/) · [X](https://x.com/AkthamGhan14658) · [Facebook](https://www.facebook.com/aktham.ghanam.2025/)
+[YouTube](https://www.youtube.com/@AkthamGhanam) · [Instagram](https://www.instagram.com/aktham.abel/) · [X](https://x.com/AkthamGhanam) · [Facebook](https://www.facebook.com/aktham.ghanam.2025/)
 
 <sub>Este repositorio también guarda el código de mi sitio. Cómo editarlo está en <a href="src/README.md">src/README.md</a>.</sub>

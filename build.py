@@ -24,7 +24,7 @@ SERVICIOS = [
     ('Análisis económico', 'Revisión de costos, márgenes y precios de un negocio.'),
 ]
 REDES = ['https://github.com/AkthamGhanam', 'https://www.youtube.com/@AkthamGhanam',
-         'https://www.instagram.com/aktham.abel/', 'https://x.com/AkthamGhan14658',
+         'https://www.instagram.com/aktham.abel/', 'https://x.com/AkthamGhanam',
          'https://www.facebook.com/aktham.ghanam.2025/']
 IMAGEN = URL + 'assets/img/og.jpg'
 

@@ -1,12 +1,12 @@
 <title>Aktham Ghanam</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="assets/brand/favicon-32x32.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Manrope:wght@700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 <style>
 /* Layout: la portada queda fija y la página sube sobre ella en hojas de color que se apilan. Presenta lo que
    ofrezco: páginas web y sistemas a la medida, con el análisis económico como servicio aparte. Cada servicio
    lleva un gráfico que se arma solo; después vienen Bytes Technology, la empresa que dirijo como CEO, capturas
-   de trabajos publicados, cifras, el proceso y el
+   de trabajos publicados, dónde y con quién he trabajado, cifras, el proceso y el
    formulario, que cabe en una pantalla. El pie reúne las redes.
    La barra de desplazamiento del navegador va oculta. */
 :root{
@@ -21,6 +21,7 @@
   --mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;
   --bytes:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
   --inter:"Inter","Segoe UI",system-ui,sans-serif;
+  --manrope:"Manrope","Avenir Next","Segoe UI",system-ui,sans-serif;
   --gut:clamp(16px,4.2vw,72px);
   --R:clamp(22px,3vw,44px);
   --ease:cubic-bezier(.76,0,.24,1);
@@ -139,28 +140,33 @@ ul,ol{list-style:none}
 .fab.ver{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .6s var(--suave),visibility 0s,color .45s}
 
 /* ── portada ──────────────────────────────────────────── */
-.hero{position:sticky;top:0;z-index:0;height:100svh;min-height:580px;max-height:1200px;overflow:hidden;background:var(--onix)}
-.hero-bg{position:absolute;inset:-12% -4%;background:url(assets/brand/aktham-patron.svg) center/clamp(220px,24vw,360px);opacity:.5;will-change:transform}
-.hero-vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.75),rgba(11,11,12,.15) 28%,rgba(11,11,12,.15) 60%,rgba(11,11,12,.94))}
+.hero{position:sticky;top:0;z-index:0;height:100svh;min-height:680px;max-height:1100px;display:flex;flex-direction:column;overflow:hidden;background:var(--onix)}
+/* Patrón solo en los laterales: tesela grande y opacidad baja, el centro queda limpio. */
+.hero-bg{position:absolute;inset:-6% 0;background:url(assets/brand/aktham-patron.svg) center/clamp(560px,68vw,920px);opacity:.13;-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 16%,transparent 84%,#000 100%);mask-image:linear-gradient(90deg,#000 0%,transparent 16%,transparent 84%,#000 100%);will-change:transform}
+.hero-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 42% at 50% 46%, rgba(243,236,223,.16), transparent 70%)}
 .hero-velo{position:absolute;inset:0;z-index:6;background:var(--onix);opacity:0;pointer-events:none}
-.mq{position:absolute;left:0;right:0;bottom:clamp(5%,7vh,11%);white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:clamp(5.4rem,17vw,17.5rem);line-height:1;letter-spacing:-.015em;pointer-events:none;user-select:none}
-.mq-in{will-change:transform}
-.mq-track{display:inline-flex;will-change:transform}
-.mq-track span{padding-right:.32em}
-.mq-track span b{font-weight:400;font-style:italic;color:var(--verde);padding-left:.26em}
-.mq.front{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.6);z-index:3}
-.mq.front span b{color:transparent;-webkit-text-stroke:1px rgba(80,158,47,.85)}
-.hero-fig{position:absolute;z-index:2;left:50%;bottom:0;height:min(90svh,128vw);max-height:1080px;aspect-ratio:1321/1975;margin:0 0 0 calc(min(90svh,128vw,1080px) * -0.3344);will-change:transform}
-.hero-fig picture{display:block;width:100%;height:100%;transform-origin:50% 100%;will-change:transform}
-.hero-fig img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%);mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
-.hero-ui{position:absolute;z-index:4;inset:0}
-.hero-copy{position:absolute;left:max(var(--gut),env(safe-area-inset-left,0px));top:clamp(120px,21svh,220px);width:min(23em,27vw);display:grid;gap:clamp(1rem,1.6vw,1.6rem);justify-items:start}
-.hero-copy h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.25vw,2.3rem);line-height:1.22;margin:0;text-wrap:balance}
-.hero-copy h1 em{font-style:italic;font-weight:400;color:var(--verde)}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin-top:.4rem}
-.hero-role{position:absolute;right:max(var(--gut),env(safe-area-inset-right,0px));top:clamp(150px,30svh,300px);font-size:clamp(1.1rem,1.7vw,1.7rem);line-height:1.36;font-weight:300;margin:0;text-align:right}
-.hero-role b{font-weight:300;display:block}
-.hero-role b:last-child{font-family:var(--serif);font-style:italic;color:var(--verde)}
+.hero-stage{position:relative;z-index:2;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;justify-items:center;justify-content:center;column-gap:clamp(8px,1.6vw,22px);row-gap:clamp(.55rem,1.5vh,1rem);padding:calc(78px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) .2rem max(var(--gut),env(safe-area-inset-left,0px))}
+.hero-name{position:relative;z-index:3;grid-column:1 / -1;grid-row:1;display:grid;grid-template-columns:subgrid;align-items:center;margin:0;max-width:100%;text-align:center;pointer-events:none}
+.hero-name span{display:block;font-family:var(--serif);font-weight:500;color:#fff;line-height:.9}
+.hn-a{grid-column:1;justify-self:end;text-align:right;font-weight:500;font-style:normal;font-size:clamp(2rem,4.4vw,5.2rem);letter-spacing:-.045em;line-height:.9;white-space:nowrap;padding-right:clamp(12px,1.8vw,28px);min-width:0}
+.hn-b{grid-column:3;justify-self:start;text-align:left;font-weight:400;font-style:italic;font-size:clamp(2rem,4.4vw,5.2rem);letter-spacing:-.03em;line-height:.9;white-space:nowrap;padding-left:clamp(12px,1.8vw,28px);min-width:0}
+.hero-fig{position:relative;z-index:2;grid-column:2;grid-row:1;height:clamp(230px,44vh,480px);width:min(268px,24vw);margin:0;flex:none}
+.hero-fig-in{position:relative;height:100%;width:100%}
+.hero-fig-in::before{content:"";position:absolute;left:50%;top:46%;width:168%;height:96%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center, rgba(243,236,223,.22), transparent 62%);pointer-events:none;z-index:0}
+.hero-fig picture{position:relative;z-index:1;display:block;height:100%;width:100%}
+.hero-fig img{height:100%;width:100%;object-fit:contain;object-position:bottom center;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 97%);mask-image:linear-gradient(180deg,#000 58%,transparent 97%)}
+.hero-actions{position:relative;z-index:3;grid-column:1 / -1;grid-row:2;display:grid;justify-items:center;gap:.7rem;text-align:center}
+.hero-sub{margin:0;font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.35;color:rgba(255,255,255,.86)}
+.hero .btn{transition:transform .4s var(--suave),color .45s}
+.hero .btn:hover{transform:translateY(-3px)}
+.hero .btn:active{transform:translateY(1px) scale(.98)}
+.hero .btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.js .hn-a,.js .hn-b,.js .hero-fig,.js .hero-actions{opacity:0}
+.js .hn-a{animation:entra .9s var(--suave) .1s forwards}
+.js .hn-b{animation:entra .9s var(--suave) .24s forwards}
+.js .hero-fig{animation:entra 1.05s var(--suave) .42s forwards}
+.js .hero-actions{animation:entra .85s var(--suave) .74s forwards}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ── hojas que se apilan ──────────────────────────────── */
 .hoja{position:relative;z-index:1}
@@ -330,6 +336,40 @@ ul,ol{list-style:none}
 .proy-links a:hover,.proy-links a:focus-visible{background:var(--verde);color:var(--onix);box-shadow:none}
 .proy-links a:hover svg{transform:translateX(.3em)}
 
+/* Franja de logos. En puntero fino van neutros y pasan a color al pasar o enfocar; la pausa es solo ahí.
+   En táctil van siempre a color y la cinta no se detiene. La pista se mueve solo con transform. */
+.cinta{--hueco:clamp(2.2rem,4vw,4.2rem);position:relative;z-index:2;flex:none;padding:clamp(8px,1.4vh,14px) 0 calc(clamp(14px,2vh,22px) + var(--R))}
+.cinta-etiq{margin:0 0 clamp(10px,1.4vh,16px);text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(.98rem,1.15vw,1.12rem);color:rgba(255,255,255,.82)}
+.cinta-ventana{overflow:hidden}
+.cinta-pista{display:flex;width:max-content;animation:cinta 46s linear infinite}
+@keyframes cinta{to{transform:translateX(-50%)}}
+.cinta-set{display:flex;align-items:center;gap:var(--hueco);margin:0;padding:0 var(--hueco) 0 0}
+.cinta-set li{display:flex;align-items:center;justify-content:center;flex:none;height:var(--alto);border-radius:8px}
+.cinta-set li:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.logo-bytes{--alto:clamp(28px,2.8vw,36px)}
+.logo-spacex{--alto:clamp(18px,1.8vw,23px)}
+.logo-torama{--alto:clamp(64px,6.4vw,86px)}
+.logo-servi{--alto:clamp(18px,1.9vw,24px)}
+.logo-mini{--alto:clamp(24px,2.4vw,32px)}
+.logo-ronac{--alto:auto}
+.cinta-set img{height:100%;width:auto;filter:brightness(0) invert(1);opacity:.5;transition:filter .45s var(--suave),opacity .45s}
+.cinta-nombre{font-family:var(--manrope);font-weight:700;font-size:clamp(1rem,1.35vw,1.25rem);letter-spacing:-.03em;line-height:1;white-space:nowrap;color:rgba(255,255,255,.5);transition:color .45s var(--suave)}
+@media (hover:hover) and (pointer:fine){
+  .cinta:hover .cinta-pista,.cinta:focus-within .cinta-pista{animation-play-state:paused}
+  .cinta-set li:hover img,.cinta-set li:focus-visible img{filter:none;opacity:1}
+  /* Tinta oscura sobre ónix: en color quedan en blanco sólido. */
+  .cinta-set li.logo-spacex:hover img,.cinta-set li.logo-spacex:focus-visible img,.cinta-set li.logo-bytes:hover img,.cinta-set li.logo-bytes:focus-visible img,.cinta-set li.logo-servi:hover img,.cinta-set li.logo-servi:focus-visible img,.cinta-set li.logo-mini:hover img,.cinta-set li.logo-mini:focus-visible img{filter:brightness(0) invert(1);opacity:1}
+  .logo-ronac:hover .ronac,.logo-ronac:focus-visible .ronac{color:#0077b6}
+  .logo-ronac:hover .manrique,.logo-ronac:focus-visible .manrique{color:#ffa726}
+}
+@media (hover:none),(pointer:coarse){
+  .cinta-set img{filter:none;opacity:1}
+  .logo-spacex img,.logo-bytes img,.logo-servi img,.logo-mini img{filter:brightness(0) invert(1);opacity:1}
+  .logo-ronac .ronac{color:#0077b6}
+  .logo-ronac .manrique{color:#ffa726}
+  .cinta:hover .cinta-pista,.cinta:active .cinta-pista,.cinta:focus-within .cinta-pista{animation-play-state:running}
+}
+
 /* 4 · cifras y proceso */
 .cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.4rem,2.4vw,2.4rem);margin-bottom:clamp(4rem,8vw,7.5rem)}
 .cifra{display:grid;gap:.6rem;align-content:start;border-top:1px solid var(--tinta);padding-top:clamp(1rem,1.6vw,1.5rem)}
@@ -452,15 +492,20 @@ ul,ol{list-style:none}
   .burger{display:grid}
   .fab{display:inline-flex}
   .menu ul{grid-auto-flow:row;grid-template-rows:none}
-  .hero-fig{height:min(70svh,150vw);margin-left:calc(min(70svh,150vw) * -0.3344)}
-  .hero-copy{position:static;width:auto;gap:.7rem;padding:calc(84px + env(safe-area-inset-top,0px)) calc(max(var(--gut),env(safe-area-inset-right,0px)) + 60px) 0 max(var(--gut),env(safe-area-inset-left,0px))}
-  .hero-copy h1{font-size:1.36rem}
-  .hero-cta{position:absolute;left:max(var(--gut),env(safe-area-inset-left,0px));right:max(var(--gut),env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));margin:0}
-  .hero-cta .btn{flex:1}
-  .hero-cta .flecha{display:none}
-  .hero-role{display:none}
-  .mq{bottom:15%}
-  .mq.front{-webkit-text-stroke-color:rgba(255,255,255,.85)}
+  /* En móvil la portada sigue ocupando la pantalla: si se encoge, la hoja de abajo
+     entra en el primer vistazo y el velo apaga el nombre antes de hacer scroll. */
+  .hero{height:100svh;min-height:100svh;max-height:none}
+  .hero-stage{display:flex;flex-direction:column;align-items:center;flex:1;justify-content:center;padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:.15rem}
+  .hero-actions{gap:.45rem;margin-top:.1rem}
+  /* En móvil la foto va arriba y el nombre completo en una sola línea debajo. */
+  .hero-name{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:baseline;gap:.28em;order:2;grid-column:auto;grid-row:auto;width:100%;white-space:nowrap;pointer-events:none}
+  .hn-a,.hn-b{grid-column:auto;grid-row:auto;justify-self:auto;padding:0;font-size:clamp(1.55rem,6.6vw,2.15rem);letter-spacing:-.03em;line-height:1}
+  .hn-a{font-weight:500;font-style:normal}
+  .hn-b{font-weight:400;font-style:italic}
+  .hero-fig{order:1;grid-column:auto;grid-row:auto;height:min(26svh,210px);width:min(200px,54vw)}
+  .hero-actions{order:3;grid-column:auto;grid-row:auto}
+  .cinta{padding-top:.35rem;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .cinta-etiq{margin-bottom:.4rem}
   .servs,.aparte,.con-grid,.bytes-cab,.bytes-grid,.pie-top{grid-template-columns:minmax(0,1fr)}
   .enlace{font-size:1.05rem}
   .muestras{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -493,6 +538,10 @@ ul,ol{list-style:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .pre{animation-delay:0s}
+  .js .hn-a,.js .hn-b,.js .hero-fig,.js .hero-actions{animation:none;opacity:1;transform:none}
+  .cinta-pista{animation:none}
+  .cinta-set[aria-hidden="true"]{display:none}
+  .cinta-ventana .cinta-set{flex-wrap:wrap;justify-content:center;width:100%;padding:0 max(var(--gut),env(safe-area-inset-left,0px))}
 }
 </style>
 
@@ -558,25 +607,43 @@ ul,ol{list-style:none}
 
   <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
   <div class="hero-vig" aria-hidden="true"></div>
-  <div class="mq back" aria-hidden="true"><div class="mq-in"><div class="mq-track" data-mq><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span></div></div></div>
-  <figure class="hero-fig" id="heroFig">
-    <picture>
-      <source media="(max-width:700px)" srcset="assets/img/aktham-hero-sm.webp">
-      <img src="assets/img/aktham-hero.webp" width="1200" height="1794" alt="Aktham Ghanam, CEO de Bytes Technology" fetchpriority="high">
-    </picture>
-  </figure>
-  <div class="mq front" aria-hidden="true"><div class="mq-in"><div class="mq-track" data-mq><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span><span>Aktham Ghanam<b>—</b></span></div></div></div>
-
-  <div class="hero-ui" id="heroUi">
-    <div class="hero-copy">
-      <p class="ante" data-hero-in>CEO de Bytes Technology</p>
-      <h1 data-hero-in><span class="sr">Aktham Ghanam. </span>Creo páginas web y sistemas <em>para empresas.</em></h1>
-      <div class="hero-cta" data-hero-in>
-        <a class="btn" href="#contacto" data-mag>Hablemos de tu proyecto <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-        <a class="flecha" href="#servicios"><span>Ver servicios</span></a>
+  <div class="hero-stage" id="heroUi">
+    <h1 class="hero-name"><span class="hn-a">Aktham</span><span class="hn-b">Ghanam</span></h1>
+    <figure class="hero-fig" id="heroFig">
+      <div class="hero-fig-in" id="heroParallax">
+        <picture>
+          <source media="(max-width:700px)" srcset="assets/img/aktham-hero-sm.webp">
+          <img src="assets/img/aktham-hero.webp" width="1200" height="1794" alt="Aktham Ghanam, CEO de Bytes Technology" fetchpriority="high">
+        </picture>
+      </div>
+    </figure>
+    <div class="hero-actions">
+      <p class="hero-sub">CEO de Bytes Technology</p>
+      <a class="btn" href="#contacto" data-mag>Hablemos de tu proyecto <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+    </div>
+  </div>
+  <div class="cinta" id="cinta">
+    <p class="cinta-etiq">Han confiado en mí</p>
+    <div class="cinta-ventana">
+      <div class="cinta-pista">
+        <ul class="cinta-set">
+          <li class="logo-bytes" tabindex="0"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="Bytes Technology" decoding="async"></li>
+          <li class="logo-spacex" tabindex="0"><img src="assets/logos/spacex.webp" width="713" height="90" alt="SpaceXAI Venezuela" decoding="async"></li>
+          <li class="logo-ronac" tabindex="0"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
+          <li class="logo-torama" tabindex="0"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="Torama Agency" decoding="async"></li>
+          <li class="logo-servi" tabindex="0"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="Servitécnica J&amp;A" decoding="async"></li>
+          <li class="logo-mini" tabindex="0"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="Mini Market J&amp;A" decoding="async"></li>
+        </ul>
+        <ul class="cinta-set" aria-hidden="true">
+          <li class="logo-bytes" tabindex="-1"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="" decoding="async"></li>
+          <li class="logo-spacex" tabindex="-1"><img src="assets/logos/spacex.webp" width="713" height="90" alt="" decoding="async"></li>
+          <li class="logo-ronac" tabindex="-1"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
+          <li class="logo-torama" tabindex="-1"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="" decoding="async"></li>
+          <li class="logo-servi" tabindex="-1"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="" decoding="async"></li>
+          <li class="logo-mini" tabindex="-1"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="" decoding="async"></li>
+        </ul>
       </div>
     </div>
-    <p class="hero-role" data-hero-in><b>Páginas web</b><b>Sistemas a la medida</b><b>Análisis económico</b></p>
   </div>
   <div class="hero-velo" id="heroVelo" aria-hidden="true"></div>
 </section>
@@ -872,7 +939,7 @@ ul,ol{list-style:none}
         <li><a class="red" href="https://github.com/AkthamGhanam" target="_blank" rel="noopener"><b>GitHub</b></a></li>
         <li><a class="red" href="https://www.youtube.com/@AkthamGhanam" target="_blank" rel="noopener"><b>YouTube</b></a></li>
         <li><a class="red" href="https://www.instagram.com/aktham.abel/" target="_blank" rel="noopener"><b>Instagram</b></a></li>
-        <li><a class="red" href="https://x.com/AkthamGhan14658" target="_blank" rel="noopener"><b>X</b></a></li>
+        <li><a class="red" href="https://x.com/AkthamGhanam" target="_blank" rel="noopener"><b>X</b></a></li>
         <li><a class="red" href="https://www.facebook.com/aktham.ghanam.2025/" target="_blank" rel="noopener"><b>Facebook</b></a></li>
       </ul>
 
@@ -906,7 +973,7 @@ ul,ol{list-style:none}
      correo de quien escribe con el mensaje ya redactado.
      Las redes llevan la dirección completa; las que queden vacías no se muestran. */
   var CONTACTO={ correo:'ghanamaktham@gmail.com', servicio:'https://script.google.com/macros/s/AKfycbwtIyJGldo5HxUYfx4kVX5bYvQZwhzxn7-Ld5y4spZNzxVHI_zsEumnwhur4ru35Pe9/exec' };
-  var REDES={ GitHub:'https://github.com/AkthamGhanam', YouTube:'https://www.youtube.com/@AkthamGhanam', Instagram:'https://www.instagram.com/aktham.abel/', X:'https://x.com/AkthamGhan14658', Facebook:'https://www.facebook.com/aktham.ghanam.2025/' };
+  var REDES={ GitHub:'https://github.com/AkthamGhanam', YouTube:'https://www.youtube.com/@AkthamGhanam', Instagram:'https://www.instagram.com/aktham.abel/', X:'https://x.com/AkthamGhanam', Facebook:'https://www.facebook.com/aktham.ghanam.2025/' };
 
   var root=document.documentElement, $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1172,6 +1239,28 @@ ul,ol{list-style:none}
   });
 
   /* ════ a partir de aquí, solo animación: sin las librerías la página queda quieta pero completa ════ */
+  /* Parallax de la foto: solo transform, con requestAnimationFrame. El ratón solo con puntero fino. */
+  var fotoIn=$('#heroParallax');
+  if(fotoIn&&!reduce){
+    var wantY=0, curY=0, wantX=0, curX=0, wantMY=0, curMY=0;
+    (function tick(){
+      curY+=(wantY-curY)*0.12; curX+=(wantX-curX)*0.08; curMY+=(wantMY-curMY)*0.08;
+      fotoIn.style.transform='translate3d('+curX.toFixed(2)+'px,'+(curY+curMY).toFixed(2)+'px,0)';
+      requestAnimationFrame(tick);
+    })();
+    addEventListener('scroll',function(){
+      var top=$('.hero').getBoundingClientRect().top;
+      wantY=Math.max(0, Math.min(-top*0.08, 36));
+    },{passive:true});
+    if(fine){
+      $('.hero').addEventListener('mousemove',function(e){
+        wantX=(e.clientX/innerWidth-.5)*14;
+        wantMY=(e.clientY/innerHeight-.5)*8;
+      });
+      $('.hero').addEventListener('mouseleave',function(){ wantX=0; wantMY=0; });
+    }
+  }
+
   if(!G){ if(pre) pre.style.display='none'; root.classList.remove('js'); return; }
   var gsap=G;
   gsap.registerPlugin(ScrollTrigger);
@@ -1208,20 +1297,6 @@ ul,ol{list-style:none}
     return out;
   }
 
-  /* ── nombre en movimiento ── */
-  var tracks=$$('[data-mq]'), mqX=0, mqDir=-1, mqW=0, mqBoost=0, heroVisible=true;
-  function mqMeasure(){ var s=tracks[0]&&tracks[0].children[0]; mqW=s?s.getBoundingClientRect().width:0; }
-  mqMeasure(); addEventListener('resize',mqMeasure);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){mqMeasure();ScrollTrigger.refresh()});
-  if(!reduce){
-    gsap.ticker.add(function(){
-      if(!mqW||!heroVisible) return;
-      mqX+=mqDir*(innerWidth/1500*1.15+mqBoost); mqBoost*=.93;
-      if(mqX<=-mqW) mqX+=mqW; if(mqX>0) mqX-=mqW;
-      for(var i=0;i<tracks.length;i++) tracks[i].style.transform='translate3d('+mqX+'px,0,0)';
-    });
-  }
-
   /* ── entrada: «hola» en varios idiomas, el isotipo y la cortina que sube revelando la portada ──
      La portada queda preparada (oculta) desde el primer instante y debajo de la cortina, así al subir no hay
      ningún salto. La secuencia espera a la tipografía para que el saludo no cambie de letra a mitad de camino,
@@ -1229,10 +1304,7 @@ ul,ol{list-style:none}
   var PASO_SALUDO_MS=150, ESPERA_FUENTES_MS=900, ESPERA_FOTO_MS=6000;
   function heroIn(){
     return gsap.timeline({paused:true,defaults:{ease:'expo.out'}})
-      .from('#heroFig picture',{yPercent:10,scale:1.05,opacity:0,duration:1.6},0)
-      .from('.mq-in',{yPercent:60,opacity:0,duration:1.5},.05)
       .from('#heroBg',{opacity:0,scale:1.1,duration:1.9,ease:'power2.out'},0)
-      .from('[data-hero-in]',{y:40,opacity:0,duration:1.2,stagger:.1},.3)
       .from('.top .wrap>*',{y:-22,opacity:0,duration:1.05,stagger:.08},.25);
   }
   pre.style.animation='none';
@@ -1270,22 +1342,17 @@ ul,ol{list-style:none}
   }
 
   /* ── portada fija: la hoja sube sobre ella ── */
-  ScrollTrigger.create({trigger:'.hoja',start:'top top',onEnter:function(){heroVisible=false;$('.hero').style.visibility='hidden'},onLeaveBack:function(){heroVisible=true;$('.hero').style.visibility=''}});
+  ScrollTrigger.create({trigger:'.hoja',start:'top top',onEnter:function(){$('.hero').style.visibility='hidden'},onLeaveBack:function(){$('.hero').style.visibility=''}});
   if(!reduce){
     var hs={trigger:'.hoja',start:'top bottom',end:'top top',scrub:true};
-    /* Cada movimiento de scroll declara de dónde parte, y la entrada anima otras capas (la imagen dentro de la
-       figura, el interior del nombre). Si ambas tocaran lo mismo, el primer scroll arrancaría desde la posición
-       inicial de la entrada y la portada daría un salto. */
+    /* Cada movimiento de scroll declara de dónde parte, y la entrada anima otras capas. Si ambas tocaran lo
+       mismo, el primer scroll arrancaría desde la posición inicial de la entrada y la portada daría un salto. */
     gsap.fromTo('#heroBg',{yPercent:0},{yPercent:-16,ease:'none',scrollTrigger:hs});
-    gsap.fromTo('.mq',{yPercent:0},{yPercent:-70,ease:'none',scrollTrigger:hs});
-    gsap.fromTo('#heroFig',{scale:1,yPercent:0},{scale:.9,yPercent:4,transformOrigin:'50% 100%',ease:'none',scrollTrigger:hs});
     gsap.fromTo('#heroVelo',{opacity:0},{opacity:.6,ease:'none',scrollTrigger:hs});
-    gsap.fromTo('#heroUi',{yPercent:0,opacity:1},{yPercent:-16,opacity:0,ease:'none',scrollTrigger:{trigger:'.hoja',start:'top bottom',end:'top 45%',scrub:true}});
-    ScrollTrigger.create({onUpdate:function(self){ mqDir=self.direction===1?-1:1; mqBoost=Math.min(Math.abs(self.getVelocity())/260,9); }});
+    if(innerWidth>900) gsap.fromTo('#heroUi',{yPercent:0,opacity:1},{yPercent:-16,opacity:0,ease:'none',scrollTrigger:{trigger:'.hoja',start:'top bottom',end:'top 45%',scrub:true}});
     if(fine){
       var bx=gsap.quickTo('#heroBg','x',{duration:1.4,ease:'power3'}), by=gsap.quickTo('#heroBg','y',{duration:1.4,ease:'power3'});
-      var fx=gsap.quickTo('#heroFig','x',{duration:1.6,ease:'power3'});
-      $('.hero').addEventListener('mousemove',function(e){ var nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5; bx(nx*-50); by(ny*-32); fx(nx*16); });
+      $('.hero').addEventListener('mousemove',function(e){ var nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5; bx(nx*-50); by(ny*-32); });
     }
   }
 
@@ -1394,6 +1461,6 @@ ul,ol{list-style:none}
       clearTimeout(roT); roT=setTimeout(function(){ pieModo(); ScrollTrigger.refresh(); },260);
     }).observe($('.hoja'));
   }
-  addEventListener('load',function(){ mqMeasure(); ScrollTrigger.refresh(); });
+  addEventListener('load',function(){ ScrollTrigger.refresh(); });
 })();
 </script>
