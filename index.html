@@ -391,11 +391,14 @@ ul,ol{list-style:none}
 @media (hover:hover) and (pointer:fine){
   .cinta:hover .cinta-pista,.cinta:focus-within .cinta-pista{animation-play-state:paused}
   .cinta-set li:hover img,.cinta-set li:focus-visible img{filter:none;opacity:1}
+  /* Tinta oscura sobre ónix: en color quedan en blanco sólido. */
+  .cinta-set li.logo-spacex:hover img,.cinta-set li.logo-spacex:focus-visible img,.cinta-set li.logo-bytes:hover img,.cinta-set li.logo-bytes:focus-visible img,.cinta-set li.logo-servi:hover img,.cinta-set li.logo-servi:focus-visible img,.cinta-set li.logo-mini:hover img,.cinta-set li.logo-mini:focus-visible img{filter:brightness(0) invert(1);opacity:1}
   .logo-ronac:hover .ronac,.logo-ronac:focus-visible .ronac{color:#0077b6}
   .logo-ronac:hover .manrique,.logo-ronac:focus-visible .manrique{color:#ffa726}
 }
 @media (hover:none),(pointer:coarse){
   .cinta-set img{filter:none;opacity:1}
+  .logo-spacex img,.logo-bytes img,.logo-servi img,.logo-mini img{filter:brightness(0) invert(1);opacity:1}
   .logo-ronac .ronac{color:#0077b6}
   .logo-ronac .manrique{color:#ffa726}
   .cinta:hover .cinta-pista,.cinta:active .cinta-pista,.cinta:focus-within .cinta-pista{animation-play-state:running}
