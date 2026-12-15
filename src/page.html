@@ -482,12 +482,17 @@ ul,ol{list-style:none}
   .burger{display:grid}
   .fab{display:inline-flex}
   .menu ul{grid-auto-flow:row;grid-template-rows:none}
-  .hero{height:auto;min-height:100svh;max-height:none}
-  .hero-name span{font-size:clamp(3rem,15vw,4.2rem)}
-  .hero-name .hn-a{top:calc(70px + env(safe-area-inset-top,0px))}
-  .hero-name .hn-b{bottom:31%}
-  .hero-fig{height:min(38svh,340px);width:min(280px,74vw)}
-  .cinta{padding-bottom:calc(18px + var(--R) + env(safe-area-inset-bottom,0px))}
+  .hero{height:auto;min-height:0;max-height:none}
+  .hero-stage{flex:none;justify-content:flex-start;gap:.4rem;padding-top:calc(76px + env(safe-area-inset-top,0px));padding-bottom:.15rem}
+  .hero-name{position:relative;inset:auto;width:100%;z-index:3}
+  .hero-name span{position:relative;display:block;top:auto;bottom:auto;left:auto;right:auto;font-size:clamp(2.35rem,12.2vw,3.35rem);line-height:.9}
+  .hero-name .hn-a,.hero-name .hn-b{top:auto;bottom:auto}
+  .hero-name .hn-b{margin-top:.04em}
+  .hero-fig{height:min(26svh,220px);width:min(210px,56vw);margin:.15rem auto 0}
+  .hero-actions{gap:.45rem;margin-top:.15rem}
+  .bajar{height:26px;margin-top:0}
+  .cinta{padding-top:.35rem;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .cinta-etiq{margin-bottom:.4rem}
   .servs,.aparte,.con-grid,.bytes-cab,.bytes-grid,.pie-top{grid-template-columns:minmax(0,1fr)}
   .enlace{font-size:1.05rem}
   .muestras{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1332,7 +1337,7 @@ ul,ol{list-style:none}
        mismo, el primer scroll arrancaría desde la posición inicial de la entrada y la portada daría un salto. */
     gsap.fromTo('#heroBg',{yPercent:0},{yPercent:-16,ease:'none',scrollTrigger:hs});
     gsap.fromTo('#heroVelo',{opacity:0},{opacity:.6,ease:'none',scrollTrigger:hs});
-    gsap.fromTo('#heroUi',{yPercent:0,opacity:1},{yPercent:-16,opacity:0,ease:'none',scrollTrigger:{trigger:'.hoja',start:'top bottom',end:'top 45%',scrub:true}});
+    if(innerWidth>900) gsap.fromTo('#heroUi',{yPercent:0,opacity:1},{yPercent:-16,opacity:0,ease:'none',scrollTrigger:{trigger:'.hoja',start:'top bottom',end:'top 45%',scrub:true}});
     if(fine){
       var bx=gsap.quickTo('#heroBg','x',{duration:1.4,ease:'power3'}), by=gsap.quickTo('#heroBg','y',{duration:1.4,ease:'power3'});
       $('.hero').addEventListener('mousemove',function(e){ var nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5; bx(nx*-50); by(ny*-32); });
