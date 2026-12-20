@@ -338,22 +338,25 @@ ul,ol{list-style:none}
 .proy-links a:hover svg{transform:translateX(.3em)}
 
 /* Franja de logos a color original, en movimiento continuo. La pista se mueve solo con transform. */
-.cinta{--hueco:clamp(2.2rem,4vw,4.2rem);position:relative;z-index:2;flex:none;padding:clamp(8px,1.4vh,14px) 0 calc(clamp(14px,2vh,22px) + var(--R))}
+.cinta{--hueco:clamp(1.1rem,2.2vw,2rem);position:relative;z-index:2;flex:none;padding:clamp(8px,1.4vh,14px) 0 calc(clamp(14px,2vh,22px) + var(--R))}
 .cinta-etiq{margin:0 0 clamp(10px,1.4vh,16px);text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(.98rem,1.15vw,1.12rem);letter-spacing:-.02em;color:rgba(255,255,255,.82)}
-.cinta-ventana{overflow:hidden}
-.cinta-pista{display:flex;width:max-content;animation:cinta 46s linear infinite;animation-play-state:running}
-.cinta:hover .cinta-pista,.cinta:active .cinta-pista,.cinta:focus .cinta-pista,.cinta:focus-within .cinta-pista,.cinta-pista:hover,.cinta-pista:active,.cinta-pista:focus,.cinta-pista:focus-within{animation-play-state:running}
-@keyframes cinta{to{transform:translateX(-50%)}}
-.cinta-set{display:flex;align-items:center;gap:var(--hueco);margin:0;padding:0 var(--hueco) 0 0}
-.cinta-set li{display:flex;align-items:center;justify-content:center;flex:none;height:var(--alto);border-radius:8px}
+.cinta-ventana{position:relative;overflow:hidden;padding:clamp(12px,1.8vh,18px) 0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%)}
+.cinta-ventana::before,.cinta-ventana::after{content:"";position:absolute;left:7%;right:7%;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
+.cinta-ventana::before{top:0}
+.cinta-ventana::after{bottom:0}
+.cinta-ventana .cinta-luz{position:absolute;inset:18% 22%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,255,255,.045),transparent 72%)}
+.cinta-pista{display:flex;width:max-content;will-change:transform;transform:translate3d(0,0,0)}
+.cinta-grupo{display:flex;flex:none;flex-shrink:0}
+.cinta-set{display:flex;align-items:center;gap:var(--hueco);margin:0;padding:0 var(--hueco) 0 0;flex:none;flex-shrink:0}
+.cinta-set li{display:flex;align-items:center;justify-content:center;flex:none;flex-shrink:0;height:clamp(74px,8.4vw,98px);padding:0 clamp(14px,1.7vw,22px);border-radius:18px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.028);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 10px 24px -20px rgba(0,0,0,.8)}
 .cinta-set li:focus-visible{outline:2px solid #fff;outline-offset:6px}
-.logo-bytes{--alto:clamp(28px,2.8vw,36px)}
-.logo-spacex{--alto:clamp(18px,1.8vw,23px)}
-.logo-torama{--alto:clamp(64px,6.4vw,86px)}
-.logo-servi{--alto:clamp(18px,1.9vw,24px)}
-.logo-mini{--alto:clamp(24px,2.4vw,32px)}
+.logo-bytes{--alto:clamp(26px,2.6vw,34px)}
+.logo-spacex{--alto:clamp(16px,1.7vw,22px)}
+.logo-torama{--alto:clamp(52px,5.6vw,72px)}
+.logo-servi{--alto:clamp(16px,1.8vw,22px)}
+.logo-mini{--alto:clamp(22px,2.2vw,30px)}
 .logo-ronac{--alto:auto}
-.cinta-set img{height:100%;width:auto;filter:none;opacity:1}
+.cinta-set img{height:var(--alto);width:auto;filter:none;opacity:1}
 /* El archivo de SpaceX es negro: se invierte a blanco para leerse sobre el ónix, sin teñir el resto. */
 .logo-spacex img{filter:invert(1);opacity:1}
 /* Verde y azul marino sobre ónix: el color original se queda, con un halo claro para que se lea. */
@@ -536,8 +539,8 @@ ul,ol{list-style:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .pre{animation-delay:0s}
   .js .hn-a,.js .hn-b,.js .hero-fig,.js .hero-actions{animation:none;opacity:1;transform:none}
-  .cinta-pista{animation:none}
-  .cinta-set[aria-hidden="true"]{display:none}
+  .cinta-pista{transform:none!important}
+  .cinta-grupo[aria-hidden="true"],.cinta-set[data-copia]{display:none}
   .cinta-ventana .cinta-set{flex-wrap:wrap;justify-content:center;width:100%;padding:0 max(var(--gut),env(safe-area-inset-left,0px))}
 }
 </style>
@@ -624,23 +627,28 @@ ul,ol{list-style:none}
   <div class="cinta" id="cinta">
     <p class="cinta-etiq">Han confiado en mí</p>
     <div class="cinta-ventana">
-      <div class="cinta-pista">
-        <ul class="cinta-set">
-          <li class="logo-bytes" tabindex="0"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="Bytes Technology" decoding="async"></li>
-          <li class="logo-spacex" tabindex="0"><img src="assets/logos/spacex.webp" width="713" height="90" alt="SpaceXAI Venezuela" decoding="async"></li>
-          <li class="logo-ronac" tabindex="0"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
-          <li class="logo-torama" tabindex="0"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="Torama Agency" decoding="async"></li>
-          <li class="logo-servi" tabindex="0"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="Servitécnica J&amp;A" decoding="async"></li>
-          <li class="logo-mini" tabindex="0"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="Mini Market J&amp;A" decoding="async"></li>
-        </ul>
-        <ul class="cinta-set" aria-hidden="true">
-          <li class="logo-bytes" tabindex="-1"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="" decoding="async"></li>
-          <li class="logo-spacex" tabindex="-1"><img src="assets/logos/spacex.webp" width="713" height="90" alt="" decoding="async"></li>
-          <li class="logo-ronac" tabindex="-1"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
-          <li class="logo-torama" tabindex="-1"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="" decoding="async"></li>
-          <li class="logo-servi" tabindex="-1"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="" decoding="async"></li>
-          <li class="logo-mini" tabindex="-1"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="" decoding="async"></li>
-        </ul>
+      <div class="cinta-luz" aria-hidden="true"></div>
+      <div class="cinta-pista" id="cintaPista">
+        <div class="cinta-grupo">
+          <ul class="cinta-set">
+            <li class="logo-bytes" tabindex="0"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="Bytes Technology" decoding="async"></li>
+            <li class="logo-spacex" tabindex="0"><img src="assets/logos/spacex.webp" width="713" height="90" alt="SpaceXAI Venezuela" decoding="async"></li>
+            <li class="logo-ronac" tabindex="0"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
+            <li class="logo-torama" tabindex="0"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="Torama Agency" decoding="async"></li>
+            <li class="logo-servi" tabindex="0"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="Servitécnica J&amp;A" decoding="async"></li>
+            <li class="logo-mini" tabindex="0"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="Mini Market J&amp;A" decoding="async"></li>
+          </ul>
+        </div>
+        <div class="cinta-grupo" aria-hidden="true">
+          <ul class="cinta-set">
+            <li class="logo-bytes" tabindex="-1"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="" decoding="async"></li>
+            <li class="logo-spacex" tabindex="-1"><img src="assets/logos/spacex.webp" width="713" height="90" alt="" decoding="async"></li>
+            <li class="logo-ronac" tabindex="-1"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
+            <li class="logo-torama" tabindex="-1"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="" decoding="async"></li>
+            <li class="logo-servi" tabindex="-1"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="" decoding="async"></li>
+            <li class="logo-mini" tabindex="-1"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="" decoding="async"></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -981,6 +989,68 @@ ul,ol{list-style:none}
   var pre=$('#pre');
   
   var lenis=null;
+
+  /* Cinta de logos: el ciclo se mide en píxeles cuando fuentes e imágenes ya están listas.
+     Así el segundo grupo entra exactamente donde estaba el primero y el reinicio no salta. */
+  (function cintaLoop(){
+    var pista=$('#cintaPista'), ventana=$('.cinta-ventana');
+    if(!pista||!ventana||reduce) return;
+    var grupos=$$('.cinta-grupo',pista);
+    if(grupos.length<2) return;
+    var base=grupos[0].querySelector('.cinta-set');
+    if(!base) return;
+    var ciclo=0, offset=0, ultimo=0, listo=false;
+    function imagenLista(img){
+      if(img.decode) return img.decode().catch(function(){});
+      if(img.complete) return Promise.resolve();
+      return new Promise(function(ok){ img.addEventListener('load',ok,{once:true}); img.addEventListener('error',ok,{once:true}); });
+    }
+    function preparar(){
+      while(grupos[0].children.length>1) grupos[0].removeChild(grupos[0].lastElementChild);
+      var guardia=0;
+      while(grupos[0].getBoundingClientRect().width<ventana.clientWidth+48 && guardia<8){
+        var copia=base.cloneNode(true);
+        copia.setAttribute('data-copia','');
+        copia.setAttribute('aria-hidden','true');
+        $$('li',copia).forEach(function(li){ li.tabIndex=-1; });
+        $$('img',copia).forEach(function(img){ img.alt=''; });
+        grupos[0].appendChild(copia);
+        guardia++;
+      }
+      grupos[1].innerHTML=grupos[0].innerHTML;
+      $$('li',grupos[1]).forEach(function(li){ li.tabIndex=-1; });
+      $$('img',grupos[1]).forEach(function(img){ img.alt=''; });
+      ciclo=grupos[0].getBoundingClientRect().width;
+      pista.dataset.cycle=String(ciclo);
+      if(ciclo>0) offset=offset%ciclo;
+      pista.style.transform='translate3d('+(-offset)+'px,0,0)';
+    }
+    function tick(ahora){
+      if(!listo){ requestAnimationFrame(tick); return; }
+      if(!ultimo) ultimo=ahora;
+      var dt=Math.min(0.05,(ahora-ultimo)/1000);
+      ultimo=ahora;
+      if(ciclo>0){
+        offset=(offset+(ciclo/46)*dt)%ciclo;
+        pista.style.transform='translate3d('+(-offset)+'px,0,0)';
+      }
+      requestAnimationFrame(tick);
+    }
+    var esperaImgs=Promise.all($$('img',pista).map(imagenLista));
+    var esperaFuentes=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+    Promise.all([esperaImgs,esperaFuentes]).then(function(){
+      preparar();
+      listo=true;
+    });
+    requestAnimationFrame(tick);
+    var rearm=0;
+    function rehacer(){
+      clearTimeout(rearm);
+      rearm=setTimeout(function(){ if(listo) preparar(); },80);
+    }
+    if(window.ResizeObserver) new ResizeObserver(rehacer).observe(ventana);
+    addEventListener('resize',rehacer);
+  })();
 
   /* ════ navegación: isla y botón flotante ════
      Nada de esto depende de las librerías de animación: si no cargan, la página se sigue pudiendo recorrer. */
