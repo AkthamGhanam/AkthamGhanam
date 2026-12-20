@@ -35,7 +35,7 @@
 <link rel="preload" as="image" href="assets/img/aktham-hero-sm.webp" media="(max-width:700px)" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://akthamghanam.vercel.app/#sitio", "url": "https://akthamghanam.vercel.app/", "name": "Aktham Ghanam", "inLanguage": "es"}, {"@type": "Person", "@id": "https://akthamghanam.vercel.app/#aktham", "name": "Aktham Ghanam", "url": "https://akthamghanam.vercel.app/", "image": "https://akthamghanam.vercel.app/assets/img/og.jpg", "jobTitle": "CEO de Bytes Technology", "description": "Aktham Ghanam, CEO de Bytes Technology. Creo páginas web y sistemas a la medida para empresas desde Valencia, Venezuela. Aparte, análisis económico.", "worksFor": {"@type": "Organization", "name": "Bytes Technology", "foundingDate": "2024"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad de Carabobo"}, "birthPlace": {"@type": "Place", "name": "Valencia, Carabobo, Venezuela"}, "homeLocation": {"@type": "Place", "name": "Valencia, Venezuela"}, "knowsAbout": ["Páginas web", "Sistemas a la medida", "Automatización de procesos", "Inteligencia artificial para empresas", "Análisis económico para empresas", "Economía"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Páginas web", "description": "Sitios rápidos y claros, pensados para vender y medirse desde el primer día.", "provider": {"@id": "https://akthamghanam.vercel.app/#aktham"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sistemas a la medida", "description": "Software construido sobre la operación real de cada empresa, con automatización e inteligencia artificial cuando hace falta.", "provider": {"@id": "https://akthamghanam.vercel.app/#aktham"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Análisis económico", "description": "Revisión de costos, márgenes y precios de un negocio.", "provider": {"@id": "https://akthamghanam.vercel.app/#aktham"}}}], "award": "Premio al mejor proyecto usando ElevenLabs, Hackathon ValenValley 2026", "sameAs": ["https://github.com/AkthamGhanam", "https://www.youtube.com/@AkthamGhanam", "https://www.instagram.com/aktham.abel/", "https://x.com/AkthamGhanam", "https://www.facebook.com/aktham.ghanam.2025/"]}, {"@type": "ProfilePage", "@id": "https://akthamghanam.vercel.app/#perfil", "url": "https://akthamghanam.vercel.app/", "name": "Aktham Ghanam | Páginas web y sistemas a la medida para empresas", "inLanguage": "es", "mainEntity": {"@id": "https://akthamghanam.vercel.app/#aktham"}, "isPartOf": {"@id": "https://akthamghanam.vercel.app/#sitio"}}]}</script>
 <link rel="icon" href="assets/brand/favicon-32x32.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Manrope:wght@700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Manrope:wght@700&family=Montserrat:wght@300;400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap">
 <style>
 /* Layout: la portada queda fija y la página sube sobre ella en hojas de color que se apilan. Presenta lo que
    ofrezco: páginas web y sistemas a la medida, con el análisis económico como servicio aparte. Cada servicio
@@ -50,7 +50,7 @@
   --carbon:#101820; --niebla:#E8F0E4;
   --papel:#F4F4F5; --tinta:#0B0B0C; --tinta-2:#55555B; --linea:rgba(11,11,12,.14);
   --claro-2:rgba(255,255,255,.66); --linea-osc:rgba(255,255,255,.16);
-  --serif:"Playfair Display","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --serif:"Plus Jakarta Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
   --sans:"Montserrat","Avenir Next","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;
   --bytes:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
@@ -179,17 +179,18 @@ ul,ol{list-style:none}
 .hero-bg{position:absolute;inset:-6% 0;background:url(assets/brand/aktham-patron.svg) center/clamp(560px,68vw,920px);opacity:.13;-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 16%,transparent 84%,#000 100%);mask-image:linear-gradient(90deg,#000 0%,transparent 16%,transparent 84%,#000 100%);will-change:transform}
 .hero-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 42% at 50% 46%, rgba(243,236,223,.16), transparent 70%)}
 .hero-velo{position:absolute;inset:0;z-index:6;background:var(--onix);opacity:0;pointer-events:none}
-.hero-stage{position:relative;z-index:2;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;justify-items:center;justify-content:center;column-gap:clamp(8px,1.6vw,22px);row-gap:clamp(.55rem,1.5vh,1rem);padding:calc(78px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) .2rem max(var(--gut),env(safe-area-inset-left,0px))}
-.hero-name{position:relative;z-index:3;grid-column:1 / -1;grid-row:1;display:grid;grid-template-columns:subgrid;align-items:center;margin:0;max-width:100%;text-align:center;pointer-events:none}
-.hero-name span{display:block;font-family:var(--serif);font-weight:500;color:#fff;line-height:.9}
-.hn-a{grid-column:1;justify-self:end;text-align:right;font-weight:500;font-style:normal;font-size:clamp(2rem,4.4vw,5.2rem);letter-spacing:-.045em;line-height:.9;white-space:nowrap;padding-right:clamp(12px,1.8vw,28px);min-width:0}
-.hn-b{grid-column:3;justify-self:start;text-align:left;font-weight:400;font-style:italic;font-size:clamp(2rem,4.4vw,5.2rem);letter-spacing:-.03em;line-height:.9;white-space:nowrap;padding-left:clamp(12px,1.8vw,28px);min-width:0}
-.hero-fig{position:relative;z-index:2;grid-column:2;grid-row:1;height:clamp(230px,44vh,480px);width:min(268px,24vw);margin:0;flex:none}
+.hero-stage{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;row-gap:clamp(.35rem,1.1vh,.75rem);padding:calc(78px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) .2rem max(var(--gut),env(safe-area-inset-left,0px))}
+.hero-lockup{position:relative;display:grid;place-items:center;width:100%;max-width:100%}
+.hero-name{position:absolute;z-index:1;left:0;right:0;top:36%;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:center;gap:clamp(7.2rem,13.5vw,12rem);margin:0;width:100%;max-width:100%;text-align:center;pointer-events:none;transform:translateY(-50%)}
+.hero-name span{display:block;font-family:var(--serif);font-weight:600;color:#fff;line-height:.88;letter-spacing:-.055em;white-space:nowrap}
+.hn-a{font-weight:700;font-style:normal;font-size:clamp(2.5rem,8.6vw,7.1rem);min-width:0}
+.hn-b{font-weight:500;font-style:normal;font-size:clamp(2.5rem,8.6vw,7.1rem);min-width:0}
+.hero-fig{position:relative;z-index:2;height:clamp(280px,54vh,580px);width:min(348px,31vw);margin:0;flex:none}
 .hero-fig-in{position:relative;height:100%;width:100%}
-.hero-fig-in::before{content:"";position:absolute;left:50%;top:46%;width:168%;height:96%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center, rgba(243,236,223,.22), transparent 62%);pointer-events:none;z-index:0}
+.hero-fig-in::before{content:"";position:absolute;left:50%;top:46%;width:168%;height:96%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center, rgba(243,236,223,.13), transparent 62%);pointer-events:none;z-index:0}
 .hero-fig picture{position:relative;z-index:1;display:block;height:100%;width:100%}
-.hero-fig img{height:100%;width:100%;object-fit:contain;object-position:bottom center;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 97%);mask-image:linear-gradient(180deg,#000 58%,transparent 97%)}
-.hero-actions{position:relative;z-index:3;grid-column:1 / -1;grid-row:2;display:grid;justify-items:center;gap:.7rem;text-align:center}
+.hero-fig img{height:100%;width:100%;object-fit:contain;object-position:bottom center;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 64%,rgba(0,0,0,.5) 84%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%);-webkit-mask-repeat:no-repeat;-webkit-mask-size:100% 100%;-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 0%,#000 64%,rgba(0,0,0,.5) 84%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%);mask-repeat:no-repeat;mask-size:100% 100%;mask-composite:intersect}
+.hero-actions{position:relative;z-index:3;display:grid;justify-items:center;gap:.7rem;text-align:center}
 .hero-sub{margin:0;font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.35;color:rgba(255,255,255,.86)}
 .hero .btn{transition:transform .4s var(--suave),color .45s}
 .hero .btn:hover{transform:translateY(-3px)}
@@ -370,41 +371,34 @@ ul,ol{list-style:none}
 .proy-links a:hover,.proy-links a:focus-visible{background:var(--verde);color:var(--onix);box-shadow:none}
 .proy-links a:hover svg{transform:translateX(.3em)}
 
-/* Franja de logos. En puntero fino van neutros y pasan a color al pasar o enfocar; la pausa es solo ahí.
-   En táctil van siempre a color y la cinta no se detiene. La pista se mueve solo con transform. */
-.cinta{--hueco:clamp(2.2rem,4vw,4.2rem);position:relative;z-index:2;flex:none;padding:clamp(8px,1.4vh,14px) 0 calc(clamp(14px,2vh,22px) + var(--R))}
-.cinta-etiq{margin:0 0 clamp(10px,1.4vh,16px);text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(.98rem,1.15vw,1.12rem);color:rgba(255,255,255,.82)}
-.cinta-ventana{overflow:hidden}
-.cinta-pista{display:flex;width:max-content;animation:cinta 46s linear infinite}
-@keyframes cinta{to{transform:translateX(-50%)}}
-.cinta-set{display:flex;align-items:center;gap:var(--hueco);margin:0;padding:0 var(--hueco) 0 0}
-.cinta-set li{display:flex;align-items:center;justify-content:center;flex:none;height:var(--alto);border-radius:8px}
-.cinta-set li:focus-visible{outline:2px solid #fff;outline-offset:6px}
+/* Franja de logos a color original, en movimiento continuo. La pista se mueve solo con transform. */
+.cinta{--hueco:clamp(1.6rem,3vw,3.2rem);position:relative;z-index:2;flex:none;overflow:hidden;overflow-x:clip;padding:clamp(8px,1.2vh,14px) 0 calc(clamp(12px,1.8vh,18px) + var(--R))}
+.cinta-etiq{margin:0 0 clamp(10px,1.4vh,16px);text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(.98rem,1.15vw,1.12rem);letter-spacing:-.02em;color:rgba(255,255,255,.88)}
+.cinta-marco{position:relative;padding:clamp(14px,1.8vh,20px) 0 clamp(16px,2.1vh,24px)}
+.cinta-cruce{position:absolute;z-index:0;left:-3%;top:50%;width:106%;height:calc(100% - clamp(36px,5vh,56px));background:#9BD67F;transform:translateY(-50%) rotate(1.8deg);transform-origin:center center;pointer-events:none}
+.cinta-ventana{position:relative;z-index:1;overflow:hidden;width:106%;margin-left:-3%;padding:clamp(11px,1.4vh,15px) 0;background:#FAF9F6;transform:rotate(-1.8deg);transform-origin:center center;box-shadow:0 8px 16px -10px rgba(11,12,13,.42),0 1px 0 rgba(11,12,13,.08)}
+.cinta-ventana::before,.cinta-ventana::after{content:"";position:absolute;z-index:2;left:0;right:0;height:1px;pointer-events:none;background:rgba(11,12,13,.10)}
+.cinta-ventana::before{top:7px}
+.cinta-ventana::after{bottom:7px}
+.cinta-ventana .cinta-luz{display:none}
+.cinta-pista{display:flex;width:max-content;will-change:transform;transform:translate3d(0,0,0)}
+.cinta-grupo{display:flex;flex:none;flex-shrink:0}
+.cinta-set{display:flex;align-items:center;gap:var(--hueco);margin:0;padding:0 var(--hueco) 0 0;flex:none;flex-shrink:0}
+.cinta-set li{position:relative;display:flex;align-items:center;justify-content:center;flex:none;flex-shrink:0;height:var(--alto);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.cinta-set li::after{content:"";position:absolute;top:50%;right:calc(var(--hueco) / -2);width:1px;height:18px;background:rgba(11,12,13,.14);transform:translate(50%,-50%);pointer-events:none}
+.cinta-set li:focus-visible{outline:2px solid #0b0c0d;outline-offset:6px}
 .logo-bytes{--alto:clamp(28px,2.8vw,36px)}
 .logo-spacex{--alto:clamp(18px,1.8vw,23px)}
-.logo-torama{--alto:clamp(64px,6.4vw,86px)}
+.logo-torama{--alto:clamp(58px,6.2vw,78px)}
 .logo-servi{--alto:clamp(18px,1.9vw,24px)}
 .logo-mini{--alto:clamp(24px,2.4vw,32px)}
 .logo-ronac{--alto:auto}
-.cinta-set img{height:100%;width:auto;filter:brightness(0) invert(1);opacity:.5;transition:filter .45s var(--suave),opacity .45s}
-.cinta-nombre{font-family:var(--manrope);font-weight:700;font-size:clamp(1rem,1.35vw,1.25rem);letter-spacing:-.03em;line-height:1;white-space:nowrap;color:rgba(255,255,255,.5);transition:color .45s var(--suave)}
-@media (hover:hover) and (pointer:fine){
-  .cinta:hover .cinta-pista,.cinta:focus-within .cinta-pista{animation-play-state:paused}
-  .cinta-set li:hover img,.cinta-set li:focus-visible img{filter:none;opacity:1}
-  .cinta-set li.logo-spacex:hover img,.cinta-set li.logo-spacex:focus-visible img{filter:brightness(0) invert(1);opacity:1}
-  /* Verde y azul marino sobre ónix: el color original se queda, con un halo claro para que se lea. */
-  .cinta-set li.logo-bytes:hover img,.cinta-set li.logo-bytes:focus-visible img,.cinta-set li.logo-servi:hover img,.cinta-set li.logo-servi:focus-visible img,.cinta-set li.logo-mini:hover img,.cinta-set li.logo-mini:focus-visible img{filter:drop-shadow(0 0 .6px rgba(255,255,255,.92)) drop-shadow(0 0 5px rgba(255,255,255,.42));opacity:1}
-  .logo-ronac:hover .ronac,.logo-ronac:focus-visible .ronac{color:#0077b6}
-  .logo-ronac:hover .manrique,.logo-ronac:focus-visible .manrique{color:#ffa726}
-}
-@media (hover:none),(pointer:coarse){
-  .cinta-set img{filter:none;opacity:1}
-  .logo-spacex img{filter:brightness(0) invert(1);opacity:1}
-  .cinta-set .logo-bytes img,.cinta-set .logo-servi img,.cinta-set .logo-mini img{filter:drop-shadow(0 0 .6px rgba(255,255,255,.92)) drop-shadow(0 0 5px rgba(255,255,255,.42));opacity:1}
-  .logo-ronac .ronac{color:#0077b6}
-  .logo-ronac .manrique{color:#ffa726}
-  .cinta:hover .cinta-pista,.cinta:active .cinta-pista,.cinta:focus-within .cinta-pista{animation-play-state:running}
-}
+.cinta-set img{height:100%;width:auto;filter:none;opacity:1}
+.logo-spacex img{filter:none;opacity:1}
+.logo-torama img{filter:none;opacity:1}
+.cinta-nombre{font-family:var(--manrope);font-weight:700;font-size:clamp(1rem,1.35vw,1.25rem);letter-spacing:-.03em;line-height:1;white-space:nowrap;color:#0b0c0d}
+.logo-ronac .ronac{color:#0077b6}
+.logo-ronac .manrique{color:#ffa726}
 
 /* 4 · cifras y proceso */
 .cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.4rem,2.4vw,2.4rem);margin-bottom:clamp(4rem,8vw,7.5rem)}
@@ -531,17 +525,18 @@ ul,ol{list-style:none}
   /* En móvil la portada sigue ocupando la pantalla: si se encoge, la hoja de abajo
      entra en el primer vistazo y el velo apaga el nombre antes de hacer scroll. */
   .hero{height:100svh;min-height:100svh;max-height:none}
-  .hero-stage{display:flex;flex-direction:column;align-items:center;flex:1;justify-content:center;padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:.15rem}
+  .hero-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:.15rem}
   .hero-actions{gap:.45rem;margin-top:.1rem}
-  /* En móvil la foto va arriba y el nombre completo en una sola línea debajo. */
-  .hero-name{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:baseline;gap:.28em;order:2;grid-column:auto;grid-row:auto;width:100%;white-space:nowrap;pointer-events:none}
-  .hn-a,.hn-b{grid-column:auto;grid-row:auto;justify-self:auto;padding:0;font-size:clamp(1.55rem,6.6vw,2.15rem);letter-spacing:-.03em;line-height:1}
-  .hn-a{font-weight:500;font-style:normal}
-  .hn-b{font-weight:400;font-style:italic}
-  .hero-fig{order:1;grid-column:auto;grid-row:auto;height:min(26svh,210px);width:min(200px,54vw)}
-  .hero-actions{order:3;grid-column:auto;grid-row:auto}
-  .cinta{padding-top:.35rem;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-  .cinta-etiq{margin-bottom:.4rem}
+  /* En tableta el nombre sigue en una línea, con hueco para que el retrato no tape letras. */
+  .hero-name{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:center;gap:clamp(6.4rem,16vw,8.4rem);width:100%;white-space:nowrap;pointer-events:none;top:34%;transform:translateY(-50%)}
+  .hn-a,.hn-b{padding:0;font-size:clamp(2.05rem,5.6vw,3.15rem);letter-spacing:-.05em;line-height:.9}
+  .hn-a{font-weight:700;font-style:normal}
+  .hn-b{font-weight:500;font-style:normal}
+  .hero-fig{height:min(40svh,420px);width:min(310px,42vw)}
+  .cinta{padding-top:.55rem;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .cinta-etiq{margin-bottom:.7rem}
+  .cinta-marco{padding:16px 0 18px}
+  .cinta-ventana{padding:12px 0}
   .servs,.aparte,.con-grid,.bytes-cab,.bytes-grid,.pie-top{grid-template-columns:minmax(0,1fr)}
   .enlace{font-size:1.05rem}
   .muestras{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -570,13 +565,19 @@ ul,ol{list-style:none}
   .pie-base{justify-content:flex-start}
 }
 @media (max-width:900px) and (max-height:700px){.con-lado .ante{display:none}}
-@media (max-width:560px){.muestras{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .muestras{grid-template-columns:minmax(0,1fr)}
+  .hero-lockup{padding-top:clamp(4.4rem,19vw,5.4rem)}
+  .hero-name{flex-direction:column;justify-content:flex-start;align-items:center;gap:.02em;top:.15rem;transform:none}
+  .hn-a,.hn-b{font-size:clamp(2.45rem,13.2vw,3.15rem);letter-spacing:-.045em;line-height:.92}
+  .hero-fig{height:min(38svh,318px);width:min(268px,70vw)}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .pre{animation-delay:0s}
   .js .hn-a,.js .hn-b,.js .hero-fig,.js .hero-actions{animation:none;opacity:1;transform:none}
-  .cinta-pista{animation:none}
-  .cinta-set[aria-hidden="true"]{display:none}
+  .cinta-pista{transform:none!important}
+  .cinta-grupo[aria-hidden="true"],.cinta-set[data-copia]{display:none}
   .cinta-ventana .cinta-set{flex-wrap:wrap;justify-content:center;width:100%;padding:0 max(var(--gut),env(safe-area-inset-left,0px))}
 }
 </style>
@@ -645,15 +646,17 @@ ul,ol{list-style:none}
   <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
   <div class="hero-vig" aria-hidden="true"></div>
   <div class="hero-stage" id="heroUi">
-    <h1 class="hero-name"><span class="hn-a">Aktham</span><span class="hn-b">Ghanam</span></h1>
-    <figure class="hero-fig" id="heroFig">
-      <div class="hero-fig-in" id="heroParallax">
-        <picture>
-          <source media="(max-width:700px)" srcset="assets/img/aktham-hero-sm.webp">
-          <img src="assets/img/aktham-hero.webp" width="1200" height="1794" alt="Aktham Ghanam, CEO de Bytes Technology" fetchpriority="high">
-        </picture>
-      </div>
-    </figure>
+    <div class="hero-lockup">
+      <h1 class="hero-name"><span class="hn-a">Aktham</span><span class="hn-b">Ghanam</span></h1>
+      <figure class="hero-fig" id="heroFig">
+        <div class="hero-fig-in" id="heroParallax">
+          <picture>
+            <source media="(max-width:700px)" srcset="assets/img/aktham-hero-sm.webp">
+            <img src="assets/img/aktham-hero.webp" width="1200" height="1794" alt="Aktham Ghanam, CEO de Bytes Technology" fetchpriority="high">
+          </picture>
+        </div>
+      </figure>
+    </div>
     <div class="hero-actions">
       <p class="hero-sub">CEO de Bytes Technology</p>
       <a class="btn" href="#contacto" data-mag>Hablemos de tu proyecto <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
@@ -661,25 +664,33 @@ ul,ol{list-style:none}
   </div>
   <div class="cinta" id="cinta">
     <p class="cinta-etiq">Han confiado en mí</p>
+    <div class="cinta-marco">
+    <div class="cinta-cruce" aria-hidden="true"></div>
     <div class="cinta-ventana">
-      <div class="cinta-pista">
-        <ul class="cinta-set">
-          <li class="logo-bytes" tabindex="0"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="Bytes Technology" decoding="async"></li>
-          <li class="logo-spacex" tabindex="0"><img src="assets/logos/spacex.webp" width="713" height="90" alt="SpaceXAI Venezuela" decoding="async"></li>
-          <li class="logo-ronac" tabindex="0"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
-          <li class="logo-torama" tabindex="0"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="Torama Agency" decoding="async"></li>
-          <li class="logo-servi" tabindex="0"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="Servitécnica J&amp;A" decoding="async"></li>
-          <li class="logo-mini" tabindex="0"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="Mini Market J&amp;A" decoding="async"></li>
-        </ul>
-        <ul class="cinta-set" aria-hidden="true">
-          <li class="logo-bytes" tabindex="-1"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="" decoding="async"></li>
-          <li class="logo-spacex" tabindex="-1"><img src="assets/logos/spacex.webp" width="713" height="90" alt="" decoding="async"></li>
-          <li class="logo-ronac" tabindex="-1"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
-          <li class="logo-torama" tabindex="-1"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="" decoding="async"></li>
-          <li class="logo-servi" tabindex="-1"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="" decoding="async"></li>
-          <li class="logo-mini" tabindex="-1"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="" decoding="async"></li>
-        </ul>
+      <div class="cinta-luz" aria-hidden="true"></div>
+      <div class="cinta-pista" id="cintaPista">
+        <div class="cinta-grupo">
+          <ul class="cinta-set">
+            <li class="logo-bytes" tabindex="0"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="Bytes Technology" decoding="async"></li>
+            <li class="logo-spacex" tabindex="0"><img src="assets/logos/spacex.webp" width="713" height="90" alt="SpaceXAI Venezuela" decoding="async"></li>
+            <li class="logo-ronac" tabindex="0"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
+            <li class="logo-torama" tabindex="0"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="Torama Agency" decoding="async"></li>
+            <li class="logo-servi" tabindex="0"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="Servitécnica J&amp;A" decoding="async"></li>
+            <li class="logo-mini" tabindex="0"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="Mini Market J&amp;A" decoding="async"></li>
+          </ul>
+        </div>
+        <div class="cinta-grupo" aria-hidden="true">
+          <ul class="cinta-set">
+            <li class="logo-bytes" tabindex="-1"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="" decoding="async"></li>
+            <li class="logo-spacex" tabindex="-1"><img src="assets/logos/spacex.webp" width="713" height="90" alt="" decoding="async"></li>
+            <li class="logo-ronac" tabindex="-1"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
+            <li class="logo-torama" tabindex="-1"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="" decoding="async"></li>
+            <li class="logo-servi" tabindex="-1"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="" decoding="async"></li>
+            <li class="logo-mini" tabindex="-1"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="" decoding="async"></li>
+          </ul>
+        </div>
       </div>
+    </div>
     </div>
   </div>
   <div class="hero-velo" id="heroVelo" aria-hidden="true"></div>
@@ -1019,6 +1030,98 @@ ul,ol{list-style:none}
   var pre=$('#pre');
   
   var lenis=null;
+
+  /* Cinta de logos: el ciclo se mide en píxeles cuando fuentes e imágenes ya están listas.
+     Así el segundo grupo entra exactamente donde estaba el primero y el reinicio no salta. */
+  (function cintaLoop(){
+    var pista=$('#cintaPista'), ventana=$('.cinta-ventana');
+    if(!pista||!ventana||reduce) return;
+    var grupos=$$('.cinta-grupo',pista);
+    if(grupos.length<2) return;
+    var base=grupos[0].querySelector('.cinta-set');
+    if(!base) return;
+    var ciclo=0, offset=0, ultimo=0, listo=false;
+    function imagenLista(img){
+      if(img.decode) return img.decode().catch(function(){});
+      if(img.complete) return Promise.resolve();
+      return new Promise(function(ok){ img.addEventListener('load',ok,{once:true}); img.addEventListener('error',ok,{once:true}); });
+    }
+    function tintaTorama(img){
+      if(img.dataset.tinta) return Promise.resolve();
+      return imagenLista(img).then(function(){
+        var c=document.createElement('canvas'), ctx=c.getContext('2d');
+        c.width=img.naturalWidth; c.height=img.naturalHeight;
+        if(!c.width||!c.height) return;
+        ctx.drawImage(img,0,0);
+        var d=ctx.getImageData(0,0,c.width,c.height), p=d.data, i, r, g, b, a, sat, lum;
+        for(i=0;i<p.length;i+=4){
+          r=p[i]; g=p[i+1]; b=p[i+2]; a=p[i+3];
+          if(a<8) continue;
+          sat=Math.max(r,g,b)-Math.min(r,g,b);
+          lum=.2126*r+.7152*g+.0722*b;
+          if(lum>168 && sat<55){ p[i]=11; p[i+1]=12; p[i+2]=13; }
+        }
+        ctx.putImageData(d,0,0);
+        img.dataset.tinta='1';
+        img.src=c.toDataURL('image/png');
+        return imagenLista(img);
+      });
+    }
+    function anchoGrupo(){
+      var giro=ventana.style.transform;
+      ventana.style.transform='none';
+      var ancho=grupos[0].getBoundingClientRect().width;
+      ventana.style.transform=giro;
+      return ancho;
+    }
+    function preparar(){
+      while(grupos[0].children.length>1) grupos[0].removeChild(grupos[0].lastElementChild);
+      var guardia=0;
+      while(anchoGrupo()<ventana.clientWidth+48 && guardia<8){
+        var copia=base.cloneNode(true);
+        copia.setAttribute('data-copia','');
+        copia.setAttribute('aria-hidden','true');
+        $$('li',copia).forEach(function(li){ li.tabIndex=-1; });
+        $$('img',copia).forEach(function(img){ img.alt=''; });
+        grupos[0].appendChild(copia);
+        guardia++;
+      }
+      grupos[1].innerHTML=grupos[0].innerHTML;
+      $$('li',grupos[1]).forEach(function(li){ li.tabIndex=-1; });
+      $$('img',grupos[1]).forEach(function(img){ img.alt=''; });
+      ciclo=anchoGrupo();
+      pista.dataset.cycle=String(ciclo);
+      if(ciclo>0) offset=offset%ciclo;
+      pista.style.transform='translate3d('+(-offset)+'px,0,0)';
+    }
+    function tick(ahora){
+      if(!listo){ requestAnimationFrame(tick); return; }
+      if(!ultimo) ultimo=ahora;
+      var dt=Math.min(0.05,(ahora-ultimo)/1000);
+      ultimo=ahora;
+      if(ciclo>0){
+        offset=(offset+(ciclo/46)*dt)%ciclo;
+        pista.style.transform='translate3d('+(-offset)+'px,0,0)';
+      }
+      requestAnimationFrame(tick);
+    }
+    var esperaImgs=Promise.all($$('img',pista).map(imagenLista)).then(function(){
+      return Promise.all($$('.logo-torama img',pista).map(tintaTorama));
+    });
+    var esperaFuentes=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+    Promise.all([esperaImgs,esperaFuentes]).then(function(){
+      preparar();
+      listo=true;
+    });
+    requestAnimationFrame(tick);
+    var rearm=0;
+    function rehacer(){
+      clearTimeout(rearm);
+      rearm=setTimeout(function(){ if(listo) preparar(); },80);
+    }
+    if(window.ResizeObserver) new ResizeObserver(rehacer).observe(ventana);
+    addEventListener('resize',rehacer);
+  })();
 
   /* ════ navegación: isla y botón flotante ════
      Nada de esto depende de las librerías de animación: si no cargan, la página se sigue pudiendo recorrer. */
