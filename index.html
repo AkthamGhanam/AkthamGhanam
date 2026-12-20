@@ -372,30 +372,25 @@ ul,ol{list-style:none}
 .proy-links a:hover svg{transform:translateX(.3em)}
 
 /* Franja de logos a color original, en movimiento continuo. La pista se mueve solo con transform. */
-.cinta{--hueco:clamp(1.1rem,2.2vw,2rem);position:relative;z-index:2;flex:none;padding:clamp(8px,1.4vh,14px) 0 calc(clamp(14px,2vh,22px) + var(--R))}
-.cinta-etiq{margin:0 0 clamp(10px,1.4vh,16px);text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(.98rem,1.15vw,1.12rem);letter-spacing:-.02em;color:rgba(255,255,255,.82)}
-.cinta-ventana{position:relative;overflow:hidden;padding:clamp(12px,1.8vh,18px) 0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%)}
-.cinta-ventana::before,.cinta-ventana::after{content:"";position:absolute;left:7%;right:7%;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
-.cinta-ventana::before{top:0}
-.cinta-ventana::after{bottom:0}
-.cinta-ventana .cinta-luz{position:absolute;inset:18% 22%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,255,255,.045),transparent 72%)}
+.cinta{--hueco:clamp(1.6rem,3vw,3.2rem);position:relative;z-index:2;flex:none;overflow:hidden;overflow-x:clip;padding:clamp(18px,2.6vh,28px) 0 calc(clamp(28px,4vh,42px) + var(--R))}
+.cinta-etiq{margin:0 0 clamp(16px,2.2vh,24px);text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(.98rem,1.15vw,1.12rem);letter-spacing:-.02em;color:rgba(255,255,255,.88)}
+.cinta-ventana{position:relative;overflow:hidden;width:106%;margin-left:-3%;padding:clamp(16px,2.2vh,24px) 0;background:#FAF9F6;transform:rotate(-1.8deg);transform-origin:center center;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%)}
+.cinta-ventana .cinta-luz{display:none}
 .cinta-pista{display:flex;width:max-content;will-change:transform;transform:translate3d(0,0,0)}
 .cinta-grupo{display:flex;flex:none;flex-shrink:0}
 .cinta-set{display:flex;align-items:center;gap:var(--hueco);margin:0;padding:0 var(--hueco) 0 0;flex:none;flex-shrink:0}
-.cinta-set li{display:flex;align-items:center;justify-content:center;flex:none;flex-shrink:0;height:clamp(74px,8.4vw,98px);padding:0 clamp(14px,1.7vw,22px);border-radius:18px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.028);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 10px 24px -20px rgba(0,0,0,.8)}
-.cinta-set li:focus-visible{outline:2px solid #fff;outline-offset:6px}
-.logo-bytes{--alto:clamp(26px,2.6vw,34px)}
-.logo-spacex{--alto:clamp(16px,1.7vw,22px)}
-.logo-torama{--alto:clamp(52px,5.6vw,72px)}
-.logo-servi{--alto:clamp(16px,1.8vw,22px)}
-.logo-mini{--alto:clamp(22px,2.2vw,30px)}
+.cinta-set li{display:flex;align-items:center;justify-content:center;flex:none;flex-shrink:0;height:var(--alto);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.cinta-set li:focus-visible{outline:2px solid #0b0c0d;outline-offset:6px}
+.logo-bytes{--alto:clamp(28px,2.8vw,36px)}
+.logo-spacex{--alto:clamp(18px,1.8vw,23px)}
+.logo-torama{--alto:clamp(58px,6.2vw,78px)}
+.logo-servi{--alto:clamp(18px,1.9vw,24px)}
+.logo-mini{--alto:clamp(24px,2.4vw,32px)}
 .logo-ronac{--alto:auto}
-.cinta-set img{height:var(--alto);width:auto;filter:none;opacity:1}
-/* El archivo de SpaceX es negro: se invierte a blanco para leerse sobre el ónix, sin teñir el resto. */
-.logo-spacex img{filter:invert(1);opacity:1}
-/* Verde y azul marino sobre ónix: el color original se queda, con un halo claro para que se lea. */
-.cinta-set .logo-bytes img,.cinta-set .logo-servi img,.cinta-set .logo-mini img{filter:drop-shadow(0 0 .6px rgba(255,255,255,.92)) drop-shadow(0 0 5px rgba(255,255,255,.42));opacity:1}
-.cinta-nombre{font-family:var(--manrope);font-weight:700;font-size:clamp(1rem,1.35vw,1.25rem);letter-spacing:-.03em;line-height:1;white-space:nowrap;color:#fff}
+.cinta-set img{height:100%;width:auto;filter:none;opacity:1}
+.logo-spacex img{filter:none;opacity:1}
+.logo-torama img{filter:none;opacity:1}
+.cinta-nombre{font-family:var(--manrope);font-weight:700;font-size:clamp(1rem,1.35vw,1.25rem);letter-spacing:-.03em;line-height:1;white-space:nowrap;color:#0b0c0d}
 .logo-ronac .ronac{color:#0077b6}
 .logo-ronac .manrique{color:#ffa726}
 
@@ -532,8 +527,9 @@ ul,ol{list-style:none}
   .hn-a{font-weight:700;font-style:normal}
   .hn-b{font-weight:500;font-style:normal}
   .hero-fig{height:min(40svh,420px);width:min(310px,42vw)}
-  .cinta{padding-top:.35rem;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-  .cinta-etiq{margin-bottom:.4rem}
+  .cinta{padding-top:.7rem;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+  .cinta-etiq{margin-bottom:.85rem}
+  .cinta-ventana{padding:14px 0}
   .servs,.aparte,.con-grid,.bytes-cab,.bytes-grid,.pie-top{grid-template-columns:minmax(0,1fr)}
   .enlace{font-size:1.05rem}
   .muestras{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1040,10 +1036,38 @@ ul,ol{list-style:none}
       if(img.complete) return Promise.resolve();
       return new Promise(function(ok){ img.addEventListener('load',ok,{once:true}); img.addEventListener('error',ok,{once:true}); });
     }
+    function tintaTorama(img){
+      if(img.dataset.tinta) return Promise.resolve();
+      return imagenLista(img).then(function(){
+        var c=document.createElement('canvas'), ctx=c.getContext('2d');
+        c.width=img.naturalWidth; c.height=img.naturalHeight;
+        if(!c.width||!c.height) return;
+        ctx.drawImage(img,0,0);
+        var d=ctx.getImageData(0,0,c.width,c.height), p=d.data, i, r, g, b, a, sat, lum;
+        for(i=0;i<p.length;i+=4){
+          r=p[i]; g=p[i+1]; b=p[i+2]; a=p[i+3];
+          if(a<8) continue;
+          sat=Math.max(r,g,b)-Math.min(r,g,b);
+          lum=.2126*r+.7152*g+.0722*b;
+          if(lum>168 && sat<55){ p[i]=11; p[i+1]=12; p[i+2]=13; }
+        }
+        ctx.putImageData(d,0,0);
+        img.dataset.tinta='1';
+        img.src=c.toDataURL('image/png');
+        return imagenLista(img);
+      });
+    }
+    function anchoGrupo(){
+      var giro=ventana.style.transform;
+      ventana.style.transform='none';
+      var ancho=grupos[0].getBoundingClientRect().width;
+      ventana.style.transform=giro;
+      return ancho;
+    }
     function preparar(){
       while(grupos[0].children.length>1) grupos[0].removeChild(grupos[0].lastElementChild);
       var guardia=0;
-      while(grupos[0].getBoundingClientRect().width<ventana.clientWidth+48 && guardia<8){
+      while(anchoGrupo()<ventana.clientWidth+48 && guardia<8){
         var copia=base.cloneNode(true);
         copia.setAttribute('data-copia','');
         copia.setAttribute('aria-hidden','true');
@@ -1055,7 +1079,7 @@ ul,ol{list-style:none}
       grupos[1].innerHTML=grupos[0].innerHTML;
       $$('li',grupos[1]).forEach(function(li){ li.tabIndex=-1; });
       $$('img',grupos[1]).forEach(function(img){ img.alt=''; });
-      ciclo=grupos[0].getBoundingClientRect().width;
+      ciclo=anchoGrupo();
       pista.dataset.cycle=String(ciclo);
       if(ciclo>0) offset=offset%ciclo;
       pista.style.transform='translate3d('+(-offset)+'px,0,0)';
@@ -1071,7 +1095,9 @@ ul,ol{list-style:none}
       }
       requestAnimationFrame(tick);
     }
-    var esperaImgs=Promise.all($$('img',pista).map(imagenLista));
+    var esperaImgs=Promise.all($$('img',pista).map(imagenLista)).then(function(){
+      return Promise.all($$('.logo-torama img',pista).map(tintaTorama));
+    });
     var esperaFuentes=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
     Promise.all([esperaImgs,esperaFuentes]).then(function(){
       preparar();
