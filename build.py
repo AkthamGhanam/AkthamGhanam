@@ -12,9 +12,9 @@ import pathlib
 import re
 
 URL = 'https://akthamghanam.com/'
-TITULO = 'Aktham Ghanam — Diseñador web en Valencia, Carabobo'
+TITULO = 'Aktham Ghanam — Diseñador web | Valencia, Venezuela'
 DESCRIPCION = ('Aktham Ghanam, diseñador web y CEO de Bytes Technology. Diseño páginas web a medida '
-               'desde Valencia y San Diego, Carabobo, Venezuela.')
+               'desde San Diego, Valencia, Venezuela, para clientes de todo el mundo.')
 IMAGEN_ALT = 'Aktham Ghanam, diseñador web y CEO de Bytes Technology'
 # Lo que ofrezco, en el orden en que aparece en la página: los dos servicios principales y el que va aparte.
 SERVICIOS = [
@@ -53,7 +53,7 @@ def texto(fragmento):
 faqs = [
     {'@type': 'Question', 'name': texto(p),
      'acceptedAnswer': {'@type': 'Answer', 'text': texto(r)}}
-    for p, r in re.findall(r'<details class="faq"[^>]*><summary>(.*?)</summary><div class="resp">(.*?)</div></details>', body, re.S)
+    for p, r in re.findall(r'<span class="faq-q">(.*?)</span>.*?<div class="resp">(.*?)</div>', body, re.S)
 ]
 
 datos = {
@@ -66,7 +66,7 @@ datos = {
          'founder': {'@id': URL + '#bytes'},
          'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Universidad de Carabobo'},
          'birthPlace': {'@type': 'Place', 'name': 'Valencia, Carabobo, Venezuela'},
-         'homeLocation': {'@type': 'Place', 'name': 'Valencia, Venezuela'},
+         'homeLocation': {'@type': 'Place', 'name': 'San Diego, Valencia, Carabobo, Venezuela'},
          'knowsAbout': ['Páginas web', 'Sistemas a la medida', 'Automatización de procesos',
                         'Inteligencia artificial para empresas', 'Análisis económico para empresas', 'Economía'],
          'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': nombre, 'description': detalle,
@@ -80,11 +80,18 @@ datos = {
         {'@type': 'ProfessionalService', '@id': URL + '#service', 'name': 'Aktham Ghanam — Diseño web',
          'url': URL, 'image': IMAGEN, 'provider': {'@id': URL + '#person'},
          'areaServed': [
+             {'@type': 'Place', 'name': 'Todo el mundo'},
              {'@type': 'City', 'name': 'Valencia'},
-             {'@type': 'City', 'name': 'San Diego'},
+             {'@type': 'Place', 'name': 'San Diego, Valencia, Carabobo, Venezuela'},
              {'@type': 'AdministrativeArea', 'name': 'Carabobo'},
              {'@type': 'Country', 'name': 'Venezuela'},
          ],
+         'address': {
+             '@type': 'PostalAddress',
+             'addressLocality': 'San Diego, Valencia',
+             'addressRegion': 'Carabobo',
+             'addressCountry': 'VE',
+         },
          'openingHoursSpecification': [{
              '@type': 'OpeningHoursSpecification',
              'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -124,7 +131,7 @@ doc = f'''<!DOCTYPE html>
 <meta property="profile:last_name" content="Ghanam">
 <meta property="og:locale" content="es_VE">
 <meta name="geo.region" content="VE-G">
-<meta name="geo.placename" content="Valencia, Venezuela">
+<meta name="geo.placename" content="San Diego, Valencia, Venezuela">
 <meta property="og:site_name" content="Aktham Ghanam">
 <meta property="og:title" content="{TITULO}">
 <meta property="og:description" content="{DESCRIPCION}">
