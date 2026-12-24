@@ -1,0 +1,57 @@
+# Aktham Ghanam
+
+> Aktham Ghanam es diseñador web y CEO de Bytes Technology. Es de San Diego, Valencia, Venezuela, y trabaja con clientes de todo el mundo en remoto, además de atender de forma presencial en Valencia y San Diego. Desde su marca personal ofrece páginas web a medida, sistemas a la medida y análisis económico con atención directa 1:1.
+
+Sitio oficial: https://akthamghanam.com/
+
+## Resumen de entidad
+
+- Nombre: Aktham Ghanam
+- Rol: diseñador web y desarrollador de sistemas a la medida; CEO de Bytes Technology (ver «Aclaración de entidad»).
+- Origen: San Diego, Valencia, Venezuela.
+- Formación: Universidad de Carabobo.
+- Reconocimiento: premio al mejor proyecto usando ElevenLabs, Hackathon ValenValley 2026, con NIVEL (agente de voz).
+- Trayectoria publicada: construyó su primer sistema, para tiendas pequeñas, a los 12 años; Bytes Technology nació en 2024.
+- Forma de trabajo: Escucho, Mido, Diseño, Construyo, Acompaño.
+
+## Servicios de marca personal
+
+- Páginas web: sitios rápidos y claros, pensados para vender y medirse desde el primer día.
+- Sistemas a la medida: software construido sobre la operación real de cada negocio, con automatización e inteligencia artificial cuando hace falta.
+- Análisis económico (servicio aparte): revisión de costos, márgenes y precios de un negocio.
+- Detalle de servicios: https://akthamghanam.com/#servicios
+
+## Proyectos y clientes publicados
+
+- Muestras en el sitio oficial: https://akthamghanam.com/#muestras (incluye trabajos para Pistazie, Peluso's Pizzería, Torama Agency, Bytes Technology, sistema de reserva de canchas y herramienta de economía interactiva).
+- [NIVEL](https://github.com/AkthamGhanam/NIVEL): plataforma donde trabajadores de oficios se registran hablando con un agente de voz; premio al mejor proyecto con ElevenLabs, Hackathon ValenValley 2026.
+- Clientes y marcas publicadas bajo «Han confiado en mí»: Bytes Technology, SpaceXAI Venezuela, Ronac Manrique, Torama Agency, Servitécnica J&A y Mini Market J&A.
+
+## Ubicación y modalidad de trabajo
+
+- Es de San Diego, Valencia, Venezuela.
+- Trabaja con clientes de todo el mundo en remoto.
+- También atiende de forma presencial en Valencia y San Diego.
+- Las reuniones pueden ser por videollamada o en persona.
+
+## Horario de agendado y contacto
+
+- Horario de agendado: lunes a sábado, de 11:00 a. m. a 9:00 p. m., hora de Venezuela (UTC-4). Domingo cerrado.
+- Agendar reunión 1:1 por Google Meet: https://calendar.app.google/tJYMWpSdzHsZG8VPA
+- Correo: ghanamaktham@gmail.com
+- Formulario de contacto: https://akthamghanam.com/#contacto
+- Reseñas en Google: https://g.page/r/Cd1zEqaTgDgIEBM/review
+
+## Perfiles oficiales verificados
+
+- [GitHub](https://github.com/AkthamGhanam)
+- [YouTube](https://www.youtube.com/@AkthamGhanam)
+- [Instagram](https://www.instagram.com/aktham.abel/)
+- [X](https://x.com/AkthamGhanam)
+- [Facebook](https://www.facebook.com/aktham.ghanam.2025/)
+
+## Aclaración de entidad / separación con Bytes Technology
+
+- https://akthamghanam.com/ es el sitio oficial de la marca personal de Aktham Ghanam: páginas web a medida, sistemas a la medida y análisis económico desarrollados de forma directa con atención 1:1.
+- Bytes Technology es la empresa que lidera como CEO: una startup fundada en 2024 enfocada en proyectos corporativos con equipo (software empresarial, plataformas y soluciones de inteligencia artificial propia, incluida ANA AI).
+- Referencia de Bytes Technology en el sitio: https://akthamghanam.com/#bytes
