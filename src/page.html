@@ -99,6 +99,8 @@ ul,ol{list-style:none}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .brand{display:flex;align-items:center;gap:.8em;font-weight:500;letter-spacing:.02em}
 .brand svg{width:22px;height:auto}
+.top .brand{color:#FFFFFF;gap:0;min-width:44px;min-height:44px;justify-content:center;flex:none}
+.top .brand .iso{fill:#FFFFFF}
 .top nav{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.4rem);font-size:.95rem;font-weight:400}
 .top nav a.nl{position:relative;padding:.5em .2em;display:inline-block}
 .top nav a.nl::after{content:"";position:absolute;left:.2em;right:.2em;bottom:.2em;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--suave)}
@@ -624,9 +626,8 @@ ul,ol{list-style:none}
 <section class="hero" id="inicio">
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="#inicio" aria-label="Aktham Ghanam, inicio">
-        <svg class="iso" viewBox="0 0 590 832" aria-hidden="true"><use href="#iso"/></svg>
-        <span>Aktham Ghanam</span>
+      <a class="brand" href="#inicio" aria-label="Aktham Ghanam — Inicio">
+        <svg class="iso" viewBox="0 0 590 832" aria-hidden="true" focusable="false"><use href="#iso"/></svg>
       </a>
       <nav aria-label="Principal">
         <a class="nl" href="#servicios">Servicios</a>
