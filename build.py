@@ -95,7 +95,7 @@ datos = {
          'openingHoursSpecification': [{
              '@type': 'OpeningHoursSpecification',
              'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-             'opens': '07:00',
+             'opens': '11:00',
              'closes': '21:00',
          }],
          'potentialAction': {
