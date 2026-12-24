@@ -516,7 +516,8 @@ ul,ol{list-style:none}
 
 /* ── zona local y preguntas ───────────────────────────── */
 .zona{display:grid;gap:clamp(1.3rem,2.2vw,2rem);max-width:46em}
-.zona .lead{opacity:.82;max-width:42em}
+.zona .lead{opacity:1;max-width:42em;color:#fff}
+.zona .btn{opacity:1;visibility:visible}
 .faqs{display:grid;margin-top:clamp(2.6rem,4.4vw,4rem);border-top:1px solid var(--linea-osc)}
 .faq{border-bottom:1px solid var(--linea-osc)}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:1.2rem;padding:1.2rem 0;font-family:var(--serif);font-weight:500;font-size:clamp(1.12rem,1.55vw,1.42rem);line-height:1.28}
@@ -591,6 +592,7 @@ ul,ol{list-style:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .pre{animation-delay:0s}
   .js .hn-a,.js .hn-b,.js .hero-fig,.js .hero-actions{animation:none;opacity:1;transform:none}
+  #zona .lead,#zona .zona p,#zona .btn{opacity:1;visibility:visible;transform:none}
   .cinta-pista{transform:none!important}
   .cinta-grupo[aria-hidden="true"],.cinta-set[data-copia]{display:none}
   .cinta-ventana .cinta-set{flex-wrap:wrap;justify-content:center;width:100%;padding:0 max(var(--gut),env(safe-area-inset-left,0px))}
@@ -935,8 +937,8 @@ ul,ol{list-style:none}
       <h2 class="h2" id="t-zona" data-split>Diseño web <em>en Carabobo.</em></h2>
     </div>
     <div class="zona">
-      <p class="lead" data-rise>Aktham Ghanam es diseñador web y CEO de Bytes Technology. Atiende en Valencia y San Diego (La Esmeralda), Carabobo, Venezuela. El horario es de lunes a sábado, de 7:00 a. m. a 9:00 p. m. Para una reunión 1:1, agenda directo en Google Meet.</p>
-      <p data-rise><a class="btn" href="https://calendar.app.google/tJYMWpSdzHsZG8VPA" target="_blank" rel="noopener noreferrer">Agendar en Google Meet <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a></p>
+      <p class="lead">Aktham Ghanam es diseñador web y CEO de Bytes Technology. Atiende en Valencia y San Diego (La Esmeralda), Carabobo, Venezuela. El horario es de lunes a sábado, de 7:00 a. m. a 9:00 p. m. Para una reunión 1:1, agenda directo en Google Meet.</p>
+      <p><a class="btn" href="https://calendar.app.google/tJYMWpSdzHsZG8VPA" target="_blank" rel="noopener noreferrer">Agendar en Google Meet <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a></p>
     </div>
     <div class="faqs" id="preguntas">
       <details class="faq"><summary>¿Qué hace Aktham Ghanam?</summary><div class="resp">Aktham Ghanam diseña páginas web a medida. El trabajo se centra en claridad visual, velocidad de carga y conversión: que se entienda la oferta, que el sitio responda rápido y que la persona sepa qué hacer después. Cada proyecto parte del negocio real, con una estructura clara y sin plantillas genéricas.</div></details>
