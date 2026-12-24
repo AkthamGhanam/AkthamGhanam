@@ -1,6 +1,6 @@
 # El sitio de Aktham Ghanam
 
-El sitio publicado en [akthamghanam.github.io/AkthamGhanam](https://akthamghanam.github.io/AkthamGhanam/) es una sola página en HTML, CSS y JavaScript, sin framework y sin dependencias que instalar.
+El sitio publicado en [akthamghanam.com](https://akthamghanam.com/) es una sola página en HTML, CSS y JavaScript, sin framework y sin dependencias que instalar.
 
 <img src="../assets/readme/sitio.jpg" alt="Sección «Servicios» del sitio: páginas web y sistemas a la medida, cada uno con su gráfico animado" width="100%">
 
@@ -85,7 +85,7 @@ Si cambia el dominio, se actualiza `URL` al inicio de `build.py`. Si cambian los
 ## Cómo está hecho
 
 - **Animaciones:** [GSAP](https://gsap.com/) 3.12 con ScrollTrigger y scroll suave con [Lenis](https://lenis.darkroom.engineering/), cargados desde CDN.
-- **Tipografías:** Playfair Display y Montserrat (identidad AKTHAM), IBM Plex Mono para cifras y etiquetas, Archivo e Inter (identidad Bytes), desde Google Fonts.
+- **Tipografías:** Plus Jakarta Sans y Montserrat (identidad AKTHAM), IBM Plex Mono para cifras y etiquetas, Archivo e Inter (identidad Bytes) y Manrope en la cinta de logos, desde Google Fonts.
 - **Sin JavaScript** el contenido se sigue leyendo completo. Si las librerías de animación no cargan, el menú y el formulario funcionan igual; solo se pierde el movimiento.
 - **Movimiento reducido:** si el sistema lo pide (`prefers-reduced-motion`), la página se muestra sin animaciones y con los gráficos ya armados.
 - **Adaptable:** una sola hoja de estilos cubre escritorio y móvil.
