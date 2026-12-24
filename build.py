@@ -11,11 +11,11 @@ import json
 import pathlib
 import re
 
-URL = 'https://akthamghanam.vercel.app/'
-TITULO = 'Aktham Ghanam | Páginas web y sistemas a la medida para empresas'
-DESCRIPCION = ('Aktham Ghanam, CEO de Bytes Technology. Creo páginas web y sistemas a la medida para empresas '
-               'desde Valencia, Venezuela. Aparte, análisis económico.')
-IMAGEN_ALT = 'Aktham Ghanam, CEO de Bytes Technology: creo páginas web y sistemas para empresas'
+URL = 'https://akthamghanam.com/'
+TITULO = 'Aktham Ghanam — Diseñador web | Valencia, Venezuela'
+DESCRIPCION = ('Aktham Ghanam, diseñador web y CEO de Bytes Technology. Diseño páginas web a medida '
+               'desde San Diego, Valencia, Venezuela, para clientes de todo el mundo.')
+IMAGEN_ALT = 'Aktham Ghanam, diseñador web y CEO de Bytes Technology'
 # Lo que ofrezco, en el orden en que aparece en la página: los dos servicios principales y el que va aparte.
 SERVICIOS = [
     ('Páginas web', 'Sitios rápidos y claros, pensados para vender y medirse desde el primer día.'),
@@ -24,9 +24,17 @@ SERVICIOS = [
     ('Análisis económico', 'Revisión de costos, márgenes y precios de un negocio.'),
 ]
 REDES = ['https://github.com/AkthamGhanam', 'https://www.youtube.com/@AkthamGhanam',
-         'https://www.instagram.com/aktham.abel/', 'https://x.com/AkthamGhanam',
+         'https://www.instagram.com/aktham.abel', 'https://x.com/AkthamGhanam',
          'https://www.facebook.com/aktham.ghanam.2025/']
 IMAGEN = URL + 'assets/img/og.jpg'
+AGENDA = 'https://calendar.app.google/tJYMWpSdzHsZG8VPA'
+ORG = {
+    '@type': 'Organization',
+    '@id': URL + '#bytes',
+    'name': 'Bytes Technology',
+    'foundingDate': '2024',
+    'founder': {'@id': URL + '#person'},
+}
 
 root = pathlib.Path(__file__).parent
 src = (root / 'src' / 'page.html').read_text(encoding='utf-8')
@@ -45,32 +53,67 @@ def texto(fragmento):
 faqs = [
     {'@type': 'Question', 'name': texto(p),
      'acceptedAnswer': {'@type': 'Answer', 'text': texto(r)}}
-    for p, r in re.findall(r'<details class="faq"[^>]*><summary>(.*?)</summary><div class="resp">(.*?)</div></details>', body, re.S)
+    for p, r in re.findall(r'<span class="faq-q">(.*?)</span>.*?<div class="resp">(.*?)</div>', body, re.S)
 ]
 
 datos = {
     '@context': 'https://schema.org',
     '@graph': [
-        {'@type': 'WebSite', '@id': URL + '#sitio', 'url': URL, 'name': 'Aktham Ghanam', 'inLanguage': 'es'},
-        {'@type': 'Person', '@id': URL + '#aktham', 'name': 'Aktham Ghanam', 'url': URL, 'image': IMAGEN,
-         'jobTitle': 'CEO de Bytes Technology', 'description': DESCRIPCION,
-         'worksFor': {'@type': 'Organization', 'name': 'Bytes Technology', 'foundingDate': '2024'},
+        {'@type': 'WebSite', '@id': URL + '#website', 'url': URL, 'name': 'Aktham Ghanam', 'inLanguage': 'es-VE'},
+        {'@type': 'Person', '@id': URL + '#person', 'name': 'Aktham Ghanam', 'url': URL, 'image': IMAGEN,
+         'jobTitle': 'Diseñador web y CEO de Bytes Technology', 'description': DESCRIPCION,
+         'worksFor': {'@id': URL + '#bytes'},
+         'founder': {'@id': URL + '#bytes'},
          'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Universidad de Carabobo'},
          'birthPlace': {'@type': 'Place', 'name': 'Valencia, Carabobo, Venezuela'},
-         'homeLocation': {'@type': 'Place', 'name': 'Valencia, Venezuela'},
+         'homeLocation': {'@type': 'Place', 'name': 'San Diego, Valencia, Carabobo, Venezuela'},
          'knowsAbout': ['Páginas web', 'Sistemas a la medida', 'Automatización de procesos',
                         'Inteligencia artificial para empresas', 'Análisis económico para empresas', 'Economía'],
          'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': nombre, 'description': detalle,
-                                                           'provider': {'@id': URL + '#aktham'}}}
+                                                           'provider': {'@id': URL + '#person'}}}
                         for nombre, detalle in SERVICIOS],
          'award': 'Premio al mejor proyecto usando ElevenLabs, Hackathon ValenValley 2026',
          'sameAs': REDES},
-        {'@type': 'ProfilePage', '@id': URL + '#perfil', 'url': URL, 'name': TITULO, 'inLanguage': 'es',
-         'mainEntity': {'@id': URL + '#aktham'}, 'isPartOf': {'@id': URL + '#sitio'}},
+        ORG,
+        {'@type': 'ProfilePage', '@id': URL + '#profile', 'url': URL, 'name': TITULO, 'inLanguage': 'es-VE',
+         'mainEntity': {'@id': URL + '#person'}, 'isPartOf': {'@id': URL + '#website'}},
+        {'@type': 'ProfessionalService', '@id': URL + '#service', 'name': 'Aktham Ghanam — Diseño web',
+         'url': URL, 'image': IMAGEN, 'provider': {'@id': URL + '#person'},
+         'areaServed': [
+             {'@type': 'Place', 'name': 'Todo el mundo'},
+             {'@type': 'City', 'name': 'Valencia'},
+             {'@type': 'Place', 'name': 'San Diego, Valencia, Carabobo, Venezuela'},
+             {'@type': 'AdministrativeArea', 'name': 'Carabobo'},
+             {'@type': 'Country', 'name': 'Venezuela'},
+         ],
+         'address': {
+             '@type': 'PostalAddress',
+             'addressLocality': 'San Diego, Valencia',
+             'addressRegion': 'Carabobo',
+             'addressCountry': 'VE',
+         },
+         'openingHoursSpecification': [{
+             '@type': 'OpeningHoursSpecification',
+             'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+             'opens': '07:00',
+             'closes': '21:00',
+         }],
+         'potentialAction': {
+             '@type': 'ReserveAction',
+             'target': {
+                 '@type': 'EntryPoint',
+                 'urlTemplate': AGENDA,
+                 'actionPlatform': [
+                     'http://schema.org/DesktopWebPlatform',
+                     'http://schema.org/MobileWebPlatform',
+                 ],
+             },
+             'result': {'@type': 'Reservation', 'name': 'Reunión 1:1 por Google Meet'},
+         }},
     ],
 }
 if faqs:
-    datos['@graph'].append({'@type': 'FAQPage', '@id': URL + '#preguntas', 'mainEntity': faqs})
+    datos['@graph'].append({'@type': 'FAQPage', '@id': URL + '#faq', 'mainEntity': faqs})
 
 doc = f'''<!DOCTYPE html>
 <html lang="es">
@@ -88,7 +131,7 @@ doc = f'''<!DOCTYPE html>
 <meta property="profile:last_name" content="Ghanam">
 <meta property="og:locale" content="es_VE">
 <meta name="geo.region" content="VE-G">
-<meta name="geo.placename" content="Valencia, Venezuela">
+<meta name="geo.placename" content="San Diego, Valencia, Venezuela">
 <meta property="og:site_name" content="Aktham Ghanam">
 <meta property="og:title" content="{TITULO}">
 <meta property="og:description" content="{DESCRIPCION}">

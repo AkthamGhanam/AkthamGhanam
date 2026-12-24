@@ -1,12 +1,12 @@
 /**
- * Recibe los mensajes del formulario de akthamghanam.vercel.app y los envía, con formato, al correo de Aktham.
+ * Recibe los mensajes del formulario de akthamghanam.com y los envía, con formato, al correo de Aktham.
  *
  * Se publica como «Aplicación web» de Google Apps Script (ver correo/README.md). El destinatario está fijo aquí:
  * nada de lo que llegue en la petición decide a quién se le escribe.
  */
 
 var DESTINO = 'ghanamaktham@gmail.com';
-var SITIO = 'https://akthamghanam.vercel.app/';
+var SITIO = 'https://akthamghanam.com/';
 var LOGO = SITIO + 'assets/brand/aktham-isotipo-correo.png';
 var ZONA = 'America/Caracas';
 
@@ -52,7 +52,7 @@ function doPost(e) {
 
 /** Abrir la dirección en el navegador sirve para comprobar que el servicio está publicado. */
 function doGet() {
-  return responder({ ok: true, servicio: 'formulario de akthamghanam.vercel.app' });
+  return responder({ ok: true, servicio: 'formulario de akthamghanam.com' });
 }
 
 function responder(objeto) {
@@ -164,6 +164,6 @@ function correoHtml(d, fecha) {
     /* responder */
     '<tr><td style="padding:22px 32px 34px"><a href="' + responderA + '" style="display:inline-block;background:' + COLOR.verde + ';color:#ffffff;font:600 15px/1 ' + SANS + ';text-decoration:none;padding:16px 26px;border-radius:99px">Responder a ' + escapar(primerNombre) + ' &rarr;</a></td></tr>' +
     /* pie */
-    '<tr><td style="background:' + COLOR.onix + ';padding:18px 32px;font:400 12px/1.5 ' + SANS + ';color:#a9a9ad">Enviado desde el formulario de <a href="' + SITIO + '" style="color:#ffffff;text-decoration:underline">akthamghanam.vercel.app</a>. Al responder, tu respuesta le llega directo a ' + escapar(d.correo) + '.</td></tr>' +
+    '<tr><td style="background:' + COLOR.onix + ';padding:18px 32px;font:400 12px/1.5 ' + SANS + ';color:#a9a9ad">Enviado desde el formulario de <a href="' + SITIO + '" style="color:#ffffff;text-decoration:underline">akthamghanam.com</a>. Al responder, tu respuesta le llega directo a ' + escapar(d.correo) + '.</td></tr>' +
     '</table></td></tr></table></body></html>';
 }
