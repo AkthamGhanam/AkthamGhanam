@@ -2,8 +2,12 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="favicon.ico">
 <link rel="icon" href="assets/brand/favicon-32x32.png" sizes="32x32">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400&family=Manrope:wght@700&family=Montserrat:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
+/* Tipografías autoalojadas: solo las familias y pesos que usa la página, latin y latin-ext. */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/plus-jakarta-sans-latin-normal-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/plus-jakarta-sans-latin-ext-normal-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/montserrat-latin-normal-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/montserrat-latin-ext-normal-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* Layout: la portada queda fija y la página sube sobre ella en hojas de color que se apilan. Presenta lo que
    ofrezco: páginas web y sistemas a la medida, con el análisis económico como servicio aparte. Cada servicio
    lleva un gráfico que se arma solo; después vienen Bytes Technology, la empresa que dirijo como CEO, capturas
@@ -88,7 +92,7 @@ ul,ol{list-style:none}
 /* la red de seguridad: si las librerías tardan, la cortina se quita sola */
 .js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--onix);color:#fff;border-radius:0 0 var(--R) var(--R);will-change:transform;animation:preFuera 0s 12s forwards}
 @keyframes preFuera{to{visibility:hidden}}
-.pre-word{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5.4vw,4rem);opacity:0}
+.pre-word{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5.4vw,4rem);opacity:1}
 .pre-iso{position:absolute;width:clamp(44px,5vw,64px);height:auto;opacity:0}
 
 /* ── cabecera, isla de navegación y menú ──────────────── */
@@ -167,6 +171,7 @@ ul,ol{list-style:none}
 .hero .btn:active{transform:translateY(1px) scale(.98)}
 .hero .btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .js .hn-a,.js .hn-b,.js .hero-fig,.js .hero-actions{opacity:0}
+.js [data-rise],.js .muestra{opacity:0}
 .js .hn-a{animation:entra .9s var(--suave) .1s forwards}
 .js .hn-b{animation:entra .9s var(--suave) .24s forwards}
 .js .hero-fig{animation:entra 1.05s var(--suave) .42s forwards}
@@ -572,6 +577,7 @@ ul,ol{list-style:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .pre{animation-delay:0s}
   .js .hn-a,.js .hn-b,.js .hero-fig,.js .hero-actions{animation:none;opacity:1;transform:none}
+  .js [data-rise],.js .muestra{opacity:1;transform:none}
   #zona .lead,#zona .zona p,#zona .btn,#zona .meet,#zona .meet .btn{opacity:1;visibility:visible;transform:none}
   .faq-panel,.faq .resp,.faq-ico::before,.faq-ico::after{transition:none}
   .cinta-pista{transform:none!important}
@@ -585,6 +591,18 @@ ul,ol{list-style:none}
   <symbol id="fl" viewBox="0 0 24 11"><path d="M0 5.5h22M17 1l5 4.5-5 4.5" fill="none" stroke="currentColor"/></symbol>
 </svg>
 <script>document.documentElement.classList.add('js')</script>
+<script>
+/* El resto de familias no hace falta para el primer pintado: se declaran después para no competir con el LCP. */
+function cargarFuentesSecundarias(){
+  if(cargarFuentesSecundarias.hecho) return;
+  cargarFuentesSecundarias.hecho=true;
+  var s=document.createElement('style');
+  s.appendChild(document.createTextNode('@font-face{font-family:"Plus Jakarta Sans";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/plus-jakarta-sans-latin-italic-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Plus Jakarta Sans";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/plus-jakarta-sans-latin-ext-italic-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Manrope";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/manrope-latin-normal-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Manrope";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/manrope-latin-ext-normal-700.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-normal-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-ext-normal-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-normal-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-ext-normal-500.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Archivo";font-style:normal;font-weight:600 700;font-display:swap;src:url(assets/fonts/archivo-latin-normal-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Archivo";font-style:normal;font-weight:600 700;font-display:swap;src:url(assets/fonts/archivo-latin-ext-normal-600.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Archivo";font-style:italic;font-weight:800;font-display:swap;src:url(assets/fonts/archivo-latin-italic-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Archivo";font-style:italic;font-weight:800;font-display:swap;src:url(assets/fonts/archivo-latin-ext-italic-800.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-normal-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-ext-normal-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}'));
+  document.head.appendChild(s);
+}
+if(document.readyState==='complete') cargarFuentesSecundarias();
+else addEventListener('load', cargarFuentesSecundarias);
+</script>
 
 <a class="salto" href="#servicios">Saltar al contenido</a>
 
@@ -647,8 +665,8 @@ ul,ol{list-style:none}
       <figure class="hero-fig" id="heroFig">
         <div class="hero-fig-in" id="heroParallax">
           <picture>
-            <source media="(max-width:700px)" srcset="assets/img/aktham-hero-sm.webp">
-            <img src="assets/img/aktham-hero.webp" width="1200" height="1794" alt="Aktham Ghanam, CEO de Bytes Technology" fetchpriority="high">
+            <source type="image/webp" srcset="assets/img/aktham-hero-400.webp 400w, assets/img/aktham-hero-700.webp 700w, assets/img/aktham-hero-1000.webp 1000w, assets/img/aktham-hero-1200.webp 1200w" sizes="(max-width:560px) 210px, (max-width:900px) 280px, 340px">
+            <img src="assets/img/aktham-hero-700.webp" srcset="assets/img/aktham-hero-400.webp 400w, assets/img/aktham-hero-700.webp 700w, assets/img/aktham-hero-1000.webp 1000w, assets/img/aktham-hero-1200.webp 1200w" sizes="(max-width:560px) 210px, (max-width:900px) 280px, 340px" width="700" height="1046" alt="Aktham Ghanam, CEO de Bytes Technology" fetchpriority="high">
           </picture>
         </div>
       </figure>
@@ -667,22 +685,22 @@ ul,ol{list-style:none}
       <div class="cinta-pista" id="cintaPista">
         <div class="cinta-grupo">
           <ul class="cinta-set">
-            <li class="logo-bytes" tabindex="0"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="Bytes Technology" decoding="async"></li>
-            <li class="logo-spacex" tabindex="0"><img src="assets/logos/spacex.webp" width="713" height="90" alt="SpaceXAI Venezuela" decoding="async"></li>
+            <li class="logo-bytes" tabindex="0"><img src="assets/logos/bytes-technology.webp" width="246" height="72" alt="Bytes Technology" decoding="async" fetchpriority="low"></li>
+            <li class="logo-spacex" tabindex="0"><img src="assets/logos/spacex.webp" width="364" height="46" alt="SpaceXAI Venezuela" decoding="async" fetchpriority="low"></li>
             <li class="logo-ronac" tabindex="0"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
-            <li class="logo-torama" tabindex="0"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="Torama Agency" decoding="async"></li>
-            <li class="logo-servi" tabindex="0"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="Servitécnica J&amp;A" decoding="async"></li>
-            <li class="logo-mini" tabindex="0"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="Mini Market J&amp;A" decoding="async"></li>
+            <li class="logo-torama" tabindex="0"><img src="assets/logos/torama-agency.webp" width="117" height="156" alt="Torama Agency" decoding="async" fetchpriority="low"></li>
+            <li class="logo-servi" tabindex="0"><img src="assets/logos/servitecnica.webp" width="356" height="48" alt="Servitécnica J&amp;A" decoding="async" fetchpriority="low"></li>
+            <li class="logo-mini" tabindex="0"><img src="assets/logos/mini-market.webp" width="331" height="64" alt="Mini Market J&amp;A" decoding="async" fetchpriority="low"></li>
           </ul>
         </div>
         <div class="cinta-grupo" aria-hidden="true">
           <ul class="cinta-set">
-            <li class="logo-bytes" tabindex="-1"><img src="assets/logos/bytes-technology.webp" width="546" height="160" alt="" decoding="async"></li>
-            <li class="logo-spacex" tabindex="-1"><img src="assets/logos/spacex.webp" width="713" height="90" alt="" decoding="async"></li>
+            <li class="logo-bytes" tabindex="-1"><img src="assets/logos/bytes-technology.webp" width="246" height="72" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="logo-spacex" tabindex="-1"><img src="assets/logos/spacex.webp" width="364" height="46" alt="" decoding="async" fetchpriority="low"></li>
             <li class="logo-ronac" tabindex="-1"><span class="cinta-nombre"><span class="ronac">Ronac</span> <span class="manrique">Manrique</span></span></li>
-            <li class="logo-torama" tabindex="-1"><img src="assets/logos/torama-agency.webp" width="120" height="160" alt="" decoding="async"></li>
-            <li class="logo-servi" tabindex="-1"><img src="assets/logos/servitecnica.webp" width="1188" height="160" alt="" decoding="async"></li>
-            <li class="logo-mini" tabindex="-1"><img src="assets/logos/mini-market.webp" width="828" height="160" alt="" decoding="async"></li>
+            <li class="logo-torama" tabindex="-1"><img src="assets/logos/torama-agency.webp" width="117" height="156" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="logo-servi" tabindex="-1"><img src="assets/logos/servitecnica.webp" width="356" height="48" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="logo-mini" tabindex="-1"><img src="assets/logos/mini-market.webp" width="331" height="64" alt="" decoding="async" fetchpriority="low"></li>
           </ul>
         </div>
       </div>
@@ -784,10 +802,10 @@ ul,ol{list-style:none}
 <section class="band b-blanco" id="bytes" aria-labelledby="t-bytes">
   <div class="sec sec-bytes">
     <div class="bytes">
-      <div class="bytes-marca" id="bytesMarca" aria-hidden="true"><img src="assets/brand/bytes-isotipo-verde.svg" alt="" loading="lazy" width="992" height="1000"></div>
+      <div class="bytes-marca" id="bytesMarca" aria-hidden="true"><img src="assets/brand/bytes-isotipo-verde.svg" alt="" loading="lazy" fetchpriority="low" width="992" height="1000"></div>
       <div class="wrap">
         <div class="bytes-top">
-          <img class="bytes-logo" src="assets/brand/bytes-imagotipo-verde.svg" width="3415" height="1000" alt="Bytes Technology" loading="lazy">
+          <img class="bytes-logo" src="assets/brand/bytes-imagotipo-verde.svg" width="3415" height="1000" alt="Bytes Technology" loading="lazy" fetchpriority="low">
           <span class="bytes-rol">Aktham Ghanam, CEO</span>
         </div>
         <div class="bytes-cab">
@@ -833,27 +851,27 @@ ul,ol{list-style:none}
     </div>
     <ul class="muestras" id="galeria">
       <li><a class="muestra" href="https://akthamghanam.github.io/pistazie/" target="_blank" rel="noopener noreferrer">
-        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/pistazie.webp" width="1200" height="750" loading="lazy" alt="Portada del sitio de Pistazie, con el letrero de neón «We serve art»"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
+        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/pistazie.webp" width="1200" height="750" loading="lazy" fetchpriority="low" alt="Portada del sitio de Pistazie, con el letrero de neón «We serve art»"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
         <span class="m-pie"><b>Pistazie</b><small class="mono">Página web · Restaurante</small></span>
       </a></li>
       <li><a class="muestra" href="https://akthamghanam.github.io/pelusos/" target="_blank" rel="noopener noreferrer">
-        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/pelusos.webp" width="1200" height="750" loading="lazy" alt="Portada del sitio de Peluso's Pizzería, con una pizza y el titular «La más pelusa»"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
+        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/pelusos.webp" width="1200" height="750" loading="lazy" fetchpriority="low" alt="Portada del sitio de Peluso's Pizzería, con una pizza y el titular «La más pelusa»"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
         <span class="m-pie"><b>Peluso's Pizzería</b><small class="mono">Página web · Pizzería</small></span>
       </a></li>
       <li><a class="muestra" href="https://akthamghanam.github.io/WebTorama/" target="_blank" rel="noopener noreferrer">
-        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/torama.webp" width="1200" height="750" loading="lazy" alt="Portada del sitio de Torama Agency, con su logo y el lema «Marketing de resultados»"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
+        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/torama.webp" width="1200" height="750" loading="lazy" fetchpriority="low" alt="Portada del sitio de Torama Agency, con su logo y el lema «Marketing de resultados»"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
         <span class="m-pie"><b>Torama Agency</b><small class="mono">Página web · Agencia</small></span>
       </a></li>
       <li><a class="muestra" href="https://akthamghanam.github.io/Bytes/" target="_blank" rel="noopener noreferrer">
-        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/bytes.webp" width="1200" height="750" loading="lazy" alt="Portada del sitio de Bytes Technology, con el titular «La nueva realidad de la IA»"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
+        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/bytes.webp" width="1200" height="750" loading="lazy" fetchpriority="low" alt="Portada del sitio de Bytes Technology, con el titular «La nueva realidad de la IA»"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
         <span class="m-pie"><b>Bytes Technology</b><small class="mono">Página web · Tecnología</small></span>
       </a></li>
       <li><a class="muestra" href="https://akthamghanam.github.io/Sistema-reserva/" target="_blank" rel="noopener noreferrer">
-        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/reservas.webp" width="1200" height="750" loading="lazy" alt="Sistema de reserva de canchas: lista de canchas de fútbol con precio, ubicación y botón de reservar"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
+        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/reservas.webp" width="1200" height="750" loading="lazy" fetchpriority="low" alt="Sistema de reserva de canchas: lista de canchas de fútbol con precio, ubicación y botón de reservar"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
         <span class="m-pie"><b>Reserva de canchas</b><small class="mono">Sistema · Reservas</small></span>
       </a></li>
       <li><a class="muestra" href="https://akthamghanam.github.io/economia/" target="_blank" rel="noopener noreferrer">
-        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/economia.webp" width="1200" height="750" loading="lazy" alt="Economía interactiva: gráfica de oferta y demanda con controles para mover cada variable"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
+        <span class="m-marco"><span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-img"><img src="assets/muestras/economia.webp" width="1200" height="750" loading="lazy" fetchpriority="low" alt="Economía interactiva: gráfica de oferta y demanda con controles para mover cada variable"></span><span class="m-ver" aria-hidden="true">Ver en línea <svg viewBox="0 0 24 11"><use href="#fl"/></svg></span></span>
         <span class="m-pie"><b>Economía interactiva</b><small class="mono">Herramienta · Economía</small></span>
       </a></li>
     </ul>
@@ -935,7 +953,7 @@ ul,ol{list-style:none}
       </div>
       <div class="faq">
         <h3 class="faq-h"><button type="button" class="faq-btn" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3"><span class="faq-q">¿Cómo agendar una reunión 1:1 y cuál es el horario de atención?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
-        <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3"><div class="faq-panel-in"><div class="resp">Puedes agendar una reunión 1:1 en Google Meet desde <a href="https://calendar.app.google/tJYMWpSdzHsZG8VPA" target="_blank" rel="noopener noreferrer">https://calendar.app.google/tJYMWpSdzHsZG8VPA</a>. El horario es de lunes a sábado, de 11:00 a. m. a 9:00 p. m., hora de Venezuela. Los domingos está cerrado. En esa llamada se revisa el proyecto, el alcance y el siguiente paso concreto.</div></div></div>
+        <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3"><div class="faq-panel-in"><div class="resp">Puedes agendar una reunión 1:1 en Google Meet desde <a href="https://calendar.app.google/tJYMWpSdzHsZG8VPA" target="_blank" rel="noopener noreferrer">Agendar reunión con Aktham Ghanam</a>. El horario es de lunes a sábado, de 11:00 a. m. a 9:00 p. m., hora de Venezuela. Los domingos está cerrado. En esa llamada se revisa el proyecto, el alcance y el siguiente paso concreto.</div></div></div>
       </div>
       <div class="faq">
         <h3 class="faq-h"><button type="button" class="faq-btn" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4"><span class="faq-q">¿Cuál es la relación entre la marca personal de Aktham Ghanam y Bytes Technology?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
@@ -1045,620 +1063,4 @@ ul,ol{list-style:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" integrity="sha384-O55L/6rhHr9CFvrxqv5luxOCcmVaBmETbZbJDP+Do8T0pztTACsFBD/IXCNkj7DV" crossorigin="anonymous" defer></script>
-<script>
-function iniciarSitio(){
-(function(){
-  /* Datos de contacto.
-     correo: el buzón de Aktham; aparece en la sección de contacto y en el pie.
-     servicio: la dirección de la aplicación web que envía los mensajes del formulario a ese buzón, con formato
-     (termina en /exec; cómo publicarla está en correo/README.md). Mientras esté vacía, el formulario abre el
-     correo de quien escribe con el mensaje ya redactado.
-     Las redes llevan la dirección completa; las que queden vacías no se muestran. */
-  var CONTACTO={ correo:'ghanamaktham@gmail.com', servicio:'https://script.google.com/macros/s/AKfycbwtIyJGldo5HxUYfx4kVX5bYvQZwhzxn7-Ld5y4spZNzxVHI_zsEumnwhur4ru35Pe9/exec' };
-  var REDES={ GitHub:'https://github.com/AkthamGhanam', YouTube:'https://www.youtube.com/@AkthamGhanam', Instagram:'https://www.instagram.com/aktham.abel/', X:'https://x.com/AkthamGhanam', Facebook:'https://www.facebook.com/aktham.ghanam.2025/' };
-
-  var root=document.documentElement, $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var G=window.gsap&&window.ScrollTrigger?window.gsap:null;
-  var pre=$('#pre');
-  
-  var lenis=null;
-
-  /* Cinta de logos: el ciclo se mide en píxeles cuando fuentes e imágenes ya están listas.
-     Así el segundo grupo entra exactamente donde estaba el primero y el reinicio no salta. */
-  (function cintaLoop(){
-    var pista=$('#cintaPista'), ventana=$('.cinta-ventana');
-    if(!pista||!ventana||reduce) return;
-    var grupos=$$('.cinta-grupo',pista);
-    if(grupos.length<2) return;
-    var base=grupos[0].querySelector('.cinta-set');
-    if(!base) return;
-    var ciclo=0, offset=0, ultimo=0, listo=false;
-    function imagenLista(img){
-      if(img.decode) return img.decode().catch(function(){});
-      if(img.complete) return Promise.resolve();
-      return new Promise(function(ok){ img.addEventListener('load',ok,{once:true}); img.addEventListener('error',ok,{once:true}); });
-    }
-    function tintaTorama(img){
-      if(img.dataset.tinta) return Promise.resolve();
-      return imagenLista(img).then(function(){
-        var c=document.createElement('canvas'), ctx=c.getContext('2d');
-        c.width=img.naturalWidth; c.height=img.naturalHeight;
-        if(!c.width||!c.height) return;
-        ctx.drawImage(img,0,0);
-        var d=ctx.getImageData(0,0,c.width,c.height), p=d.data, i, r, g, b, a, sat, lum;
-        for(i=0;i<p.length;i+=4){
-          r=p[i]; g=p[i+1]; b=p[i+2]; a=p[i+3];
-          if(a<8) continue;
-          sat=Math.max(r,g,b)-Math.min(r,g,b);
-          lum=.2126*r+.7152*g+.0722*b;
-          if(lum>168 && sat<55){ p[i]=11; p[i+1]=12; p[i+2]=13; }
-        }
-        ctx.putImageData(d,0,0);
-        img.dataset.tinta='1';
-        img.src=c.toDataURL('image/png');
-        return imagenLista(img);
-      });
-    }
-    function anchoGrupo(){
-      var giro=ventana.style.transform;
-      ventana.style.transform='none';
-      var ancho=grupos[0].getBoundingClientRect().width;
-      ventana.style.transform=giro;
-      return ancho;
-    }
-    function preparar(){
-      while(grupos[0].children.length>1) grupos[0].removeChild(grupos[0].lastElementChild);
-      var guardia=0;
-      while(anchoGrupo()<ventana.clientWidth+48 && guardia<8){
-        var copia=base.cloneNode(true);
-        copia.setAttribute('data-copia','');
-        copia.setAttribute('aria-hidden','true');
-        $$('li',copia).forEach(function(li){ li.tabIndex=-1; });
-        $$('img',copia).forEach(function(img){ img.alt=''; });
-        grupos[0].appendChild(copia);
-        guardia++;
-      }
-      const clones=Array.from(grupos[0].childNodes,(n)=>n.cloneNode(true));
-      grupos[1].replaceChildren(...clones);
-      $$('li',grupos[1]).forEach(function(li){ li.tabIndex=-1; });
-      $$('img',grupos[1]).forEach(function(img){ img.alt=''; });
-      ciclo=anchoGrupo();
-      pista.dataset.cycle=String(ciclo);
-      if(ciclo>0) offset=offset%ciclo;
-      pista.style.transform='translate3d('+(-offset)+'px,0,0)';
-    }
-    function tick(ahora){
-      if(!listo){ requestAnimationFrame(tick); return; }
-      if(!ultimo) ultimo=ahora;
-      var dt=Math.min(0.05,(ahora-ultimo)/1000);
-      ultimo=ahora;
-      if(ciclo>0){
-        offset=(offset+(ciclo/46)*dt)%ciclo;
-        pista.style.transform='translate3d('+(-offset)+'px,0,0)';
-      }
-      requestAnimationFrame(tick);
-    }
-    var esperaImgs=Promise.all($$('img',pista).map(imagenLista)).then(function(){
-      return Promise.all($$('.logo-torama img',pista).map(tintaTorama));
-    });
-    var esperaFuentes=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
-    Promise.all([esperaImgs,esperaFuentes]).then(function(){
-      preparar();
-      listo=true;
-    });
-    requestAnimationFrame(tick);
-    var rearm=0;
-    function rehacer(){
-      clearTimeout(rearm);
-      rearm=setTimeout(function(){ if(listo) preparar(); },80);
-    }
-    if(window.ResizeObserver) new ResizeObserver(rehacer).observe(ventana);
-    addEventListener('resize',rehacer);
-  })();
-
-  /* ════ navegación: isla y botón flotante ════
-     Nada de esto depende de las librerías de animación: si no cargan, la página se sigue pudiendo recorrer. */
-  var UMBRAL_PORTADA=.5, UMBRAL_SECCION=.45, UMBRAL_CONTACTO=.6;
-  var isla=$('#isla'), islaPill=$('#islaPill'), islaLinks=$$('#islaLinks a'), fab=$('#fab');
-  var secciones=islaLinks.map(function(a){ return $(a.getAttribute('href')); });
-  var secPrimera=$('#servicios'), secContacto=$('#contacto'), activa=-1, navPedido=false;
-  var pie=$('#pie'), FRACCION_REVELADO=.7;
-  /* si el pie cabe en la pantalla, se queda fijo abajo y la sección de contacto lo va destapando */
-  function pieModo(){ pie.classList.toggle('revela',pie.offsetHeight<=innerHeight); }
-  function moverPill(){
-    var a=islaLinks[activa];
-    islaPill.style.setProperty('--o',a?'1':'0');
-    if(a){ islaPill.style.setProperty('--x',a.offsetLeft+'px'); islaPill.style.setProperty('--w',a.offsetWidth+'px'); }
-  }
-  function navegar(){
-    navPedido=false;
-    var alto=innerHeight;
-    var pasoPortada=secPrimera.getBoundingClientRect().top<alto*UMBRAL_PORTADA, enContacto=secContacto.getBoundingClientRect().top<alto*UMBRAL_CONTACTO;
-    isla.classList.toggle('ver',pasoPortada);
-    fab.classList.toggle('ver',pasoPortada&&!enContacto);
-    /* cuánto del pie se ha descubierto: se mide con la posición real, así no depende del alto total de la
-       página (que en el teléfono cambia cuando aparece o se esconde la barra del navegador) */
-    if(!reduce) pie.style.setProperty('--rev',Math.min(1,Math.max(0,(alto-secContacto.getBoundingClientRect().bottom)/(Math.min(pie.offsetHeight,alto)*FRACCION_REVELADO))).toFixed(3));
-    var n=-1;
-    if(!enContacto) secciones.forEach(function(s,i){ if(s&&s.getBoundingClientRect().top<alto*UMBRAL_SECCION) n=i; });
-    if(n===activa) return;
-    activa=n;
-    islaLinks.forEach(function(a,i){ if(i===n) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
-    moverPill();
-  }
-  function pedirNav(){ if(navPedido) return; navPedido=true; requestAnimationFrame(navegar); }
-  addEventListener('scroll',pedirNav,{passive:true});
-  addEventListener('resize',function(){ pieModo(); moverPill(); pedirNav(); });
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ pieModo(); moverPill(); pedirNav(); });
-  pieModo(); navegar();
-
-  /* ════ preguntas frecuentes: acordeón accesible ════ */
-  $$('.faq-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var faq = btn.closest('.faq');
-      var panel = document.getElementById(btn.getAttribute('aria-controls'));
-      var abierto = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', abierto ? 'false' : 'true');
-      if(faq) faq.classList.toggle('abierta', !abierto);
-      if(panel){
-        panel.setAttribute('aria-hidden', abierto ? 'true' : 'false');
-        if('inert' in panel) panel.inert = abierto;
-      }
-    });
-    var panel0 = document.getElementById(btn.getAttribute('aria-controls'));
-    if(panel0){
-      panel0.setAttribute('aria-hidden', 'true');
-      if('inert' in panel0) panel0.inert = true;
-    }
-  });
-
-  /* ════ menú (pantallas pequeñas) ════ */
-  var burger=$('#burger'), menu=$('#menu'), abierto=false;
-  function abrir(){
-    var r=burger.getBoundingClientRect();
-    menu.style.setProperty('--cx',(r.left+r.width/2)+'px'); menu.style.setProperty('--cy',(r.top+r.height/2)+'px');
-    abierto=true; burger.classList.add('on'); burger.setAttribute('aria-expanded','true'); burger.setAttribute('aria-label','Cerrar menú');
-    menu.classList.add('abierto'); root.classList.add('sin-scroll');
-    if(lenis) lenis.stop();
-  }
-  function cerrar(devolverFoco){
-    if(!abierto) return;
-    abierto=false; burger.classList.remove('on'); burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Abrir menú');
-    menu.classList.remove('abierto'); root.classList.remove('sin-scroll');
-    if(lenis) lenis.start();
-    if(devolverFoco) burger.focus({preventScroll:true});
-  }
-  burger.addEventListener('click',function(){ if(abierto) cerrar(); else abrir(); });
-  addEventListener('keydown',function(e){
-    if(!abierto) return;
-    if(e.key==='Escape'){ cerrar(true); return; }
-    if(e.key!=='Tab') return;
-    /* con el menú abierto, el foco da la vuelta entre el botón y los enlaces */
-    var f=[burger].concat($$('a',menu)), i=f.indexOf(document.activeElement);
-    if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); }
-    else if(!e.shiftKey&&(i<0||i===f.length-1)){ e.preventDefault(); f[i<0?1:0].focus(); }
-  });
-  var mqEscritorio=matchMedia('(min-width:901px)');
-  if(mqEscritorio.addEventListener) mqEscritorio.addEventListener('change',function(m){ if(m.matches) cerrar(); });
-
-  /* ════ enlaces internos ════ */
-  function irA(el,margen){
-    /* La portada es fija (sticky) y siempre mide 0 desde arriba: «inicio» va al tope de la página.
-       El destino se calcula aquí, con el scroll real, para no depender de la posición que recuerde la librería. */
-    var y=el.id==='inicio'?0:Math.max(0,el.getBoundingClientRect().top+scrollY+(margen||0));
-    if(lenis) lenis.scrollTo(y,{duration:1.4,easing:function(t){return 1-Math.pow(1-t,4)}});
-    else scrollTo({top:y,behavior:reduce?'auto':'smooth'});
-  }
-  $$('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click',function(e){
-      var h=a.getAttribute('href'), el=h.length>1?$(h):null;
-      if(!el) return;
-      e.preventDefault(); cerrar(); irA(el);
-      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1');
-      el.focus({preventScroll:true});
-    });
-  });
-
-  /* ════ formulario de contacto ════
-     El mensaje se envía al servicio de correo (CONTACTO.servicio, ver correo/README.md), que lo hace llegar con
-     formato al buzón de Aktham. Mientras ese servicio no esté configurado, se abre el correo de quien escribe
-     con el mensaje ya redactado, para que el formulario nunca quede sin salida. */
-  var CORREO_OK=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, TEL_MIN_DIGITOS=7, NOMBRE_MIN=2, CLAVE_BORRADOR='ag-borrador', ESPERA_ENVIO_MS=15000, ESPERA_BORRADOR_MS=400;
-  var TEMA_SIN_FRASE='otra cosa';
-  var CAMPOS=['nombre','correo','tel','tema','mensaje'], ORDEN=['nombre','correo','tel','mensaje'];
-  var form=$('#form'), campos=$('#campos'), hecho=$('#hecho'), aviso=$('#aviso'), btnEnviar=$('#enviar'), btnAbrir=$('#abrirCorreo');
-  var f={}, enviando=false, guardaT;
-  CAMPOS.forEach(function(c){ f[c]=$('#f-'+c); });
-  function unaLinea(s){ return s.replace(/\s+/g,' ').trim(); }
-  function leer(){
-    return { nombre:unaLinea(f.nombre.value), correo:f.correo.value.trim(), tel:unaLinea(f.tel.value), tema:f.tema.value, mensaje:f.mensaje.value.trim() };
-  }
-  var REGLAS={
-    nombre:function(d){ return d.nombre.length>=NOMBRE_MIN?'':'Dime cómo te llamas.'; },
-    correo:function(d){ return !d.correo?'Déjame tu correo para responderte.':(CORREO_OK.test(d.correo)?'':'Revisa el correo: le falta algo.'); },
-    tel:function(d){ return !d.tel||d.tel.replace(/\D/g,'').length>=TEL_MIN_DIGITOS?'':'Ese número parece incompleto.'; },
-    mensaje:function(d){ return d.mensaje?'':'Cuéntame al menos una línea.'; }
-  };
-  function marcar(k,texto){
-    var e=$('#e-'+k);
-    f[k].closest('.campo-f').classList.toggle('mal',!!texto);
-    f[k].setAttribute('aria-invalid',texto?'true':'false');
-    e.textContent=texto||''; e.hidden=!texto;
-  }
-  function validar(d){
-    var primero=null;
-    ORDEN.forEach(function(k){ var t=REGLAS[k](d); marcar(k,t); if(t&&!primero) primero=f[k]; });
-    if(primero) primero.focus();
-    return !primero;
-  }
-  function avisar(nodos){
-    aviso.textContent='';
-    (nodos||[]).forEach(function(n){ aviso.appendChild(typeof n==='string'?document.createTextNode(n):n); });
-    aviso.hidden=!nodos;
-  }
-  /* el mismo mensaje, en texto, para cuando sale por el correo de quien escribe */
-  function urlCorreo(d){
-    var motivo=d.tema&&d.tema!==TEMA_SIN_FRASE?' Te escribo por '+d.tema+'.':'';
-    var cuerpo='Hola Aktham, soy '+d.nombre+'.'+motivo+'\n\n'+d.mensaje+'\n\nCorreo: '+d.correo+(d.tel?'\nTeléfono: '+d.tel:'');
-    return 'mailto:'+CONTACTO.correo+'?subject='+encodeURIComponent('Mensaje de '+d.nombre)+'&body='+encodeURIComponent(cuerpo);
-  }
-  function enlaceCorreo(d){ var a=document.createElement('a'); a.href=urlCorreo(d); a.textContent=CONTACTO.correo; return a; }
-  function temaExiste(valor){ return $$('option',f.tema).some(function(o){ return o.value===valor; }); }
-
-  /* borrador: se queda en este dispositivo y se borra al enviar */
-  function guardar(){
-    var b={}, hay=false;
-    CAMPOS.forEach(function(c){ b[c]=f[c].value; if(b[c]) hay=true; });
-    try{ if(hay) localStorage.setItem(CLAVE_BORRADOR,JSON.stringify(b)); else localStorage.removeItem(CLAVE_BORRADOR); }
-    catch(err){ /* sin almacenamiento (modo privado o bloqueado): el formulario funciona igual, solo no recuerda el borrador */ }
-  }
-  function restaurar(){
-    var b=null;
-    try{ b=JSON.parse(localStorage.getItem(CLAVE_BORRADOR)||'null'); }catch(err){ b=null; /* borrador ilegible o sin almacenamiento: se empieza en blanco */ }
-    if(!b||typeof b!=='object') return;
-    CAMPOS.forEach(function(c){
-      if(typeof b[c]!=='string') return;
-      if(c==='tema'){ if(temaExiste(b[c])) f.tema.value=b[c]; }
-      else f[c].value=b[c].slice(0,f[c].maxLength>0?f[c].maxLength:undefined);
-    });
-  }
-  function olvidar(){ clearTimeout(guardaT); try{ localStorage.removeItem(CLAVE_BORRADOR); }catch(err){ /* sin almacenamiento: no había nada que borrar */ } }
-
-  form.addEventListener('input',function(e){
-    var k=e.target&&e.target.name;
-    /* un error que ya se mostró se corrige (o se quita) mientras la persona escribe */
-    if(REGLAS[k]&&f[k].closest('.campo-f').classList.contains('mal')) marcar(k,REGLAS[k](leer()));
-    if(!aviso.hidden) avisar(null);
-    clearTimeout(guardaT); guardaT=setTimeout(guardar,ESPERA_BORRADOR_MS);
-  });
-  /* al salir de un campo escrito se avisa si algo no cuadra; los vacíos solo se reclaman al enviar */
-  form.addEventListener('focusout',function(e){
-    var k=e.target&&e.target.name;
-    if(REGLAS[k]&&e.target.value.trim()) marcar(k,REGLAS[k](leer()));
-  });
-  f.mensaje.addEventListener('keydown',function(e){
-    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); btnEnviar.click(); }
-  });
-
-  function ocupado(si){
-    enviando=si; btnEnviar.classList.toggle('cargando',si); btnEnviar.setAttribute('aria-busy',si?'true':'false');
-    $('#enviarT').textContent=si?'Enviando…':'Enviar mensaje';
-  }
-  function mostrar(listo){
-    campos.hidden=listo; hecho.hidden=!listo; hecho.classList.remove('listo');
-    if(!listo) return;
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ hecho.classList.add('listo'); }); });
-    if(G&&!reduce) G.fromTo(hecho.children,{y:24,opacity:0},{y:0,opacity:1,duration:.8,ease:'expo.out',stagger:.07,overwrite:true,clearProps:'transform,opacity'});
-    $('#hechoT').focus({preventScroll:true});
-  }
-  function exito(d,porSuCorreo){
-    var nombre=d.nombre.split(' ')[0];
-    $('#hechoT').textContent=porSuCorreo?'Solo falta darle a enviar.':'Mensaje enviado.';
-    $('#hechoP').textContent=porSuCorreo?'Se abrió tu correo con el mensaje ya escrito, '+nombre+'. En cuanto lo envíes, lo leo yo mismo y te respondo a '+d.correo+'.'
-      :'Gracias, '+nombre+'. Ya lo tengo en mi correo: lo leo yo mismo y te respondo a '+d.correo+'.';
-    btnAbrir.hidden=!porSuCorreo; if(porSuCorreo) btnAbrir.href=urlCorreo(d);
-    olvidar(); form.reset(); mostrar(true);
-  }
-  function fallo(d,motivo){
-    var texto=motivo==='limite'?'Estoy recibiendo muchos mensajes en este momento. Inténtalo de nuevo en un minuto, o escríbeme a '
-      :(motivo==='datos'?'No pude leer bien tus datos. Revísalos e inténtalo de nuevo, o escríbeme a '
-      :'No pude enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo, o escríbeme a ');
-    avisar([texto,enlaceCorreo(d),'.']);
-  }
-  function enviar(d){
-    var control=window.AbortController?new AbortController():null, reloj=setTimeout(function(){ if(control) control.abort(); },ESPERA_ENVIO_MS);
-    ocupado(true); avisar(null);
-    /* text/plain evita la consulta previa (preflight) que el servicio de correo no responde; el cuerpo sigue siendo JSON */
-    fetch(CONTACTO.servicio,{ method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, signal:control?control.signal:undefined,
-      body:JSON.stringify({ nombre:d.nombre, correo:d.correo, tel:d.tel, empresa:'', tema:d.tema, mensaje:d.mensaje, web:$('#f-web').value }) })
-      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-      .then(function(j){ if(j&&j.ok===true){ exito(d,false); return; } fallo(d,j&&j.error); })
-      .catch(function(err){ console.error('No se pudo enviar el formulario:',err); fallo(d,'red'); })
-      .then(function(){ clearTimeout(reloj); ocupado(false); });
-  }
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(enviando) return;
-    var d=leer();
-    if(!validar(d)) return;
-    /* la trampa es un campo invisible que solo llenan los robots: se les muestra el cierre y no se envía nada */
-    if($('#f-web').value){ exito(d,false); return; }
-    if(CONTACTO.servicio){ enviar(d); return; }
-    location.href=urlCorreo(d); exito(d,true);
-  });
-  $('#otro').addEventListener('click',function(){ mostrar(false); f.nombre.focus({preventScroll:true}); });
-  restaurar();
-
-  /* cada servicio lleva al formulario con su tema ya elegido */
-  $$('[data-tema]').forEach(function(a){
-    a.addEventListener('click',function(){
-      var tema=a.getAttribute('data-tema');
-      if(!temaExiste(tema)) return;
-      if(!hecho.hidden) mostrar(false);
-      f.tema.value=tema; guardar();
-    });
-  });
-
-  /* ════ correo directo y redes, en el pie ════ */
-  $$('#conCorreo,#pieCorreo').forEach(function(a){ a.href='mailto:'+CONTACTO.correo; a.textContent=CONTACTO.correo; });
-  var TRAZOS={
-    GitHub:'M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22',
-    YouTube:'M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33zM9.75 15.02l5.75-3.27-5.75-3.27z',
-    Instagram:'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01',
-    Facebook:'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'
-  };
-  var RELLENOS={ X:'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z' };
-  var TRAZO_GENERICO='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71';
-  var SVG='http://www.w3.org/2000/svg';
-  function dibujo(clase,caja,d){
-    var s=document.createElementNS(SVG,'svg'), p=document.createElementNS(SVG,'path');
-    s.setAttribute('class',clase); s.setAttribute('viewBox',caja); s.setAttribute('aria-hidden','true'); p.setAttribute('d',d); s.appendChild(p);
-    return s;
-  }
-  function usuario(url){ var u=(url.replace(/\/+$/,'').split('/').pop()||'').replace(/^@/,''); return u?'@'+u:''; }
-  function ficha(nombre,url){
-    var li=document.createElement('li'), a=document.createElement('a'), b=document.createElement('b'), sm=document.createElement('small');
-    a.className='red'; a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
-    a.appendChild(RELLENOS[nombre]?dibujo('red-i lleno','0 0 24 24',RELLENOS[nombre]):dibujo('red-i','0 0 24 24',TRAZOS[nombre]||TRAZO_GENERICO));
-    a.appendChild(dibujo('red-fl','0 0 14 14','M3 11L11 3M5 3h6v6'));
-    b.textContent=nombre; sm.textContent=usuario(url); a.appendChild(b); a.appendChild(sm); li.appendChild(a);
-    return li;
-  }
-  var pieRedes=$('#pieRedes');
-  pieRedes.textContent='';
-  Object.keys(REDES).forEach(function(k){
-    if(!REDES[k]) return;
-    var li=ficha(k,REDES[k]); li.style.setProperty('--k',String(pieRedes.children.length)); pieRedes.appendChild(li);
-  });
-
-  /* ════ a partir de aquí, solo animación: sin las librerías la página queda quieta pero completa ════ */
-  /* Parallax de la foto: solo transform, con requestAnimationFrame. El ratón solo con puntero fino. */
-  var fotoIn=$('#heroParallax');
-  if(fotoIn&&!reduce){
-    var wantY=0, curY=0, wantX=0, curX=0, wantMY=0, curMY=0;
-    (function tick(){
-      curY+=(wantY-curY)*0.12; curX+=(wantX-curX)*0.08; curMY+=(wantMY-curMY)*0.08;
-      fotoIn.style.transform='translate3d('+curX.toFixed(2)+'px,'+(curY+curMY).toFixed(2)+'px,0)';
-      requestAnimationFrame(tick);
-    })();
-    addEventListener('scroll',function(){
-      var top=$('.hero').getBoundingClientRect().top;
-      wantY=Math.max(0, Math.min(-top*0.08, 36));
-    },{passive:true});
-    if(fine){
-      $('.hero').addEventListener('mousemove',function(e){
-        wantX=(e.clientX/innerWidth-.5)*14;
-        wantMY=(e.clientY/innerHeight-.5)*8;
-      });
-      $('.hero').addEventListener('mouseleave',function(){ wantX=0; wantMY=0; });
-    }
-  }
-
-  if(!G){ if(pre) pre.style.display='none'; root.classList.remove('js'); return; }
-  var gsap=G;
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.defaults({ease:'power3.out'});
-
-  /* scroll suave */
-  if(window.Lenis&&!reduce){
-    try{
-      lenis=new Lenis({duration:1.1,smoothWheel:true,wheelMultiplier:.95});
-      lenis.on('scroll',ScrollTrigger.update);
-      gsap.ticker.add(function(t){lenis.raf(t*1000)});
-      gsap.ticker.lagSmoothing(0);
-    }catch(err){ lenis=null; /* sin scroll suave se usa el del navegador */ }
-  }
-
-  /* dividir texto en palabras */
-  function palabras(el,cls,inner){
-    var out=[];
-    (function walk(node){
-      [].slice.call(node.childNodes).forEach(function(n){
-        if(n.nodeType===3){
-          var frag=document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function(p){
-            if(!p) return;
-            if(/^\s+$/.test(p)){ frag.appendChild(document.createTextNode(' ')); return; }
-            var w=document.createElement('span'); w.className=cls;
-            if(inner){ var i=document.createElement('i'); i.textContent=p; w.appendChild(i); out.push(i); } else { w.textContent=p; out.push(w); }
-            frag.appendChild(w);
-          });
-          node.replaceChild(frag,n);
-        } else if(n.nodeType===1&&!n.classList.contains('sr')) walk(n);
-      });
-    })(el);
-    return out;
-  }
-
-  /* ── entrada: «hola» en varios idiomas, el isotipo y la cortina que sube revelando la portada ──
-     La portada queda preparada (oculta) desde el primer instante y debajo de la cortina, así al subir no hay
-     ningún salto. La secuencia espera a la tipografía para que el saludo no cambie de letra a mitad de camino,
-     y la cortina se mueve con transform, que no obliga al navegador a repintar la página en cada cuadro. */
-  var PASO_SALUDO_MS=150, ESPERA_FUENTES_MS=900, ESPERA_FOTO_MS=6000;
-  function heroIn(){
-    return gsap.timeline({paused:true,defaults:{ease:'expo.out'}})
-      .from('#heroBg',{opacity:0,scale:1.1,duration:1.9,ease:'power2.out'},0)
-      .from('.top .wrap>*',{y:-22,opacity:0,duration:1.05,stagger:.08},.25);
-  }
-  pre.style.animation='none';
-  if(reduce){ pre.style.display='none'; }
-  else{
-    var tlHero=heroIn();
-    if(location.hash.length>1){ pre.style.display='none'; tlHero.progress(1); }
-    else{
-      var saludos=['Hola','مرحبا','Hello','Olá','Bonjour','Ciao','Hallo','Hola'], word=$('#preWord'), k=0, arrancado=false;
-      /* la cortina espera a que la foto de la portada esté descargada y decodificada (con un tope), para que
-         no aparezca ni se trabe a mitad de la subida */
-      var foto=$('#heroFig img'), fotoLista=false, alEstarLista=null, tlEntrada=null;
-      var marcarFoto=function(){ fotoLista=true; if(alEstarLista) alEstarLista(); };
-      if(foto&&foto.decode) foto.decode().then(marcarFoto,marcarFoto); else marcarFoto();
-      setTimeout(marcarFoto,ESPERA_FOTO_MS);
-      if(lenis) lenis.stop();
-      root.classList.add('sin-scroll');
-      var arrancar=function(){
-        if(arrancado) return;
-        arrancado=true;
-        tlEntrada=gsap.timeline({onComplete:function(){ pre.style.display='none'; }})
-          .fromTo(word,{opacity:0,y:18},{opacity:1,y:0,duration:.5})
-          .call(function(){ (function next(){ k++; if(k<saludos.length){ word.textContent=saludos[k]; word.dir=(k===1?'rtl':'ltr'); setTimeout(next,PASO_SALUDO_MS); } })(); },null,'+=.3')
-          .to(word,{opacity:0,y:-14,duration:.28,ease:'power2.in'},'+=1.2')
-          .fromTo('#preIso',{opacity:0,scale:.86},{opacity:1,scale:1,duration:.5},'<.12')
-          .addLabel('sale','+=.35')
-          .call(function(){ if(fotoLista) return; tlEntrada.pause(); alEstarLista=function(){ alEstarLista=null; tlEntrada.play(); }; },null,'sale')
-          .to('#preIso',{scale:.7,opacity:0,duration:.55,ease:'power2.in'},'sale')
-          .to(pre,{yPercent:-100,duration:1.05,ease:'power4.inOut'},'sale+=.1')
-          .call(function(){ root.classList.remove('sin-scroll'); if(lenis&&!abierto) lenis.start(); tlHero.play(); },null,'sale+=.35');
-      };
-      if(document.fonts&&document.fonts.ready) document.fonts.ready.then(arrancar);
-      setTimeout(arrancar,ESPERA_FUENTES_MS);
-    }
-  }
-
-  /* ── portada fija: la hoja sube sobre ella ── */
-  ScrollTrigger.create({trigger:'.hoja',start:'top top',onEnter:function(){$('.hero').style.visibility='hidden'},onLeaveBack:function(){$('.hero').style.visibility=''}});
-  if(!reduce){
-    var hs={trigger:'.hoja',start:'top bottom',end:'top top',scrub:true};
-    /* Cada movimiento de scroll declara de dónde parte, y la entrada anima otras capas. Si ambas tocaran lo
-       mismo, el primer scroll arrancaría desde la posición inicial de la entrada y la portada daría un salto. */
-    gsap.fromTo('#heroBg',{yPercent:0},{yPercent:-16,ease:'none',scrollTrigger:hs});
-    gsap.fromTo('#heroVelo',{opacity:0},{opacity:.6,ease:'none',scrollTrigger:hs});
-    if(innerWidth>900) gsap.fromTo('#heroUi',{yPercent:0,opacity:1},{yPercent:-16,opacity:0,ease:'none',scrollTrigger:{trigger:'.hoja',start:'top bottom',end:'top 45%',scrub:true}});
-    if(fine){
-      var bx=gsap.quickTo('#heroBg','x',{duration:1.4,ease:'power3'}), by=gsap.quickTo('#heroBg','y',{duration:1.4,ease:'power3'});
-      $('.hero').addEventListener('mousemove',function(e){ var nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5; bx(nx*-50); by(ny*-32); });
-    }
-  }
-
-  /* ── botones con imán ── */
-  if(fine&&!reduce){
-    $$('[data-mag]').forEach(function(el){
-      var qx=gsap.quickTo(el,'x',{duration:.6,ease:'power3'}), qy=gsap.quickTo(el,'y',{duration:.6,ease:'power3'});
-      el.addEventListener('mousemove',function(e){ var r=el.getBoundingClientRect(); qx((e.clientX-r.left-r.width/2)*.3); qy((e.clientY-r.top-r.height/2)*.4); });
-      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:1.2,ease:'elastic.out(1,.4)',overwrite:true}); });
-    });
-  }
-
-  if(!reduce){
-    /* cada hoja entra abriéndose desde abajo */
-    $$('.hoja .band').forEach(function(b,i){ if(i===0) return; gsap.from(b,{scaleX:.94,transformOrigin:'50% 0',ease:'none',scrollTrigger:{trigger:b,start:'top bottom',end:'top 55%',scrub:.5}}); });
-    $$('.hoja .ante').forEach(function(a){ gsap.from(a,{opacity:0,x:-22,duration:1,ease:'expo.out',scrollTrigger:{trigger:a,start:'top 90%'}}); });
-    $$('[data-split]').forEach(function(el){
-      gsap.from(palabras(el,'w',true),{yPercent:118,rotate:5,duration:1.1,ease:'expo.out',stagger:.04,scrollTrigger:{trigger:el,start:'top 90%'}});
-    });
-    $$('[data-fade]').forEach(function(el){
-      gsap.fromTo(palabras(el,'fw',false),{opacity:.13},{opacity:1,ease:'none',stagger:.5,scrollTrigger:{trigger:el,start:'top 84%',end:'bottom 55%',scrub:.4}});
-    });
-    gsap.set('[data-rise]',{opacity:0,y:40});
-    ScrollTrigger.batch('[data-rise]',{start:'top 92%',once:true,onEnter:function(els){ gsap.to(els,{y:0,opacity:1,duration:1.05,ease:'expo.out',stagger:.09,overwrite:true}); }});
-
-    /* escribe el texto de un elemento letra a letra; devuelve la animación para colocarla en una secuencia */
-    function escribir(el,duracion){
-      var texto=el.textContent, avance={n:0};
-      el.textContent='';
-      return gsap.to(avance,{n:texto.length,duration:duracion,ease:'none',onUpdate:function(){ el.textContent=texto.slice(0,Math.round(avance.n)); }});
-    }
-
-    /* 1 · servicios: las tarjetas suben y cada ventana se arma sola al llegar a ella */
-    var INICIO_FIGURA='top 78%', GRIS_TRAZO='#D4D4D8';
-    gsap.from('.serv',{y:60,opacity:0,duration:1.2,ease:'expo.out',stagger:.14,scrollTrigger:{trigger:'#servs',start:'top 86%'}});
-    /* la página web: la dirección se escribe, el contenido aparece y un cursor pulsa el botón */
-    gsap.timeline({scrollTrigger:{trigger:'#servWeb .serv-fig',start:INICIO_FIGURA},defaults:{ease:'expo.out'}})
-      .from('#servWeb .mock',{yPercent:18,opacity:0,duration:1})
-      .add(escribir($('#servWeb .mock-url'),.9),'-=.5')
-      .from('#servWeb .w-nav>*',{y:-8,opacity:0,duration:.5,stagger:.05},'-=.5')
-      .from('#servWeb .w-txt i',{scaleX:0,duration:.8,stagger:.09},'-=.3')
-      .fromTo('#servWeb .w-img',{clipPath:'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.9},'-=.7')
-      .from('#servWeb .w-btn',{scale:0,duration:.6,ease:'back.out(2)'},'-=.6')
-      .from('#servWeb .w-cards i',{y:30,opacity:0,duration:.7,stagger:.08},'-=.4')
-      .from('#servWeb .cur',{x:'9em',y:'7em',opacity:0,duration:1,ease:'power3.inOut'},'-=.2')
-      .to('#servWeb .w-btn',{scale:.92,duration:.12,yoyo:true,repeat:1,ease:'power1.inOut'})
-      .fromTo('#servWeb .onda',{scale:.7,opacity:.8},{scale:2.2,opacity:0,duration:.9},'<');
-    /* el sistema: menú, indicadores, barras que crecen y tareas que pasan a «hecho» una a una */
-    gsap.timeline({scrollTrigger:{trigger:'#servSis .serv-fig',start:INICIO_FIGURA},defaults:{ease:'expo.out'}})
-      .from('#servSis .mock',{yPercent:18,opacity:0,duration:1})
-      .from('#servSis .s-lado>*',{x:-14,opacity:0,duration:.5,stagger:.05},'-=.5')
-      .from('#servSis .s-kpis>div',{y:16,opacity:0,duration:.6,stagger:.08},'-=.3')
-      .from('#servSis .s-graf i',{scaleY:0,transformOrigin:'50% 100%',duration:1,stagger:.06},'-=.3')
-      .from('#servSis .s-filas p',{x:18,opacity:0,duration:.6,stagger:.1},'-=.8')
-      .from('#servSis .s-filas em',{backgroundColor:GRIS_TRAZO,duration:.35,stagger:.28,ease:'power1.out'},'-=.1');
-    /* el análisis económico: se trazan los ejes y las dos rectas, y se marca el punto de equilibrio */
-    var EQUILIBRIO='225.5 112.7';
-    gsap.from('.aparte',{y:60,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.aparte',start:'top 88%'}});
-    gsap.timeline({scrollTrigger:{trigger:'#econ',start:'top 80%'},defaults:{ease:'power2.inOut'}})
-      .from('#econ .eje',{strokeDashoffset:1,duration:.9,stagger:.12})
-      .from('#econ .costos',{strokeDashoffset:1,duration:1.1},'-=.3')
-      .from('#econ .ingresos',{strokeDashoffset:1,duration:1.3},'-=.8')
-      .from('#econ .perdida,#econ .ganancia',{opacity:0,duration:.8,stagger:.15},'-=.4')
-      .from('#econ .guia',{opacity:0,duration:.5},'-=.6')
-      .from('#econ .punto',{scale:0,svgOrigin:EQUILIBRIO,duration:.6,ease:'back.out(3)'},'-=.5')
-      .from('#econ text',{opacity:0,y:6,duration:.6,stagger:.08,ease:'expo.out'},'-=.3');
-    gsap.fromTo('#econ .halo',{scale:1,opacity:.55},{scale:3,opacity:0,svgOrigin:EQUILIBRIO,duration:1.8,ease:'power1.out',repeat:-1,
-      scrollTrigger:{trigger:'#econ',start:'top 60%',end:'bottom top',toggleActions:'play pause resume pause'}});
-
-    /* 2 · Bytes: la tarjeta crece, el isotipo gira de fondo y la línea une «ADN tech» con «Empresario» */
-    gsap.from('.bytes',{scale:.93,borderRadius:'80px',duration:1.5,ease:'expo.out',scrollTrigger:{trigger:'#bytes',start:'top 86%'}});
-    gsap.fromTo('#bytesMarca',{yPercent:-12,rotate:-8},{yPercent:26,rotate:8,ease:'none',scrollTrigger:{trigger:'#bytes',start:'top bottom',end:'bottom top',scrub:true}});
-    gsap.from('.bytes-top>*',{y:30,opacity:0,duration:1.1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.bytes-top',start:'top 88%'}});
-    gsap.from('#ana>*',{y:36,opacity:0,duration:1.2,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'#ana',start:'top 86%'}});
-    gsap.from('#bytesGrid>.tarjeta>*',{y:30,opacity:0,duration:1.1,ease:'expo.out',stagger:.05,scrollTrigger:{trigger:'#bytesGrid',start:'top 90%'}});
-    gsap.from('#enlace i',{scaleX:0,duration:1.6,ease:'expo.inOut',scrollTrigger:{trigger:'#enlace',start:'top 86%'}});
-    gsap.from('#enlace span',{opacity:0,y:18,duration:1,ease:'expo.out',stagger:.5,scrollTrigger:{trigger:'#enlace',start:'top 86%'}});
-
-    /* 3 · muestras: las capturas suben por filas y se acomodan dentro de su marco al pasar */
-    gsap.set('.muestra',{opacity:0,y:70});
-    ScrollTrigger.batch('.muestra',{start:'top 92%',once:true,onEnter:function(els){ gsap.to(els,{y:0,opacity:1,duration:1.2,ease:'expo.out',stagger:.1,overwrite:true}); }});
-    $$('.muestra').forEach(function(m){
-      gsap.fromTo($('img',m),{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:m,start:'top bottom',end:'center 60%',scrub:true}});
-    });
-    gsap.from('.proy',{y:36,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'#indice',start:'top 86%'}});
-
-    /* 4 · cifras que cuentan hasta su valor y el proceso, que se enciende paso a paso con el scroll */
-    gsap.from('.cifra',{y:40,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'#cifras',start:'top 86%'}});
-    $$('[data-cuenta]').forEach(function(el){
-      var fin=Number(el.getAttribute('data-cuenta')), cuenta={v:Number(el.getAttribute('data-desde')||0)};
-      el.textContent=String(cuenta.v);
-      gsap.to(cuenta,{v:fin,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:'#cifras',start:'top 86%',once:true},onUpdate:function(){ el.textContent=String(Math.round(cuenta.v)); }});
-    });
-    var pasos=$$('.paso');
-    function encenderPasos(avance){ pasos.forEach(function(p,i){ p.classList.toggle('on',avance>0&&avance>=i/pasos.length); }); }
-    root.classList.add('mov'); encenderPasos(0);
-    gsap.fromTo('#via',{'--p':0},{'--p':1,ease:'none',scrollTrigger:{trigger:'#pasos',start:'top 80%',end:'bottom 55%',scrub:.5,onUpdate:function(st){ encenderPasos(st.progress); }}});
-
-  }
-
-  /* si la página cambia de alto, se recalculan las posiciones */
-  if(window.ResizeObserver){
-    var roT, roH=0;
-    new ResizeObserver(function(){
-      var h=document.documentElement.scrollHeight; if(Math.abs(h-roH)<4) return; roH=h;
-      clearTimeout(roT); roT=setTimeout(function(){ pieModo(); ScrollTrigger.refresh(); },260);
-    }).observe($('.hoja'));
-  }
-  addEventListener('load',function(){ ScrollTrigger.refresh(); });
-})();
-}
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', iniciarSitio);
-else iniciarSitio();
-</script>
+<script src="assets/js/sitio.js" defer></script>
