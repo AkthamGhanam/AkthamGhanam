@@ -29,7 +29,17 @@ import { initRings } from "./rings.js";
       hero.style.setProperty("--hp", progreso().flight.toFixed(4));
     }, { passive: true });
   }
-  initRings(canvas, { reducedMotion: reducido, getProgress: progreso });
+  var anillos = false;
+  function arrancarAnillos() {
+    if (anillos) return;
+    anillos = true;
+    initRings(canvas, { reducedMotion: reducido, getProgress: progreso });
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0] && entries[0].isIntersecting) arrancarAnillos();
+    }, { rootMargin: "800px 0px" }).observe(root);
+  } else arrancarAnillos();
   var resizeT = 0;
   addEventListener("resize", function () {
     clearTimeout(resizeT);

@@ -171,11 +171,22 @@
     }
   }
 
+  var pedido = false;
+  function pedirTierra() {
+    if (pedido) return;
+    pedido = true;
+    fetch("/assets/web-sec3/tierra.json").then(function (res) {
+      if (!res.ok) throw new Error("tierra");
+      return res.json();
+    }).then(cargar).catch(function () {});
+  }
+
   medir();
-  fetch("/assets/web-sec3/tierra.json").then(function (res) {
-    if (!res.ok) throw new Error("tierra");
-    return res.json();
-  }).then(cargar).catch(function () {});
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entradas) {
+      if (entradas[0] && entradas[0].isIntersecting) pedirTierra();
+    }, { rootMargin: "800px 0px" }).observe(sec);
+  } else pedirTierra();
 
   addEventListener("load", function () { medir(); if (visible && tierra.length) dibujar(reducido ? 0 : performance.now()); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { medir(); });

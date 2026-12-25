@@ -12,11 +12,21 @@
   if (!root || !cv || !pin || !window.TORII) return;
   var ctx = cv.getContext('2d');
 
-  var pGate = new Path2D(window.TORII.gate);      // torii suelto (túnel)
-  var pMark = new Path2D(window.TORII.mark);      // sello exacto (logo en reposo)
-  var pRing = new Path2D(window.TORII.ring);
-  var AUR = window.TORII.aurora, aurora = new Image();
-  aurora.src = '/assets/web-sec1/torama/logo-aurora.webp';
+  var pGate = null, pMark = null, pRing = null;
+  var AUR = window.TORII.aurora, aurora = null;
+  var escenaLista = false;
+  function prepararEscena() {
+    if (escenaLista) return;
+    escenaLista = true;
+    pGate = new Path2D(window.TORII.gate);
+    pMark = new Path2D(window.TORII.mark);
+    pRing = new Path2D(window.TORII.ring);
+    aurora = new Image();
+    aurora.onload = function () { if (S.reduced) render(0); };
+    aurora.src = '/assets/web-sec1/torama/logo-aurora.webp';
+    resize();
+    if (S.reduced) render(0);
+  }
   // Medidas del torii oficial (unidades locales)
   var OPEN = 38;        // semiancho del paso entre pilares
   var LINTEL = -20;     // borde inferior del travesaño
@@ -211,7 +221,7 @@
       ctx.fillStyle = 'rgb(18,40,63)';                   // disco del azul de marca para que el sello resalte sobre el paisaje
       ctx.beginPath(); ctx.arc(0, 5, 93, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = a * deco;
-      if (aurora.complete && aurora.naturalWidth) ctx.drawImage(aurora, AUR.x, AUR.y, AUR.size, AUR.size);   // aurora azul del logo
+      if (aurora && aurora.complete && aurora.naturalWidth) ctx.drawImage(aurora, AUR.x, AUR.y, AUR.size, AUR.size);
       ctx.fillStyle = '#fff'; ctx.fill(pRing, 'evenodd');
       ctx.restore();
     }
@@ -288,6 +298,7 @@
   }
 
   function render(time) {
+    if (!escenaLista) return;
     var p = S.p, day = S.day;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
@@ -453,8 +464,14 @@
     S.mouse.x = ((e.clientX - box.left) / Math.max(1, box.width) - 0.5) * 2;
     S.mouse.y = ((e.clientY - box.top) / Math.max(1, box.height) - 0.5) * 2;
   }, { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0] && entries[0].isIntersecting) prepararEscena();
+    }, { rootMargin: '800px 0px' }).observe(root);
+  } else prepararEscena();
   new IntersectionObserver(function (entries) {
     visible = entries[0].isIntersecting;
+    if (visible) prepararEscena();
     if (visible && !S.reduced && !raf) raf = requestAnimationFrame(frame);
   }, { rootMargin: '80px' }).observe(root);
   resize();
@@ -462,7 +479,4 @@
     Promise.all([document.fonts.load('400 20px "Caviar Dreams"'), document.fonts.load('800 20px Poppins')])
       .then(function () { measureWords(); if (S.reduced) render(0); }, function () {});
   }
-
-  aurora.onload = function () { if (S.reduced) render(0); };
-  if (S.reduced) { render(0); }
 })();

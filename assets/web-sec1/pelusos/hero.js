@@ -3,7 +3,7 @@
   if (!root) return;
   var reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var stage = root.querySelector(".stage");
-  var h1 = root.querySelector("h1");
+  var h1 = root.querySelector("#h1");
   var disp = root.querySelector("#typeDisplace");
   var photo = root.querySelector("#hphoto");
   var shade = root.querySelector("#hshade");
@@ -11,10 +11,10 @@
   var cin = root.querySelector("#cin");
   var bridge = root.querySelector("#bridge");
   var copy = root.querySelector("#hcopy");
-  var fadeA = [root.querySelector(".hero-copy p"), root.querySelector(".actions")];
+  var fadeA = [root.querySelector(".hero-copy p:not(.titulo-hero)"), root.querySelector(".actions")];
   var fadeB = [root.querySelector(".hero-note"), root.querySelector(".seal"), root.querySelector(".hero-bottom")];
 
-  root.querySelectorAll("h1 > span").forEach(function (line) {
+  root.querySelectorAll("#h1 > span").forEach(function (line) {
     var texto = line.textContent;
     line.textContent = "";
     Array.prototype.forEach.call(texto, function (ch) {
@@ -24,7 +24,7 @@
       line.appendChild(s);
     });
   });
-  var letters = Array.prototype.slice.call(root.querySelectorAll("h1 .l"));
+  var letters = Array.prototype.slice.call(root.querySelectorAll("#h1 .l"));
 
   function clamp(n, a, b) { return n < a ? a : n > b ? b : n; }
   function mix(a, b, t) { return a + (b - a) * t; }
@@ -167,8 +167,19 @@
     }
   }
 
-  var gpu = reducido ? null : createLiquid();
+  var gpu = null;
   var svgLiquid = null;
+  var liquidoPedido = false;
+  function prepararLiquido() {
+    if (liquidoPedido || reducido) return;
+    liquidoPedido = true;
+    var queso = root.querySelector("#quesoTex");
+    if (queso) queso.setAttribute("href", innerWidth <= 680 ? "/assets/web-sec1/pelusos/queso-s.jpg" : "/assets/web-sec1/pelusos/queso.jpg");
+    gpu = createLiquid();
+    if (gpu) gpu.size();
+    if (!gpu) montarSvg();
+  }
+  function montarSvg() {
   if (!gpu && !reducido) {
     var svg = root.querySelector("#liquidSvg");
     svg.hidden = false;
@@ -213,6 +224,7 @@
         c.style.opacity = q > 0.12 && q < 0.93 ? Math.sin(cyc * Math.PI) * 0.75 : 0;
       });
     };
+  }
   }
 
   var prev = -1;
@@ -280,10 +292,17 @@
 
   medir();
   compose(0);
-  if (gpu) gpu.size();
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0] && entries[0].isIntersecting) prepararLiquido();
+    }, { rootMargin: "800px 0px" }).observe(root);
+  } else prepararLiquido();
   new IntersectionObserver(function (entries) {
     visible = entries[0].isIntersecting;
-    if (visible) arrancar();
+    if (visible) {
+      prepararLiquido();
+      arrancar();
+    }
   }, { rootMargin: "200px" }).observe(root);
 
   var resizeT = 0;

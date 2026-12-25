@@ -21,12 +21,12 @@
 .sec-pelusos .steam i:nth-child(5){left:44%;--t:6.8s;--d:5.4s;--x:-30px}
 @keyframes pelusos-steam{0%{opacity:0;transform:translate(0,40px) scale(.6)}25%{opacity:.55}100%{opacity:0;transform:translate(var(--x,10px),-160px) scale(1.45)}}
 .sec-pelusos .hero-copy{position:absolute;z-index:5;left:var(--gut);top:clamp(120px,21vh,240px);width:min(62vw,980px)}
-.sec-pelusos h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(108px,13.6vw,290px);line-height:.9;letter-spacing:-.03em;margin:20px 0 26px}
-.sec-pelusos h1.melting{filter:url(#typeMelt)}
-.sec-pelusos h1>span{display:block;white-space:nowrap}
-.sec-pelusos h1 .stroke{-webkit-text-stroke:2px var(--paper);color:transparent}
-.sec-pelusos h1 .l{display:inline-block;transform-origin:50% 0}
-.sec-pelusos .hero-copy p{font-size:clamp(15px,1.15vw,20px);line-height:1.55;max-width:34ch;color:rgba(246,244,239,.9)}
+.sec-pelusos .titulo-hero{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(108px,13.6vw,290px);line-height:.9;letter-spacing:-.03em;margin:20px 0 26px}
+.sec-pelusos .titulo-hero.melting{filter:url(#typeMelt)}
+.sec-pelusos .titulo-hero>span{display:block;white-space:nowrap}
+.sec-pelusos .titulo-hero .stroke{-webkit-text-stroke:2px var(--paper);color:transparent}
+.sec-pelusos .titulo-hero .l{display:inline-block;transform-origin:50% 0}
+.sec-pelusos .hero-copy p:not(.titulo-hero){font-size:clamp(15px,1.15vw,20px);line-height:1.55;max-width:34ch;color:rgba(246,244,239,.9)}
 .sec-pelusos .actions{display:flex;align-items:center;flex-wrap:wrap;gap:28px;margin-top:28px}
 .sec-pelusos .btn{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:16px 22px;border-radius:10px;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1.1;white-space:nowrap;background:var(--yellow);color:var(--ink)}
 .sec-pelusos .ic{display:block;width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -45,16 +45,16 @@
 .sec-pelusos .liquid-svg{inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);overflow:visible}
 .sec-pelusos .liquid-defs{position:absolute;width:0;height:0;overflow:hidden}
 .sec-pelusos .cin-title{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 16px;color:var(--ink);opacity:0;pointer-events:none}
-.sec-pelusos .cin-title h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(76px,10.4vw,200px);line-height:.94;margin:22px 0 40px}
-.sec-pelusos .cin-title h2 .stroke{-webkit-text-stroke:2px var(--ink);color:transparent}
+.sec-pelusos .cin-title .titulo-cine{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(76px,10.4vw,200px);line-height:.94;margin:22px 0 40px}
+.sec-pelusos .cin-title .titulo-cine .stroke{-webkit-text-stroke:2px var(--ink);color:transparent}
 .sec-pelusos .cin-title .brush{font-family:var(--hand);font-weight:700;font-size:clamp(28px,2.6vw,44px)}
 .sec-pelusos .bridge{position:absolute;inset:0;z-index:9;background:var(--yellow);opacity:0;pointer-events:none}
 .sec-pelusos [hidden]{display:none!important}
 @media (max-width:680px){
   .sec-pelusos{height:400svh;--gut:20px}
   .sec-pelusos .hero-copy{top:auto;bottom:118px;width:auto;right:var(--gut)}
-  .sec-pelusos h1{font-size:clamp(84px,25vw,140px);margin:16px 0 18px}
-  .sec-pelusos h1 .stroke{-webkit-text-stroke:1.5px var(--paper)}
+  .sec-pelusos .titulo-hero{font-size:clamp(84px,25vw,140px);margin:16px 0 18px}
+  .sec-pelusos .titulo-hero .stroke{-webkit-text-stroke:1.5px var(--paper)}
   .sec-pelusos .hero-shade{background:linear-gradient(0deg,rgba(11,11,11,.96) 0%,rgba(11,11,11,.75) 38%,rgba(11,11,11,0) 66%),linear-gradient(180deg,rgba(11,11,11,.7) 0%,rgba(11,11,11,0) 16%)}
   .sec-pelusos .hero-note{top:15%;right:20px;font-size:28px}
   .sec-pelusos .hero-note svg{width:56px;height:44px}
@@ -63,7 +63,7 @@
   .sec-pelusos .steam{left:22%;top:18%;width:70%;height:40%}
   .sec-pelusos .hero-bottom{bottom:22px}
   .sec-pelusos .hero-bottom span:nth-child(2){display:none}
-  .sec-pelusos h1.melting{filter:none}
+  .sec-pelusos .titulo-hero.melting{filter:none}
 }
 @media (prefers-reduced-motion:reduce){
   .sec-pelusos .steam i,.sec-pelusos .seal svg{animation:none}
