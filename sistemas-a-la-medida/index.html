@@ -260,8 +260,9 @@
             <div class="prod-top"><span class="prod-tag">MUESTRA DE INTERFAZ</span><span class="mono">Flujo</span></div>
             <div class="flujo">
               <div class="flujo-nodo"><i></i><span>Llega una solicitud</span><span class="estado sync">Sincronizado</span></div>
-              <svg viewBox="0 0 240 28" aria-hidden="true"><path d="M20 4v20M20 24h200" fill="none" stroke="#9BD67F" stroke-width="1.4"/></svg>
+              <span class="flujo-linea" aria-hidden="true"></span>
               <div class="flujo-nodo on"><i></i><span>Se clasifica y se asigna</span><span class="estado ruta">En ruta</span></div>
+              <span class="flujo-linea" aria-hidden="true"></span>
               <div class="flujo-nodo"><i></i><span>El equipo confirma el cierre</span><span class="estado pend">Pendiente</span></div>
             </div>
           </article>
@@ -340,11 +341,15 @@
 <section class="band b-verde" id="conversemos" aria-labelledby="t-conversemos">
   <div class="wrap sec">
     <div class="cierre" data-reveal>
-      <p class="ante">Siguiente paso</p>
-      <h2 class="h2" id="t-conversemos">Conversemos <em>1:1</em></h2>
-      <p>Hablamos tú y yo, sin intermediarios. Revisamos la operación, el alcance y el siguiente paso, con calma y con los datos sobre la mesa.</p>
-      <p class="meet-hora">Lunes a sábado, 11:00 a. m. a 9:00 p. m., hora de Venezuela · Domingos cerrado.</p>
-      <a class="btn" href="https://calendar.app.google/tJYMWpSdzHsZG8VPA" target="_blank" rel="noopener noreferrer">Agendar reunión con Aktham Ghanam <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+      <div class="cierre-copy">
+        <p class="ante">Siguiente paso</p>
+        <h2 class="h2" id="t-conversemos">Conversemos <em>1:1</em></h2>
+        <p>Hablamos tú y yo, sin intermediarios. Revisamos la operación, el alcance y el siguiente paso, con calma y con los datos sobre la mesa.</p>
+      </div>
+      <div class="cierre-accion">
+        <p class="meet-hora">Lunes a sábado, 11:00 a. m. a 9:00 p. m., hora de Venezuela · Domingos cerrado.</p>
+        <a class="btn" href="https://calendar.app.google/tJYMWpSdzHsZG8VPA" target="_blank" rel="noopener noreferrer">Agendar reunión con Aktham Ghanam <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+      </div>
     </div>
   </div>
 </section>

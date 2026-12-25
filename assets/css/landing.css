@@ -122,9 +122,9 @@ ul,ol{list-style:none}
 .prop{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.4rem,3.6vw,4rem);align-items:center}
 .prop-copy{display:grid;gap:.9rem}
 .prop-copy p{color:var(--tinta-2);font-size:clamp(1rem,1.15vw,1.08rem);line-height:1.55;max-width:34em}
-.comp{display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,28%);gap:12px;align-items:end}
-.comp-phone{border-radius:22px;overflow:hidden;border:1px solid rgba(9,9,9,.08);background:#111}
-.comp-phone img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.comp-phone{width:100%;max-width:185px;aspect-ratio:390/844;border-radius:22px;overflow:hidden;border:1px solid rgba(9,9,9,.08);background:#111;justify-self:end}
+.comp-phone img{width:100%;height:100%;object-fit:cover;object-position:top}
 
 .escena{position:relative;--p:0}
 .escena-casos{height:280svh}
@@ -132,7 +132,7 @@ ul,ol{list-style:none}
 .escena-pin{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden}
 .escena-pin .wrap{width:100%}
 .escena-top{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.1rem}
-.cuenta{font-family:var(--mono);font-size:.86rem;letter-spacing:.08em;color:var(--verde-claro)}
+.cuenta{font-family:var(--mono);font-size:.86rem;letter-spacing:.08em;color:var(--verde-claro);white-space:nowrap;flex-shrink:0}
 .b-papel .cuenta,.escena-papel .cuenta{color:var(--verde-bytes)}
 .barra{height:2px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:1.2rem}
 .escena-papel .barra,.b-papel .barra{background:rgba(9,9,9,.12)}
@@ -143,7 +143,7 @@ ul,ol{list-style:none}
 .pasos-nav button.activo,.casos-nav button.activo,.mod-nav button.activo{background:var(--cta);color:var(--cta-tinta);border-color:var(--cta)}
 
 .caso-vivo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1rem,3vw,2.4rem);align-items:center}
-.caso-pila{position:relative;min-height:min(52svh,420px)}
+.caso-pila{position:relative;aspect-ratio:16/10;min-height:0}
 .caso-slide{position:absolute;inset:0;opacity:0;transform:translate3d(0,18px,0) scale(.98);pointer-events:none}
 .caso-slide.activo{opacity:1;transform:translate3d(0,0,0) scale(1);pointer-events:auto}
 .caso-slide img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:18px}
@@ -196,11 +196,11 @@ ul,ol{list-style:none}
 .estado.ok{background:rgba(85,178,55,.2);color:#d7f5c8}
 .estado.sync{background:rgba(255,255,255,.08);color:#fff}
 .estado.pend{background:rgba(255,255,255,.06);color:rgba(255,255,255,.7)}
-.flujo{display:grid;gap:8px}
+.flujo{display:grid;gap:0;justify-items:stretch}
 .flujo-nodo{display:flex;align-items:center;gap:.7rem;background:#18181c;border-radius:12px;padding:10px 12px}
 .flujo-nodo i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.28);flex:none}
 .flujo-nodo.on i{background:var(--cta)}
-.flujo svg{width:100%;height:28px}
+.flujo-linea{display:block;width:1px;height:14px;margin:0 auto;background:#9BD67F}
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .roles div{background:#18181c;border-radius:12px;padding:12px}
 .roles small{display:block;font-family:var(--mono);font-size:.62rem;color:var(--verde-claro)}
@@ -224,9 +224,21 @@ ul,ol{list-style:none}
 .faq .resp{padding:0 0 1.3rem;color:var(--claro-2);font-size:clamp(.98rem,1.15vw,1.08rem);line-height:1.62;max-width:46em}
 .faq .resp a{border-bottom:1px solid currentColor}
 
-.cierre{display:grid;gap:1rem;justify-items:start;max-width:36em}
+.cierre{display:grid;gap:1rem;justify-items:start}
+.cierre-copy{display:grid;gap:1rem;justify-items:start;max-width:36em}
 .cierre p{color:rgba(255,255,255,.86)}
+.cierre-accion{display:grid;gap:.8rem;justify-items:start}
 .meet-hora{color:var(--verde-claro);font-family:var(--mono);font-size:.82rem}
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.2rem,2.4vw,2.4rem)}
+.paso{display:grid;gap:.55rem;align-content:start;padding:1.35rem 0 0;border-top:1px solid var(--linea)}
+.paso .mono{color:var(--verde-bytes)}
+.paso h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.1}
+.paso p{color:var(--tinta-2);font-size:.96rem;line-height:1.5;max-width:18em}
+@media (min-width:900px){
+  .cierre{grid-template-columns:1fr auto;align-items:end;gap:2.4rem}
+  .cierre-accion{justify-items:end;text-align:right}
+  .cierre-accion .btn{white-space:nowrap}
+}
 
 .pie{position:relative;background:var(--onix);color:#fff;overflow:hidden;padding-top:clamp(40px,4.6vw,72px)}
 .pie-pat{position:absolute;inset:0;background:url("/assets/brand/aktham-patron.svg") center/300px;opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000,transparent 62%);mask-image:linear-gradient(180deg,#000,transparent 62%);pointer-events:none}
@@ -261,16 +273,21 @@ ul,ol{list-style:none}
   .hero-phone{display:none}
   .escena-casos{height:240svh}
   .escena-proceso,.escena-excel,.escena-modulos{height:230svh}
-  .caso-pila{min-height:32svh}
   .pasos-vivo{grid-template-columns:minmax(0,1fr);gap:.7rem}
   .paso-vivo{opacity:1}
-  .comp{grid-template-columns:minmax(0,1fr) minmax(88px,30%)}
+  .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comp{grid-template-columns:minmax(0,1fr) auto}
+}
+@media (max-width:700px){
+  .comp-phone{max-width:155px}
 }
 @media (max-width:560px){
   .hero-copy{gap:.7rem}
   .lead{font-size:.98rem}
   .comp{grid-template-columns:minmax(0,1fr)}
-  .comp-phone{width:42%;justify-self:end}
+  .comp-phone{justify-self:end}
+  .pasos{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .paso p{max-width:none}
   .roles{grid-template-columns:minmax(0,1fr)}
   .prod-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
   .prod-kpis b{font-size:.82rem}
@@ -280,7 +297,7 @@ ul,ol{list-style:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .hero .ln>i,.hero-bg,.hero-desk,.hero-phone,[data-parallax],.caso-slide,.paso-vivo,.hoja-excel,.sistema-vivo{transform:none!important;opacity:1!important}
   .caso-slide,.mod-panel,.caso-copy article,.mod-copy article{position:relative;opacity:1;pointer-events:auto;display:grid}
-  .caso-pila{min-height:0;display:grid;gap:12px}
+  .caso-pila{min-height:0;aspect-ratio:auto;display:grid;gap:12px}
   .escena,.escena-casos,.escena-proceso,.escena-excel,.escena-modulos{height:auto}
   .escena-pin{position:relative;height:auto;overflow:visible;padding:48px 0}
   .sistema-vivo{opacity:1}
