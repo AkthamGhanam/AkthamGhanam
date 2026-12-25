@@ -27,7 +27,10 @@
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/montserrat-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/landing.css">
+<link rel="stylesheet" href="/assets/web-sec1/sec1.css">
+<link rel="stylesheet" href="/assets/web-sec1/pelusos/hero.css">
+<link rel="stylesheet" href="/assets/web-sec1/pistazie/hero.css">
+<link rel="stylesheet" href="/assets/web-sec1/bytes/hero.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -97,7 +100,7 @@
 </svg>
 <script>document.documentElement.classList.add("js")</script>
 
-<a class="salto" href="#casos">Saltar al contenido</a>
+<a class="salto" href="#apertura">Saltar al contenido</a>
 
 <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 <nav class="menu" id="menu" aria-label="Menú completo">
@@ -115,252 +118,130 @@
   </div>
 </nav>
 
-<header class="hero" id="inicio">
-  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
-  <div class="hero-vig" aria-hidden="true"></div>
-  <div class="top">
-    <div class="wrap">
-      <a class="brand" href="/" aria-label="Aktham Ghanam — Inicio">
-        <svg class="iso" viewBox="0 0 590 832" aria-hidden="true" focusable="false"><use href="#iso"/></svg>
-      </a>
-      <nav aria-label="Principal">
-        <a class="nl" href="/">Inicio</a>
-        <a class="nl" href="#casos">Casos</a>
-        <a class="nl" href="#dispositivos">Dispositivos</a>
-        <a class="nl" href="#proceso">Proceso</a>
-        <a class="btn" href="#conversemos">Conversemos</a>
-      </nav>
-    </div>
-  </div>
-  <div class="wrap hero-stage hero-breve">
-    <div class="hero-copy">
-      <p class="hero-kicker">Páginas web · Valencia, Venezuela</p>
-      <h1 class="hero-title">
-        <span class="ln"><i>Páginas web a medida,</i></span>
-        <span class="ln"><i>hechas para <em>tu negocio.</em></i></span>
-      </h1>
-      <p class="lead">Sitios rápidos y claros, con atención 1:1 desde Valencia.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#conversemos">Conversemos 1:1 <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-        <a class="btn linea" href="#casos">Ver casos reales</a>
-      </div>
-      <p class="hero-meta">Lunes a sábado, 11:00 a. m. a 9:00 p. m., hora de Venezuela · Domingos cerrado.</p>
-    </div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Aktham Ghanam — Inicio">
+      <svg class="iso" viewBox="0 0 590 832" aria-hidden="true" focusable="false"><use href="#iso"/></svg>
+    </a>
+    <nav aria-label="Principal">
+      <a class="nl" href="/#servicios">Servicios</a>
+      <a class="nl" href="/#bytes">Bytes</a>
+      <a class="nl" href="/#muestras">Muestras</a>
+      <a class="btn linea" href="/#contacto">Hablemos</a>
+    </nav>
   </div>
 </header>
 
 <main>
-<section class="escena escena-casos escena-oscura" id="casos" data-escena="casos" aria-labelledby="t-casos">
-  <div class="escena-pin">
-    <div class="wrap">
-      <div class="escena-top">
-        <div>
-          <p class="ante">Casos reales</p>
-          <h2 class="h2" id="t-casos">Entra a la primera sección <em>de cada sitio.</em></h2>
+<section class="apertura" id="apertura" aria-label="Apertura">
+  <h1 class="webs">WEB<span>S</span></h1>
+</section>
+
+<div class="fundido fundido-pelusos" aria-hidden="true"></div>
+
+<section class="sec-pelusos" id="pelusos" aria-labelledby="h1">
+  <svg class="liquid-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="typeMelt" x="-5%" y="-10%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".006 .015" numOctaves="1" seed="4" result="noise"/><feDisplacementMap id="typeDisplace" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <path id="sealPath" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/>
+      <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    </defs>
+  </svg>
+  <div class="stage" id="stage">
+    <div class="hero-photo" id="hphoto">
+      <picture>
+        <source media="(max-width:680px)" srcset="/assets/web-sec1/pelusos/hero-p.webp" width="900" height="1600">
+        <img src="/assets/web-sec1/pelusos/hero.webp" srcset="/assets/web-sec1/pelusos/hero-m.webp 1400w, /assets/web-sec1/pelusos/hero.webp 2400w" sizes="100vw" alt="Una porción de pizza de Peluso's levantada con hilos largos de queso" width="2400" height="1340" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="steam" id="steam" aria-hidden="true"><i style="left:8%;--t:6.5s;--d:0s;--x:-24px"></i><i style="left:30%;--t:7s;--d:1.6s;--x:18px"></i><i style="left:52%;--t:6s;--d:3.1s;--x:-12px"></i><i style="left:20%;--t:7.5s;--d:4.2s;--x:26px"></i><i style="left:44%;--t:6.8s;--d:5.4s;--x:-30px"></i></div>
+    <div class="hero-shade" id="hshade" aria-hidden="true"></div>
+    <div class="hero-copy" id="hcopy">
+      <h1 id="h1" aria-label="La más pelusa."><span aria-hidden="true">La más</span><span class="stroke" aria-hidden="true">pelusa.</span></h1>
+      <p>Borde relleno de queso, mozzarella en todas y unos hilos que no se rompen. Levántala y compruébalo.</p>
+      <div class="actions"><a class="btn" href="https://akthamghanam.github.io/pelusos/" target="_blank" rel="noopener noreferrer">Arma tu pizza <svg class="ic" aria-hidden="true"><use href="#i-ne"/></svg></a><a class="tlink" href="https://akthamghanam.github.io/pelusos/" target="_blank" rel="noopener noreferrer">Ver el menú <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a></div>
+    </div>
+    <div class="hero-note" aria-hidden="true">¡Levántala<br>despacio!<svg viewBox="0 0 82 64"><path d="M74 4C70 26 52 44 14 50"/><path d="M26 38L12 50l16 8"/></svg></div>
+    <div class="seal" aria-hidden="true"><div class="disc"></div><svg viewBox="0 0 150 150"><text><textPath href="#sealPath">✦ BORDE RELLENO ✦ SOMOS OTRO NIVEL </textPath></text></svg><b>Pizza<br>party<br>$10,99</b></div>
+    <div class="hero-bottom"><a href="https://akthamghanam.github.io/pelusos/" target="_blank" rel="noopener noreferrer">Desliza despacio <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a><span>San Diego y El Viñedo, Valencia · todos los días desde las 11:00</span></div>
+    <svg class="liquid-svg" id="liquidSvg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true" hidden>
+      <defs>
+        <pattern id="cheeseTex" patternUnits="userSpaceOnUse" width="2200" height="1320"><image href="/assets/web-sec1/pelusos/queso.jpg" x="-80" y="-100" width="2200" height="1320" preserveAspectRatio="xMidYMid slice"/></pattern>
+        <filter id="liquidGoo" x="-15%" y="-30%" width="130%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter>
+        <filter id="liquidRelief" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="soft"/><feOffset in="soft" dy="16" result="lower"/><feComposite in="lower" in2="SourceAlpha" operator="out" result="shadow"/><feFlood flood-color="#713500" flood-opacity=".33"/><feComposite in2="shadow" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g filter="url(#liquidRelief)"><g filter="url(#liquidGoo)"><path id="liquidBody" fill="url(#cheeseTex)"/><g id="liquidDrops" fill="url(#cheeseTex)"></g></g><path id="liquidEdge" fill="none" stroke="#fff2aa" stroke-opacity=".36" stroke-width="7" stroke-linecap="round"/></g>
+    </svg>
+    <div class="cin-title" id="cin" aria-hidden="true">
+      <h2>Aquí el queso<br><span class="stroke">no se corta.</span></h2>
+      <span class="brush">Se estira. Y se estira.</span>
+    </div>
+    <div class="bridge" id="bridge" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="fundido fundido-pistazie" aria-hidden="true"></div>
+
+<section class="sec-pistazie" id="pistazie" aria-label="Pistazie">
+  <div class="hero-floats" aria-hidden="true">
+    <figure class="fl fl-1" data-d="1.2"><img src="/assets/web-sec1/pistazie/w-iced.webp" alt=""></figure>
+    <figure class="fl fl-2" data-d="-.8"><img src="/assets/web-sec1/pistazie/f-6.webp" alt=""></figure>
+    <figure class="fl fl-3" data-d=".7"><img src="/assets/web-sec1/pistazie/p-3.webp" alt=""></figure>
+    <figure class="fl fl-4" data-d="-1.4"><img src="/assets/web-sec1/pistazie/w-spicy.webp" alt=""></figure>
+    <figure class="fl fl-5" data-d="1"><img src="/assets/web-sec1/pistazie/p-12.webp" alt=""></figure>
+  </div>
+  <div class="hero-in">
+    <svg class="script" viewBox="0 0 600 190" role="img" aria-label="Pistazie">
+      <text x="300" y="140" text-anchor="middle">Pistazie</text>
+    </svg>
+    <h2 class="neon" aria-label="We serve art.">
+      <span class="tube t1" aria-hidden="true">WE</span>
+      <span class="tube t2" aria-hidden="true">SERVE</span>
+      <span class="tube t3 blue" aria-hidden="true">ART.</span>
+    </h2>
+    <p class="hero-sub">Waffles, crêpes, café y cocina de calle con estilo. Valencia, desde 2017.</p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</section>
+
+<div class="fundido fundido-bytes" aria-hidden="true"></div>
+
+<section class="sec-bytes" id="bytes" aria-labelledby="hero-title">
+  <svg class="sprite" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+  <div class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-grid"></div>
+      <div class="hero-halo"></div>
+      <canvas class="hero-canvas" id="hero-canvas"></canvas>
+    </div>
+    <div class="hero-inner container">
+      <div class="hero-copy">
+        <p class="eyebrow hero-fade d0">Ingeniería de software e inteligencia artificial</p>
+        <h2 class="hero-title" id="hero-title">
+          <span class="line"><span class="d1">La nueva</span></span>
+          <span class="line"><span class="d2">realidad</span></span>
+          <span class="line"><span class="d3 grad">de la IA.</span></span>
+        </h2>
+        <p class="hero-lead hero-fade d4">En Bytes Technology diseñamos y construimos sitios web, sistemas a medida e inteligencia artificial propia para que tu empresa opere a otro nivel.</p>
+        <div class="hero-cta hero-fade d5">
+          <a class="btn btn-light" href="https://akthamghanam.github.io/Bytes/" target="_blank" rel="noopener noreferrer">Cuéntanos tu proyecto <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://akthamghanam.github.io/Bytes/ana.html" target="_blank" rel="noopener noreferrer">Conoce a ANA</a>
         </div>
-        <p class="cuenta" data-cuenta>01 / 03</p>
       </div>
-      <div class="barra" aria-hidden="true"><i data-barra></i></div>
-      <div class="casos-nav" role="tablist" aria-label="Casos reales">
-        <button type="button" data-paso role="tab" aria-selected="true">01 Peluso's</button>
-        <button type="button" data-paso role="tab" aria-selected="false">02 Pistazie</button>
-        <button type="button" data-paso role="tab" aria-selected="false">03 Bytes</button>
-      </div>
-      <div class="caso-vivo">
-        <div class="caso-copy">
-          <article data-vivo="0" class="activo">
-            <p class="mono">01 · Producto</p>
-            <h3>Peluso's Pizzería</h3>
-            <p>La primera sección pone el producto al centro y deja el pedido a un paso.</p>
-            <a class="flecha" href="https://akthamghanam.github.io/clientes/pelusos/" target="_blank" rel="noopener noreferrer"><span>Ver el sitio de Peluso's</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-          </article>
-          <article data-vivo="1">
-            <p class="mono">02 · Hospitalidad</p>
-            <h3>Pistazie</h3>
-            <p>La primera sección abre con la voz de la casa y el camino para pedir.</p>
-            <a class="flecha" href="https://akthamghanam.github.io/clientes/pistazie/" target="_blank" rel="noopener noreferrer"><span>Ver el sitio de Pistazie</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-          </article>
-          <article data-vivo="2">
-            <p class="mono">03 · Empresa</p>
-            <h3>Bytes Technology</h3>
-            <p>La primera sección presenta la empresa y la entrada para conversar.</p>
-            <a class="flecha" href="https://akthamghanam.github.io/Bytes/" target="_blank" rel="noopener noreferrer"><span>Ver el sitio de Bytes Technology</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-          </article>
-        </div>
-        <div class="caso-pila">
-          <figure class="caso-slide activo" data-vivo="0">
-            <img src="/assets/img/casos/pelusos.webp" srcset="/assets/img/casos/pelusos-720.webp 720w, /assets/img/casos/pelusos-960.webp 960w, /assets/img/casos/pelusos.webp 1440w" sizes="(max-width:900px) 92vw, 62vw" width="1440" height="900" alt="Primera sección del sitio de Peluso's Pizzería, con el titular «La más pelusa» completo" fetchpriority="high">
-          </figure>
-          <figure class="caso-slide" data-vivo="1">
-            <img src="/assets/img/casos/pistazie.webp" srcset="/assets/img/casos/pistazie-720.webp 720w, /assets/img/casos/pistazie-960.webp 960w, /assets/img/casos/pistazie.webp 1440w" sizes="(max-width:900px) 92vw, 62vw" width="1440" height="900" alt="Primera sección del sitio de Pistazie, con el letrero de neón y el logotipo" loading="lazy">
-          </figure>
-          <figure class="caso-slide" data-vivo="2">
-            <img src="/assets/img/casos/bytes.webp" srcset="/assets/img/casos/bytes-720.webp 720w, /assets/img/casos/bytes-960.webp 960w, /assets/img/casos/bytes.webp 1440w" sizes="(max-width:900px) 92vw, 62vw" width="1440" height="900" alt="Primera sección del sitio de Bytes Technology, con el titular «La nueva realidad de la IA»" loading="lazy">
-          </figure>
-        </div>
-      </div>
+    </div>
+    <div class="hero-foot container hero-fade d6">
+      <p class="mono">Est. 2024 <i></i> Colombia — Venezuela</p>
     </div>
   </div>
 </section>
 
-<section class="escena escena-dispositivos escena-oscura" id="dispositivos" data-escena="dispositivos" aria-labelledby="t-dispositivos">
-  <div class="escena-pin">
-    <div class="wrap">
-      <div class="escena-top">
-        <div>
-          <p class="ante">Todos los dispositivos</p>
-          <h2 class="h2" id="t-dispositivos">La misma web, <em>en cada pantalla.</em></h2>
-        </div>
-        <p class="cuenta" data-cuenta>01 / 04</p>
-      </div>
-      <div class="disp-escena">
-        <div class="dispositivos">
-          <figure class="disp disp-pc" data-disp="0">
-            <img src="/assets/img/casos/pelusos.webp" srcset="/assets/img/casos/pelusos-720.webp 720w, /assets/img/casos/pelusos.webp 1440w" sizes="(max-width:900px) 70vw, 42vw" width="1440" height="900" alt="Peluso's Pizzería en una pantalla de PC" loading="lazy">
-          </figure>
-          <figure class="disp disp-tablet" data-disp="1">
-            <img src="/assets/img/casos/pelusos-768.webp" width="768" height="1024" alt="Peluso's Pizzería en una tablet" loading="lazy">
-          </figure>
-          <figure class="disp disp-phone" data-disp="2">
-            <img src="/assets/img/casos/pelusos-390.webp" width="390" height="844" alt="Peluso's Pizzería en un teléfono" loading="lazy">
-          </figure>
-          <figure class="disp disp-watch" data-disp="3">
-            <img src="/assets/img/casos/pelusos-390.webp" width="390" height="844" alt="Peluso's Pizzería en un reloj" loading="lazy">
-          </figure>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="escena escena-proceso escena-papel b-papel" id="proceso" data-escena="proceso" aria-labelledby="t-proceso">
-  <div class="escena-pin">
-    <div class="wrap">
-      <div class="escena-top">
-        <div>
-          <p class="ante">Proceso</p>
-          <h2 class="h2" id="t-proceso">Cuatro pasos, <em>sin rodeos.</em></h2>
-        </div>
-        <p class="cuenta" data-cuenta>01 / 04</p>
-      </div>
-      <div class="proceso-curva">
-        <svg class="curva" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
-          <path class="curva-base" d="M20 96 C 160 18, 280 128, 420 70 S 700 18, 820 78 S 940 120, 980 52"/>
-          <path class="curva-trazo" data-trazo d="M20 96 C 160 18, 280 128, 420 70 S 700 18, 820 78 S 940 120, 980 52"/>
-        </svg>
-        <div class="pasos-curva">
-          <article class="paso-curva activo" data-vivo="0" data-paso>
-            <span class="mono">01</span>
-            <h3>Escucho</h3>
-            <p>Oferta, público y la acción que debe ocurrir al entrar.</p>
-          </article>
-          <article class="paso-curva" data-vivo="1" data-paso>
-            <span class="mono">02</span>
-            <h3>Diseño</h3>
-            <p>Estructura, tono y lectura en escritorio y teléfono.</p>
-          </article>
-          <article class="paso-curva" data-vivo="2" data-paso>
-            <span class="mono">03</span>
-            <h3>Construyo</h3>
-            <p>Carga rápida, textos claros y contacto visible.</p>
-          </article>
-          <article class="paso-curva" data-vivo="3" data-paso>
-            <span class="mono">04</span>
-            <h3>Acompaño</h3>
-            <p>Publicamos, revisamos y dejamos el sitio listo.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band b-onix" id="preguntas" aria-labelledby="t-preguntas">
-  <div class="wrap sec">
-    <div class="sec-head" data-reveal>
-      <p class="ante">Preguntas</p>
-      <h2 class="h2" id="t-preguntas">Lo que suelen preguntarme <em>antes de empezar.</em></h2>
-    </div>
-    <div class="faqs">
-      <div class="faq abierta">
-        <h3 class="faq-h"><button type="button" class="faq-btn" id="faq-btn-1" aria-expanded="true" aria-controls="faq-panel-1"><span class="faq-q">¿Qué incluye una página web a medida?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
-        <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1"><div class="faq-panel-in"><div class="resp">Incluye la estructura, el diseño y el desarrollo del sitio según cómo vende y atiende tu negocio. Trabajo la claridad del mensaje, la velocidad de carga y el camino para que la persona sepa qué hacer después. No parto de una plantilla genérica: cada página se arma sobre tu oferta real.</div></div></div>
-      </div>
-      <div class="faq">
-        <h3 class="faq-h"><button type="button" class="faq-btn" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2"><span class="faq-q">¿Cuánto tarda una página web a medida?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
-        <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2"><div class="faq-panel-in"><div class="resp">El plazo depende del alcance: una página de presentación no pide lo mismo que un sitio con varias secciones, carta o reservas. En la primera conversación 1:1 revisamos el objetivo, el contenido disponible y te doy un calendario concreto antes de empezar.</div></div></div>
-      </div>
-      <div class="faq">
-        <h3 class="faq-h"><button type="button" class="faq-btn" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3"><span class="faq-q">¿Atiendes solo en Valencia o también en remoto?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
-        <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3"><div class="faq-panel-in"><div class="resp">Soy de San Diego, Valencia, Venezuela, y trabajo con clientes de todo el mundo. Atiendo en remoto a nivel global y también de forma presencial en Valencia y San Diego. El horario es de lunes a sábado, de 11:00 a. m. a 9:00 p. m., hora de Venezuela. Domingos cerrado.</div></div></div>
-      </div>
-      <div class="faq">
-        <h3 class="faq-h"><button type="button" class="faq-btn" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4"><span class="faq-q">¿Cómo agendamos la primera conversación?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
-        <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4"><div class="faq-panel-in"><div class="resp">Puedes agendar una reunión 1:1 en Google Meet desde <a href="https://calendar.app.google/tJYMWpSdzHsZG8VPA" target="_blank" rel="noopener noreferrer">Agendar reunión con Aktham Ghanam</a>. En esa llamada revisamos el proyecto, el alcance y el siguiente paso. También puedes escribir a ghanamaktham@gmail.com.</div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band b-verde" id="conversemos" aria-labelledby="t-conversemos">
-  <div class="wrap sec">
-    <div class="cierre" data-reveal>
-      <div class="cierre-copy">
-        <p class="ante">Siguiente paso</p>
-        <h2 class="h2" id="t-conversemos">Conversemos <em>1:1</em></h2>
-        <p>Hablamos tú y yo, sin intermediarios. Revisamos el proyecto, el alcance y el siguiente paso, con calma y con los datos sobre la mesa.</p>
-      </div>
-      <div class="cierre-accion">
-        <p class="meet-hora">Lunes a sábado, 11:00 a. m. a 9:00 p. m., hora de Venezuela · Domingos cerrado.</p>
-        <a class="btn" href="https://calendar.app.google/tJYMWpSdzHsZG8VPA" target="_blank" rel="noopener noreferrer">Agendar reunión con Aktham Ghanam <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="cierre" id="cierre" aria-hidden="true"></div>
 </main>
 
-<footer class="pie" id="pie">
-  <div class="pie-pat" aria-hidden="true"></div>
-  <div class="wrap pie-in">
-    <div class="pie-top">
-      <div>
-        <p class="pie-frase">Gracias por llegar hasta aquí. <em>Sigamos la conversación.</em></p>
-        <p class="pie-sub">Páginas web y sistemas para empresas. Desde Valencia, Venezuela.</p>
-      </div>
-      <div class="pie-contacto">
-        <span class="mono">Escríbeme</span>
-        <a class="pie-correo" href="mailto:ghanamaktham@gmail.com" id="pieCorreo">ghanamaktham@gmail.com</a>
-        <a class="btn" href="/#contacto">Ir al formulario <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-      </div>
-    </div>
-
-    <h3 class="mono pie-rot">Mis redes</h3>
-    <ul class="redes" id="pieRedes">
-      <li><a class="red" href="https://github.com/AkthamGhanam" target="_blank" rel="noopener noreferrer"><b>GitHub</b></a></li>
-      <li><a class="red" href="https://www.youtube.com/@AkthamGhanam" target="_blank" rel="noopener noreferrer"><b>YouTube</b></a></li>
-      <li><a class="red" href="https://www.instagram.com/aktham.abel/" target="_blank" rel="noopener noreferrer"><b>Instagram</b></a></li>
-      <li><a class="red" href="https://x.com/AkthamGhanam" target="_blank" rel="noopener noreferrer"><b>X</b></a></li>
-      <li><a class="red" href="https://www.facebook.com/aktham.ghanam.2025/" target="_blank" rel="noopener noreferrer"><b>Facebook</b></a></li>
-    </ul>
-
-    <p class="pie-nombre" id="pieNombre" aria-hidden="true"><span class="hueco">Aktham Ghanam</span><span class="lleno" id="pieLleno">Aktham Ghanam</span></p>
-
-    <div class="pie-base">
-      <a class="brand" href="#inicio"><svg class="iso" viewBox="0 0 590 832" role="img" aria-label="Isotipo AKTHAM"><use href="#iso"/></svg><span>© 2026 Aktham Ghanam</span></a>
-      <nav aria-label="Secciones">
-        <a href="/#servicios">Servicios</a>
-        <a href="/paginas-web-valencia-venezuela/">Páginas web</a>
-        <a href="/sistemas-a-la-medida/">Sistemas a la medida</a>
-        <a href="/#bytes">Bytes Technology</a>
-        <a href="/#muestras">Muestras</a>
-        <a href="/#proceso">Proceso</a>
-        <a href="/#contacto">Hablemos</a>
-      </nav>
-      <a class="arriba" href="#inicio">Volver arriba <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"/></svg></a>
-    </div>
-  </div>
-</footer>
-
-<script src="/assets/js/landing.js" defer></script>
+<script src="/assets/web-sec1/sec1.js" defer></script>
+<script src="/assets/web-sec1/pelusos/hero.js" defer></script>
+<script src="/assets/web-sec1/pistazie/hero.js" defer></script>
+<script type="module" src="/assets/web-sec1/bytes/hero.js"></script>
 </body>
 </html>

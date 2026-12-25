@@ -1,0 +1,77 @@
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/plus-jakarta-sans-latin-normal-400.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400 600;font-display:swap;src:url("/assets/fonts/montserrat-latin-normal-400.woff2") format("woff2")}
+
+:root{
+  --onix:#090909;--cta:#55B237;--cta-tinta:#090909;--grafito:#2A2A2D;--verde:#509E2F;--verde-claro:#9BD67F;--verde-bytes:#19510A;
+  --claro-2:rgba(255,255,255,.66);--linea-osc:rgba(255,255,255,.16);
+  --serif:"Plus Jakarta Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --sans:"Montserrat","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --gut:clamp(16px,4.2vw,72px);
+  --suave:cubic-bezier(.22,1,.36,1);--ease:cubic-bezier(.76,0,.24,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-width:none;background:var(--onix)}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--onix);color:#fff;font-family:var(--sans);overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--cta);outline-offset:4px}
+.wrap{padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px));max-width:1560px;margin-inline:auto}
+.iso{fill:#FFFFFF}
+.salto{position:fixed;left:12px;top:12px;z-index:120;background:#fff;color:var(--onix);padding:.8em 1.2em;border-radius:99px;font-weight:600;transform:translateY(-220%)}
+.salto:focus{transform:none}
+
+.top{position:fixed;inset:0 0 auto;z-index:40;padding-top:clamp(18px,2.6vw,34px);pointer-events:none}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;pointer-events:auto}
+.brand{display:flex;align-items:center;color:#FFFFFF;min-width:44px;min-height:44px;justify-content:center}
+.top .brand svg{width:27px;height:38.06px}
+.top nav{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.4rem);font-size:.95rem}
+.top nav a.nl{position:relative;padding:.5em .2em;display:inline-flex;align-items:center;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.8em;border-radius:99px;padding:1.05em 1.7em;min-height:44px;font-weight:600;font-size:.95rem;line-height:1.1;background:var(--cta);color:var(--cta-tinta)}
+.btn svg{width:1.5em;height:.7em;fill:none;stroke:currentColor;stroke-width:1.4}
+.btn.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.top nav .btn{padding:.8em 1.4em;font-size:.9rem}
+
+.burger{position:fixed;z-index:60;top:calc(clamp(14px,2vw,26px) + env(safe-area-inset-top,0px));right:calc(max(var(--gut),env(safe-area-inset-right,0px)) - 6px);width:52px;height:52px;border-radius:16px;background:var(--grafito);display:none;place-items:center;transition:background .35s,border-radius .45s var(--suave)}
+.burger:hover,.burger.on{background:var(--verde-bytes);border-radius:50%}
+.burger i{position:absolute;width:36%;height:1.5px;background:#fff;transition:transform .45s var(--suave)}
+.burger i:first-child{transform:translateY(-4px)}
+.burger i:last-child{transform:translateY(4px)}
+.burger.on i:first-child{transform:rotate(45deg)}
+.burger.on i:last-child{transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:50;background:var(--onix) url("/assets/brand/aktham-patron.svg") center/300px;color:#fff;visibility:hidden;--cx:90%;--cy:6%;clip-path:circle(0px at var(--cx) var(--cy));transition:clip-path .7s var(--ease),visibility 0s .7s;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;overflow-y:auto;overscroll-behavior:contain;padding:calc(clamp(84px,12svh,130px) + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) calc(clamp(24px,4svh,48px) + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px))}
+.menu.abierto{visibility:visible;clip-path:circle(150vmax at var(--cx) var(--cy));transition:clip-path 1s var(--ease),visibility 0s}
+.menu::before{content:"";position:absolute;inset:0;background:rgba(11,11,12,.86);pointer-events:none}
+.menu>*{position:relative}
+.menu ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-auto-columns:minmax(0,1fr);gap:.1em clamp(1.5rem,6vw,7rem);max-width:1240px}
+.menu li{overflow:hidden}
+.menu li a{font-family:var(--serif);font-size:clamp(1.7rem,3.3vw,3.1rem);line-height:1.32;display:inline-block;white-space:nowrap;transform:translateY(115%);transition:transform .5s var(--suave),color .3s}
+.menu.abierto li a{transform:none;transition:transform .9s var(--suave) calc(.26s + var(--n,0) * .045s),color .3s}
+.menu li a:hover,.menu li a:focus-visible{color:var(--verde)}
+.menu-pie{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;border-top:1px solid var(--linea-osc);padding-top:1.4rem;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s}
+.menu.abierto .menu-pie{opacity:1;transform:none;transition:opacity .7s .6s,transform .7s var(--suave) .6s}
+.menu-pie span{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--claro-2)}
+.sin-scroll{overflow:hidden}
+
+.apertura{min-height:100svh;display:grid;place-items:center;background:var(--onix);padding:96px var(--gut) 48px}
+.webs{font-family:var(--serif);font-weight:600;font-size:clamp(5.4rem,22vw,16rem);line-height:.82;letter-spacing:-.06em;color:var(--cta);text-align:center}
+.webs span{color:var(--verde-claro)}
+
+.fundido{height:28svh;pointer-events:none}
+.fundido-pelusos{background:linear-gradient(180deg,#090909 0%,#0b0b0b 100%)}
+.fundido-pistazie{background:linear-gradient(180deg,#ffc93c 0%,#0d0d0d 100%)}
+.fundido-bytes{background:linear-gradient(180deg,#0d0d0d 0%,#050706 100%)}
+.cierre{min-height:100svh;background:linear-gradient(180deg,#050706 0%,#090909 38%,#090909 100%)}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .burger{display:grid}
+  .menu ul{grid-auto-flow:row;grid-template-rows:none}
+  .menu li a{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
