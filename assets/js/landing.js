@@ -132,8 +132,19 @@
         sistema: qs("[data-sistema]", el),
         fondo: qs("[data-capa-fondo]", el),
         frente: qs("[data-capa-frente]", el),
+        slides: qsa(".caso-slide", el),
+        disps: qsa("[data-disp]", el),
+        trazo: qs("[data-trazo]", el),
+        largo: 0,
         indice: -1
       };
+    });
+    cache.escenas.forEach(function (escena) {
+      if (escena.trazo && escena.trazo.getTotalLength) {
+        escena.largo = escena.trazo.getTotalLength();
+        escena.trazo.style.strokeDasharray = String(escena.largo);
+        escena.trazo.style.strokeDashoffset = String(escena.largo);
+      }
     });
   }
 
@@ -165,10 +176,17 @@
     var fondo = qs("#heroBg");
     var capaA = qs("[data-parallax='a']");
     var capaB = qs("[data-parallax='b']");
+    var planeta = qs("[data-planeta]");
+    var hero = qs(".hero");
+    if (hero) hero.classList.toggle("fuera", y > cache.heroH + 40);
     if (!reducido) {
       if (fondo) fondo.style.transform = "translate3d(0," + (heroP * 28).toFixed(2) + "px,0)";
       if (capaA) capaA.style.transform = "translate3d(0," + (heroP * 18).toFixed(2) + "px,0) scale(" + (1 - heroP * 0.04).toFixed(3) + ")";
       if (capaB) capaB.style.transform = "translate3d(0," + (heroP * -14).toFixed(2) + "px,0)";
+      if (planeta) {
+        planeta.style.transform = "translate3d(0," + (heroP * -24).toFixed(2) + "px,0) scale(" + (1 + heroP * 0.42).toFixed(3) + ")";
+        planeta.style.opacity = String(1 - heroP * 0.15);
+      }
     }
 
     cache.escenas.forEach(function (escena) {
@@ -183,8 +201,36 @@
         escena.excel.style.transform = "translate3d(" + (-p * 28).toFixed(2) + "px,0,0) scale(" + (1 - p * 0.06).toFixed(3) + ")";
       }
       if (escena.sistema) {
-        escena.sistema.style.opacity = String(p);
+        escena.sistema.style.opacity = "1";
         escena.sistema.style.transform = "translate3d(" + ((1 - p) * 28).toFixed(2) + "px,0,0) scale(" + (0.94 + p * 0.06).toFixed(3) + ")";
+      }
+      if (escena.tipo === "casos" && escena.slides.length) {
+        var ultimo = escena.slides.length - 1;
+        var t = p * ultimo;
+        var base = Math.min(ultimo, Math.floor(t));
+        var frac = t - base;
+        escena.slides.forEach(function (slide, n) {
+          var op = 0;
+          var sc = 1.08;
+          if (n === base) { op = 1 - frac; sc = 1 + frac * 0.16; }
+          else if (n === base + 1) { op = frac; sc = 1.12 - frac * 0.12; }
+          slide.style.opacity = op.toFixed(3);
+          slide.style.transform = "translate3d(0,0,0) scale(" + sc.toFixed(3) + ")";
+        });
+      }
+      if (escena.tipo === "dispositivos") {
+        escena.disps.forEach(function (disp, n) {
+          var local = clamp(p * 4 - n, 0, 1);
+          disp.style.transform = "translate3d(0," + ((1 - local) * 18).toFixed(2) + "px,0) scale(" + (0.94 + local * 0.06).toFixed(3) + ")";
+          disp.style.opacity = "1";
+        });
+        if (escena.cuenta) {
+          var paso = Math.min(3, Math.floor(p * 4));
+          escena.cuenta.textContent = String(paso + 1).padStart(2, "0") + " / 04";
+        }
+      }
+      if (escena.trazo && escena.largo) {
+        escena.trazo.style.strokeDashoffset = String(escena.largo * (1 - p));
       }
       var n = escena.items.length || escena.vivos.length;
       if (n) activar(escena, Math.min(n - 1, Math.floor(p * n)));

@@ -101,17 +101,16 @@
 <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 <nav class="menu" id="menu" aria-label="Menú completo">
   <ul>
-    <li><a href="/">Inicio</a></li>
-    <li><a href="#comparativa">Comparativa</a></li>
-    <li><a href="#sistemas">Qué construyo</a></li>
-    <li><a href="#proceso">Proceso</a></li>
-    <li><a href="#preguntas">Preguntas</a></li>
-    <li><a href="/paginas-web-valencia-venezuela/">Páginas web</a></li>
-    <li><a href="#conversemos">Conversemos</a></li>
+    <li><a href="/" style="--n:0">Inicio</a></li>
+    <li><a href="/#servicios" style="--n:1">Servicios</a></li>
+    <li><a href="/#bytes" style="--n:2">Bytes Technology</a></li>
+    <li><a href="/#muestras" style="--n:3">Muestras</a></li>
+    <li><a href="/#proceso" style="--n:4">Proceso</a></li>
+    <li><a href="/#contacto" style="--n:5">Hablemos</a></li>
   </ul>
   <div class="menu-pie">
-    <span>Sistemas a la medida, con atención 1:1.</span>
-    <a class="btn" href="#conversemos">Conversemos <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+    <span>Páginas web y sistemas para empresas.</span>
+    <a class="btn" href="/#contacto">Hablemos <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
   </div>
 </nav>
 
@@ -125,8 +124,8 @@
       </a>
       <nav aria-label="Principal">
         <a class="nl" href="/">Inicio</a>
-        <a class="nl" href="#sistemas">Sistemas</a>
-        <a class="nl" href="#proceso">Proceso</a>
+        <a class="nl" href="#comparativa">Automatización</a>
+        <a class="nl" href="#digital">Sistema</a>
         <a class="nl" href="/paginas-web-valencia-venezuela/">Páginas web</a>
         <a class="btn" href="#conversemos">Conversemos</a>
       </nav>
@@ -143,25 +142,32 @@
       <p class="hero-micro">Dirección 1:1 conmigo · Escala empresarial con Bytes Technology.</p>
       <div class="hero-actions">
         <a class="btn" href="#conversemos">Conversemos 1:1 <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
-        <a class="btn linea" href="#sistemas">Ver qué construyo</a>
+        <a class="btn linea" href="#comparativa">Ver la automatización</a>
       </div>
       <p class="hero-meta">Lunes a sábado, 11:00 a. m. a 9:00 p. m., hora de Venezuela · Domingos cerrado.</p>
     </div>
     <div class="hero-visual">
-      <article class="prod" data-parallax="a">
-        <div class="prod-top"><span class="prod-tag">MUESTRA DE INTERFAZ</span><span class="mono">Operación</span></div>
-        <p class="prod-title">Control del día</p>
-        <div class="prod-kpis">
-          <div><small>Entrada</small><b>En ruta</b></div>
-          <div><small>Revisión</small><b>Pendiente</b></div>
-          <div><small>Cierre</small><b>Validado</b></div>
-        </div>
-        <div class="prod-lista">
-          <div class="prod-fila"><span>Pedido interno</span><span class="estado ruta">En ruta</span></div>
-          <div class="prod-fila"><span>Inventario</span><span class="estado sync">Sincronizado</span></div>
-          <div class="prod-fila"><span>Aprobación</span><span class="estado pend">Pendiente</span></div>
-        </div>
-      </article>
+      <div class="planeta-caja" data-planeta aria-hidden="true">
+        <svg class="planeta" viewBox="0 0 400 400">
+          <g class="orbita">
+            <ellipse cx="200" cy="200" rx="168" ry="62" fill="none" stroke="#9BD67F" stroke-opacity=".55" stroke-width="1"/>
+            <ellipse cx="200" cy="200" rx="148" ry="148" fill="none" stroke="#55B237" stroke-opacity=".28" stroke-width="1"/>
+            <path d="M42 200h28M330 200h28M200 42v28M200 330v28" stroke="#9BD67F" stroke-width="1"/>
+            <circle cx="368" cy="200" r="3.5" fill="#55B237"/>
+            <circle cx="200" cy="52" r="2.5" fill="#9BD67F"/>
+          </g>
+          <g class="orbita b">
+            <ellipse cx="200" cy="200" rx="118" ry="176" fill="none" stroke="#9BD67F" stroke-opacity=".35" stroke-width="1" transform="rotate(28 200 200)"/>
+            <circle cx="86" cy="148" r="2.5" fill="#55B237"/>
+          </g>
+          <g class="nucleo">
+            <circle cx="200" cy="200" r="78" fill="#101012" stroke="#55B237" stroke-width="1.4"/>
+            <circle cx="200" cy="200" r="52" fill="none" stroke="#9BD67F" stroke-opacity=".7"/>
+            <path d="M148 200h104M200 148v104" stroke="#55B237" stroke-opacity=".8"/>
+            <circle cx="200" cy="200" r="8" fill="#55B237"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </div>
 </header>
@@ -172,142 +178,77 @@
     <div class="wrap">
       <div class="escena-top">
         <div>
-          <p class="ante">Comparativa</p>
-          <h2 class="h2" id="t-comparativa">Del Excel suelto al sistema <em>vivo.</em></h2>
+          <p class="ante">Automatización</p>
+          <h2 class="h2" id="t-comparativa">Del Excel suelto a un bot <em>que cierra el trabajo.</em></h2>
         </div>
-        <p class="cuenta" data-cuenta>01 / 02</p>
+        <p class="cuenta" data-cuenta>01 / 03</p>
       </div>
       <div class="barra" aria-hidden="true"><i data-barra></i></div>
-      <div class="excel-escena">
+      <div class="auto-escena">
         <article class="hoja-excel" data-excel>
           <p class="mono">Antes</p>
           <h3>Excel y herramientas sueltas</h3>
-          <div class="excel-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        </article>
-        <article class="prod sistema-vivo" data-sistema>
-          <div class="prod-top"><span class="prod-tag">MUESTRA DE INTERFAZ</span><span class="estado ok">Validado</span></div>
-          <h3>Un sistema a la medida</h3>
-          <div class="prod-lista">
-            <div class="prod-fila"><span>Operación en un solo lugar</span><span class="estado sync">Sincronizado</span></div>
-            <div class="prod-fila"><span>Roles y permisos</span><span class="estado ok">Validado</span></div>
-            <div class="prod-fila"><span>Seguimiento del flujo</span><span class="estado ruta">En ruta</span></div>
+          <div class="excel-grid" aria-hidden="true"><span class="celda"></span><span class="celda"></span><span class="celda"></span><span class="celda"></span><span class="celda"></span><span class="celda"></span><span class="celda"></span><span class="celda"></span><span class="celda"></span><span class="celda"></span><span class="celda"></span><span class="celda"></span></div>
+          <div class="prod-lista excel-notas">
+            <div class="prod-fila"><span>Entrada sin clasificar</span><span class="estado pend">Pendiente</span></div>
+            <div class="prod-fila"><span>Regla anotada a mano</span><span class="estado pend">Pendiente</span></div>
           </div>
+        </article>
+        <article class="prod bot" data-sistema>
+          <div class="bot-cabeza"><span class="prod-tag">MUESTRA DE INTERFAZ</span><span class="estado ruta">En ruta</span></div>
+          <p class="prod-title">Bot de operación</p>
+          <div class="bot-paso activo" data-vivo="0"><span>Clasifica la entrada</span><span class="estado sync">Sincronizado</span></div>
+          <div class="bot-paso" data-vivo="1"><span>Ejecuta la regla</span><span class="estado ruta">En ruta</span></div>
+          <div class="bot-paso" data-vivo="2"><span>Cierra la tarea</span><span class="estado ok">Validado</span></div>
         </article>
       </div>
     </div>
   </div>
 </section>
 
-<section class="escena escena-modulos b-papel" id="sistemas" data-escena="modulos" aria-labelledby="t-sistemas">
+<section class="escena escena-papel escena-papel b-papel" id="digital" data-escena="papel" aria-labelledby="t-digital">
   <div class="escena-pin">
     <div class="wrap">
       <div class="escena-top">
         <div>
-          <p class="ante">Qué sistemas construyo</p>
-          <h2 class="h2" id="t-sistemas">Cuatro módulos, <em>según la operación.</em></h2>
+          <p class="ante">De papel a sistema</p>
+          <h2 class="h2" id="t-digital">Del papel físico a un sistema <em>conectado.</em></h2>
         </div>
-        <p class="cuenta" data-cuenta>01 / 04</p>
+        <p class="cuenta" data-cuenta>01 / 02</p>
       </div>
       <div class="barra" aria-hidden="true"><i data-barra></i></div>
-      <div class="mod-nav" role="tablist" aria-label="Módulos">
-        <button type="button" data-paso role="tab" aria-selected="true">01</button>
-        <button type="button" data-paso role="tab" aria-selected="false">02</button>
-        <button type="button" data-paso role="tab" aria-selected="false">03</button>
-        <button type="button" data-paso role="tab" aria-selected="false">04</button>
-      </div>
-      <div class="mod-vivo">
-        <div class="mod-copy">
-          <article data-vivo="0" class="activo">
-            <span class="mono">01</span>
-            <h3>Control operativo e inventario</h3>
-            <p>Existencias, movimientos y responsables, sin reconstruir la jornada en una hoja.</p>
+      <div class="papel-escena">
+        <article class="papel-hoja" data-excel data-vivo="0">
+          <p class="mono">Papel</p>
+          <p>Pedido anotado al margen</p>
+          <p>Conteo de inventario en hoja</p>
+          <p>Aprobación pendiente de firma</p>
+          <p>Rol escrito en una nota</p>
+        </article>
+        <div class="sistema-multi" data-sistema data-vivo="1">
+          <article class="prod">
+            <div class="prod-top"><span class="prod-tag">MUESTRA DE INTERFAZ</span><span class="mono">Pedidos</span></div>
+            <div class="prod-fila"><span>Pedido interno</span><span class="estado ruta">En ruta</span></div>
+            <div class="prod-fila"><span>Cierre de turno</span><span class="estado pend">Pendiente</span></div>
           </article>
-          <article data-vivo="1">
-            <span class="mono">02</span>
-            <h3>Paneles administrativos y financieros</h3>
-            <p>Tableros para leer pedidos, cobros, costos y pendientes del día.</p>
-          </article>
-          <article data-vivo="2">
-            <span class="mono">03</span>
-            <h3>Automatización y agentes de IA</h3>
-            <p>Avisos, clasificaciones y pases entre áreas, cuando el proceso ya está claro.</p>
-          </article>
-          <article data-vivo="3">
-            <span class="mono">04</span>
-            <h3>Panel ejecutivo y roles</h3>
-            <p>Cada rol ve lo que le corresponde, con un panel claro para dirigir la operación.</p>
-          </article>
-        </div>
-        <div>
-          <article class="prod mod-panel activo" data-vivo="0">
+          <article class="prod">
             <div class="prod-top"><span class="prod-tag">MUESTRA DE INTERFAZ</span><span class="mono">Inventario</span></div>
-            <div class="prod-lista">
-              <div class="prod-fila"><span>Entrada de almacén</span><span class="estado ok">Validado</span></div>
-              <div class="prod-fila"><span>Salida a ruta</span><span class="estado ruta">En ruta</span></div>
-              <div class="prod-fila"><span>Conteo pendiente</span><span class="estado pend">Pendiente</span></div>
-            </div>
+            <div class="prod-fila"><span>Entrada de almacén</span><span class="estado ok">Validado</span></div>
+            <div class="prod-fila"><span>Salida a ruta</span><span class="estado sync">Sincronizado</span></div>
           </article>
-          <article class="prod mod-panel" data-vivo="1">
-            <div class="prod-top"><span class="prod-tag">MUESTRA DE INTERFAZ</span><span class="mono">Panel</span></div>
-            <div class="prod-kpis">
-              <div><small>Pedidos</small><b>En ruta</b></div>
-              <div><small>Cobros</small><b>Validado</b></div>
-              <div><small>Cierre</small><b>Pendiente</b></div>
-            </div>
-            <div class="prod-fila"><span>Tablero del día</span><span class="estado sync">Sincronizado</span></div>
-          </article>
-          <article class="prod mod-panel" data-vivo="2">
+          <article class="prod">
             <div class="prod-top"><span class="prod-tag">MUESTRA DE INTERFAZ</span><span class="mono">Flujo</span></div>
-            <div class="flujo">
-              <div class="flujo-nodo"><i></i><span>Llega una solicitud</span><span class="estado sync">Sincronizado</span></div>
-              <span class="flujo-linea" aria-hidden="true"></span>
-              <div class="flujo-nodo on"><i></i><span>Se clasifica y se asigna</span><span class="estado ruta">En ruta</span></div>
-              <span class="flujo-linea" aria-hidden="true"></span>
-              <div class="flujo-nodo"><i></i><span>El equipo confirma el cierre</span><span class="estado pend">Pendiente</span></div>
-            </div>
+            <div class="prod-fila"><span>Regla ejecutada</span><span class="estado ok">Validado</span></div>
+            <div class="prod-fila"><span>Aviso al equipo</span><span class="estado ruta">En ruta</span></div>
           </article>
-          <article class="prod mod-panel" data-vivo="3">
+          <article class="prod">
             <div class="prod-top"><span class="prod-tag">MUESTRA DE INTERFAZ</span><span class="mono">Roles</span></div>
-            <div class="roles">
-              <div><small>Operación</small><b>En ruta</b></div>
-              <div><small>Administración</small><b>Validado</b></div>
-              <div><small>Dirección</small><b>Sincronizado</b></div>
-            </div>
+            <div class="prod-fila"><span>Operación</span><span class="estado ruta">En ruta</span></div>
+            <div class="prod-fila"><span>Dirección</span><span class="estado sync">Sincronizado</span></div>
           </article>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band b-papel" id="proceso" aria-labelledby="t-proceso">
-  <div class="wrap sec">
-    <div class="sec-head" data-reveal>
-      <p class="ante">Proceso</p>
-      <h2 class="h2" id="t-proceso">Cuatro pasos, <em>sobre tu operación.</em></h2>
-    </div>
-    <ol class="pasos">
-      <li class="paso" data-reveal>
-        <span class="mono">01</span>
-        <h3>Escucho</h3>
-        <p>Me siento con tu equipo y recorro el flujo real: dónde se pierde tiempo y qué dato hace falta.</p>
-      </li>
-      <li class="paso" data-reveal>
-        <span class="mono">02</span>
-        <h3>Diseño</h3>
-        <p>Defino la arquitectura, los roles y las pantallas mínimas para que el sistema se pueda usar desde el primer día.</p>
-      </li>
-      <li class="paso" data-reveal>
-        <span class="mono">03</span>
-        <h3>Construyo</h3>
-        <p>Desarrollo por entregas cortas, con revisiones 1:1 y sin esconder el avance detrás de un informe.</p>
-      </li>
-      <li class="paso" data-reveal>
-        <span class="mono">04</span>
-        <h3>Acompaño</h3>
-        <p>Ponemos el sistema en marcha, ajustamos lo que el uso real revela y dejo la documentación en orden.</p>
-      </li>
-    </ol>
   </div>
 </section>
 
@@ -360,30 +301,39 @@
   <div class="wrap pie-in">
     <div class="pie-top">
       <div>
-        <p class="pie-frase">Si tu operación ya no cabe en hojas sueltas, <em>hablemos.</em></p>
-        <p class="pie-sub">Sistemas a la medida desde San Diego, Valencia, Venezuela.</p>
-        <nav class="pie-serv" aria-label="Servicios">
-          <a href="/">Inicio</a>
-          <a href="/paginas-web-valencia-venezuela/">Páginas web a medida</a>
-          <a href="/sistemas-a-la-medida/">Sistemas a la medida</a>
-        </nav>
+        <p class="pie-frase">Gracias por llegar hasta aquí. <em>Sigamos la conversación.</em></p>
+        <p class="pie-sub">Páginas web y sistemas para empresas. Desde Valencia, Venezuela.</p>
       </div>
       <div class="pie-contacto">
         <span class="mono">Escríbeme</span>
-        <a class="pie-correo" href="mailto:ghanamaktham@gmail.com">ghanamaktham@gmail.com</a>
-        <a class="btn" href="#conversemos">Conversemos 1:1 <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
+        <a class="pie-correo" href="mailto:ghanamaktham@gmail.com" id="pieCorreo">ghanamaktham@gmail.com</a>
+        <a class="btn" href="/#contacto">Ir al formulario <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
       </div>
     </div>
-    <p class="pie-nombre" aria-hidden="true"><span class="hueco">Aktham Ghanam</span><span class="lleno">Aktham Ghanam</span></p>
+
+    <h3 class="mono pie-rot">Mis redes</h3>
+    <ul class="redes" id="pieRedes">
+      <li><a class="red" href="https://github.com/AkthamGhanam" target="_blank" rel="noopener noreferrer"><b>GitHub</b></a></li>
+      <li><a class="red" href="https://www.youtube.com/@AkthamGhanam" target="_blank" rel="noopener noreferrer"><b>YouTube</b></a></li>
+      <li><a class="red" href="https://www.instagram.com/aktham.abel/" target="_blank" rel="noopener noreferrer"><b>Instagram</b></a></li>
+      <li><a class="red" href="https://x.com/AkthamGhanam" target="_blank" rel="noopener noreferrer"><b>X</b></a></li>
+      <li><a class="red" href="https://www.facebook.com/aktham.ghanam.2025/" target="_blank" rel="noopener noreferrer"><b>Facebook</b></a></li>
+    </ul>
+
+    <p class="pie-nombre" id="pieNombre" aria-hidden="true"><span class="hueco">Aktham Ghanam</span><span class="lleno" id="pieLleno">Aktham Ghanam</span></p>
+
     <div class="pie-base">
-      <a class="brand" href="/"><svg class="iso" viewBox="0 0 590 832" role="img" aria-label="Isotipo AKTHAM"><use href="#iso"/></svg><span>© 2026 Aktham Ghanam</span></a>
-      <nav aria-label="Pie">
-        <a href="/">Inicio</a>
-        <a href="#comparativa">Comparativa</a>
-        <a href="#sistemas">Sistemas</a>
-        <a href="#proceso">Proceso</a>
-        <a href="#conversemos">Conversemos</a>
+      <a class="brand" href="#inicio"><svg class="iso" viewBox="0 0 590 832" role="img" aria-label="Isotipo AKTHAM"><use href="#iso"/></svg><span>© 2026 Aktham Ghanam</span></a>
+      <nav aria-label="Secciones">
+        <a href="/#servicios">Servicios</a>
+        <a href="/paginas-web-valencia-venezuela/">Páginas web</a>
+        <a href="/sistemas-a-la-medida/">Sistemas a la medida</a>
+        <a href="/#bytes">Bytes Technology</a>
+        <a href="/#muestras">Muestras</a>
+        <a href="/#proceso">Proceso</a>
+        <a href="/#contacto">Hablemos</a>
       </nav>
+      <a class="arriba" href="#inicio">Volver arriba <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"/></svg></a>
     </div>
   </div>
 </footer>
