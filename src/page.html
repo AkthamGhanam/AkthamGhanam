@@ -202,6 +202,7 @@ ul,ol{list-style:none}
 .serv h3,.aparte h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3.2vw,2.9rem);line-height:1.08;text-wrap:balance}
 .serv p,.aparte p{color:var(--tinta-2);font-size:clamp(1rem,1.2vw,1.12rem);line-height:1.55;max-width:27em}
 .serv .flecha,.aparte .flecha{margin-top:.5rem}
+.serv-txt .flecha + .flecha{margin-top:.15rem}
 
 /* las ventanas: todo se mide en em para que el dibujo crezca con la tarjeta */
 .mock{position:relative;flex:1;min-width:0;font-size:9px;font-size:clamp(6px,2.05cqw,13px);background:var(--blanco);color:var(--tinta);border-radius:1.2em 1.2em 0 0;overflow:hidden;box-shadow:0 2em 5em -1em rgba(0,0,0,.7)}
@@ -740,6 +741,7 @@ else addEventListener('load', cargarFuentesSecundarias);
             <span class="mono">01</span>
             <h3>Páginas web</h3>
             <p>Sitios rápidos y claros, pensados para vender y medirse desde el primer día.</p>
+            <a class="flecha" href="/paginas-web-valencia-venezuela/"><span>Ver páginas web a medida en Valencia</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
             <a class="flecha" href="#contacto" data-tema="una página web"><span>Quiero una página</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
           </div>
         </article>
@@ -764,6 +766,7 @@ else addEventListener('load', cargarFuentesSecundarias);
             <span class="mono">02</span>
             <h3>Sistemas a la medida</h3>
             <p>Software construido sobre la operación real de tu empresa, con automatización e inteligencia artificial cuando hace falta.</p>
+            <a class="flecha" href="/sistemas-a-la-medida/"><span>Ver sistemas a la medida para empresas</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
             <a class="flecha" href="#contacto" data-tema="un sistema a la medida"><span>Quiero un sistema</span> <svg viewBox="0 0 24 11" aria-hidden="true"><use href="#fl"/></svg></a>
           </div>
         </article>
@@ -1048,6 +1051,8 @@ else addEventListener('load', cargarFuentesSecundarias);
         <a class="brand" href="#inicio"><svg class="iso" viewBox="0 0 590 832" role="img" aria-label="Isotipo AKTHAM"><use href="#iso"/></svg><span>© 2026 Aktham Ghanam</span></a>
         <nav aria-label="Secciones">
           <a href="#servicios">Servicios</a>
+          <a href="/paginas-web-valencia-venezuela/">Páginas web</a>
+          <a href="/sistemas-a-la-medida/">Sistemas a la medida</a>
           <a href="#bytes">Bytes Technology</a>
           <a href="#muestras">Muestras</a>
           <a href="#proceso">Proceso</a>
