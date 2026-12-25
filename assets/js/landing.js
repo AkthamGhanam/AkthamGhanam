@@ -198,11 +198,19 @@
       if (escena.frente) escena.frente.style.transform = "translate3d(0," + (p * -16).toFixed(2) + "px,0)";
       if (escena.excel) {
         escena.excel.style.opacity = String(1 - p);
-        escena.excel.style.transform = "translate3d(" + (-p * 28).toFixed(2) + "px,0,0) scale(" + (1 - p * 0.06).toFixed(3) + ")";
+        if (cache.vw <= 900) {
+          escena.excel.style.transform = "translate3d(0," + (-p * 18).toFixed(2) + "px,0) scale(" + (1 - p * 0.04).toFixed(3) + ")";
+        } else {
+          escena.excel.style.transform = "translate3d(" + (-p * 28).toFixed(2) + "px,0,0) scale(" + (1 - p * 0.06).toFixed(3) + ")";
+        }
       }
       if (escena.sistema) {
         escena.sistema.style.opacity = "1";
-        escena.sistema.style.transform = "translate3d(" + ((1 - p) * 28).toFixed(2) + "px,0,0) scale(" + (0.94 + p * 0.06).toFixed(3) + ")";
+        if (cache.vw <= 900) {
+          escena.sistema.style.transform = "translate3d(0," + ((1 - p) * 18).toFixed(2) + "px,0) scale(" + (0.96 + p * 0.04).toFixed(3) + ")";
+        } else {
+          escena.sistema.style.transform = "translate3d(" + ((1 - p) * 28).toFixed(2) + "px,0,0) scale(" + (0.94 + p * 0.06).toFixed(3) + ")";
+        }
       }
       if (escena.tipo === "casos" && escena.slides.length) {
         var ultimo = escena.slides.length - 1;
