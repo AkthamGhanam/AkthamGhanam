@@ -149,7 +149,6 @@
       </div>
     </div>
   </div>
-  <div class="apertura-velo" aria-hidden="true"></div>
   <div class="apertura-in">
     <h1 class="webs">WEB<span>S</span></h1>
     <p class="apertura-copy">Sitios a la medida, diseñados desde cero y animados en vivo para marcas que no quieren verse como una plantilla.</p>
@@ -287,77 +286,40 @@
 
 <section class="sec2" id="fisico-digital" aria-labelledby="sec2-titulo">
   <div class="sec2-pin">
+    <canvas class="sec2-canvas" aria-hidden="true"></canvas>
     <div class="sec2-copy">
-      <p class="sec2-kicker">Sección 2</p>
+      <p class="sec2-kicker">De la calle a pantalla</p>
       <h2 id="sec2-titulo">De lo físico a lo <em>digital</em></h2>
       <p class="sec2-cuenta" aria-live="polite">01 / 03</p>
-      <p class="sec2-texto">El local vive en la calle. Quien no pasa por la acera no lo encuentra.</p>
+      <p class="sec2-texto">El local solo alcanza a quien pasa por la acera.</p>
     </div>
-    <div class="sec2-escena" aria-hidden="true">
-      <svg class="sec2-svg" viewBox="0 0 640 420" focusable="false">
-        <rect class="sec2-cielo" x="0" y="0" width="640" height="420"/>
-        <path class="sec2-calle" d="M0 318H640V420H0Z"/>
-        <path class="sec2-acera" d="M0 292H640V322H0Z"/>
-        <g class="sec2-local">
-          <rect class="sec2-muro" x="148" y="118" width="344" height="176"/>
-          <rect class="sec2-techo" x="132" y="96" width="376" height="28"/>
-          <rect class="sec2-letrero" x="214" y="78" width="212" height="36" rx="2"/>
-          <text class="sec2-letrero-txt" x="320" y="102" text-anchor="middle">LOCAL</text>
-          <rect class="sec2-vitrina" x="176" y="156" width="168" height="138"/>
-          <rect class="sec2-puerta" x="368" y="176" width="92" height="118"/>
-          <circle class="sec2-pomo" cx="444" cy="238" r="4"/>
-          <path class="sec2-toldo" d="M168 148H472L456 176H184Z"/>
-        </g>
-        <g class="sec2-gente">
-          <circle cx="78" cy="268" r="8"/>
-          <path d="M78 278V304M78 286L64 298M78 286L92 298M78 304L68 318M78 304L90 318"/>
-          <circle cx="548" cy="270" r="8"/>
-          <path d="M548 280V304M548 288L534 300M548 288L562 300M548 304L538 318M548 304L560 318"/>
-        </g>
-        <g class="sec2-luz">
-          <path pathLength="1" d="M176 156H344"/>
-          <path pathLength="1" d="M176 294H344"/>
-          <path pathLength="1" d="M176 156V294"/>
-          <path pathLength="1" d="M344 156V294"/>
-          <path pathLength="1" d="M148 118H492"/>
-          <path pathLength="1" d="M214 96H426"/>
-          <path pathLength="1" d="M368 176H460"/>
-          <path pathLength="1" d="M120 200H520"/>
-          <path pathLength="1" d="M120 240H520"/>
-          <path pathLength="1" d="M120 280H520"/>
-          <path pathLength="1" d="M200 140V330"/>
-          <path pathLength="1" d="M280 140V330"/>
-          <path pathLength="1" d="M360 140V330"/>
-          <path pathLength="1" d="M440 140V330"/>
-        </g>
-        <g class="sec2-ui">
-          <rect class="sec2-ui-marco" x="118" y="54" width="404" height="292" rx="16"/>
-          <rect class="sec2-ui-bar" x="118" y="54" width="404" height="36" rx="16"/>
-          <circle cx="142" cy="72" r="5"/>
-          <circle cx="158" cy="72" r="5"/>
-          <circle cx="174" cy="72" r="5"/>
-          <text class="sec2-ui-url" x="206" y="77">tuempresa.com</text>
-          <text class="sec2-ui-tag" x="498" y="77" text-anchor="end">MUESTRA DE INTERFAZ</text>
-          <rect class="sec2-ui-hero" x="142" y="110" width="220" height="18" rx="4"/>
-          <rect class="sec2-ui-hero sec2-ui-hero-2" x="142" y="138" width="156" height="18" rx="4"/>
-          <rect class="sec2-ui-linea" x="142" y="172" width="188" height="8" rx="4"/>
-          <rect class="sec2-ui-linea" x="142" y="188" width="148" height="8" rx="4"/>
-          <rect class="sec2-ui-btn" x="142" y="214" width="108" height="28" rx="14"/>
-          <rect class="sec2-ui-foto" x="378" y="110" width="116" height="132" rx="10"/>
-          <rect class="sec2-ui-card" x="142" y="262" width="108" height="58" rx="8"/>
-          <rect class="sec2-ui-card" x="266" y="262" width="108" height="58" rx="8"/>
-          <rect class="sec2-ui-card" x="390" y="262" width="104" height="58" rx="8"/>
-          <rect class="sec2-ui-busca" x="142" y="332" width="250" height="0" rx="8"/>
-        </g>
-        <g class="sec2-consultas">
-          <path d="M86 86C140 120 168 150 196 188"/>
-          <path d="M554 78C500 118 470 156 448 196"/>
-          <path d="M92 348C150 320 188 300 230 286"/>
-          <circle cx="86" cy="86" r="5"/>
-          <circle cx="554" cy="78" r="5"/>
-          <circle cx="92" cy="348" r="5"/>
-        </g>
-      </svg>
+    <div class="sec2-producto" aria-hidden="true">
+      <article class="sec2-desk">
+        <header class="sec2-desk-bar">
+          <i></i><i></i><i></i>
+          <span>tuempresa.com</span>
+          <em>Muestra de interfaz</em>
+        </header>
+        <div class="sec2-desk-cuerpo">
+          <div class="sec2-desk-copy">
+            <p class="sec2-desk-marca">Casa abierta</p>
+            <h3>El oficio se ve antes de entrar.</h3>
+            <p>Una página clara, con lo que ofreces y el camino para escribir.</p>
+            <span class="sec2-desk-cta">Pedir información</span>
+          </div>
+          <figure class="sec2-desk-foto">
+            <img src="/assets/web-sec1/pistazie/p-3.webp" alt="" width="640" height="800">
+          </figure>
+        </div>
+        <p class="sec2-aviso">Nueva consulta · En línea</p>
+      </article>
+      <article class="sec2-phone">
+        <header class="sec2-phone-bar"><span>tuempresa.com</span></header>
+        <img src="/assets/web-sec1/pelusos/hero-m.webp" alt="" width="1400" height="782">
+        <h3>La carta, lista para pedir.</h3>
+        <span class="sec2-desk-cta">Escribir ahora</span>
+        <p class="sec2-aviso">Reserva recibida · Ahora</p>
+      </article>
     </div>
   </div>
 </section>
