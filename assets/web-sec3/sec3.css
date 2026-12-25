@@ -29,9 +29,15 @@
 .pie-correo:hover,.pie-correo:focus-visible{color:#9BD67F;border-color:#9BD67F}
 .pie-rot{display:block;color:rgba(255,255,255,.66);margin:clamp(2rem,3.4vw,3.2rem) 0 1rem;font-weight:400}
 .redes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:clamp(8px,.8vw,12px)}
-.red{position:relative;display:grid;align-items:start;height:100%;border-radius:clamp(16px,1.6vw,22px);padding:clamp(1rem,1.4vw,1.35rem);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-.red b{font-weight:500;font-size:1.05rem;line-height:1.2}
+.red{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.1rem .8rem;align-items:start;height:100%;border-radius:clamp(16px,1.6vw,22px);padding:clamp(1rem,1.4vw,1.35rem);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.red-i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.red-i.lleno{fill:currentColor;stroke:none;padding:2px}
+.red-fl{justify-self:end;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;opacity:.55}
+.red b{grid-column:1/-1;font-weight:500;font-size:1.05rem;line-height:1.2}
+.red small{grid-column:1/-1;margin-top:-.9rem;font-family:var(--mono);font-size:.76rem;color:rgba(255,255,255,.66);overflow-wrap:anywhere}
 .red:hover,.red:focus-visible{background:#509E2F;color:#090909;box-shadow:none}
+.red:hover small,.red:focus-visible small{color:#090909}
+.red:hover .red-fl,.red:focus-visible .red-fl{opacity:1}
 .pie-nombre{display:grid;justify-content:center;font-family:"Plus Jakarta Sans","Avenir Next",sans-serif;font-weight:500;font-size:clamp(2.1rem,11.4vw,11.9rem);line-height:1;letter-spacing:-.02em;white-space:nowrap;margin-top:clamp(1.2rem,2vw,2rem);user-select:none}
 .pie-nombre .hueco{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.42)}
 .pie-nombre>span{grid-area:1/1}
@@ -50,6 +56,9 @@
   .cta-agenda:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(85,178,55,.36)}
   .red{transition:background .45s,box-shadow .45s,transform .6s cubic-bezier(.22,1,.36,1)}
   .red:hover,.red:focus-visible{transform:translateY(-5px)}
+  .red small{transition:color .45s}
+  .red-fl{transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .3s}
+  .red:hover .red-fl,.red:focus-visible .red-fl{transform:translate(2px,-2px)}
   .pie-correo,.pie-base a{transition:color .3s,border-color .3s}
 }
 @media (max-width:900px){
@@ -61,6 +70,7 @@
   .pie-base{justify-content:flex-start}
 }
 @media (max-width:680px){
+  .sec3{padding-bottom:60px}
   .cierre-cta{min-height:72svh;padding-top:88px}
   .cierre-hora{font-size:.95rem}
 }
