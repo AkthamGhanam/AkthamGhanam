@@ -26,7 +26,7 @@
 .sec-pelusos .btn{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:16px 22px;border-radius:10px;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1.1;white-space:nowrap;background:var(--yellow);color:var(--ink)}
 .sec-pelusos .ic{display:block;width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sec-pelusos .tlink{display:inline-flex;align-items:center;gap:14px;min-height:44px;font-size:13px;font-weight:600}
-.sec-pelusos .hero-note{position:absolute;z-index:5;right:clamp(16px,9vw,180px);top:23%;color:var(--yellow);transform:rotate(-7deg);font-family:var(--hand);font-weight:700;font-size:clamp(30px,2.8vw,50px);line-height:1;text-align:right}
+.sec-pelusos .hero-note{position:absolute;z-index:5;right:clamp(16px,9vw,180px);top:23%;color:var(--yellow);transform:rotate(-7deg);font-family:var(--hand);font-weight:700;font-size:clamp(30px,2.8vw,50px);line-height:1;text-align:right;text-shadow:0 2px 12px rgba(11,11,11,.78)}
 .sec-pelusos .hero-note svg{display:block;width:82px;height:64px;margin:6px 0 0 auto;transform:translateX(-30px);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .sec-pelusos .seal{position:absolute;z-index:5;right:clamp(16px,6vw,110px);bottom:15%;width:150px;height:150px;color:var(--ink)}
 .sec-pelusos .seal .disc{position:absolute;inset:0;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 8px var(--yellow),0 14px 36px rgba(0,0,0,.35)}
