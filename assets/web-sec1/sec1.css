@@ -66,15 +66,14 @@ ul{list-style:none}
 
 .fundido{height:20svh;margin-bottom:0;position:relative;z-index:3;pointer-events:none}
 .fundido-pelusos{background:linear-gradient(180deg,#090909 0%,#090909 14%,#0a0a0a 32%,#0a0a0a 52%,#0b0b0b 74%,#0b0b0b 100%)}
-.fundido-pistazie{background:linear-gradient(180deg,#0b0b0b 0%,#0b0b0b 16%,#0c0c0c 36%,#0c0c0c 56%,#0d0d0d 76%,#0d0d0d 100%)}
+.fundido-pistazie{height:28svh;background:linear-gradient(180deg,#ffc93c 0%,#d8ab35 18%,#856b32 38%,#3c3424 58%,#1a1816 78%,#0d0d0d 100%)}
 .fundido-torama{background:linear-gradient(180deg,#0d0d0d 0%,#0c0e12 16%,#0b1018 36%,#09111c 56%,#070f1b 76%,#060d1a 100%)}
 .fundido-bytes{background:linear-gradient(180deg,#070f1b 0%,#070e16 18%,#060c12 38%,#060a0c 58%,#050807 78%,#050706 100%)}
 .cierre{position:relative;min-height:45svh;background:linear-gradient(180deg,#050706 0%,#060807 16%,#070808 34%,#080909 54%,#090909 74%,#090909 100%)}
 .cierre::before{content:"";position:absolute;left:0;right:0;top:0;height:42%;pointer-events:none;background:linear-gradient(180deg,#050706 0%,rgba(5,7,6,.7) 28%,rgba(9,9,9,.28) 62%,transparent 100%)}
 
-.sec-pelusos .stage::before,.sec-pelusos .stage::after,.sec-bytes .hero::before,.sec-bytes .hero::after{content:"";position:absolute;left:0;right:0;height:16%;pointer-events:none}
+.sec-pelusos .stage::before,.sec-bytes .hero::before,.sec-bytes .hero::after{content:"";position:absolute;left:0;right:0;height:16%;pointer-events:none}
 .sec-pelusos .stage::before{top:0;z-index:12;background:linear-gradient(180deg,#0b0b0b 0%,rgba(11,11,11,.62) 24%,rgba(11,11,11,.28) 52%,rgba(11,11,11,.08) 78%,transparent 100%)}
-.sec-pelusos .stage::after{bottom:0;z-index:12;background:linear-gradient(180deg,transparent 0%,rgba(11,11,11,.06) 22%,rgba(11,11,11,.22) 48%,rgba(11,11,11,.58) 76%,#0b0b0b 100%)}
 .sec-bytes .hero::before{top:0;z-index:1;background:linear-gradient(180deg,#050706 0%,rgba(5,7,6,.62) 26%,rgba(5,7,6,.24) 54%,rgba(5,7,6,.06) 80%,transparent 100%)}
 .sec-bytes .hero::after{bottom:0;z-index:1;background:linear-gradient(0deg,#050706 0%,rgba(5,7,6,.66) 24%,rgba(5,7,6,.26) 52%,rgba(5,7,6,.06) 78%,transparent 100%)}
 .sec-bytes .hero-inner,.sec-bytes .hero-foot{position:relative;z-index:2}
