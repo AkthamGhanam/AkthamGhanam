@@ -12,8 +12,8 @@
   color:#fff;font-family:var(--sans);
 }
 .sec-pistazie::before,.sec-pistazie::after{content:"";position:absolute;left:0;right:0;height:16%;z-index:3;pointer-events:none}
-.sec-pistazie::before{top:0;background:linear-gradient(180deg,#0d0d0d 0%,transparent 100%)}
-.sec-pistazie::after{bottom:0;background:linear-gradient(0deg,#0d0d0d 0%,transparent 100%)}
+.sec-pistazie::before{top:0;background:linear-gradient(180deg,#0d0d0d 0%,rgba(13,13,13,.72) 18%,rgba(13,13,13,.38) 42%,rgba(13,13,13,.14) 68%,rgba(13,13,13,.04) 86%,transparent 100%)}
+.sec-pistazie::after{bottom:0;height:24%;background:linear-gradient(0deg,#0d0d0d 0%,rgba(13,13,13,.82) 16%,rgba(13,13,13,.48) 38%,rgba(13,13,13,.18) 62%,rgba(13,13,13,.04) 82%,transparent 100%)}
 .sec-pistazie .hero-in{position:relative;z-index:4;text-align:center;padding:calc(var(--navh) + 10px) var(--g) 80px}
 .sec-pistazie .script{width:min(420px,70vw);height:auto;overflow:visible;margin:0 auto -8px}
 .sec-pistazie .script text{font-family:var(--script);font-size:150px;fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:1.6;stroke-dasharray:1400;stroke-dashoffset:1400;animation:pistazie-draw 2.4s var(--ease-io) .2s forwards,pistazie-fill .8s ease 2.2s forwards}
