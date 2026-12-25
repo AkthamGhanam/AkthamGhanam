@@ -1,0 +1,70 @@
+@font-face{font-family:"Plus Jakarta Sans";font-style:italic;font-weight:400;font-display:swap;src:url("/assets/fonts/plus-jakarta-sans-latin-italic-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/ibm-plex-mono-latin-normal-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("/assets/fonts/ibm-plex-mono-latin-normal-500.woff2") format("woff2")}
+
+.fundido-sec2{height:18svh;background:linear-gradient(180deg,#050706 0%,#060807 18%,#070808 38%,#080909 58%,#090909 78%,#090909 100%)}
+
+.sec2{--p:0;position:relative;height:340svh;background:#090909;color:#fff}
+.sec2-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center;gap:clamp(18px,3vw,48px);padding:108px var(--gut) 36px}
+.sec2-copy{position:relative;z-index:2;max-width:34rem}
+.sec2-kicker,.sec2-cuenta{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#9BD67F}
+.sec2-kicker{font-size:.78rem;margin-bottom:14px}
+.sec2 h2{font-family:"Plus Jakarta Sans","Avenir Next",sans-serif;font-weight:600;font-size:clamp(2.4rem,5.4vw,5.2rem);line-height:.92;letter-spacing:-.045em}
+.sec2 h2 em{font-style:italic;font-weight:400;color:#9BD67F}
+.sec2-cuenta{margin-top:22px;font-size:.82rem}
+.sec2-texto{margin-top:12px;max-width:28ch;color:rgba(255,255,255,.86);font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.45}
+
+.sec2-escena{position:relative;z-index:1;min-width:0}
+.sec2-svg{width:100%;height:auto;display:block;overflow:visible}
+.sec2-cielo{fill:#090909}
+.sec2-calle{fill:#101010}
+.sec2-acera{fill:#161616}
+.sec2-muro{fill:#1a1a1a;stroke:#2c2c2c;stroke-width:2}
+.sec2-techo{fill:#222}
+.sec2-letrero{fill:#111;stroke:#9BD67F;stroke-width:1.4}
+.sec2-letrero-txt{fill:#f4f4f5;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:16px;letter-spacing:.22em}
+.sec2-vitrina{fill:#0e1a0c;stroke:#3a3a3a;stroke-width:2}
+.sec2-puerta{fill:#141414;stroke:#3a3a3a;stroke-width:2}
+.sec2-pomo{fill:#9BD67F}
+.sec2-toldo{fill:#19510A}
+.sec2-gente{fill:none;stroke:#d8d8d8;stroke-width:2;stroke-linecap:round;opacity:calc(1 - min(1, max(0, (var(--p) - .28) / .18)))}
+.sec2-gente circle{fill:#d8d8d8;stroke:none}
+
+.sec2-local{transform-origin:320px 210px;transform:translate3d(calc(var(--p) * -18px), calc(var(--p) * 8px), 0) scale(calc(1 - var(--p) * .08));opacity:calc(1 - min(1, max(0, (var(--p) - .62) / .2)))}
+.sec2-luz path{fill:none;stroke:#55B237;stroke-width:1.6;stroke-linecap:round;pathLength:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - min(1, max(0, (var(--p) - .33) / .32)));opacity:calc(min(1, max(0, (var(--p) - .3) / .12)) * (1 - min(1, max(0, (var(--p) - .78) / .16))))}
+.sec2-luz path:nth-child(n+8){stroke:#9BD67F;stroke-width:1}
+.sec2-ui{opacity:min(1, max(0, (var(--p) - .58) / .18));transform:translate3d(0, calc((1 - min(1, max(0, (var(--p) - .58) / .22))) * 28px), 0)}
+.sec2-ui-marco{fill:#101410;stroke:#55B237;stroke-width:1.5}
+.sec2-ui-bar{fill:#0c0c0c}
+.sec2-ui circle{fill:#3a3a3a}
+.sec2-ui-url,.sec2-ui-tag{fill:#9BD67F;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em}
+.sec2-ui-hero{fill:#f4f4f5}
+.sec2-ui-hero-2{fill:#d4d4d8}
+.sec2-ui-linea{fill:#3a3a3a}
+.sec2-ui-btn{fill:#55B237}
+.sec2-ui-foto{fill:#19510A}
+.sec2-ui-card{fill:#1a1f1a;stroke:#2c3a2c;stroke-width:1}
+.sec2-consultas{opacity:min(1, max(0, (var(--p) - .74) / .16))}
+.sec2-consultas path{fill:none;stroke:#9BD67F;stroke-width:1.5;stroke-linecap:round}
+.sec2-consultas circle{fill:#55B237}
+
+.sec2.quieto{--p:1;height:100svh}
+.sec2.quieto .sec2-pin{position:relative}
+.sec2.quieto .sec2-local,.sec2.quieto .sec2-gente{opacity:0}
+.sec2.quieto .sec2-luz{opacity:0}
+.sec2.quieto .sec2-ui,.sec2.quieto .sec2-consultas{opacity:1;transform:none}
+
+.sec2-cierre{min-height:36svh;background:linear-gradient(180deg,#090909 0%,#090909 100%)}
+
+@media (max-width:900px){
+  .sec2-pin{grid-template-columns:1fr;align-content:start;gap:8px;padding:92px 20px 18px}
+  .sec2 h2{font-size:clamp(2.1rem,11vw,3.2rem)}
+  .sec2-texto{max-width:34ch;font-size:.98rem}
+  .sec2-escena{margin-top:4px}
+  .sec2-svg{max-height:58svh}
+}
+@media (max-width:680px){
+  .sec2{height:320svh}
+  .sec2-ui-tag{font-size:9px}
+  .sec2-letrero-txt{font-size:14px}
+}

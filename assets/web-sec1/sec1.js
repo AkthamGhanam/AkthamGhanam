@@ -1,5 +1,6 @@
 (function () {
   var raiz = document.documentElement;
+  raiz.classList.add("js");
   var burger = document.getElementById("burger");
   var menu = document.getElementById("menu");
   var abierto = false;

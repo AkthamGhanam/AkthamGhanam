@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="/assets/web-sec1/pistazie/hero.css">
 <link rel="stylesheet" href="/assets/web-sec1/torama/hero.css">
 <link rel="stylesheet" href="/assets/web-sec1/bytes/hero.css">
+<link rel="stylesheet" href="/assets/web-sec2/sec2.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,23 +96,21 @@
 </script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg class="sprite-raiz" width="0" height="0" aria-hidden="true">
   <symbol id="iso" viewBox="0 0 590 832"><path fill-rule="evenodd" d="M253 6C252 9 249 20 246 29C213 145 192 271 186 401L186 415L193 411C221 395 249 370 266 345L269 340L265 323C250 258 246 216 246 147C246 90 248 57 256 12L259 0L257 0C255 0 254 1 253 6ZM334 12C342 57 344 90 344 147C344 216 340 258 325 323L321 340L324 345C341 370 369 395 397 411L404 415L404 401C398 271 377 145 344 29C341 20 338 9 337 6C336 1 335 0 333 0L331 0L334 12ZM0 340C0 371 11 412 26 438C42 468 79 502 112 518C122 522 121 521 128 547C151 628 185 698 220 735L228 743L225 749C211 785 238 824 282 831C336 839 383 794 365 749L362 743L370 735C405 698 439 628 462 547C469 521 468 522 478 518C511 502 548 468 564 438C579 412 590 371 590 340L590 331L584 332C559 334 527 343 505 354C476 369 448 397 427 433C423 440 425 440 406 431C370 413 338 387 306 348C297 338 296 337 294 338C293 338 289 343 284 348C252 387 220 413 184 431C165 440 167 440 163 433C142 397 114 369 85 354C63 343 31 334 6 332L0 331L0 340ZM46 361C93 371 128 398 151 443L155 451L149 452C146 453 140 453 135 454C130 454 125 454 122 455L118 455L118 467C119 473 120 483 120 489C121 494 121 499 121 500C120 500 117 499 113 497C84 485 51 455 39 430C29 412 22 382 22 363L22 358L29 358C32 359 40 360 46 361ZM568 363C568 382 561 412 551 430C539 455 506 485 477 497C473 499 470 500 469 500C469 499 469 494 470 489C470 483 471 473 472 467L472 455L468 455C465 454 460 454 455 454C450 453 444 453 441 452L435 451L439 443C454 413 478 387 504 375C519 367 550 358 564 358L568 358L568 363ZM300 388C318 410 351 440 375 454C396 466 428 478 441 478C445 478 445 484 439 515L437 530L421 541C408 550 364 585 363 588C362 588 364 588 367 588C383 587 421 586 421 586C421 587 409 618 405 628C390 665 369 696 348 714L341 720L337 718C332 716 329 713 327 708C324 703 319 673 318 655C313 592 309 578 295 578C281 578 277 592 272 655C271 673 266 703 263 708C261 713 258 716 253 718L249 720L242 714C221 696 200 665 185 628C181 618 169 587 169 586C169 586 207 587 223 588C226 588 228 588 227 588C226 585 182 550 169 541L153 530L151 515C145 484 145 478 149 478C162 478 194 466 215 454C239 440 272 410 290 388C293 385 295 383 295 383C295 383 297 385 300 388ZM307 734C344 742 357 779 332 802C301 831 246 813 246 774C246 747 275 728 307 734Z"/></symbol>
   <symbol id="fl" viewBox="0 0 24 11"><path d="M0 5.5h22M17 1l5 4.5-5 4.5" fill="none" stroke="currentColor"/></symbol>
 </svg>
-<script>document.documentElement.classList.add("js")</script>
-
 <a class="salto" href="#apertura">Saltar al contenido</a>
 
 <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 <nav class="menu" id="menu" aria-label="Menú completo">
   <ul>
-    <li><a href="/" style="--n:0">Inicio</a></li>
-    <li><a href="/#servicios" style="--n:1">Servicios</a></li>
-    <li><a href="/#bytes" style="--n:2">Bytes Technology</a></li>
-    <li><a href="/#muestras" style="--n:3">Muestras</a></li>
-    <li><a href="/#proceso" style="--n:4">Proceso</a></li>
-    <li><a href="/#contacto" style="--n:5">Hablemos</a></li>
+    <li><a href="/">Inicio</a></li>
+    <li><a href="/#servicios">Servicios</a></li>
+    <li><a href="/#bytes">Bytes Technology</a></li>
+    <li><a href="/#muestras">Muestras</a></li>
+    <li><a href="/#proceso">Proceso</a></li>
+    <li><a href="/#contacto">Hablemos</a></li>
   </ul>
   <div class="menu-pie">
     <span>Páginas web y sistemas para empresas.</span>
@@ -176,7 +175,7 @@
         <img src="/assets/web-sec1/pelusos/hero.webp" srcset="/assets/web-sec1/pelusos/hero-m.webp 1400w, /assets/web-sec1/pelusos/hero.webp 2400w" sizes="100vw" alt="Una porción de pizza de Peluso's levantada con hilos largos de queso" width="2400" height="1340" fetchpriority="high">
       </picture>
     </div>
-    <div class="steam" id="steam" aria-hidden="true"><i style="left:8%;--t:6.5s;--d:0s;--x:-24px"></i><i style="left:30%;--t:7s;--d:1.6s;--x:18px"></i><i style="left:52%;--t:6s;--d:3.1s;--x:-12px"></i><i style="left:20%;--t:7.5s;--d:4.2s;--x:26px"></i><i style="left:44%;--t:6.8s;--d:5.4s;--x:-30px"></i></div>
+    <div class="steam" id="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="hero-shade" id="hshade" aria-hidden="true"></div>
     <div class="hero-copy" id="hcopy">
       <h1 id="h1" aria-label="La más pelusa."><span aria-hidden="true">La más</span><span class="stroke" aria-hidden="true">pelusa.</span></h1>
@@ -284,7 +283,86 @@
   </div>
 </section>
 
-<div class="cierre" id="cierre" aria-hidden="true"></div>
+<div class="fundido fundido-sec2" aria-hidden="true"></div>
+
+<section class="sec2" id="fisico-digital" aria-labelledby="sec2-titulo">
+  <div class="sec2-pin">
+    <div class="sec2-copy">
+      <p class="sec2-kicker">Sección 2</p>
+      <h2 id="sec2-titulo">De lo físico a lo <em>digital</em></h2>
+      <p class="sec2-cuenta" aria-live="polite">01 / 03</p>
+      <p class="sec2-texto">El local vive en la calle. Quien no pasa por la acera no lo encuentra.</p>
+    </div>
+    <div class="sec2-escena" aria-hidden="true">
+      <svg class="sec2-svg" viewBox="0 0 640 420" focusable="false">
+        <rect class="sec2-cielo" x="0" y="0" width="640" height="420"/>
+        <path class="sec2-calle" d="M0 318H640V420H0Z"/>
+        <path class="sec2-acera" d="M0 292H640V322H0Z"/>
+        <g class="sec2-local">
+          <rect class="sec2-muro" x="148" y="118" width="344" height="176"/>
+          <rect class="sec2-techo" x="132" y="96" width="376" height="28"/>
+          <rect class="sec2-letrero" x="214" y="78" width="212" height="36" rx="2"/>
+          <text class="sec2-letrero-txt" x="320" y="102" text-anchor="middle">LOCAL</text>
+          <rect class="sec2-vitrina" x="176" y="156" width="168" height="138"/>
+          <rect class="sec2-puerta" x="368" y="176" width="92" height="118"/>
+          <circle class="sec2-pomo" cx="444" cy="238" r="4"/>
+          <path class="sec2-toldo" d="M168 148H472L456 176H184Z"/>
+        </g>
+        <g class="sec2-gente">
+          <circle cx="78" cy="268" r="8"/>
+          <path d="M78 278V304M78 286L64 298M78 286L92 298M78 304L68 318M78 304L90 318"/>
+          <circle cx="548" cy="270" r="8"/>
+          <path d="M548 280V304M548 288L534 300M548 288L562 300M548 304L538 318M548 304L560 318"/>
+        </g>
+        <g class="sec2-luz">
+          <path pathLength="1" d="M176 156H344"/>
+          <path pathLength="1" d="M176 294H344"/>
+          <path pathLength="1" d="M176 156V294"/>
+          <path pathLength="1" d="M344 156V294"/>
+          <path pathLength="1" d="M148 118H492"/>
+          <path pathLength="1" d="M214 96H426"/>
+          <path pathLength="1" d="M368 176H460"/>
+          <path pathLength="1" d="M120 200H520"/>
+          <path pathLength="1" d="M120 240H520"/>
+          <path pathLength="1" d="M120 280H520"/>
+          <path pathLength="1" d="M200 140V330"/>
+          <path pathLength="1" d="M280 140V330"/>
+          <path pathLength="1" d="M360 140V330"/>
+          <path pathLength="1" d="M440 140V330"/>
+        </g>
+        <g class="sec2-ui">
+          <rect class="sec2-ui-marco" x="118" y="54" width="404" height="292" rx="16"/>
+          <rect class="sec2-ui-bar" x="118" y="54" width="404" height="36" rx="16"/>
+          <circle cx="142" cy="72" r="5"/>
+          <circle cx="158" cy="72" r="5"/>
+          <circle cx="174" cy="72" r="5"/>
+          <text class="sec2-ui-url" x="206" y="77">tuempresa.com</text>
+          <text class="sec2-ui-tag" x="498" y="77" text-anchor="end">MUESTRA DE INTERFAZ</text>
+          <rect class="sec2-ui-hero" x="142" y="110" width="220" height="18" rx="4"/>
+          <rect class="sec2-ui-hero sec2-ui-hero-2" x="142" y="138" width="156" height="18" rx="4"/>
+          <rect class="sec2-ui-linea" x="142" y="172" width="188" height="8" rx="4"/>
+          <rect class="sec2-ui-linea" x="142" y="188" width="148" height="8" rx="4"/>
+          <rect class="sec2-ui-btn" x="142" y="214" width="108" height="28" rx="14"/>
+          <rect class="sec2-ui-foto" x="378" y="110" width="116" height="132" rx="10"/>
+          <rect class="sec2-ui-card" x="142" y="262" width="108" height="58" rx="8"/>
+          <rect class="sec2-ui-card" x="266" y="262" width="108" height="58" rx="8"/>
+          <rect class="sec2-ui-card" x="390" y="262" width="104" height="58" rx="8"/>
+          <rect class="sec2-ui-busca" x="142" y="332" width="250" height="0" rx="8"/>
+        </g>
+        <g class="sec2-consultas">
+          <path d="M86 86C140 120 168 150 196 188"/>
+          <path d="M554 78C500 118 470 156 448 196"/>
+          <path d="M92 348C150 320 188 300 230 286"/>
+          <circle cx="86" cy="86" r="5"/>
+          <circle cx="554" cy="78" r="5"/>
+          <circle cx="92" cy="348" r="5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="sec2-cierre" aria-hidden="true"></div>
 </main>
 
 <script src="/assets/web-sec1/sec1.js" defer></script>
@@ -295,5 +373,6 @@
 <script src="/assets/web-sec1/torama/scene.js" defer></script>
 <script src="/assets/web-sec1/torama/hero.js" defer></script>
 <script type="module" src="/assets/web-sec1/bytes/hero.js"></script>
+<script src="/assets/web-sec2/sec2.js" defer></script>
 </body>
 </html>
