@@ -1,0 +1,69 @@
+@font-face{font-family:"Plus Jakarta Sans";font-style:italic;font-weight:400;font-display:swap;src:url("/assets/fonts/plus-jakarta-sans-latin-italic-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/ibm-plex-mono-latin-normal-400.woff2") format("woff2")}
+
+:root{--mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace}
+
+.sec3{position:relative;min-height:100svh;background:#090909;color:#fff;overflow:hidden}
+.sec3-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sec3-copy{position:relative;z-index:2;padding:clamp(108px,16vh,160px) var(--gut) 0;max-width:42rem;pointer-events:none}
+.sec3 h2{font-family:"Plus Jakarta Sans","Avenir Next",sans-serif;font-weight:600;font-size:clamp(2.4rem,5.4vw,5rem);line-height:.94;letter-spacing:-.045em}
+.sec3 h2 em{font-style:italic;font-weight:400;color:#9BD67F}
+.sec3-copy p{margin-top:16px;max-width:34ch;color:rgba(255,255,255,.9);font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.45}
+
+.cierre-cta{position:relative;display:grid;justify-items:center;align-content:center;gap:22px;min-height:78svh;padding:96px var(--gut) 72px;background:#090909;color:#fff;text-align:center}
+.cierre-cta h2{font-family:"Plus Jakarta Sans","Avenir Next",sans-serif;font-weight:600;font-size:clamp(2.3rem,5.2vw,4.6rem);line-height:.96;letter-spacing:-.045em;max-width:14ch}
+.cierre-hora{max-width:42ch;color:rgba(255,255,255,.86);font-size:clamp(.95rem,1.3vw,1.08rem);line-height:1.5}
+.cta-agenda{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.9em;border-radius:99px;border:1px solid rgba(155,214,127,.62);background:linear-gradient(135deg,#55B237 0%,#7dcc55 48%,#9BD67F 100%);color:#090909;font-weight:600;font-size:1rem;line-height:1.1}
+
+.mono{font-family:var(--mono);font-weight:400;font-size:.8rem;letter-spacing:.02em;line-height:1.4}
+.pie{position:relative;z-index:0;background:#090909;color:#fff;overflow:hidden;--rev:1}
+.pie-pat{position:absolute;inset:0;background:url("/assets/brand/aktham-patron.svg") center/300px;opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000,transparent 62%);mask-image:linear-gradient(180deg,#000,transparent 62%);pointer-events:none}
+.pie-in{position:relative;padding-top:clamp(40px,4.6vw,72px)}
+.pie-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,7rem);align-items:end}
+.pie-frase{font-family:"Plus Jakarta Sans","Avenir Next",sans-serif;font-weight:500;font-size:clamp(1.8rem,3.6vw,3.3rem);line-height:1.1;text-wrap:balance}
+.pie-frase em{font-style:italic;font-weight:400;color:#509E2F}
+.pie-sub{margin-top:1rem;color:rgba(255,255,255,.66);max-width:30em}
+.pie-contacto{display:grid;gap:1rem;justify-items:start}
+.pie-contacto .mono{color:#9BD67F}
+.pie-correo{font-family:"Plus Jakarta Sans","Avenir Next",sans-serif;font-size:clamp(1.4rem,2.5vw,2.3rem);line-height:1.15;overflow-wrap:anywhere;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:.25em}
+.pie-correo:hover,.pie-correo:focus-visible{color:#9BD67F;border-color:#9BD67F}
+.pie-rot{display:block;color:rgba(255,255,255,.66);margin:clamp(2rem,3.4vw,3.2rem) 0 1rem;font-weight:400}
+.redes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:clamp(8px,.8vw,12px)}
+.red{position:relative;display:grid;align-items:start;height:100%;border-radius:clamp(16px,1.6vw,22px);padding:clamp(1rem,1.4vw,1.35rem);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.red b{font-weight:500;font-size:1.05rem;line-height:1.2}
+.red:hover,.red:focus-visible{background:#509E2F;color:#090909;box-shadow:none}
+.pie-nombre{display:grid;justify-content:center;font-family:"Plus Jakarta Sans","Avenir Next",sans-serif;font-weight:500;font-size:clamp(2.1rem,11.4vw,11.9rem);line-height:1;letter-spacing:-.02em;white-space:nowrap;margin-top:clamp(1.2rem,2vw,2rem);user-select:none}
+.pie-nombre .hueco{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.42)}
+.pie-nombre>span{grid-area:1/1}
+.pie-nombre .lleno{color:#fff}
+.pie-base{display:flex;justify-content:space-between;align-items:center;gap:.8rem 2rem;flex-wrap:wrap;margin-top:clamp(.6rem,1.4vw,1.4rem);padding-block:clamp(16px,1.8vw,24px) calc(clamp(16px,1.8vw,24px) + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.16);font-size:.88rem;color:rgba(255,255,255,.66)}
+.pie-base .brand{color:#fff;font-size:.95rem;gap:.55rem}
+.pie-base .brand svg{width:16px;height:auto}
+.pie-base nav{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
+.pie-base a{padding-block:.3em}
+.pie-base a:hover,.pie-base a:focus-visible{color:#fff}
+.arriba{display:inline-flex;align-items:center;gap:.5em}
+.arriba svg{width:.8em;height:.8em;fill:none;stroke:currentColor;stroke-width:1.4}
+
+@media (hover:hover){
+  .cta-agenda{transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1)}
+  .cta-agenda:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(85,178,55,.36)}
+  .red{transition:background .45s,box-shadow .45s,transform .6s cubic-bezier(.22,1,.36,1)}
+  .red:hover,.red:focus-visible{transform:translateY(-5px)}
+  .pie-correo,.pie-base a{transition:color .3s,border-color .3s}
+}
+@media (max-width:900px){
+  .sec3{min-height:0;display:grid;align-content:start;padding-bottom:28px}
+  .sec3-copy{padding-top:104px;order:1}
+  .sec3-canvas{position:relative;order:2;height:340px;margin-top:8px}
+  .pie-top{grid-template-columns:minmax(0,1fr)}
+  .redes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pie-base{justify-content:flex-start}
+}
+@media (max-width:680px){
+  .cierre-cta{min-height:72svh;padding-top:88px}
+  .cierre-hora{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .cta-agenda,.red,.pie-correo,.pie-base a{transition:none}
+}

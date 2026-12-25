@@ -4,7 +4,6 @@
   if (!sec || !canvas) return;
 
   var ctx = canvas.getContext("2d");
-  var cuenta = sec.querySelector(".sec2-cuenta");
   var texto = sec.querySelector(".sec2-texto");
   var reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var cache = { top: 0, span: 1, w: 1, h: 1, dpr: 1 };
@@ -44,7 +43,6 @@
     sec.style.setProperty("--p", p.toFixed(4));
     if (siguiente === fase) return;
     fase = siguiente;
-    if (cuenta) cuenta.textContent = "0" + siguiente + " / 03";
     if (texto) texto.textContent = copias[siguiente - 1];
   }
 
