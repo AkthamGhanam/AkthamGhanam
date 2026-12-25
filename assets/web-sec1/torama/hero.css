@@ -34,9 +34,9 @@
 .sec-torama .arrive h2{font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,9.4vw,9rem);line-height:1;color:#fff;text-shadow:0 0 60px rgba(120,255,192,.45),0 6px 40px rgba(6,13,24,.7)}
 .sec-torama .arrive h2 em{font-style:normal;color:var(--red);text-shadow:0 0 50px rgba(230,65,76,.6),0 6px 40px rgba(6,13,24,.7)}
 .sec-torama .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.sec-torama .stage__pin::before,.sec-torama .stage__pin::after{content:"";position:absolute;left:0;right:0;height:28%;z-index:4;pointer-events:none}
-.sec-torama .stage__pin::before{top:0;background:linear-gradient(180deg,#0d0d0d 0%,rgba(13,13,13,.88) 14%,rgba(8,12,20,.62) 32%,rgba(6,13,26,.34) 54%,rgba(6,13,26,.12) 76%,transparent 100%)}
-.sec-torama .stage__pin::after{bottom:0;background:linear-gradient(0deg,#070f1b 0%,rgba(7,15,27,.78) 16%,rgba(7,15,27,.42) 38%,rgba(7,15,27,.16) 62%,rgba(7,15,27,.04) 82%,transparent 100%)}
+.sec-torama .stage__pin::before,.sec-torama .stage__pin::after{content:"";position:absolute;left:0;right:0;z-index:4;pointer-events:none}
+.sec-torama .stage__pin::before{top:0;height:30%;background:linear-gradient(180deg,#060d1a 0%,rgba(6,13,26,.86) 16%,rgba(6,13,26,.58) 36%,rgba(6,13,26,.28) 58%,rgba(6,13,26,.08) 80%,transparent 100%)}
+.sec-torama .stage__pin::after{bottom:0;height:28%;background:linear-gradient(180deg,transparent 0%,rgba(7,15,27,.08) 18%,rgba(7,15,27,.28) 40%,rgba(7,15,27,.58) 64%,rgba(7,15,27,.86) 84%,#070f1b 100%)}
 @media (hover:hover){
   .sec-torama .btn{transition:transform .35s var(--ease),box-shadow .3s,background .3s}
   .sec-torama .btn--red:hover{box-shadow:0 14px 40px rgba(230,65,76,.6);transform:translateY(-1px)}
