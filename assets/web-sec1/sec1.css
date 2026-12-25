@@ -57,12 +57,43 @@ ul{list-style:none}
 .sin-scroll{overflow:hidden}
 
 .apertura{position:relative;min-height:100svh;display:grid;place-items:center;background:var(--onix);padding:108px var(--gut) 56px;overflow:hidden}
-.apertura-in{display:grid;justify-items:center;gap:clamp(18px,3.2vh,32px);width:min(100%,42rem);text-align:center}
+.apertura-fondo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.apertura-escena{position:absolute;left:50%;top:52%;width:min(1280px,96vw);aspect-ratio:16/10;transform:translate(-50%,-50%) scale(1.08);border-radius:28px;background:#19510A url("/assets/brand/aktham-patron.svg") center/200px;overflow:hidden;opacity:.94}
+.apertura-escena::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(25,81,10,.86),rgba(11,38,5,.94))}
+.apertura-escena .mock{position:absolute;left:7%;right:7%;top:12%;bottom:0;font-size:clamp(7px,1.15vw,13px);background:#fff;color:#0b0b0c;border-radius:1.2em 1.2em 0 0;overflow:hidden;box-shadow:0 2em 5em -1em rgba(0,0,0,.7)}
+.apertura-escena .mock-bar{display:flex;align-items:center;gap:.55em;padding:.9em 1.2em;border-bottom:1px solid rgba(11,11,12,.14)}
+.apertura-escena .mock-bar i{width:.8em;height:.8em;border-radius:50%;background:#d4d4d8}
+.apertura-escena .mock-url{margin-left:.9em;flex:0 1 20em;min-height:2.2em;border-radius:99px;background:#f4f4f5;padding:.5em 1.3em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1em;line-height:1.2;color:#55555b;white-space:nowrap;overflow:hidden}
+.apertura-escena .m-web{display:grid;gap:1.8em;padding:1.6em 2.2em 0}
+.apertura-escena .w-nav{display:flex;align-items:center;gap:1.5em}
+.apertura-escena .w-nav b{width:2em;height:2em;border-radius:.5em;background:#0b0b0c;margin-right:auto}
+.apertura-escena .w-nav span{width:4em;height:.6em;border-radius:1em;background:#d4d4d8}
+.apertura-escena .w-nav em{width:6.4em;height:2em;border-radius:99px;background:#0b0b0c}
+.apertura-escena .w-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4em;align-items:center}
+.apertura-escena .w-txt{display:grid;gap:.9em;justify-items:start}
+.apertura-escena .w-txt i{display:block;height:1.9em;border-radius:.4em;background:#0b0b0c;transform-origin:0 50%}
+.apertura-escena .w-txt .l1{width:100%}
+.apertura-escena .w-txt .l2{width:74%}
+.apertura-escena .w-txt .l3,.apertura-escena .w-txt .l4{height:.7em;background:#d4d4d8}
+.apertura-escena .w-txt .l3{width:92%;margin-top:.5em}
+.apertura-escena .w-txt .l4{width:60%}
+.apertura-escena .w-btn{position:relative;display:block;width:9.4em;height:2.7em;border-radius:99px;background:#509e2f;margin-top:.7em}
+.apertura-escena .onda{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px #509e2f;opacity:0}
+.apertura-escena .cur{position:absolute;left:62%;top:52%;width:2.2em;height:2.2em;fill:#0b0b0c;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.apertura-escena .w-img{position:relative;aspect-ratio:4/3;border-radius:1em;background:linear-gradient(140deg,#19510a,#509e2f);overflow:hidden}
+.apertura-escena .w-img::before{content:"";position:absolute;right:14%;top:16%;width:18%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.8)}
+.apertura-escena .w-img::after{content:"";position:absolute;inset:auto 0 0;height:58%;background:rgba(11,11,12,.34);clip-path:polygon(0 100%,0 62%,28% 18%,50% 56%,70% 30%,100% 74%,100% 100%)}
+.apertura-escena .w-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em}
+.apertura-escena .w-cards i{height:8em;border-radius:.9em .9em 0 0;background:#f4f4f5}
+.apertura-velo{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 58% 40% at 50% 48%,rgba(9,9,9,.96) 0%,rgba(9,9,9,.9) 48%,rgba(9,9,9,.55) 70%,rgba(9,9,9,0) 100%)}
+.apertura-in{position:relative;z-index:2;display:grid;justify-items:center;gap:clamp(18px,3.2vh,32px);width:min(100%,42rem);text-align:center}
 .webs{font-family:var(--serif);font-weight:600;font-size:clamp(4.8rem,18vw,12.4rem);line-height:.82;letter-spacing:-.06em;color:var(--cta);text-align:center}
 .webs span{color:var(--verde-claro)}
-.apertura-copy{max-width:46ch;color:rgba(255,255,255,.78);font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.45}
+.apertura-copy{max-width:46ch;color:rgba(255,255,255,.9);font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.45}
 .cta-webs{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.7em;border-radius:99px;border:1px solid rgba(155,214,127,.62);background:linear-gradient(135deg,#55B237 0%,#9BD67F 100%);color:#090909;font-weight:600;font-size:.98rem;line-height:1.1;box-shadow:0 10px 28px rgba(85,178,55,.24)}
-.apertura::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(9,9,9,.08) 28%,rgba(9,9,9,.28) 52%,rgba(11,11,11,.62) 76%,#0b0b0b 100%)}
+.apertura::before,.apertura::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.apertura::before{top:0;height:28%;background:linear-gradient(180deg,#090909 0%,rgba(9,9,9,.72) 28%,rgba(9,9,9,.28) 62%,transparent 100%)}
+.apertura::after{bottom:0;height:26%;background:linear-gradient(180deg,transparent 0%,rgba(9,9,9,.12) 24%,rgba(9,9,9,.42) 52%,rgba(9,9,9,.78) 78%,#090909 100%)}
 
 .fundido{height:20svh;margin-bottom:0;position:relative;z-index:3;pointer-events:none}
 .fundido-pelusos{background:linear-gradient(180deg,#090909 0%,#090909 14%,#0a0a0a 32%,#0a0a0a 52%,#0b0b0b 74%,#0b0b0b 100%)}
@@ -84,6 +115,8 @@ ul{list-style:none}
 }
 @media (max-width:680px){
   .apertura{padding:96px var(--gut) 40px}
+  .apertura-escena{top:54%;width:168vw;opacity:.92}
+  .apertura-velo{background:radial-gradient(ellipse 92% 36% at 50% 47%,rgba(9,9,9,.96) 0%,rgba(9,9,9,.9) 52%,rgba(9,9,9,.42) 74%,rgba(9,9,9,0) 100%)}
   .webs{font-size:clamp(4.4rem,22vw,7.2rem)}
   .apertura-copy{font-size:1rem;max-width:32ch}
   .sec-bytes .hero::before{height:22%}
