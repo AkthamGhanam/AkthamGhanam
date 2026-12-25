@@ -146,10 +146,15 @@ doc = f'''<!DOCTYPE html>
 <meta name="twitter:image" content="{IMAGEN}">
 <meta name="twitter:image:alt" content="{IMAGEN_ALT}">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/img/aktham-hero.webp" media="(min-width:701px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/img/aktham-hero-sm.webp" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="assets/img/aktham-hero-400.webp" media="(max-width:700px)" imagesrcset="assets/img/aktham-hero-400.webp 400w, assets/img/aktham-hero-700.webp 700w" imagesizes="(max-width:560px) 210px, 280px" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/img/aktham-hero-700.webp" media="(min-width:701px)" imagesrcset="assets/img/aktham-hero-700.webp 700w, assets/img/aktham-hero-1000.webp 1000w, assets/img/aktham-hero-1200.webp 1200w" imagesizes="340px" fetchpriority="high">
+<link rel="preload" href="assets/brand/aktham-patron.svg" as="image" fetchpriority="high">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" as="script" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" as="script" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous">
 <script type="application/ld+json">{json.dumps(datos, ensure_ascii=False)}</script>
 {head.strip()}
 </head>
