@@ -168,5 +168,6 @@ doc = f'''<!DOCTYPE html>
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     f'  <url><loc>{URL}</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>\n'
+    '  <url><loc>https://akthamghanam.com/paginas-web-valencia-venezuela/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n'
     '</urlset>\n', encoding='utf-8')
 print('index.html', len(doc), 'bytes')
