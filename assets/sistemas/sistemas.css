@@ -160,9 +160,9 @@ html.cerrado .globo,html.cerrado .escena-copy,html.cerrado .interior,html.cerrad
   .m-sis{grid-template-columns:4.8em minmax(0,1fr)}
   .s-lado{padding:1em .8em;gap:.7em}
   .s-dos{grid-template-columns:1.05fr .95fr}
-  .s-graf{height:100%;min-height:8.2em;padding:.8em}
-  .s-filas{height:100%;align-content:space-evenly;gap:.55em}
-  .s-filas p{padding:1em .9em}
+  .s-graf{height:100%;min-height:0;padding:.8em}
+  .s-filas{height:auto;align-content:start;gap:.55em}
+  .s-filas p{padding:.7em .75em}
   .s-main{padding:1em 1em;gap:.8em}
   .s-kpis{gap:.55em}
   .s-kpis div{padding:.7em .7em}
@@ -170,7 +170,7 @@ html.cerrado .globo,html.cerrado .escena-copy,html.cerrado .interior,html.cerrad
   .serv-txt{padding:.1rem 0 .15rem;background:transparent;box-shadow:none;gap:.45rem}
   .serv-txt h2{font-size:clamp(1.45rem,6.6vw,1.85rem)}
   .serv-txt p{font-size:.92rem;max-width:34em}
-  .serv-fig{aspect-ratio:3/4;width:100%;max-height:min(62svh,32rem);padding:.7rem}
+  .serv-fig{aspect-ratio:4/3;width:100%;max-height:none;height:auto;padding:.7rem}
   .mock{font-size:clamp(8.5px,2.65cqw,12px)}
   .flecha{font-size:.9rem}
 }

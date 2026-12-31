@@ -187,10 +187,12 @@
     return pts;
   }
 
-  function dibujarMeridianos(giro, tilt, cx, cy, focal, cam, alpha, escala) {
+  function dibujarMeridianos(giro, tilt, cx, cy, focal, cam, alpha, escala, grosor, tono) {
     var m;
     var k;
     var radio = escala || 1;
+    var trazo = grosor || 1;
+    var rgb = tono || "155,214,127";
     for (m = 0; m < 10; m++) {
       var lon = (m / 10) * Math.PI * 2;
       var pts = [];
@@ -203,7 +205,7 @@
         }
         pts.push(proyectar(p, cx, cy, focal, cam));
       }
-      trazarCurva(pts, "rgba(155,214,127," + alpha + ")", 1);
+      trazarCurva(pts, "rgba(" + rgb + "," + alpha + ")", trazo);
     }
     for (m = 1; m < 7; m++) {
       var lat2 = -Math.PI / 2 + (m / 7) * Math.PI;
@@ -217,7 +219,7 @@
         }
         pts2.push(proyectar(p2, cx, cy, focal, cam));
       }
-      trazarCurva(pts2, "rgba(155,214,127," + alpha + ")", 1);
+      trazarCurva(pts2, "rgba(" + rgb + "," + alpha + ")", trazo);
     }
   }
 
@@ -299,7 +301,7 @@
     var cam = lerp(3.15, 1.22, inm);
     var focal = radioPx * 3.15;
     var cx = movil ? w * 0.5 : w * 0.68;
-    var cy = movil ? h * 0.36 : h * 0.38;
+    var cy = movil ? lerp(h * 0.36, h * 0.5, inm) : h * 0.38;
     var i;
     var orbitas = [
       { r: 1.22, incl: 1.18, nodo: 0.15 },
@@ -328,7 +330,7 @@
         var o = orbitas[i];
         var atrasPts = puntosOrbita(o.r * escalaSalida, o.incl, o.nodo, giro, tilt, cx, cy, focal, cam, radioVista, "atras");
         var atrasEst = estiloOrbita(atrasPts, true, fadeOrbita * (1 - dentro * 0.35));
-        if (movil && dentro > 0.15) atrasEst.color = "rgba(85,178,55,0)";
+        if (movil && inm > 0.42) atrasEst.color = "rgba(85,178,55,0)";
         trazarCurva(atrasPts, atrasEst.color, atrasEst.grosor);
       }
     }
@@ -391,13 +393,28 @@
         dibujarMeridianos(giro + abreMer * 0.35, tilt, w * 0.5, h * 0.5, focal * (1.1 + abreMer), 1.55, 0.42 * capa, 1.2 + abreMer * 1.7);
         ctx.globalAlpha = 1;
       }
-      dibujarParticulas(tiempo, inm, 1 * capa, w * 0.5, h * 0.48);
+      dibujarParticulas(tiempo, inm, 1 * capa, w * 0.5, movil ? h * 0.5 : h * 0.48);
       dibujarAtmosfera(cx, cy, radioVista, rango(p, 0.18, 0.48), capa);
     }
 
     if (velo > 0 && nucleoT < 0.85) {
       ctx.fillStyle = "rgba(7,16,9," + (velo * 0.72 * (1 - nucleoT)) + ")";
       ctx.fillRect(0, 0, w, h);
+    }
+
+    if (movil && inm > 0.2 && nucleoT < 1) {
+      var capaMovil = (1 - nucleoT) * (1 - expoOut(salidaOrbita)) * (1 - expoOut(negro));
+      var fondo = ctx.createRadialGradient(w * 0.5, h * 0.5, h * 0.04, w * 0.5, h * 0.5, Math.hypot(w, h) * 0.62);
+      fondo.addColorStop(0, "rgba(12,38,14," + (0.72 * capaMovil) + ")");
+      fondo.addColorStop(0.55, "rgba(9,26,12," + (0.62 * capaMovil) + ")");
+      fondo.addColorStop(1, "rgba(8,18,10," + (0.5 * capaMovil) + ")");
+      ctx.fillStyle = fondo;
+      ctx.fillRect(0, 0, w, h);
+      dibujarAtmosfera(cx, cy, Math.max(radioVista, h * 0.42), rango(p, 0.18, 0.48), capaMovil * 0.85);
+      if (abreMer > 0) {
+        dibujarMeridianos(giro + abreMer * 0.35, tilt, w * 0.5, h * 0.5, focal * (1.02 + abreMer * 0.28), 3.45 - abreMer * 0.2, 0.9 * capaMovil, 1.02 + abreMer * 0.38, 1.8, "155,214,127");
+      }
+      dibujarParticulas(tiempo, inm, capaMovil, w * 0.5, h * 0.5);
     }
 
     if (dentro > 0.2 && fadeOrbita > 0.01) {
@@ -408,20 +425,10 @@
         var intPts = puntosOrbita(o3.r * escalaInt, o3.incl, o3.nodo + paso * 0.8, giro + paso * 0.35, tilt, w * 0.5, h * 0.5, focal * (0.92 + paso), 2.02, 0, "todo");
         var intEst = estiloOrbita(intPts, i % 2 === 0, fadeOrbita * (1 - nucleoT));
         if (movil) {
-          intEst.color = "rgba(155,214,127," + (0.42 * fadeOrbita * (1 - nucleoT) * (1 - dentro * 0.85)) + ")";
+          intEst.color = "rgba(155,214,127,0)";
         }
         trazarCurva(intPts, intEst.color, intEst.grosor);
       }
-    }
-
-    if (movil && inm > 0.5 && p < 0.58) {
-      var tapaFuerza = expoOut(rango(inm, 0.5, 0.82)) * (1 - expoOut(rango(p, 0.52, 0.58)));
-      var tapa = ctx.createLinearGradient(0, h * 0.38, 0, h * 0.54);
-      tapa.addColorStop(0, "rgba(9,9,9,0)");
-      tapa.addColorStop(0.5, "rgba(9,9,9," + (tapaFuerza * 0.82) + ")");
-      tapa.addColorStop(1, "rgba(9,9,9," + tapaFuerza + ")");
-      ctx.fillStyle = tapa;
-      ctx.fillRect(0, h * 0.38, w, h * 0.62);
     }
 
     if (nucleoT > 0) {
