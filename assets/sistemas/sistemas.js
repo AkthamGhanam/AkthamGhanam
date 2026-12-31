@@ -52,9 +52,16 @@
     var movil = medidas.w < 700 || coarse;
     medidas.dpr = Math.min(window.devicePixelRatio || 1, movil ? 1.5 : 2);
     if (canvas && ctx) {
-      canvas.width = Math.max(1, Math.round(medidas.w * medidas.dpr));
-      canvas.height = Math.max(1, Math.round(medidas.h * medidas.dpr));
-      ctx.setTransform(medidas.dpr, 0, 0, medidas.dpr, 0, 0);
+      var cssW = canvas.clientWidth || medidas.w;
+      var cssH = canvas.clientHeight || medidas.h;
+      medidas.w = cssW;
+      medidas.h = cssH;
+      canvas.width = Math.max(1, Math.round(cssW * medidas.dpr));
+      canvas.height = Math.max(1, Math.round(cssH * medidas.dpr));
+      var escalaX = canvas.width / cssW;
+      var escalaY = canvas.height / cssH;
+      var escala = Math.min(escalaX, escalaY);
+      ctx.setTransform(escala, 0, 0, escala, 0, 0);
     }
     if (fig && pin) {
       var caja = fig.getBoundingClientRect();
@@ -187,40 +194,112 @@
     return pts;
   }
 
-  function dibujarMeridianos(giro, tilt, cx, cy, focal, cam, alpha, escala, grosor, tono) {
+  function puntoMalla(p, cx, cy, focal, cam, continuo) {
+    if (cam - p.z < 0.14) return null;
+    if (!continuo && p.z < 0.02) return null;
+    return proyectar(p, cx, cy, focal, cam);
+  }
+
+  function alfaTope(y, alpha) {
+    if (!medidas.tope || y >= 96) return alpha;
+    return Math.min(alpha, 0.25);
+  }
+
+  function trazarCurvaTope(puntos, rgb, alpha, grosor) {
+    var i;
+    for (i = 1; i < puntos.length; i++) {
+      var a = puntos[i - 1];
+      var b = puntos[i];
+      if (!a || !b) continue;
+      var alfa = alfaTope((a.y + b.y) * 0.5, alpha);
+      if (alfa <= 0.01) continue;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = "rgba(" + rgb + "," + alfa + ")";
+      ctx.lineWidth = grosor;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+  }
+
+  function dibujarMeridianos(giro, tilt, cx, cy, focal, cam, alpha, escala, grosor, tono, continuo, tope) {
     var m;
     var k;
     var radio = escala || 1;
     var trazo = grosor || 1;
     var rgb = tono || "155,214,127";
+    var pasosMer = continuo ? 72 : 36;
+    var pasosPar = continuo ? 96 : 48;
+    var alfaAtras = continuo ? alpha * 0.38 : alpha;
     for (m = 0; m < 10; m++) {
       var lon = (m / 10) * Math.PI * 2;
       var pts = [];
-      for (k = 0; k <= 36; k++) {
-        var lat = -Math.PI / 2 + (k / 36) * Math.PI;
+      var ptsAtras = [];
+      for (k = 0; k <= pasosMer; k++) {
+        var lat = -Math.PI / 2 + (k / pasosMer) * Math.PI;
         var p = rotar(Math.cos(lat) * Math.cos(lon) * radio, Math.sin(lat) * radio, Math.cos(lat) * Math.sin(lon) * radio, giro, tilt);
-        if (p.z < 0.02) {
-          pts.push(null);
-          continue;
-        }
-        pts.push(proyectar(p, cx, cy, focal, cam));
+        var q = puntoMalla(p, cx, cy, focal, cam, continuo);
+          pts.push(q);
+        if (continuo) ptsAtras.push(null);
       }
-      trazarCurva(pts, "rgba(" + rgb + "," + alpha + ")", trazo);
+      if (tope) trazarCurvaTope(pts, rgb, alpha, trazo);
+      else trazarCurva(pts, "rgba(" + rgb + "," + alpha + ")", trazo);
     }
     for (m = 1; m < 7; m++) {
       var lat2 = -Math.PI / 2 + (m / 7) * Math.PI;
       var pts2 = [];
-      for (k = 0; k <= 48; k++) {
-        var lon2 = (k / 48) * Math.PI * 2;
+      var pts2Atras = [];
+      for (k = 0; k <= pasosPar; k++) {
+        var lon2 = (k / pasosPar) * Math.PI * 2;
         var p2 = rotar(Math.cos(lat2) * Math.cos(lon2) * radio, Math.sin(lat2) * radio, Math.cos(lat2) * Math.sin(lon2) * radio, giro, tilt);
-        if (p2.z < 0.02) {
-          pts2.push(null);
-          continue;
-        }
-        pts2.push(proyectar(p2, cx, cy, focal, cam));
+        var q2 = puntoMalla(p2, cx, cy, focal, cam, continuo);
+          pts2.push(q2);
+        if (continuo) pts2Atras.push(null);
       }
-      trazarCurva(pts2, "rgba(" + rgb + "," + alpha + ")", trazo);
+      if (tope) trazarCurvaTope(pts2, rgb, alpha, trazo);
+      else trazarCurva(pts2, "rgba(" + rgb + "," + alpha + ")", trazo);
     }
+  }
+
+  function trazarOrbita(puntos, color, grosor) {
+    var m = /rgba\((\d+),(\d+),(\d+),([0-9.]+)\)/.exec(color);
+    if (!m) {
+      trazarCurva(puntos, color, grosor);
+      return;
+    }
+    var i;
+    var base = parseFloat(m[4]);
+    for (i = 1; i < puntos.length; i++) {
+      var a = puntos[i - 1];
+      var b = puntos[i];
+      if (!a || !b) continue;
+      var y = (a.y + b.y) * 0.5;
+      var alfa = base;
+      alfa = alfaTope(y, base);
+      if (alfa <= 0.01) continue;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = "rgba(" + m[1] + "," + m[2] + "," + m[3] + "," + alfa + ")";
+      ctx.lineWidth = grosor;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+  }
+
+  function destinoBarra() {
+    if (!interior || !pin) return;
+    var graf = interior.querySelector(".s-graf");
+    var barra = interior.querySelector(".s-graf i:nth-child(7)");
+    if (!graf || !barra) return;
+    var base = pin.getBoundingClientRect();
+    var caja = graf.getBoundingClientRect();
+    var marca = barra.getBoundingClientRect();
+    if (caja.width < 2) return;
+    medidas.hx = marca.left - base.left + marca.width * 0.5;
+    medidas.hy = caja.top - base.top + caja.height * 0.58;
+    medidas.hr = Math.max(marca.width * 2.4, 28);
   }
 
   function dibujarParticulas(tiempo, avance, alpha, cx, cy) {
@@ -290,14 +369,16 @@
     var velo = rango(p, 0.32, 0.4);
     var dentro = rango(p, 0.36, 0.52);
     var salidaOrbita = expoOut(rango(p, 0.46, 0.53));
-    var nucleoT = expoOut(rango(p, 0.5, 0.64));
-    var abre = rango(p, 0.6, 0.74);
+    var nucleoT = rango(p, 0.46, 0.66);
+    var abre = rango(p, 0.48, 0.74);
     var negro = rango(p, 0.86, 0.96);
     var cerrado = !reduce && p >= 0.96;
+    medidas.tope = p > 0.16;
     var giro = reduce ? 0.7 : tiempo * 0.00042;
     var tilt = 0.42;
     var movil = w < 700;
-    var radioPx = Math.min(w, h) * (movil ? 0.33 : 0.29);
+    var lado = Math.min(w, h);
+    var radioPx = lado * (movil ? 0.33 : 0.29);
     var cam = lerp(3.15, 1.22, inm);
     var focal = radioPx * 3.15;
     var cx = movil ? w * 0.5 : w * 0.68;
@@ -331,7 +412,7 @@
         var atrasPts = puntosOrbita(o.r * escalaSalida, o.incl, o.nodo, giro, tilt, cx, cy, focal, cam, radioVista, "atras");
         var atrasEst = estiloOrbita(atrasPts, true, fadeOrbita * (1 - dentro * 0.35));
         if (movil && inm > 0.2) atrasEst.color = "rgba(85,178,55,0)";
-        trazarCurva(atrasPts, atrasEst.color, atrasEst.grosor);
+        trazarOrbita(atrasPts, atrasEst.color, atrasEst.grosor);
       }
     }
 
@@ -382,7 +463,7 @@
           var frentePts = puntosOrbita(o2.r * escalaFrente, o2.incl, o2.nodo, giro, tilt, cx, cy, focal, cam, radioVista, "delante");
           var frenteEst = estiloOrbita(frentePts, false, fadeOrbita);
           if (movil && inm > 0.2) frenteEst.color = "rgba(155,214,127,0)";
-          trazarCurva(frentePts, frenteEst.color, frenteEst.grosor);
+          trazarOrbita(frentePts, frenteEst.color, frenteEst.grosor);
         }
       }
     }
@@ -391,7 +472,7 @@
       var capa = (1 - nucleoT) * (1 - expoOut(salidaOrbita)) * (1 - expoOut(negro));
       if (abreMer > 0 && !movil) {
         ctx.globalAlpha = capa;
-        dibujarMeridianos(giro + abreMer * 0.35, tilt, w * 0.5, h * 0.5, focal * (1.1 + abreMer), 1.55, 0.42 * capa, 1.2 + abreMer * 1.7);
+        dibujarMeridianos(giro + abreMer * 0.35, tilt, w * 0.5, h * 0.5, focal * (1.1 + abreMer), 1.55, 0.42 * capa, 1.2 + abreMer * 1.7, 1, "155,214,127", false, true);
         ctx.globalAlpha = 1;
       }
       dibujarParticulas(tiempo, inm, 1 * capa, w * 0.5, movil ? h * 0.5 : h * 0.48);
@@ -413,7 +494,8 @@
       ctx.fillRect(0, 0, w, h);
       dibujarAtmosfera(cx, cy, Math.max(radioVista, h * 0.42), rango(p, 0.18, 0.48), capaMovil * 0.85);
       if (abreMer > 0) {
-        dibujarMeridianos(giro + abreMer * 0.35, tilt, w * 0.5, h * 0.5, focal * (1.02 + abreMer * 0.28), 3.45 - abreMer * 0.2, 0.9 * capaMovil, 1.02 + abreMer * 0.38, 1.8, "155,214,127");
+        var acerca = expoOut(rango(p, 0.08, 0.4));
+        dibujarMeridianos(giro + abreMer * 0.35, tilt, w * 0.5, h * 0.5, focal * (1.02 + acerca * 0.35), lerp(3.15, 2.55, acerca), 0.9 * capaMovil, lerp(1.02, 1.8, acerca), 1.8, "155,214,127", true, true);
       }
       dibujarParticulas(tiempo, inm, capaMovil, w * 0.5, h * 0.5);
     }
@@ -428,16 +510,27 @@
         if (movil) {
           intEst.color = "rgba(155,214,127,0)";
         }
-        trazarCurva(intPts, intEst.color, intEst.grosor);
+        trazarOrbita(intPts, intEst.color, intEst.grosor);
       }
     }
 
-    if (nucleoT > 0) {
+    if (!cerrado) {
+      var veloTop = ctx.createLinearGradient(0, 0, 0, 112);
+      veloTop.addColorStop(0, "rgba(9,9,9,0.94)");
+      veloTop.addColorStop(0.72, "rgba(9,9,9,0.78)");
+      veloTop.addColorStop(1, "rgba(9,9,9,0)");
+      ctx.fillStyle = veloTop;
+      ctx.fillRect(0, 0, w, 112);
+    }
+
+    if (nucleoT > 0 && nucleoT < 1) {
+      destinoBarra();
       var escalaN = lerp(1, 0.35, nucleoT);
       var nx = lerp(w * 0.5, medidas.hx, nucleoT);
       var ny = lerp(h * 0.48, medidas.hy, nucleoT);
-      var nr = lerp(Math.min(w, h) * 0.46, medidas.hr, nucleoT) * escalaN;
-      dibujarNucleo(nx, ny, nr, (0.95 - nucleoT * 0.28) * (1 - expoOut(negro)));
+      var nr = lerp(lado * 0.46, medidas.hr, nucleoT) * escalaN;
+      var funde = 1 - rango(nucleoT, 0.78, 1);
+      dibujarNucleo(nx, ny, nr, (0.95 - nucleoT * 0.2) * funde * (1 - expoOut(negro)));
     }
 
     if (reduce) {
@@ -460,8 +553,10 @@
     }
     var salida = 1 - expoOut(negro);
     if (interior) {
-      interior.style.opacity = String(expoOut(rango(p, 0.6, 0.68)) * salida);
-      interior.style.pointerEvents = p > 0.64 && negro < 0.4 ? "auto" : "none";
+      var entra = rango(p, 0.48, 0.6);
+      var suave = entra * entra * (3 - 2 * entra);
+      interior.style.opacity = String(suave * salida);
+      interior.style.pointerEvents = p > 0.6 && negro < 0.4 ? "auto" : "none";
     }
     if (canvas) canvas.style.opacity = String(salida);
     if (cierre) cierre.style.opacity = String(expoOut(negro));
@@ -511,29 +606,33 @@
     if (!mock || !piezas) return;
     var u = t;
     var mockT = expoOut(rango(u, 0, 0.22));
-    aplicar(mock, mockT, "translate3d(0," + ((1 - mockT) * 18) + "%,0)");
+    aplicar(mock, Math.max(mockT, u > 0 ? 0.2 : 0), "translate3d(0," + ((1 - mockT) * 18) + "%,0)");
 
     var i;
     for (i = 0; i < piezas.lado.length; i++) {
-      var lt = expoOut(rango(u, 0.1 + i * 0.012, 0.24 + i * 0.012));
-      aplicar(piezas.lado[i], lt, "translate3d(" + ((1 - lt) * -14) + "px,0,0)");
+      var lt = expoOut(rango(u, i * 0.012, 0.22 + i * 0.012));
+      aplicar(piezas.lado[i], Math.max(lt, u > 0 ? 0.35 : 0), "translate3d(" + ((1 - lt) * -14) + "px,0,0)");
     }
     for (i = 0; i < piezas.kpis.length; i++) {
-      var kt = expoOut(rango(u, 0.2 + i * 0.02, 0.36 + i * 0.02));
-      aplicar(piezas.kpis[i], kt, "translate3d(0," + ((1 - kt) * 16) + "px,0)");
+      var kt = expoOut(rango(u, i * 0.02, 0.26 + i * 0.02));
+      aplicar(piezas.kpis[i], Math.max(kt, u > 0 ? 0.4 : 0), "translate3d(0," + ((1 - kt) * 16) + "px,0)");
     }
     for (i = 0; i < piezas.barras.length; i++) {
-      var bt = expoOut(rango(u, 0.3 + i * 0.018, 0.58 + i * 0.018));
+      var bt = expoOut(rango(u, i * 0.018, 0.4 + i * 0.018));
       piezas.barras[i].style.opacity = "1";
-      piezas.barras[i].style.transform = "scaleY(" + bt + ")";
+      piezas.barras[i].style.transform = "scaleY(" + (0.1 + bt * 0.9) + ")";
     }
     for (i = 0; i < piezas.filas.length; i++) {
-      var ft = expoOut(rango(u, 0.42 + i * 0.03, 0.6 + i * 0.03));
-      aplicar(piezas.filas[i], ft, "translate3d(" + ((1 - ft) * 18) + "px,0,0)");
+      var ft = expoOut(rango(u, 0.02 + i * 0.03, 0.28 + i * 0.03));
+      aplicar(piezas.filas[i], Math.max(ft, u > 0 ? 0.35 : 0), "translate3d(" + ((1 - ft) * 18) + "px,0,0)");
     }
     for (i = 0; i < piezas.pills.length; i++) {
-      var pt = rango(u, 0.62 + i * 0.07, 0.74 + i * 0.07);
+      var pt = rango(u, 0.55 + i * 0.08, 0.7 + i * 0.08);
       piezas.pills[i].style.opacity = String(pt);
+    }
+    if (piezas.barras.length > 6) {
+      var brillo = rango(u, 0.28, 0.62);
+      piezas.barras[6].style.boxShadow = brillo > 0.01 ? "0 0 " + Math.round(8 + brillo * 22) + "px rgba(155,214,127," + (0.25 + brillo * 0.6) + ")" : "none";
     }
   }
 
