@@ -7,6 +7,7 @@
   var copy = doc.getElementById("escenaCopy");
   var interior = doc.getElementById("interior");
   var cierre = doc.getElementById("cierre");
+  var fig = interior ? interior.querySelector(".serv-fig") : null;
   var mock = interior ? interior.querySelector(".mock") : null;
   var burger = doc.getElementById("burger");
   var menu = doc.getElementById("menu");
@@ -14,7 +15,7 @@
   var coarse = matchMedia("(pointer: coarse)").matches;
   var ctx = canvas && canvas.getContext ? canvas.getContext("2d", { alpha: false }) : null;
 
-  var medidas = { top: 0, alto: 1, vista: 1, w: 1, h: 1, dpr: 1 };
+  var medidas = { top: 0, alto: 1, vista: 1, w: 1, h: 1, dpr: 1, hx: 0.68, hy: 0.52, hr: 180 };
   var progreso = 0;
   var visible = true;
   var raf = 0;
@@ -22,6 +23,7 @@
   var menuAbierto = false;
   var resizeTimer = 0;
   var piezas = null;
+  var particulas = [];
 
   function clamp(n, a, b) {
     return n < a ? a : n > b ? b : n;
@@ -36,6 +38,10 @@
   function rango(p, a, b) {
     return clamp((p - a) / (b - a), 0, 1);
   }
+  function azar(n) {
+    var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
 
   function cachear() {
     medidas.vista = window.innerHeight || 1;
@@ -44,13 +50,39 @@
     medidas.top = escena ? escena.offsetTop : 0;
     medidas.alto = escena ? Math.max(1, escena.offsetHeight - medidas.vista) : 1;
     var movil = medidas.w < 700 || coarse;
-    medidas.dpr = Math.min(window.devicePixelRatio || 1, movil ? 2 : 2);
+    medidas.dpr = Math.min(window.devicePixelRatio || 1, movil ? 1.5 : 2);
     if (canvas && ctx) {
       canvas.width = Math.max(1, Math.round(medidas.w * medidas.dpr));
       canvas.height = Math.max(1, Math.round(medidas.h * medidas.dpr));
       ctx.setTransform(medidas.dpr, 0, 0, medidas.dpr, 0, 0);
     }
+    if (fig && pin) {
+      var caja = fig.getBoundingClientRect();
+      var base = pin.getBoundingClientRect();
+      medidas.hx = caja.left - base.left + caja.width * 0.5;
+      medidas.hy = caja.top - base.top + caja.height * 0.48;
+      medidas.hr = Math.max(caja.width, caja.height) * 0.62;
+    } else {
+      medidas.hx = medidas.w * (movil ? 0.5 : 0.68);
+      medidas.hy = medidas.h * (movil ? 0.66 : 0.52);
+      medidas.hr = Math.min(medidas.w, medidas.h) * 0.34;
+    }
+    sembrar();
     recogerPiezas();
+  }
+
+  function sembrar() {
+    var n = medidas.w < 700 ? 16 : 36;
+    var i;
+    particulas = [];
+    for (i = 0; i < n; i++) {
+      particulas.push({
+        x: azar(i + 1) * 2 - 1,
+        y: azar(i + 8) * 2 - 1,
+        z: azar(i + 17),
+        s: 0.55 + azar(i + 29) * 0.9
+      });
+    }
   }
 
   function recogerPiezas() {
@@ -114,8 +146,20 @@
     ctx.stroke();
   }
 
+  function profundidad(puntos) {
+    var i;
+    var suma = 0;
+    var n = 0;
+    for (i = 0; i < puntos.length; i++) {
+      if (!puntos[i]) continue;
+      suma += puntos[i].z;
+      n++;
+    }
+    return n ? suma / n : 0;
+  }
+
   function puntosOrbita(radio, incl, nodo, giro, tilt, cx, cy, focal, cam, radioPx, lado) {
-    var pasos = medidas.w < 700 ? 96 : 140;
+    var pasos = medidas.w < 700 ? 84 : 128;
     var pts = [];
     var i;
     for (i = 0; i <= pasos; i++) {
@@ -143,17 +187,16 @@
     return pts;
   }
 
-  function dibujarMeridianos(giro, tilt, cx, cy, focal, cam, radioPx, alpha) {
+  function dibujarMeridianos(giro, tilt, cx, cy, focal, cam, alpha, escala) {
     var m;
     var k;
-    ctx.strokeStyle = "rgba(155,214,127," + alpha + ")";
-    ctx.lineWidth = 1;
+    var radio = escala || 1;
     for (m = 0; m < 10; m++) {
       var lon = (m / 10) * Math.PI * 2;
       var pts = [];
-      for (k = 0; k <= 40; k++) {
-        var lat = -Math.PI / 2 + (k / 40) * Math.PI;
-        var p = rotar(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon), giro, tilt);
+      for (k = 0; k <= 36; k++) {
+        var lat = -Math.PI / 2 + (k / 36) * Math.PI;
+        var p = rotar(Math.cos(lat) * Math.cos(lon) * radio, Math.sin(lat) * radio, Math.cos(lat) * Math.sin(lon) * radio, giro, tilt);
         if (p.z < 0.02) {
           pts.push(null);
           continue;
@@ -165,9 +208,9 @@
     for (m = 1; m < 7; m++) {
       var lat2 = -Math.PI / 2 + (m / 7) * Math.PI;
       var pts2 = [];
-      for (k = 0; k <= 56; k++) {
-        var lon2 = (k / 56) * Math.PI * 2;
-        var p2 = rotar(Math.cos(lat2) * Math.cos(lon2), Math.sin(lat2), Math.cos(lat2) * Math.sin(lon2), giro, tilt);
+      for (k = 0; k <= 48; k++) {
+        var lon2 = (k / 48) * Math.PI * 2;
+        var p2 = rotar(Math.cos(lat2) * Math.cos(lon2) * radio, Math.sin(lat2) * radio, Math.cos(lat2) * Math.sin(lon2) * radio, giro, tilt);
         if (p2.z < 0.02) {
           pts2.push(null);
           continue;
@@ -176,35 +219,95 @@
       }
       trazarCurva(pts2, "rgba(155,214,127," + alpha + ")", 1);
     }
-    return radioPx;
+  }
+
+  function dibujarParticulas(tiempo, avance, alpha, cx, cy) {
+    if (alpha <= 0.01) return;
+    var i;
+    var w = medidas.w;
+    var h = medidas.h;
+    var vel = 0.00018 + avance * 0.00115;
+    for (i = 0; i < particulas.length; i++) {
+      var pt = particulas[i];
+      var z = (pt.z + tiempo * vel * pt.s) % 1;
+      var cerca = 0.18 + z * 0.82;
+      var px = cx + pt.x * w * 0.62 * cerca;
+      var py = cy + pt.y * h * 0.62 * cerca;
+      var r = (0.9 + z * 2.1) * pt.s;
+      ctx.beginPath();
+      ctx.arc(px, py, r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(155,214,127," + (alpha * (0.22 + z * 0.5)) + ")";
+      ctx.fill();
+    }
+  }
+
+  function dibujarAtmosfera(cx, cy, radio, cruce, alpha) {
+    if (alpha <= 0.01) return;
+    var w = medidas.w;
+    var h = medidas.h;
+    var x = lerp(cx - radio * 0.2, w * 0.82, cruce);
+    var y = lerp(cy - radio * 0.15, h * 0.28, cruce);
+    var g = ctx.createRadialGradient(x, y, radio * 0.08, x, y, radio * (1.15 + cruce * 1.4));
+    g.addColorStop(0, "rgba(155,214,127," + (0.34 * alpha) + ")");
+    g.addColorStop(0.38, "rgba(85,178,55," + (0.12 * alpha) + ")");
+    g.addColorStop(1, "rgba(9,9,9,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.beginPath();
+    ctx.arc(cx, cy, radio * (1.02 + cruce * 0.35), -0.9 + cruce * 1.6, 1.15 + cruce * 1.6);
+    ctx.strokeStyle = "rgba(155,214,127," + (0.55 * alpha) + ")";
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+  }
+
+  function dibujarNucleo(cx, cy, radio, alpha) {
+    if (alpha <= 0.01 || radio <= 1) return;
+    var g = ctx.createRadialGradient(cx, cy, radio * 0.08, cx, cy, radio);
+    g.addColorStop(0, "rgba(85,178,55," + (0.55 * alpha) + ")");
+    g.addColorStop(0.42, "rgba(25,81,10," + (0.28 * alpha) + ")");
+    g.addColorStop(1, "rgba(9,9,9,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radio, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function estiloOrbita(pts, atras, fade) {
+    var z = (profundidad(pts) + 1) * 0.5;
+    var grosor = atras ? lerp(0.7, 1.15, z) : lerp(1.35, 2.25, z);
+    var alpha = (atras ? lerp(0.16, 0.36, z) : lerp(0.58, 0.94, z)) * fade;
+    var tono = atras ? "85,178,55" : "155,214,127";
+    return { grosor: grosor, color: "rgba(" + tono + "," + alpha + ")" };
   }
 
   function dibujarPlaneta(tiempo, p) {
     if (!ctx) return;
     var w = medidas.w;
     var h = medidas.h;
-    var inm = expoOut(rango(p, 0.05, 0.42));
-    var cruce = rango(p, 0.38, 0.54);
-    var dentro = rango(p, 0.48, 0.62);
-    var abre = rango(p, 0.56, 0.84);
+    var inm = expoOut(rango(p, 0.06, 0.34));
+    var velo = rango(p, 0.32, 0.4);
+    var dentro = rango(p, 0.36, 0.52);
+    var salidaOrbita = expoOut(rango(p, 0.46, 0.58));
+    var nucleoT = expoOut(rango(p, 0.5, 0.64));
+    var abre = rango(p, 0.6, 0.74);
     var negro = rango(p, 0.86, 0.96);
     var cerrado = !reduce && p >= 0.96;
-    var giro = reduce ? 0.7 : tiempo * 0.00028;
+    var giro = reduce ? 0.7 : tiempo * 0.00042;
     var tilt = 0.42;
     var movil = w < 700;
     var radioPx = Math.min(w, h) * (movil ? 0.33 : 0.29);
-    var cam = lerp(3.15, 1.28, inm);
+    var cam = lerp(3.15, 1.22, inm);
     var focal = radioPx * 3.15;
     var cx = movil ? w * 0.5 : w * 0.68;
     var cy = movil ? h * 0.36 : h * 0.38;
     var i;
     var orbitas = [
-      { r: 1.22, incl: 1.18, nodo: 0.15, g: 1.7 },
-      { r: 1.36, incl: 0.62, nodo: 1.05, g: 1.45 },
-      { r: 1.5, incl: 1.42, nodo: 2.1, g: 1.3 },
-      { r: 1.64, incl: 0.28, nodo: 0.55, g: 1.55 },
-      { r: 1.8, incl: 0.98, nodo: 2.7, g: 1.25 },
-      { r: 1.96, incl: 1.55, nodo: 1.6, g: 1.15 }
+      { r: 1.22, incl: 1.18, nodo: 0.15 },
+      { r: 1.36, incl: 0.62, nodo: 1.05 },
+      { r: 1.5, incl: 1.42, nodo: 2.1 },
+      { r: 1.64, incl: 0.28, nodo: 0.55 },
+      { r: 1.8, incl: 0.98, nodo: 2.7 },
+      { r: 1.96, incl: 1.55, nodo: 1.6 }
     ];
 
     ctx.fillStyle = cerrado ? "#000000" : "#090909";
@@ -215,81 +318,150 @@
     }
     ocultarCierre(false);
 
-    var radioVista = radioPx * (3.15 / Math.max(cam, 1.28));
+    var radioVista = radioPx * (3.15 / Math.max(cam, 1.22));
+    var fadeOrbita = (1 - salidaOrbita) * (1 - expoOut(negro));
+    var abreMer = expoOut(rango(p, 0.2, 0.5));
 
-    if (cruce < 1) {
+    if (fadeOrbita > 0.01 && dentro < 1) {
+      var escalaSalida = 1 + salidaOrbita * 1.85;
       for (i = 0; i < orbitas.length; i++) {
         var o = orbitas[i];
-        trazarCurva(
-          puntosOrbita(o.r, o.incl, o.nodo, giro, tilt, cx, cy, focal, cam, radioVista, "atras"),
-          "rgba(85,178,55," + (0.34 * (1 - cruce)) + ")",
-          o.g
-        );
+        var atrasPts = puntosOrbita(o.r * escalaSalida, o.incl, o.nodo, giro, tilt, cx, cy, focal, cam, radioVista, "atras");
+        var atrasEst = estiloOrbita(atrasPts, true, fadeOrbita * (1 - dentro * 0.35));
+        if (movil && dentro > 0.15) atrasEst.color = "rgba(85,178,55,0)";
+        trazarCurva(atrasPts, atrasEst.color, atrasEst.grosor);
       }
+    }
 
-      var g = ctx.createRadialGradient(cx - radioVista * 0.34, cy - radioVista * 0.38, radioVista * 0.06, cx, cy, radioVista);
-      g.addColorStop(0, "#24631a");
-      g.addColorStop(0.32, "#12310e");
-      g.addColorStop(0.72, "#081208");
+    if (dentro < 1) {
+      var cuerpo = 1 - dentro;
+      ctx.globalAlpha = cuerpo;
+      var g = ctx.createRadialGradient(cx - radioVista * 0.38, cy - radioVista * 0.42, radioVista * 0.05, cx, cy, radioVista);
+      g.addColorStop(0, "#2f7a22");
+      g.addColorStop(0.28, "#164612");
+      g.addColorStop(0.62, "#0a1a0a");
       g.addColorStop(1, "#030503");
-      ctx.globalAlpha = 1 - cruce;
       ctx.beginPath();
       ctx.arc(cx, cy, radioVista, 0, Math.PI * 2);
       ctx.fillStyle = g;
       ctx.fill();
+
+      ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, radioVista, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(155,214,127,0.7)";
-      ctx.lineWidth = 1.5;
+      ctx.clip();
+      var sombra = ctx.createRadialGradient(cx + radioVista * 0.58, cy + radioVista * 0.64, radioVista * 0.02, cx + radioVista * 0.16, cy + radioVista * 0.2, radioVista * 1.22);
+      sombra.addColorStop(0, "rgba(0,0,0,0.18)");
+      sombra.addColorStop(0.32, "rgba(0,0,0,0.58)");
+      sombra.addColorStop(1, "rgba(0,0,0,0.95)");
+      ctx.fillStyle = sombra;
+      ctx.fillRect(cx - radioVista, cy - radioVista, radioVista * 2, radioVista * 2);
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radioVista, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(155,214,127,0.92)";
+      ctx.lineWidth = 2.1;
       ctx.stroke();
-      dibujarMeridianos(giro, tilt, cx, cy, focal, cam, radioVista, 0.28);
+      ctx.beginPath();
+      ctx.arc(cx, cy, radioVista + 5, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(155,214,127,0.22)";
+      ctx.lineWidth = 7;
+      ctx.stroke();
+
+      dibujarMeridianos(giro, tilt, cx, cy, focal, cam, 0.3 * cuerpo, 1);
       ctx.globalAlpha = 1;
 
-      for (i = 0; i < orbitas.length; i++) {
-        var o2 = orbitas[i];
-        trazarCurva(
-          puntosOrbita(o2.r, o2.incl, o2.nodo, giro, tilt, cx, cy, focal, cam, radioVista, "delante"),
-          "rgba(155,214,127," + (0.92 * (1 - cruce * 0.2)) + ")",
-          o2.g + 0.35
-        );
+      if (fadeOrbita > 0.01) {
+        var escalaFrente = 1 + salidaOrbita * 1.85;
+        for (i = 0; i < orbitas.length; i++) {
+          var o2 = orbitas[i];
+          var frentePts = puntosOrbita(o2.r * escalaFrente, o2.incl, o2.nodo, giro, tilt, cx, cy, focal, cam, radioVista, "delante");
+          var frenteEst = estiloOrbita(frentePts, false, fadeOrbita);
+          trazarCurva(frentePts, frenteEst.color, frenteEst.grosor);
+        }
       }
     }
 
-    if (cruce > 0) {
-      ctx.fillStyle = "rgba(9,9,9," + (cruce * 0.82) + ")";
+    if (inm > 0.02 && nucleoT < 1) {
+      var capa = (1 - nucleoT) * (1 - expoOut(negro));
+      if (abreMer > 0) {
+        ctx.globalAlpha = capa * (movil ? 1 - dentro * 0.15 : 1);
+        dibujarMeridianos(giro + abreMer * 0.35, tilt, w * 0.5, h * 0.5, focal * (1.1 + abreMer), 1.55, 0.42 * capa, 1.2 + abreMer * 1.7);
+        ctx.globalAlpha = 1;
+      }
+      dibujarParticulas(tiempo, inm, 1 * capa, w * 0.5, h * 0.48);
+      dibujarAtmosfera(cx, cy, radioVista, rango(p, 0.18, 0.48), capa);
+    }
+
+    if (velo > 0 && nucleoT < 0.85) {
+      ctx.fillStyle = "rgba(7,16,9," + (velo * 0.72 * (1 - nucleoT)) + ")";
       ctx.fillRect(0, 0, w, h);
-      var paso = cruce;
+    }
+
+    if (dentro > 0.2 && fadeOrbita > 0.01) {
+      var paso = dentro;
       for (i = 0; i < orbitas.length; i++) {
         var o3 = orbitas[i];
-        var escalaInt = 1.7 + paso * 2.6;
-        trazarCurva(
-          puntosOrbita(o3.r * escalaInt, o3.incl, o3.nodo + paso * 0.9, giro + paso * 0.4, tilt, w * 0.5, h * 0.5, focal * (0.9 + paso), 2.05, 0, "todo"),
-          "rgba(155,214,127," + (0.78 * (1 - abre * 0.88) * (1 - negro)) + ")",
-          1.8 + paso * 1.2
-        );
+        var escalaInt = (1.55 + paso * 2.2) * (1 + salidaOrbita * 1.7);
+        var intPts = puntosOrbita(o3.r * escalaInt, o3.incl, o3.nodo + paso * 0.8, giro + paso * 0.35, tilt, w * 0.5, h * 0.5, focal * (0.92 + paso), 2.02, 0, "todo");
+        var intEst = estiloOrbita(intPts, i % 2 === 0, fadeOrbita * (1 - nucleoT));
+        if (movil) {
+          intEst.color = "rgba(155,214,127," + (0.42 * fadeOrbita * (1 - nucleoT) * (1 - dentro * 0.85)) + ")";
+        }
+        trazarCurva(intPts, intEst.color, intEst.grosor);
       }
+    }
+
+    if (movil && inm > 0.5 && p < 0.62) {
+      var tapaFuerza = expoOut(rango(inm, 0.5, 0.78)) * (1 - expoOut(rango(p, 0.58, 0.62)));
+      var tapa = ctx.createLinearGradient(0, h * 0.4, 0, h * 0.52);
+      tapa.addColorStop(0, "rgba(9,9,9,0)");
+      tapa.addColorStop(0.42, "rgba(9,9,9," + tapaFuerza + ")");
+      tapa.addColorStop(1, "rgba(9,9,9," + tapaFuerza + ")");
+      ctx.fillStyle = tapa;
+      ctx.fillRect(0, h * 0.4, w, h * 0.6);
+    }
+
+    if (nucleoT > 0) {
+      var escalaN = lerp(1, 0.35, nucleoT);
+      var nx = lerp(w * 0.5, medidas.hx, nucleoT);
+      var ny = lerp(h * 0.48, medidas.hy, nucleoT);
+      var nr = lerp(Math.min(w, h) * 0.46, medidas.hr, nucleoT) * escalaN;
+      dibujarNucleo(nx, ny, nr, (0.95 - nucleoT * 0.28) * (1 - expoOut(negro)));
+    }
+
+    if (reduce) {
+      if (copy) {
+        copy.style.opacity = "1";
+        copy.style.transform = "none";
+      }
+      if (interior) {
+        interior.style.opacity = "1";
+        interior.style.pointerEvents = "auto";
+      }
+      if (piezas) animarApartados(1);
+      return;
     }
 
     if (copy) {
-      var copyOut = rango(p, 0.16, 0.38);
+      var copyOut = rango(p, 0.14, 0.34);
       copy.style.opacity = String(1 - expoOut(copyOut));
       copy.style.transform = "translate3d(0," + (-copyOut * 28) + "px,0)";
     }
     var salida = 1 - expoOut(negro);
     if (interior) {
-      interior.style.opacity = String(expoOut(rango(p, 0.54, 0.64)) * salida);
-      interior.style.pointerEvents = p > 0.6 && negro < 0.4 ? "auto" : "none";
+      interior.style.opacity = String(expoOut(rango(p, 0.6, 0.68)) * salida);
+      interior.style.pointerEvents = p > 0.64 && negro < 0.4 ? "auto" : "none";
     }
-    if (canvas) canvas.style.opacity = String(salida * (1 - expoOut(rango(p, 0.58, 0.72)) * 0.72));
+    if (canvas) canvas.style.opacity = String(salida);
     if (cierre) cierre.style.opacity = String(expoOut(negro));
     var nav = doc.querySelector(".top");
     var burg = burger;
-    if (!reduce) {
-      if (nav) nav.style.opacity = String(salida);
-      if (burg) burg.style.opacity = String(salida);
-    }
+    if (nav) nav.style.opacity = String(salida);
+    if (burg) burg.style.opacity = String(salida);
 
-    if (piezas) animarApartados(reduce ? 1 : abre);
+    if (piezas) animarApartados(abre);
   }
 
   function ocultarCierre(activo) {
