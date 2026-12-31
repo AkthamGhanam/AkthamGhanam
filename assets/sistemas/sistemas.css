@@ -166,11 +166,11 @@ html.cerrado .globo,html.cerrado .escena-copy,html.cerrado .interior,html.cerrad
   .s-main{padding:1em 1em;gap:.8em}
   .s-kpis{gap:.55em}
   .s-kpis div{padding:.7em .7em}
-  .interior{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:stretch;gap:.65rem;padding:calc(82px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px));background:transparent}
+  .interior{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:stretch;gap:.7rem;padding:calc(76px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px));background:transparent}
   .serv-txt{padding:.1rem 0 .15rem;background:transparent;box-shadow:none;gap:.45rem}
   .serv-txt h2{font-size:clamp(1.45rem,6.6vw,1.85rem)}
   .serv-txt p{font-size:.92rem;max-width:34em}
-  .serv-fig{aspect-ratio:3/4;width:100%;max-height:min(58svh,30rem);padding:.7rem}
+  .serv-fig{aspect-ratio:3/4;width:100%;max-height:min(62svh,32rem);padding:.7rem}
   .mock{font-size:clamp(8.5px,2.65cqw,12px)}
   .flecha{font-size:.9rem}
 }

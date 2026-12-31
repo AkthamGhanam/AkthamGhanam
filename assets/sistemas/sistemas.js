@@ -287,7 +287,7 @@
     var inm = expoOut(rango(p, 0.06, 0.34));
     var velo = rango(p, 0.32, 0.4);
     var dentro = rango(p, 0.36, 0.52);
-    var salidaOrbita = expoOut(rango(p, 0.46, 0.58));
+    var salidaOrbita = expoOut(rango(p, 0.46, 0.53));
     var nucleoT = expoOut(rango(p, 0.5, 0.64));
     var abre = rango(p, 0.6, 0.74);
     var negro = rango(p, 0.86, 0.96);
@@ -350,10 +350,11 @@
       ctx.beginPath();
       ctx.arc(cx, cy, radioVista, 0, Math.PI * 2);
       ctx.clip();
-      var sombra = ctx.createRadialGradient(cx + radioVista * 0.58, cy + radioVista * 0.64, radioVista * 0.02, cx + radioVista * 0.16, cy + radioVista * 0.2, radioVista * 1.22);
-      sombra.addColorStop(0, "rgba(0,0,0,0.18)");
-      sombra.addColorStop(0.32, "rgba(0,0,0,0.58)");
-      sombra.addColorStop(1, "rgba(0,0,0,0.95)");
+      var sombra = ctx.createRadialGradient(cx - radioVista * 0.42, cy - radioVista * 0.46, radioVista * 0.08, cx + radioVista * 0.28, cy + radioVista * 0.34, radioVista * 1.18);
+      sombra.addColorStop(0, "rgba(0,0,0,0)");
+      sombra.addColorStop(0.42, "rgba(0,0,0,0.12)");
+      sombra.addColorStop(0.72, "rgba(0,0,0,0.62)");
+      sombra.addColorStop(1, "rgba(0,0,0,0.94)");
       ctx.fillStyle = sombra;
       ctx.fillRect(cx - radioVista, cy - radioVista, radioVista * 2, radioVista * 2);
       ctx.restore();
@@ -384,7 +385,7 @@
     }
 
     if (inm > 0.02 && nucleoT < 1) {
-      var capa = (1 - nucleoT) * (1 - expoOut(negro));
+      var capa = (1 - nucleoT) * (1 - expoOut(salidaOrbita)) * (1 - expoOut(negro));
       if (abreMer > 0) {
         ctx.globalAlpha = capa * (movil ? 1 - dentro * 0.15 : 1);
         dibujarMeridianos(giro + abreMer * 0.35, tilt, w * 0.5, h * 0.5, focal * (1.1 + abreMer), 1.55, 0.42 * capa, 1.2 + abreMer * 1.7);
@@ -413,14 +414,14 @@
       }
     }
 
-    if (movil && inm > 0.5 && p < 0.62) {
-      var tapaFuerza = expoOut(rango(inm, 0.5, 0.78)) * (1 - expoOut(rango(p, 0.58, 0.62)));
-      var tapa = ctx.createLinearGradient(0, h * 0.4, 0, h * 0.52);
+    if (movil && inm > 0.5 && p < 0.58) {
+      var tapaFuerza = expoOut(rango(inm, 0.5, 0.82)) * (1 - expoOut(rango(p, 0.52, 0.58)));
+      var tapa = ctx.createLinearGradient(0, h * 0.38, 0, h * 0.54);
       tapa.addColorStop(0, "rgba(9,9,9,0)");
-      tapa.addColorStop(0.42, "rgba(9,9,9," + tapaFuerza + ")");
+      tapa.addColorStop(0.5, "rgba(9,9,9," + (tapaFuerza * 0.82) + ")");
       tapa.addColorStop(1, "rgba(9,9,9," + tapaFuerza + ")");
       ctx.fillStyle = tapa;
-      ctx.fillRect(0, h * 0.4, w, h * 0.6);
+      ctx.fillRect(0, h * 0.38, w, h * 0.62);
     }
 
     if (nucleoT > 0) {
