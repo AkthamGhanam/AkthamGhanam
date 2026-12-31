@@ -330,7 +330,7 @@
         var o = orbitas[i];
         var atrasPts = puntosOrbita(o.r * escalaSalida, o.incl, o.nodo, giro, tilt, cx, cy, focal, cam, radioVista, "atras");
         var atrasEst = estiloOrbita(atrasPts, true, fadeOrbita * (1 - dentro * 0.35));
-        if (movil && inm > 0.42) atrasEst.color = "rgba(85,178,55,0)";
+        if (movil && inm > 0.2) atrasEst.color = "rgba(85,178,55,0)";
         trazarCurva(atrasPts, atrasEst.color, atrasEst.grosor);
       }
     }
@@ -381,6 +381,7 @@
           var o2 = orbitas[i];
           var frentePts = puntosOrbita(o2.r * escalaFrente, o2.incl, o2.nodo, giro, tilt, cx, cy, focal, cam, radioVista, "delante");
           var frenteEst = estiloOrbita(frentePts, false, fadeOrbita);
+          if (movil && inm > 0.2) frenteEst.color = "rgba(155,214,127,0)";
           trazarCurva(frentePts, frenteEst.color, frenteEst.grosor);
         }
       }
@@ -388,8 +389,8 @@
 
     if (inm > 0.02 && nucleoT < 1) {
       var capa = (1 - nucleoT) * (1 - expoOut(salidaOrbita)) * (1 - expoOut(negro));
-      if (abreMer > 0) {
-        ctx.globalAlpha = capa * (movil ? 1 - dentro * 0.15 : 1);
+      if (abreMer > 0 && !movil) {
+        ctx.globalAlpha = capa;
         dibujarMeridianos(giro + abreMer * 0.35, tilt, w * 0.5, h * 0.5, focal * (1.1 + abreMer), 1.55, 0.42 * capa, 1.2 + abreMer * 1.7);
         ctx.globalAlpha = 1;
       }
