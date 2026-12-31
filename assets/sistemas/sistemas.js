@@ -187,7 +187,8 @@
     var cruce = rango(p, 0.38, 0.54);
     var dentro = rango(p, 0.48, 0.62);
     var abre = rango(p, 0.56, 0.84);
-    var negro = rango(p, 0.86, 1);
+    var negro = rango(p, 0.86, 0.96);
+    var cerrado = !reduce && p >= 0.96;
     var giro = reduce ? 0.7 : tiempo * 0.00028;
     var tilt = 0.42;
     var movil = w < 700;
@@ -206,8 +207,13 @@
       { r: 1.96, incl: 1.55, nodo: 1.6, g: 1.15 }
     ];
 
-    ctx.fillStyle = "#090909";
+    ctx.fillStyle = cerrado ? "#000000" : "#090909";
     ctx.fillRect(0, 0, w, h);
+    if (cerrado) {
+      ocultarCierre(true);
+      return;
+    }
+    ocultarCierre(false);
 
     var radioVista = radioPx * (3.15 / Math.max(cam, 1.28));
 
@@ -258,7 +264,7 @@
         var escalaInt = 1.7 + paso * 2.6;
         trazarCurva(
           puntosOrbita(o3.r * escalaInt, o3.incl, o3.nodo + paso * 0.9, giro + paso * 0.4, tilt, w * 0.5, h * 0.5, focal * (0.9 + paso), 2.05, 0, "todo"),
-          "rgba(155,214,127," + (0.78 * (1 - abre * 0.55)) + ")",
+          "rgba(155,214,127," + (0.78 * (1 - abre * 0.88) * (1 - negro)) + ")",
           1.8 + paso * 1.2
         );
       }
@@ -269,19 +275,50 @@
       copy.style.opacity = String(1 - expoOut(copyOut));
       copy.style.transform = "translate3d(0," + (-copyOut * 28) + "px,0)";
     }
+    var salida = 1 - expoOut(negro);
     if (interior) {
-      interior.style.opacity = String(expoOut(rango(p, 0.54, 0.64)));
+      interior.style.opacity = String(expoOut(rango(p, 0.54, 0.64)) * salida);
       interior.style.pointerEvents = p > 0.6 && negro < 0.4 ? "auto" : "none";
     }
+    if (canvas) canvas.style.opacity = String(salida * (1 - expoOut(rango(p, 0.58, 0.72)) * 0.72));
     if (cierre) cierre.style.opacity = String(expoOut(negro));
     var nav = doc.querySelector(".top");
     var burg = burger;
     if (!reduce) {
-      if (nav) nav.style.opacity = String(1 - expoOut(negro));
-      if (burg) burg.style.opacity = String(1 - expoOut(negro));
+      if (nav) nav.style.opacity = String(salida);
+      if (burg) burg.style.opacity = String(salida);
     }
 
     if (piezas) animarApartados(reduce ? 1 : abre);
+  }
+
+  function ocultarCierre(activo) {
+    root.classList.toggle("cerrado", !!activo);
+    if (canvas) {
+      canvas.style.opacity = activo ? "0" : canvas.style.opacity;
+      canvas.style.visibility = activo ? "hidden" : "visible";
+    }
+    if (copy) {
+      if (activo) copy.style.opacity = "0";
+      copy.style.visibility = activo ? "hidden" : "visible";
+    }
+    if (interior) {
+      if (activo) {
+        interior.style.opacity = "0";
+        interior.style.pointerEvents = "none";
+      }
+      interior.style.visibility = activo ? "hidden" : "visible";
+    }
+    if (cierre) cierre.style.opacity = activo ? "1" : cierre.style.opacity;
+    var nav = doc.querySelector(".top");
+    if (nav) {
+      if (activo) nav.style.opacity = "0";
+      nav.style.visibility = activo ? "hidden" : "visible";
+    }
+    if (burger) {
+      if (activo) burger.style.opacity = "0";
+      burger.style.visibility = activo ? "hidden" : "visible";
+    }
   }
 
   function aplicar(el, opacity, transform) {
