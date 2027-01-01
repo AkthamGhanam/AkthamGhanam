@@ -182,12 +182,28 @@ ul,ol{list-style:none}
 .pedido-cab{display:flex;justify-content:flex-start;align-items:baseline;gap:16px;margin-bottom:12px}
 .pedido-vivo h3{font-size:clamp(1.15rem,1.6vw,1.45rem);font-weight:600;color:rgba(250,249,246,.7)}
 .pedido-vivo .vivo{color:var(--verde-enfasis)}
-.pedido-heroe{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"id dato estado" "id ruta estado";gap:4px 18px;align-items:center;padding:8px 0 22px}
+.pedido-heroe{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"id dato estado" "id ruta estado";gap:4px 18px;align-items:center;padding:8px 0 0}
+.pedido-historia{flex:none;height:48px;margin:24px 0;display:flex;flex-direction:column;justify-content:flex-start}
+.historia-via{position:relative;height:10px}
+.historia-base,.historia-tramo{position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-0.5px;transform-origin:0 50%}
+.historia-base{background:rgba(250,249,246,.2)}
+.historia-tramo{background:#55B237;transform:scaleX(0)}
+.historia-nodo{position:absolute;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+.historia-nodo[data-nodo="0"]{left:0}
+.historia-nodo[data-nodo="1"]{left:50%}
+.historia-nodo[data-nodo="2"]{left:100%}
+.historia-nodo i{position:absolute;inset:0;border-radius:50%;background:rgba(250,249,246,.2)}
+.historia-nodo .nodo-vivo{background:#55B237;opacity:0}
+.historia-rotulos{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--mono);font-size:11px;line-height:11px;color:rgba(250,249,246,.45)}
+.historia-rotulos span{position:relative}
+.historia-rotulos span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.historia-rotulos{position:relative}
+.historia-rotulos .alcanzado{color:#55B237}
 .pedido-heroe .pedido-id{grid-area:id;font-family:var(--sans);font-size:clamp(2.4rem,5vw,4.4rem);font-weight:700;letter-spacing:-.04em;color:#f7f7f4;line-height:.9}
 .pedido-heroe .pedido-dato{grid-area:dato;font-size:clamp(1.2rem,2vw,1.7rem);color:var(--texto)}
 .pedido-heroe .pedido-ruta{grid-area:ruta;font-family:var(--mono);font-size:.92rem;color:var(--texto-2)}
 .pedido-estado{grid-area:estado;justify-self:end;font-size:clamp(1.15rem,1.8vw,1.55rem);font-weight:600}
-.pedido-vivo ul{margin-top:auto}
+.pedido-vivo ul{margin-top:0}
 .pedido-vivo li{display:grid;grid-template-columns:5.2em 1.2fr .9fr 7.5em;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--linea);font-size:clamp(.95rem,1.2vw,1.1rem);color:var(--texto-2)}
 .pedido-vivo li .pedido-id,.pedido-vivo li .pedido-ruta,.pedido-vivo small{font-family:var(--mono);color:var(--texto-2);font-size:.82rem}
 .pedido-vivo small{justify-self:end;color:var(--texto)}
@@ -316,21 +332,24 @@ ul,ol{list-style:none}
   .sistema{width:82vw;height:55vh;top:58%}
   .pedido-vivo{padding:16px 14px 12px;border-radius:20px;transform:perspective(900px) rotateX(6deg)}
   .pedido-vivo h3{font-size:1rem}
-  .pedido-heroe{grid-template-columns:1fr auto;grid-template-areas:"id estado" "dato estado" "ruta ruta";gap:2px 10px;padding-bottom:12px}
+  .pedido-heroe{grid-template-columns:1fr auto;grid-template-areas:"id estado" "dato estado" "ruta ruta";gap:2px 10px;padding-bottom:0}
+  .pedido-historia{height:56px}
   .pedido-heroe .pedido-id{font-size:2.1rem}
   .pedido-heroe .pedido-dato{font-size:1.05rem}
   .pedido-estado{font-size:1rem}
   .pedido-vivo li{grid-template-columns:4.2em 1fr 6.2em;gap:8px;padding:8px 0;font-size:.82rem}
   .pedido-vivo li .pedido-ruta{display:none}
   .mano{font-size:22px}
-  .hero-hoja .hoja{transform:none;width:min(88vw,420px)}
+  .hero-hoja{place-items:start center}
+  .hero-hoja::before{content:"";position:absolute;left:50%;top:45%;width:min(78vw,360px);height:240px;transform:translate(-50%,-50%);background:#55B237;opacity:.25;filter:blur(40px);pointer-events:none}
+  .hero-hoja .hoja{position:relative;top:45%;transform:translateY(-50%);width:min(88vw,420px)}
   .faq-bloque{padding-bottom:40px}
   .cierre-cta{min-height:0;padding-top:64px;padding-bottom:56px}
   .cierre-hora{font-family:var(--sans);font-size:15px;line-height:1.45;max-width:22em}
   .cierre-hora span{display:block}
   .cta-agenda{width:min(100%,320px)}
-  .hero-hoja .tabla{font-size:10px;table-layout:fixed}
-  .hero-hoja .tabla th,.hero-hoja .tabla td{padding:.4em .28em;overflow:hidden;text-overflow:ellipsis}
+  .hero-hoja .tabla{font-size:12px;table-layout:fixed}
+  .hero-hoja .tabla th,.hero-hoja .tabla td{height:36px;padding:0 .28em;overflow:hidden;text-overflow:ellipsis;line-height:35px;border-bottom-width:1px}
 }
 
 @media (prefers-reduced-motion:reduce){

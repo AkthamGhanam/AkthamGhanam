@@ -192,6 +192,26 @@
     }
     var filaEstado = document.getElementById("estadoFila");
     if (filaEstado) filaEstado.textContent = "Entregado";
+    pintarHistoria(1, "Entregado");
+  }
+
+  function pintarHistoria(avance, estado) {
+    var tramo = document.getElementById("historiaTramo");
+    if (tramo) tramo.style.transform = "scaleX(" + avance + ")";
+    var alcanzado = estado === "Entregado" ? 2 : (estado === "En camino" ? 1 : 0);
+    document.querySelectorAll("#historiaPedido .historia-nodo").forEach(function (nodo) {
+      var vivo = nodo.querySelector(".nodo-vivo");
+      if (vivo) vivo.style.opacity = Number(nodo.getAttribute("data-nodo")) <= alcanzado ? "1" : "0";
+    });
+    document.querySelectorAll("#historiaPedido [data-rotulo]").forEach(function (rotulo) {
+      rotulo.classList.toggle("alcanzado", Number(rotulo.getAttribute("data-rotulo")) <= alcanzado);
+    });
+  }
+
+  function avanceHistoria(p) {
+    if (p <= 0.52) return 0.5 * Math.max(0, Math.min(1, p / 0.52));
+    if (p <= 0.78) return 0.5 + 0.5 * ((p - 0.52) / 0.26);
+    return 1;
   }
 
   if (reducido) {
@@ -495,6 +515,7 @@
         }
         var estado = p > 0.78 ? "Entregado" : (p > 0.52 ? "En camino" : "Preparando");
         if (filaEstado) filaEstado.textContent = estado;
+        pintarHistoria(avanceHistoria(p), estado);
         if (papelFinal) {
           var fin = Math.max(0, Math.min(1, (p - 0.8) / 0.1));
           if (sistema) {

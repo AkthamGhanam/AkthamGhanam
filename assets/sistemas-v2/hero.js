@@ -93,11 +93,11 @@ function texturaMetal() {
   lienzo.height = 512;
   var ctx = lienzo.getContext("2d");
   var base = ctx.createLinearGradient(0, 0, 256, 0);
-  base.addColorStop(0, "#141816");
-  base.addColorStop(0.28, "#1a1f1c");
-  base.addColorStop(0.52, "#181c1a");
-  base.addColorStop(0.76, "#1c211e");
-  base.addColorStop(1, "#141816");
+  base.addColorStop(0, "#171b19");
+  base.addColorStop(0.28, "#1c211e");
+  base.addColorStop(0.52, "#1b201d");
+  base.addColorStop(0.76, "#1e2320");
+  base.addColorStop(1, "#171b19");
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, 256, 512);
   var y;
@@ -107,6 +107,62 @@ function texturaMetal() {
   }
   var tex = new THREE.CanvasTexture(lienzo);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function texturaMetalRuido() {
+  var lienzo = document.createElement("canvas");
+  lienzo.width = 1024;
+  lienzo.height = 2048;
+  var ctx = lienzo.getContext("2d");
+  var base = ctx.createLinearGradient(0, 0, 1024, 0);
+  base.addColorStop(0, "#171b19");
+  base.addColorStop(0.28, "#1c211e");
+  base.addColorStop(0.52, "#1b201d");
+  base.addColorStop(0.76, "#1e2320");
+  base.addColorStop(1, "#171b19");
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 1024, 2048);
+  var img = ctx.getImageData(0, 0, 1024, 2048);
+  var i;
+  for (i = 0; i < img.data.length; i += 4) {
+    var n = (Math.random() - 0.5) * 10;
+    img.data[i] = Math.max(0, Math.min(255, img.data[i] + n));
+    img.data[i + 1] = Math.max(0, Math.min(255, img.data[i + 1] + n));
+    img.data[i + 2] = Math.max(0, Math.min(255, img.data[i + 2] + n));
+  }
+  ctx.putImageData(img, 0, 0);
+  var tex = new THREE.CanvasTexture(lienzo);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.NearestFilter;
+  tex.magFilter = THREE.NearestFilter;
+  return tex;
+}
+
+function texturaBrillo() {
+  var lienzo = document.createElement("canvas");
+  lienzo.width = 256;
+  lienzo.height = 32;
+  var ctx = lienzo.getContext("2d");
+  var g = ctx.createLinearGradient(0, 0, 256, 0);
+  g.addColorStop(0, "rgba(244,247,242,0)");
+  g.addColorStop(0.18, "rgba(244,247,242,0.18)");
+  g.addColorStop(0.5, "rgba(255,255,252,0.42)");
+  g.addColorStop(0.82, "rgba(244,247,242,0.16)");
+  g.addColorStop(1, "rgba(244,247,242,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 256, 32);
+  var fade = ctx.createLinearGradient(0, 0, 0, 32);
+  fade.addColorStop(0, "rgba(0,0,0,1)");
+  fade.addColorStop(0.45, "rgba(0,0,0,0)");
+  fade.addColorStop(1, "rgba(0,0,0,1)");
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, 256, 32);
+  var tex = new THREE.CanvasTexture(lienzo);
   tex.needsUpdate = true;
   return tex;
 }
@@ -274,6 +330,7 @@ function construirHero(opciones, terminar) {
   escena.add(relleno);
 
   var metal = texturaMetal();
+  var metalRuido = texturaMetalRuido();
   var matGrafito = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     map: metal,
@@ -291,6 +348,15 @@ function construirHero(opciones, terminar) {
     clearcoatRoughness: 0.2,
     envMapIntensity: 0.7
   });
+  var matLosaIzq = matGrafito.clone();
+  matLosaIzq.map = metalRuido;
+  matLosaIzq.onBeforeCompile = function (shader) {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <dithering_fragment>",
+      "#include <dithering_fragment>\nfloat grano = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);\ngl_FragColor.rgb += (grano - 0.5) * 0.02;"
+    );
+  };
+  matLosaIzq.customProgramCacheKey = function () { return "losa-izq-grano"; };
 
   var grupo = new THREE.Group();
   escena.add(grupo);
@@ -305,12 +371,24 @@ function construirHero(opciones, terminar) {
   var losas = [];
   var solido = new THREE.Mesh(geometriaLosa(ancho, alto, grosor, radio), matGrafito);
   grupo.add(solido);
+  var brilloAlto = new THREE.Mesh(
+    new THREE.PlaneGeometry(ancho * 0.86, 0.028),
+    new THREE.MeshBasicMaterial({
+      map: texturaBrillo(),
+      transparent: true,
+      opacity: 0.9,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    })
+  );
+  brilloAlto.position.set(0, alto * 0.5 + 0.004, grosor * 0.5 + 0.052);
+  grupo.add(brilloAlto);
   var i;
   for (i = 0; i < capas; i++) {
     var lado;
     for (lado = -1; lado <= 1; lado += 2) {
       var geo = geometriaMitad(mitadAncho, alto, grosor, radio, lado);
-      var malla = new THREE.Mesh(geo, i === 0 ? matGrafito : matCanto);
+      var malla = new THREE.Mesh(geo, i === 0 ? (lado < 0 ? matLosaIzq : matGrafito) : matCanto);
       malla.position.z = -i * (grosor + 0.014);
       malla.userData.lado = lado;
       malla.userData.capa = i;
@@ -511,6 +589,7 @@ function construirHero(opciones, terminar) {
 
     var cerrado = abre < 0.92;
     solido.visible = cerrado && dolly < 0.72;
+    brilloAlto.visible = solido.visible;
     var estira = 1 + Math.sin(sale * Math.PI) * 0.22;
     var velo = reducido ? 0 : Math.sin(sale * Math.PI) * 0.2;
     for (var k = 0; k < losas.length; k++) {

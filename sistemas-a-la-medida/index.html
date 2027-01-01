@@ -219,6 +219,20 @@
             <p class="pedido-ruta">Ruta norte</p>
             <p class="pedido-estado vivo" id="estadoFila">Preparando</p>
           </div>
+          <div class="pedido-historia" id="historiaPedido" aria-hidden="true">
+            <div class="historia-via">
+              <i class="historia-base"></i>
+              <i class="historia-tramo" id="historiaTramo"></i>
+              <span class="historia-nodo" data-nodo="0"><i></i><i class="nodo-vivo"></i></span>
+              <span class="historia-nodo" data-nodo="1"><i></i><i class="nodo-vivo"></i></span>
+              <span class="historia-nodo" data-nodo="2"><i></i><i class="nodo-vivo"></i></span>
+            </div>
+            <div class="historia-rotulos">
+              <span data-rotulo="0">Preparando</span>
+              <span data-rotulo="1">En camino</span>
+              <span data-rotulo="2">Entregado</span>
+            </div>
+          </div>
           <ul>
             <li>
               <span class="pedido-id">#1043</span>
