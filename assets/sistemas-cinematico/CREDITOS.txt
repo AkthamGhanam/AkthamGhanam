@@ -20,13 +20,16 @@ Librerías
   Licencia: MIT (vendor/LICENSE-three.txt)
 
 Texturas de la Tierra
-- tierra-2k.webp (2048×1024) y tierra-1k.webp (1024×512)
+- tierra-4k.webp (4096×2048), tierra-2k.webp (2048×1024) y tierra-1k.webp (1024×512)
   Obra: Blue Marble: Next Generation, diciembre (NASA Visible Earth / Blue Marble 2002).
   Fuente de descarga: Wikimedia Commons, archivo Blue Marble 2002
   https://commons.wikimedia.org/wiki/File:Blue_Marble_2002.png
   Origen: NASA Goddard Space Flight Center.
   Licencia: dominio público (obra del gobierno de los Estados Unidos, NASA).
   Tratamiento: reescalado y conversión a WebP autoalojado. Sin hotlink.
+  Uso: 4K en escritorio; 1K en móvil; 2K en móvil solo si DPR ≥ 2.
+  Peso: tierra-4k.webp 405528 bytes, tierra-2k.webp 135540 bytes,
+  tierra-1k.webp 37334 bytes. Total 578402 bytes.
 
 Geometría de Venezuela
 - venezuela-admin0.json, venezuela-admin1.json y venezuela-mapa.svg

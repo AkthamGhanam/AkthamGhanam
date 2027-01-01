@@ -22,6 +22,25 @@ const medidas = {
   servicioH: 0
 };
 
+const CIUDADES = [
+  { id: 'ccs', nombre: 'Caracas', lat: 10.4806, lon: -66.9036 },
+  { id: 'vlc', nombre: 'Valencia', lat: 10.1620, lon: -68.0077 },
+  { id: 'mcb', nombre: 'Maracaibo', lat: 10.6666, lon: -71.6125 },
+  { id: 'bqt', nombre: 'Barquisimeto', lat: 10.0678, lon: -69.3228 },
+  { id: 'bla', nombre: 'Barcelona', lat: 10.1360, lon: -64.6860 },
+  { id: 'cgy', nombre: 'Ciudad Guayana', lat: 8.3510, lon: -62.6410 },
+  { id: 'mrd', nombre: 'Mérida', lat: 8.5890, lon: -71.1440 },
+  { id: 'scr', nombre: 'San Cristóbal', lat: 7.7660, lon: -72.2250 },
+  { id: 'mtr', nombre: 'Maturín', lat: 9.7457, lon: -63.1832 },
+  { id: 'pfg', nombre: 'Punto Fijo', lat: 11.6915, lon: -70.1990 }
+];
+
+const ENLACES = [
+  ['mcb', 'bqt'], ['bqt', 'vlc'], ['vlc', 'ccs'], ['ccs', 'bla'],
+  ['bla', 'mtr'], ['mtr', 'cgy'], ['bqt', 'mrd'], ['mrd', 'scr'],
+  ['mcb', 'pfg'], ['ccs', 'cgy']
+];
+
 let progresoGlobo = reduce ? 1 : 0;
 let progresoServicio = reduce ? 1 : 0;
 let piezaActiva = 0;
@@ -35,9 +54,12 @@ let tierra = null;
 let atmosfera = null;
 let grupoArcos = null;
 let grupoSistema = null;
+let grupoCosta = null;
 let pulsos = [];
 let flujos = [];
+let nodosSistema = [];
 let textura = null;
+let costaDatos = null;
 let rafGlobo = 0;
 let rafServicio = 0;
 let reloj = 0;
@@ -47,13 +69,20 @@ let ultimoGlobo = 0;
 let ultimoServicio = 0;
 let globoPedido = false;
 let globoIniciando = false;
+let costaPedida = false;
+let extremosArco = [];
+let tubosArco = [];
+let radioArcos = 0;
+let vecFoco = null;
+let vecDir = null;
+let vecFrente = null;
 
 function esMovil() {
   return mobileMq.matches || window.innerWidth < 800;
 }
 
 function dprMax() {
-  return esMovil() ? 1.25 : 2;
+  return esMovil() ? 1.5 : 2;
 }
 
 function medir() {
@@ -75,6 +104,7 @@ function aplicarTamanoCanvas() {
   renderer.setPixelRatio(medidas.dpr);
   renderer.setSize(medidas.w, medidas.h, false);
   camera.aspect = medidas.w / medidas.h;
+  camera.fov = esMovil() ? 56 : 36;
   camera.updateProjectionMatrix();
 }
 
@@ -94,16 +124,29 @@ function curvaArco(a, b, altura) {
   return new THREE.QuadraticBezierCurve3(a, medio, b);
 }
 
+function ciudadPorId(id) {
+  for (let i = 0; i < CIUDADES.length; i++) {
+    if (CIUDADES[i].id === id) return CIUDADES[i];
+  }
+  return CIUDADES[0];
+}
+
+function rutaTextura() {
+  if (!esMovil() && medidas.w >= 900) return '../assets/sistemas-cinematico/tierra-4k.webp';
+  if ((window.devicePixelRatio || 1) >= 2) return '../assets/sistemas-cinematico/tierra-2k.webp';
+  return '../assets/sistemas-cinematico/tierra-1k.webp';
+}
+
 function crearAtmosfera() {
-  const segs = esMovil() ? 28 : 40;
-  const geo = new THREE.SphereGeometry(1.045, segs, segs);
+  const segs = esMovil() ? 36 : 56;
+  const geo = new THREE.SphereGeometry(1.085, segs, segs);
   const mat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     side: THREE.BackSide,
     blending: THREE.AdditiveBlending,
     uniforms: {
-      uColor: { value: new THREE.Color('#9BD67F') }
+      uColor: { value: new THREE.Color('#7dceb8') }
     },
     vertexShader: [
       'varying vec3 vNormal;',
@@ -116,12 +159,83 @@ function crearAtmosfera() {
       'uniform vec3 uColor;',
       'varying vec3 vNormal;',
       'void main(){',
-      '  float f = pow(0.72 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.4);',
-      '  gl_FragColor = vec4(uColor, 1.0) * f * 0.55;',
+      '  float f = pow(0.78 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.1);',
+      '  gl_FragColor = vec4(uColor, 1.0) * f * 0.95;',
       '}'
     ].join('\n')
   });
   return new THREE.Mesh(geo, mat);
+}
+
+function materialTierra(tex) {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uMap: { value: tex },
+      uSun: { value: new THREE.Vector3(-1.7, 0.45, 1.85).normalize() }
+    },
+    vertexShader: [
+      'varying vec2 vUv;',
+      'varying vec3 vNormal;',
+      'varying vec3 vView;',
+      'void main(){',
+      '  vUv = uv;',
+      '  vNormal = normalize(normalMatrix * normal);',
+      '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+      '  vView = -mv.xyz;',
+      '  gl_Position = projectionMatrix * mv;',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'uniform sampler2D uMap;',
+      'uniform vec3 uSun;',
+      'varying vec2 vUv;',
+      'varying vec3 vNormal;',
+      'varying vec3 vView;',
+      'void main(){',
+      '  vec3 n = normalize(vNormal);',
+      '  vec3 vista = normalize(vView);',
+      '  vec3 sol = normalize(uSun);',
+      '  vec3 muestra = texture2D(uMap, vUv).rgb;',
+      '  vec3 albedo = pow(muestra, vec3(2.2));',
+      '  float ndl = dot(n, sol);',
+      '  float dia = smoothstep(-0.12, 0.32, ndl);',
+      '  float luz = 0.34 + dia * 0.98;',
+      '  float oceano = smoothstep(0.04, 0.22, muestra.b - muestra.r);',
+      '  vec3 medio = normalize(sol + vista);',
+      '  float spec = pow(max(dot(n, medio), 0.0), 48.0) * oceano * dia * 0.62;',
+      '  vec3 color = albedo * luz + vec3(spec);',
+      '  color = pow(color, vec3(1.0 / 2.2));',
+      '  gl_FragColor = vec4(color, 1.0);',
+      '}'
+    ].join('\n')
+  });
+}
+
+function materialArco() {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      uColor: { value: new THREE.Color('#9BD67F') },
+      uOpacity: { value: 0.95 }
+    },
+    vertexShader: [
+      'varying vec2 vUv;',
+      'void main(){',
+      '  vUv = uv;',
+      '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'uniform vec3 uColor;',
+      'uniform float uOpacity;',
+      'varying vec2 vUv;',
+      'void main(){',
+      '  float fade = smoothstep(0.0, 0.14, vUv.x) * smoothstep(1.0, 0.86, vUv.x);',
+      '  gl_FragColor = vec4(uColor, uOpacity * fade);',
+      '}'
+    ].join('\n')
+  });
 }
 
 function crearArcos() {
@@ -135,20 +249,28 @@ function crearArcos() {
     [[10.48, -66.90], [51.51, -0.13]],
     [[10.07, -69.32], [4.71, -74.07]]
   ];
-  const matTubo = new THREE.MeshBasicMaterial({
-    color: 0x509E2F,
-    transparent: true,
-    opacity: 0.88
-  });
   pares.forEach(function (par, i) {
-    const a = latLonAVec3(par[0][0], par[0][1], 1.01);
-    const b = latLonAVec3(par[1][0], par[1][1], 1.01);
-    const curva = curvaArco(a, b, 0.18 + (i % 3) * 0.04);
-    const tubo = new THREE.Mesh(new THREE.TubeGeometry(curva, esMovil() ? 28 : 48, 0.0042, 6, false), matTubo);
+    const a = latLonAVec3(par[0][0], par[0][1], 1.012);
+    const b = latLonAVec3(par[1][0], par[1][1], 1.012);
+    const curva = curvaArco(a, b, 0.16 + (i % 3) * 0.035);
+    const tubo = new THREE.Mesh(
+      new THREE.TubeGeometry(curva, esMovil() ? 28 : 48, 0.00115, 4, false),
+      materialArco()
+    );
     grupo.add(tubo);
-    const pulso = new THREE.Mesh(
-      new THREE.SphereGeometry(0.018, 12, 12),
+    tubosArco.push({ mesh: tubo, curva: curva });
+    const origen = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 8, 8),
       new THREE.MeshBasicMaterial({ color: 0x9BD67F })
+    );
+    origen.position.copy(a);
+    const destino = origen.clone();
+    destino.position.copy(b);
+    grupo.add(origen, destino);
+    extremosArco.push(origen, destino);
+    const pulso = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0xE7F6DC })
     );
     grupo.add(pulso);
     pulsos.push({ mesh: pulso, curva: curva, fase: i * 0.14 });
@@ -158,79 +280,223 @@ function crearArcos() {
 
 function crearSistema() {
   const grupo = new THREE.Group();
-  const nodos = [
-    [10.48, -66.90],
-    [10.16, -68.00],
-    [10.67, -71.61],
-    [10.07, -69.32],
-    [10.14, -64.68],
-    [8.35, -62.64]
-  ];
-  const matNodo = new THREE.MeshBasicMaterial({ color: 0x9BD67F });
-  nodos.forEach(function (n) {
-    const p = latLonAVec3(n[0], n[1], 1.02);
-    const m = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 12), matNodo);
-    m.position.copy(p);
-    grupo.add(m);
+  const matNodo = new THREE.MeshBasicMaterial({ color: 0xE7F6DC });
+  const matHalo = new THREE.MeshBasicMaterial({
+    color: 0x9BD67F,
+    transparent: true,
+    opacity: 0.28,
+    depthWrite: false
   });
-  const enlaces = [[0, 1], [1, 3], [3, 2], [0, 4], [4, 5], [1, 0]];
-  const matFlujo = new THREE.MeshBasicMaterial({ color: 0x509E2F, transparent: true, opacity: 0.9 });
-  enlaces.forEach(function (e, i) {
-    const a = latLonAVec3(nodos[e[0]][0], nodos[e[0]][1], 1.015);
-    const b = latLonAVec3(nodos[e[1]][0], nodos[e[1]][1], 1.015);
-    const curva = curvaArco(a, b, 0.05);
-    grupo.add(new THREE.Mesh(new THREE.TubeGeometry(curva, esMovil() ? 16 : 24, 0.0036, 5, false), matFlujo));
+  CIUDADES.forEach(function (ciudad) {
+    const p = latLonAVec3(ciudad.lat, ciudad.lon, 1.014);
+    const halo = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 12), matHalo);
+    const nodo = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 12), matNodo);
+    halo.position.copy(p);
+    nodo.position.copy(p);
+    grupo.add(halo, nodo);
+    nodosSistema.push({ halo: halo, nodo: nodo });
+  });
+  const matFlujo = new THREE.MeshBasicMaterial({
+    color: 0x509E2F,
+    transparent: true,
+    opacity: 0.92
+  });
+  ENLACES.forEach(function (par, i) {
+    const aCiudad = ciudadPorId(par[0]);
+    const bCiudad = ciudadPorId(par[1]);
+    const a = latLonAVec3(aCiudad.lat, aCiudad.lon, 1.016);
+    const b = latLonAVec3(bCiudad.lat, bCiudad.lon, 1.016);
+    const curva = curvaArco(a, b, 0.018);
+    grupo.add(new THREE.Mesh(
+      new THREE.TubeGeometry(curva, esMovil() ? 18 : 28, 0.0007, 4, false),
+      matFlujo
+    ));
     const bola = new THREE.Mesh(
-      new THREE.SphereGeometry(0.012, 10, 10),
+      new THREE.SphereGeometry(1, 8, 8),
       new THREE.MeshBasicMaterial({ color: 0x9BD67F })
     );
     grupo.add(bola);
-    flujos.push({ mesh: bola, curva: curva, fase: i * 0.17 });
+    flujos.push({ mesh: bola, curva: curva, fase: i * 0.11 });
   });
   grupo.visible = false;
   return grupo;
+}
+
+function anillosDe(geom) {
+  const salida = [];
+  if (!geom) return salida;
+  if (geom.type === 'Polygon') {
+    geom.coordinates.forEach(function (anillo) { salida.push(anillo); });
+  } else if (geom.type === 'MultiPolygon') {
+    geom.coordinates.forEach(function (poly) {
+      poly.forEach(function (anillo) { salida.push(anillo); });
+    });
+  }
+  return salida;
+}
+
+function crearCosta(datos) {
+  const grupo = new THREE.Group();
+  const mat = new THREE.MeshBasicMaterial({ color: 0xB6F08A });
+  const matBrillo = new THREE.MeshBasicMaterial({
+    color: 0x9BD67F,
+    transparent: true,
+    opacity: 0.35,
+    depthWrite: false
+  });
+  const features = datos && datos.features ? datos.features : [];
+  features.forEach(function (feature) {
+    anillosDe(feature.geometry).forEach(function (anillo) {
+      if (!anillo || anillo.length < 3) return;
+      const salto = esMovil() && anillo.length > 160 ? 2 : 1;
+      const puntos = [];
+      for (let i = 0; i < anillo.length; i += salto) {
+        puntos.push(latLonAVec3(anillo[i][1], anillo[i][0], 1.01));
+      }
+      if (puntos.length < 3) return;
+      const curva = new THREE.CatmullRomCurve3(puntos, true, 'centripetal');
+      const pasos = Math.min(esMovil() ? 140 : 240, Math.max(48, puntos.length));
+      grupo.add(new THREE.Mesh(new THREE.TubeGeometry(curva, pasos, 0.00105, 4, true), mat));
+      grupo.add(new THREE.Mesh(new THREE.TubeGeometry(curva, pasos, 0.0021, 4, true), matBrillo));
+    });
+  });
+  grupo.visible = false;
+  return grupo;
+}
+
+function pedirCosta() {
+  if (costaPedida) return;
+  costaPedida = true;
+  fetch('../assets/sistemas-cinematico/venezuela-admin0.json')
+    .then(function (res) { return res.json(); })
+    .then(function (datos) {
+      costaDatos = datos;
+      if (grupoSistema && THREE && !grupoCosta) {
+        grupoCosta = crearCosta(datos);
+        grupoSistema.add(grupoCosta);
+      }
+    })
+    .catch(function () {
+      costaPedida = false;
+    });
+}
+
+function mundoPorPixel(px) {
+  const dist = Math.max(0.18, camera.position.length() - 1);
+  const vFov = camera.fov * Math.PI / 180;
+  return px * (2 * Math.tan(vFov / 2) * dist) / Math.max(1, medidas.h);
+}
+
+function escalarSistema() {
+  const nodo = mundoPorPixel(esMovil() ? 2.4 : 2.6);
+  const halo = mundoPorPixel(esMovil() ? 5.2 : 5.6);
+  const flujo = mundoPorPixel(1.3);
+  const extremo = mundoPorPixel(1.6);
+  const pulso = mundoPorPixel(2.1);
+  nodosSistema.forEach(function (item) {
+    item.nodo.scale.setScalar(nodo);
+    item.halo.scale.setScalar(halo);
+  });
+  flujos.forEach(function (item) {
+    item.mesh.scale.setScalar(flujo);
+  });
+  extremosArco.forEach(function (mesh) {
+    mesh.scale.setScalar(extremo);
+  });
+  pulsos.forEach(function (item) {
+    item.mesh.scale.setScalar(pulso);
+  });
+}
+
+function ajustarGrosorArcos() {
+  if (!THREE || !tubosArco.length) return;
+  const radio = Math.max(0.00022, mundoPorPixel(0.9));
+  if (radioArcos && Math.abs(radio - radioArcos) / radio < 0.14) return;
+  radioArcos = radio;
+  const pasos = esMovil() ? 28 : 48;
+  tubosArco.forEach(function (item) {
+    item.mesh.geometry.dispose();
+    item.mesh.geometry = new THREE.TubeGeometry(item.curva, pasos, radio, 4, false);
+  });
+}
+
+function distanciaInicio() {
+  if (!esMovil()) return 3.02;
+  const aspecto = medidas.w / Math.max(1, medidas.h);
+  const fov = (camera ? camera.fov : 56) * Math.PI / 180;
+  return (2.28 / 0.9) / (2 * Math.tan(fov / 2) * Math.max(0.36, aspecto));
+}
+
+function distanciaFoco() {
+  if (!esMovil()) {
+    const aspecto = medidas.w / Math.max(1, medidas.h);
+    const anchoPais = 0.235;
+    const fov = camera.fov * Math.PI / 180;
+    const distSuperficie = anchoPais / (0.86 * 2 * Math.tan(fov / 2) * Math.max(0.42, aspecto));
+    return 1 + Math.min(1.35, Math.max(0.42, distSuperficie));
+  }
+  const aspecto = medidas.w / Math.max(1, medidas.h);
+  const fov = camera.fov * Math.PI / 180;
+  const distSuperficie = 0.235 / (0.58 * 2 * Math.tan(fov / 2) * Math.max(0.42, aspecto));
+  return 1 + Math.max(0.52, distSuperficie * 0.70);
 }
 
 function aplicarProgreso(p) {
   if (!tierra) return;
   const t = Math.max(0, Math.min(1, p));
   const zoom = t;
-  const cierre = esMovil() ? 0.62 : 1.14;
-  camera.position.z = 3.08 - zoom * cierre;
-  camera.position.y = 0.04 + zoom * 0.14;
-  camera.lookAt(0, zoom * 0.10, 0);
-
-  const idle = reduce ? 0 : reloj * 0.028;
-  const destinoY = -0.50;
-  const destinoX = -0.18;
+  const idle = reduce ? 0 : reloj * 0.022;
+  const destinoY = -0.41;
+  const destinoX = -0.10;
   tierra.rotation.y = idle * (1 - zoom) + destinoY * zoom;
   tierra.rotation.x = destinoX * zoom;
   atmosfera.rotation.copy(tierra.rotation);
   grupoArcos.rotation.copy(tierra.rotation);
   grupoSistema.rotation.copy(tierra.rotation);
 
-  const mezcla = Math.max(0, Math.min(1, (t - 0.42) / 0.38));
+  const zFin = distanciaFoco();
+  const z0 = distanciaInicio();
+  const dist = z0 + (zFin - z0) * zoom;
+  if (!vecFoco) {
+    vecFoco = new THREE.Vector3();
+    vecDir = new THREE.Vector3();
+    vecFrente = new THREE.Vector3(0, 0.02, 1).normalize();
+  }
+  vecFoco.copy(latLonAVec3(7.1, -66.4, 1));
+  vecFoco.applyEuler(tierra.rotation);
+  vecDir.copy(vecFrente).lerp(vecFoco.clone().normalize(), zoom).normalize();
+  camera.position.copy(vecDir.multiplyScalar(dist));
+  camera.up.set(0, 1, 0);
+  camera.lookAt(vecFoco.clone().multiplyScalar(zoom));
+
+  const mezcla = Math.max(0, Math.min(1, (t - 0.38) / 0.34));
   grupoArcos.visible = mezcla < 0.98;
-  grupoSistema.visible = mezcla > 0.08;
+  grupoSistema.visible = mezcla > 0.04;
+  if (grupoCosta) grupoCosta.visible = mezcla > 0.12;
   grupoArcos.traverse(function (obj) {
-    if (obj.material && obj.material.opacity !== undefined && obj.material.transparent) {
-      obj.material.opacity = 0.88 * (1 - mezcla);
+    if (obj.material && obj.material.uniforms && obj.material.uniforms.uOpacity) {
+      obj.material.uniforms.uOpacity.value = 0.95 * (1 - mezcla);
+    } else if (obj.material && obj.material.opacity !== undefined && obj.material.transparent) {
+      obj.material.opacity = 1 - mezcla;
     }
   });
   grupoSistema.traverse(function (obj) {
-    if (obj.material && obj.material.opacity !== undefined) {
-      obj.material.transparent = true;
-      obj.material.opacity = mezcla;
-    }
+    if (!obj.material || obj.material.opacity === undefined) return;
+    if (obj.material.userData.base == null) obj.material.userData.base = obj.material.opacity;
+    obj.material.transparent = true;
+    obj.material.opacity = obj.material.userData.base * mezcla;
   });
+  escalarSistema();
+  ajustarGrosorArcos();
 
   if (heroCopy) {
-    const fade = t < 0.12 ? 1 : Math.max(0, 1 - (t - 0.12) / 0.38);
+    const fade = t < 0.06 ? 1 : Math.max(0, 1 - (t - 0.06) / 0.16);
     heroCopy.style.opacity = String(fade);
-    heroCopy.style.transform = 'translateY(' + (t * -22).toFixed(1) + 'px)';
+    heroCopy.style.transform = 'translateY(' + ((1 - fade) * -26).toFixed(1) + 'px)';
+    heroCopy.style.visibility = fade <= 0.001 ? 'hidden' : 'visible';
   }
   if (faseEl) {
-    faseEl.textContent = t < 0.28 ? 'Órbita' : (t < 0.72 ? 'Acercamiento' : 'Venezuela');
+    faseEl.textContent = t < 0.28 ? 'Órbita' : (t < 0.7 ? 'Acercamiento' : 'Venezuela');
   }
 }
 
@@ -238,7 +504,8 @@ function dibujarGlobo(ahora) {
   rafGlobo = 0;
   if (!globoListo || !globoVisible || document.hidden) return;
   const tAhora = ahora || 0;
-  if (!reduce && tAhora - ultimoGlobo < 32) {
+  const intervalo = esMovil() ? 48 : 32;
+  if (!reduce && tAhora - ultimoGlobo < intervalo) {
     rafGlobo = window.requestAnimationFrame(dibujarGlobo);
     return;
   }
@@ -266,38 +533,27 @@ function pedirGlobo() {
 function iniciarGlobo() {
   if (globoListo || globoIniciando || !canvas || !THREE) return;
   globoIniciando = true;
-  const segs = esMovil() ? 32 : 56;
-  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: true, powerPreference: 'low-power' });
+  const segs = esMovil() ? 32 : 72;
+  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !esMovil(), alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x0B0B0C, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(38, 1, 0.1, 20);
-  camera.position.set(0, 0.08, 3.15);
+  camera = new THREE.PerspectiveCamera(esMovil() ? 56 : 36, 1, 0.08, 40);
+  camera.position.set(0, 0.03, esMovil() ? 5.2 : 3.02);
 
-  const luzAmb = new THREE.AmbientLight(0x8aa0b8, 0.28);
-  const luzSol = new THREE.DirectionalLight(0xfff4de, 1.55);
-  luzSol.position.set(-2.4, 0.7, 1.6);
-  const luzRelleno = new THREE.DirectionalLight(0x509E2F, 0.18);
-  luzRelleno.position.set(2.2, -0.4, -1.2);
-  scene.add(luzAmb, luzSol, luzRelleno);
-
-  const ruta = (esMovil() || medidas.w < 900)
-    ? '../assets/sistemas-cinematico/tierra-1k.webp'
-    : '../assets/sistemas-cinematico/tierra-2k.webp';
   const loader = new THREE.TextureLoader();
-  loader.load(ruta, function (tex) {
+  loader.load(rutaTextura(), function (tex) {
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    tex.anisotropy = Math.min(esMovil() ? 2 : 8, renderer.capabilities.getMaxAnisotropy());
     textura = tex;
-    const mat = new THREE.MeshPhongMaterial({
-      map: tex,
-      specular: new THREE.Color(0x1a2a33),
-      shininess: 12
-    });
-    tierra = new THREE.Mesh(new THREE.SphereGeometry(1, segs, segs), mat);
+    tierra = new THREE.Mesh(new THREE.SphereGeometry(1, segs, segs), materialTierra(tex));
     atmosfera = crearAtmosfera();
     grupoArcos = crearArcos();
     grupoSistema = crearSistema();
+    if (costaDatos) {
+      grupoCosta = crearCosta(costaDatos);
+      grupoSistema.add(grupoCosta);
+    }
     scene.add(tierra, atmosfera, grupoArcos, grupoSistema);
     globoListo = true;
     medir();
@@ -317,6 +573,7 @@ function programarGlobo() {
     const cargar = function () {
       if (globoPedido) return;
       globoPedido = true;
+      pedirCosta();
       import('./vendor/three.module.min.js').then(function (mod) {
         THREE = mod;
         iniciarGlobo();
@@ -345,29 +602,58 @@ function programarGlobo() {
   }
 }
 
-function nodosServicio(modo, w, h) {
-  if (modo === 0) {
-    return [
-      [0.16, 0.28], [0.36, 0.18], [0.58, 0.30], [0.80, 0.20],
-      [0.26, 0.58], [0.50, 0.68], [0.74, 0.54]
-    ].map(function (p) { return [p[0] * w, p[1] * h]; });
-  }
-  if (modo === 1) {
-    return [
-      [0.16, 0.50], [0.32, 0.28], [0.32, 0.72], [0.52, 0.50],
-      [0.70, 0.30], [0.70, 0.70], [0.86, 0.50]
-    ].map(function (p) { return [p[0] * w, p[1] * h]; });
-  }
-  return [
-    [0.50, 0.22], [0.28, 0.42], [0.72, 0.42], [0.22, 0.70],
-    [0.50, 0.62], [0.78, 0.70], [0.50, 0.84]
-  ].map(function (p) { return [p[0] * w, p[1] * h]; });
+function proyectarMapa(lon, lat, caja) {
+  const minlon = -73.6;
+  const maxlon = -59.6;
+  const minlat = 0.4;
+  const maxlat = 12.7;
+  const x = caja.x + ((lon - minlon) / (maxlon - minlon)) * caja.w;
+  const y = caja.y + ((maxlat - lat) / (maxlat - minlat)) * caja.h;
+  return [x, y];
 }
 
-function enlacesServicio(modo) {
-  if (modo === 0) return [[0, 1], [1, 2], [2, 3], [0, 4], [4, 5], [5, 6], [2, 5]];
-  if (modo === 1) return [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [4, 6], [5, 6]];
-  return [[0, 1], [0, 2], [1, 3], [1, 4], [2, 4], [2, 5], [3, 6], [4, 6], [5, 6]];
+function dibujarSilueta(ctx, caja) {
+  if (!costaDatos) return;
+  ctx.save();
+  ctx.beginPath();
+  costaDatos.features.forEach(function (feature) {
+    anillosDe(feature.geometry).forEach(function (anillo) {
+      anillo.forEach(function (par, i) {
+        const p = proyectarMapa(par[0], par[1], caja);
+        if (i === 0) ctx.moveTo(p[0], p[1]);
+        else ctx.lineTo(p[0], p[1]);
+      });
+      ctx.closePath();
+    });
+  });
+  ctx.fillStyle = 'rgba(23, 54, 18, 0.92)';
+  ctx.fill();
+  ctx.strokeStyle = '#9BD67F';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function puntoCiudad(id, caja) {
+  const c = ciudadPorId(id);
+  return proyectarMapa(c.lon, c.lat, caja);
+}
+
+function etiquetaNodo(ctx, p, texto) {
+  ctx.fillStyle = '#FAF9F6';
+  ctx.font = '500 13px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(texto, p[0] + 8, p[1] - 8);
+}
+
+function dibujarNodo(ctx, p, activo) {
+  ctx.fillStyle = activo ? 'rgba(155,214,127,0.22)' : 'rgba(155,214,127,0.12)';
+  ctx.beginPath();
+  ctx.arc(p[0], p[1], activo ? 9 : 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#E7F6DC';
+  ctx.beginPath();
+  ctx.arc(p[0], p[1], 2.6, 0, Math.PI * 2);
+  ctx.fill();
 }
 
 function dibujarServicio(ahora) {
@@ -389,59 +675,109 @@ function dibujarServicio(ahora) {
   const ctx = servicioCtx;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
-  const g = ctx.createRadialGradient(w * 0.5, h * 0.38, 20, w * 0.5, h * 0.5, Math.min(w, h) * 0.7);
+  const g = ctx.createRadialGradient(w * 0.5, h * 0.42, 20, w * 0.5, h * 0.5, Math.min(w, h) * 0.72);
   g.addColorStop(0, '#163016');
   g.addColorStop(1, '#0B0B0C');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
 
-  ctx.strokeStyle = 'rgba(155,214,127,0.10)';
-  ctx.lineWidth = 1;
-  for (let x = 0; x < w; x += 36) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, h);
-    ctx.stroke();
-  }
-  for (let y = 0; y < h; y += 36) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y);
-    ctx.stroke();
-  }
+  const caja = {
+    x: w * 0.08,
+    y: h * 0.12,
+    w: w * 0.84,
+    h: h * 0.72
+  };
+  dibujarSilueta(ctx, caja);
 
   const modo = piezaActiva;
-  const nodos = nodosServicio(modo, w, h);
-  const links = enlacesServicio(modo);
-  ctx.lineWidth = 1.6;
-  links.forEach(function (par, i) {
-    const a = nodos[par[0]];
-    const b = nodos[par[1]];
-    ctx.strokeStyle = '#509E2F';
+  if (modo === 0) {
+    const a = puntoCiudad('mcb', caja);
+    const b = puntoCiudad('ccs', caja);
+    ctx.strokeStyle = 'rgba(155,214,127,0.28)';
+    ctx.lineWidth = 7;
     ctx.beginPath();
     ctx.moveTo(a[0], a[1]);
-    ctx.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 24, b[0], b[1]);
+    ctx.quadraticCurveTo((a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 36, b[0], b[1]);
     ctx.stroke();
-    if (!reduce) {
-      const u = (reloj * 0.25 + i * 0.13) % 1;
-      const qx = (1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * ((a[0] + b[0]) / 2) + u * u * b[0];
-      const qy = (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * ((a[1] + b[1]) / 2 - 24) + u * u * b[1];
+    ctx.strokeStyle = '#C8F0A8';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.quadraticCurveTo((a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 36, b[0], b[1]);
+    ctx.stroke();
+    const u = reduce ? 1 : (reloj * 0.22) % 1;
+    const qx = (1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * ((a[0] + b[0]) / 2) + u * u * b[0];
+    const qy = (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * (Math.min(a[1], b[1]) - 28) + u * u * b[1];
+    ctx.fillStyle = '#E7F6DC';
+    ctx.beginPath();
+    ctx.arc(qx, qy, 5, 0, Math.PI * 2);
+    ctx.fill();
+    dibujarNodo(ctx, a, true);
+    dibujarNodo(ctx, b, u > 0.92);
+    etiquetaNodo(ctx, a, 'Maracaibo');
+    etiquetaNodo(ctx, b, 'Caracas');
+  } else if (modo === 1) {
+    const a = puntoCiudad('vlc', caja);
+    const b = puntoCiudad('cgy', caja);
+    ctx.strokeStyle = 'rgba(80,158,47,0.85)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.stroke();
+    const baseY = h * 0.86;
+    ctx.strokeStyle = '#9BD67F';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let x = w * 0.1; x <= w * 0.9; x += 4) {
+      const onda = Math.sin((x * 0.035) + reloj * 1.6) * 7 + Math.sin((x * 0.08) - reloj * 0.9) * 3;
+      const y = baseY + (reduce ? 0 : onda);
+      if (x === w * 0.1) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    const pulso = reduce ? 0.5 : (reloj * 0.28) % 1;
+    ctx.fillStyle = '#E7F6DC';
+    ctx.beginPath();
+    ctx.arc(a[0] + (b[0] - a[0]) * pulso, a[1] + (b[1] - a[1]) * pulso, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+    dibujarNodo(ctx, a, true);
+    dibujarNodo(ctx, b, true);
+    etiquetaNodo(ctx, a, 'Valencia');
+    etiquetaNodo(ctx, b, 'Ciudad Guayana');
+  } else {
+    const centro = puntoCiudad('bqt', caja);
+    const entrada = puntoCiudad('ccs', caja);
+    const ciclo = reduce ? 0.7 : (reloj * 0.18) % 1;
+    ctx.strokeStyle = '#509E2F';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(entrada[0], entrada[1]);
+    ctx.lineTo(centro[0], centro[1]);
+    ctx.stroke();
+    if (ciclo < 0.45) {
+      const u = ciclo / 0.45;
+      ctx.fillStyle = '#E7F6DC';
+      ctx.beginPath();
+      ctx.arc(entrada[0] + (centro[0] - entrada[0]) * u, entrada[1] + (centro[1] - entrada[1]) * u, 3.3, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (ciclo < 0.62) {
+      ctx.strokeStyle = '#9BD67F';
+      ctx.beginPath();
+      ctx.arc(centro[0], centro[1], 12 + (ciclo - 0.45) * 18, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      const u = (ciclo - 0.62) / 0.38;
       ctx.fillStyle = '#9BD67F';
       ctx.beginPath();
-      ctx.arc(qx, qy, 3.2, 0, Math.PI * 2);
+      ctx.arc(centro[0] + (entrada[0] - centro[0]) * u, centro[1] + (entrada[1] - centro[1]) * u, 3.3, 0, Math.PI * 2);
       ctx.fill();
     }
-  });
-  nodos.forEach(function (n) {
-    ctx.fillStyle = 'rgba(155,214,127,0.18)';
-    ctx.beginPath();
-    ctx.arc(n[0], n[1], 14, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#9BD67F';
-    ctx.beginPath();
-    ctx.arc(n[0], n[1], 4.2, 0, Math.PI * 2);
-    ctx.fill();
-  });
+    dibujarNodo(ctx, entrada, true);
+    dibujarNodo(ctx, centro, ciclo >= 0.45);
+    etiquetaNodo(ctx, entrada, 'Caracas');
+    etiquetaNodo(ctx, centro, 'Barquisimeto');
+  }
 
   if (!reduce) {
     reloj += 0.032;
@@ -469,6 +805,7 @@ function iniciarScroll() {
     return;
   }
   window.gsap.registerPlugin(window.ScrollTrigger);
+  if (window.gsap.ticker && window.gsap.ticker.fps) window.gsap.ticker.fps(30);
   window.ScrollTrigger.create({
     trigger: escena,
     start: 'top top',
@@ -516,6 +853,7 @@ function iniciarMenu() {
 function iniciarServicio() {
   if (!lienzoServicio) return;
   servicioCtx = lienzoServicio.getContext('2d');
+  pedirCosta();
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(function (entries) {
       servicioVisible = entries[0].isIntersecting;
