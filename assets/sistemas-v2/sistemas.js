@@ -190,9 +190,7 @@
       pila.style.opacity = "0";
       pila.style.visibility = "hidden";
     }
-    var pedido = document.getElementById("estadoPedido");
     var filaEstado = document.getElementById("estadoFila");
-    if (pedido) pedido.textContent = "Entregado";
     if (filaEstado) filaEstado.textContent = "Entregado";
   }
 
@@ -308,15 +306,15 @@
           else copy.style.visibility = "visible";
         }
         if (hoja) {
-          var nace = Math.max(0, Math.min(1, (p - 0.66) / 0.07));
-          var enfria = Math.max(0, Math.min(1, (p - 0.82) / 0.14));
+          var nace = Math.max(0, Math.min(1, (p - 0.88) / 0.05));
+          var enfria = Math.max(0, Math.min(1, (p - 0.93) / 0.06));
           hoja.style.opacity = String(nace);
           hoja.style.visibility = nace > 0.02 ? "visible" : "hidden";
           hoja.style.setProperty("--calor", String(1 - enfria));
           hoja.style.transform = "scale(" + (0.92 + nace * 0.08) + ")";
         }
         if (canvas) {
-          var apaga = Math.max(0, Math.min(1, (p - 0.78) / 0.12));
+          var apaga = Math.max(0, Math.min(1, (p - 0.93) / 0.06));
           canvas.style.opacity = String(1 - apaga);
         }
       }
@@ -452,7 +450,6 @@
     var medio = document.querySelector(".hoja-papel.medio");
     var sistema = document.getElementById("sistemaVivo");
     var papelFinal = document.getElementById("papelFinal");
-    var pedido = document.getElementById("estadoPedido");
     var filaEstado = document.getElementById("estadoFila");
 
     if (sistema && reducido) {
@@ -497,14 +494,13 @@
           pila.style.visibility = papelFuera ? "hidden" : "visible";
         }
         var estado = p > 0.78 ? "Entregado" : (p > 0.52 ? "En camino" : "Preparando");
-        if (pedido) pedido.textContent = estado;
         if (filaEstado) filaEstado.textContent = estado;
         if (papelFinal) {
           var fin = Math.max(0, Math.min(1, (p - 0.8) / 0.1));
           if (sistema) {
             var cajaPapel = sistema.getBoundingClientRect();
             var stickPapel = papelFinal.parentElement.getBoundingClientRect();
-            papelFinal.style.top = Math.round(cajaPapel.bottom - stickPapel.top + 56) + "px";
+            papelFinal.style.top = Math.round(cajaPapel.bottom - stickPapel.top + 48) + "px";
             papelFinal.style.bottom = "auto";
           }
           papelFinal.style.opacity = fin > 0.02 ? "1" : "0";

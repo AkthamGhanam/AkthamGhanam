@@ -125,17 +125,17 @@ function texturaLuz(nucleo) {
   var g = ctx.createLinearGradient(0, 0, 128, 0);
   if (nucleo) {
     g.addColorStop(0, "rgba(155,214,127,0)");
-    g.addColorStop(0.4, "rgba(155,214,127,0.08)");
-    g.addColorStop(0.47, "rgba(214,242,196,0.9)");
-    g.addColorStop(0.5, "rgba(244,255,232,1)");
-    g.addColorStop(0.53, "rgba(214,242,196,0.9)");
-    g.addColorStop(0.6, "rgba(155,214,127,0.08)");
+    g.addColorStop(0.42, "rgba(186,232,158,0.12)");
+    g.addColorStop(0.48, "rgba(231,248,220,0.95)");
+    g.addColorStop(0.5, "rgba(255,255,248,1)");
+    g.addColorStop(0.52, "rgba(231,248,220,0.95)");
+    g.addColorStop(0.58, "rgba(186,232,158,0.12)");
     g.addColorStop(1, "rgba(155,214,127,0)");
   } else {
     g.addColorStop(0, "rgba(155,214,127,0)");
-    g.addColorStop(0.22, "rgba(155,214,127,0.2)");
-    g.addColorStop(0.5, "rgba(186,232,158,0.88)");
-    g.addColorStop(0.78, "rgba(155,214,127,0.2)");
+    g.addColorStop(0.18, "rgba(155,214,127,0.16)");
+    g.addColorStop(0.5, "rgba(214,242,196,0.72)");
+    g.addColorStop(0.82, "rgba(155,214,127,0.16)");
     g.addColorStop(1, "rgba(155,214,127,0)");
   }
   ctx.fillStyle = g;
@@ -152,6 +152,23 @@ function texturaLuz(nucleo) {
   tex.needsUpdate = true;
   tex.minFilter = THREE.LinearFilter;
   tex.magFilter = THREE.LinearFilter;
+  return tex;
+}
+
+function texturaReflejo() {
+  var lienzo = document.createElement("canvas");
+  lienzo.width = 256;
+  lienzo.height = 256;
+  var ctx = lienzo.getContext("2d");
+  var halo = ctx.createRadialGradient(128, 28, 3, 128, 64, 124);
+  halo.addColorStop(0, "rgba(231,248,220,0.9)");
+  halo.addColorStop(0.22, "rgba(155,214,127,0.34)");
+  halo.addColorStop(0.55, "rgba(155,214,127,0.08)");
+  halo.addColorStop(1, "rgba(155,214,127,0)");
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, 256, 256);
+  var tex = new THREE.CanvasTexture(lienzo);
+  tex.needsUpdate = true;
   return tex;
 }
 
@@ -263,11 +280,11 @@ function construirHero(opciones, terminar) {
   var grupo = new THREE.Group();
   escena.add(grupo);
 
-  var ancho = 0.54;
+  var ancho = 1.22;
   var alto = 2.24;
-  var grosor = 0.13;
-  var radio = 0.016;
-  var hueco = 0.006;
+  var grosor = 0.28;
+  var radio = 0.02;
+  var hueco = 0.008;
   var mitadAncho = ancho / 2;
   var capas = 3;
   var losas = [];
@@ -287,9 +304,21 @@ function construirHero(opciones, terminar) {
       losas.push(malla);
     }
   }
+  var fantasmas = [];
+  for (i = 0; i < losas.length; i++) {
+    if (losas[i].userData.capa !== 0) continue;
+    var fantasma = losas[i].clone();
+    fantasma.material = losas[i].material.clone();
+    fantasma.material.transparent = true;
+    fantasma.material.opacity = 0;
+    fantasma.material.depthWrite = false;
+    fantasma.visible = false;
+    grupo.add(fantasma);
+    fantasmas.push(fantasma);
+  }
 
   var fisura = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.0055, 1.58),
+    new THREE.PlaneGeometry(0.007, 1.62),
     new THREE.MeshBasicMaterial({
       map: texturaLuz(true),
       transparent: true,
@@ -300,7 +329,7 @@ function construirHero(opciones, terminar) {
     })
   );
   var halo = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.078, 1.7),
+    new THREE.PlaneGeometry(0.16, 1.78),
     new THREE.MeshBasicMaterial({
       map: texturaLuz(false),
       transparent: true,
@@ -313,8 +342,25 @@ function construirHero(opciones, terminar) {
   grupo.add(fisura);
   grupo.add(halo);
 
+  var luzFisura = new THREE.PointLight(0xe7f8dc, 3.4, 7.5, 1.4);
+  luzFisura.position.set(0, 0, 0.42);
+  grupo.add(luzFisura);
+
+  var reflejo = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.35, 0.78),
+    new THREE.MeshBasicMaterial({
+      map: texturaReflejo(),
+      transparent: true,
+      opacity: 0.58,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    })
+  );
+  reflejo.renderOrder = 3;
+  escena.add(reflejo);
+
   var sombra = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.35, 0.36),
+    new THREE.PlaneGeometry(1.7, 0.42),
     new THREE.MeshBasicMaterial({
       map: texturaSombra(),
       transparent: true,
@@ -359,57 +405,99 @@ function construirHero(opciones, terminar) {
     principal.intensity = esMovilAhora ? 3.15 : 2.85;
     camara.aspect = anchoC / altoC;
     camara.updateProjectionMatrix();
-    var radioVista = Math.min(anchoC, altoC);
-    var escala = esMovilAhora ? clamp(radioVista / 620, 0.58, 0.72) : clamp(radioVista / 820, 0.88, 1.02);
+    var distBase = esMovilAhora ? 7.35 : 7.15;
+    var altoVista = 2 * distBase * Math.tan((28 * Math.PI / 180) / 2);
+    var anchoVista = altoVista * (anchoC / Math.max(1, altoC));
+    var giroBase = 25 * Math.PI / 180;
+    var anchoProy = ancho * Math.cos(giroBase) + grosor * Math.sin(giroBase);
+    var escala = esMovilAhora
+      ? (0.756 * anchoVista) / anchoProy
+      : (0.64 * altoVista) / alto;
+    if (esMovilAhora) {
+      var linea = document.querySelector(".hero-linea");
+      var tope = linea ? linea.getBoundingClientRect().bottom + 82 : altoC * 0.3;
+      var altoPx = (alto * escala / altoVista) * altoC;
+      var cabe = altoC - 20 - tope;
+      if (altoPx > cabe) escala *= cabe / altoPx;
+    }
     grupo.scale.setScalar(escala);
-    grupo.position.set(esMovilAhora ? 0.02 : 1.48, esMovilAhora ? -1.22 : 0.02, 0);
-    sombra.scale.set(escala * 0.82, escala, 1);
-    sombra.position.set(grupo.position.x, grupo.position.y - (alto * escala) / 2 - 0.1, grupo.position.z - 0.28);
+    var xMundo = esMovilAhora ? 0 : 0.14 * anchoVista;
+    var yMundo = 0.02;
+    if (esMovilAhora) {
+      var lineaMovil = document.querySelector(".hero-linea");
+      var topeMovil = lineaMovil ? lineaMovil.getBoundingClientRect().bottom + 82 : altoC * 0.3;
+      var altoPxMovil = (alto * escala / altoVista) * altoC;
+      var centroPx = topeMovil + altoPxMovil / 2;
+      yMundo = (0.5 - centroPx / altoC) * altoVista;
+    }
+    grupo.position.set(xMundo, yMundo, 0);
+    sombra.scale.set(escala * 1.05, escala, 1);
+    sombra.position.set(grupo.position.x, grupo.position.y - (alto * escala) / 2 - 0.08, grupo.position.z - 0.28);
+    reflejo.scale.set(escala, escala, 1);
+    reflejo.position.set(grupo.position.x, grupo.position.y - (alto * escala) / 2 - 0.16 * escala, grupo.position.z + 0.02);
   }
 
   function aplicar(p, tiempo) {
-    var abre = rango(p, 0.1, 0.32);
-    var sale = rango(p, movil ? 0.26 : 0.3, movil ? 0.64 : 0.66);
-    var centra = rango(p, 0.14, 0.36);
-    var dolly = rango(p, movil ? 0.22 : 0.24, 0.74);
+    var abre = rango(p, 0.18, 0.42);
+    var sale = rango(p, movil ? 0.5 : 0.52, movil ? 0.86 : 0.86);
+    var centra = rango(p, 0.2, 0.46);
+    var dolly = rango(p, movil ? 0.24 : 0.26, 0.9);
     var respira = reducido ? 0 : Math.sin((tiempo - t0) / 1800) * 0.5 + 0.5;
     var reposo = reducido ? 0 : Math.sin((tiempo - t0) / 2800) * 0.018;
 
-    var zLejos = movil ? 7.5 : 7.15;
+    var zLejos = movil ? 7.35 : 7.15;
     var zCerca = zLejos / 6;
     camara.position.z = lerp(zLejos, zCerca, dolly);
     var miraX = movil ? 0 : lerp(0, grupo.position.x, Math.max(centra, dolly));
     var miraY = movil
-      ? lerp(grupo.position.y + 0.78, grupo.position.y, Math.max(centra, dolly))
+      ? 0
       : lerp(0.04, grupo.position.y, centra);
     camara.position.x = miraX;
-    camara.position.y = movil ? miraY + 0.08 : lerp(0.04, grupo.position.y, Math.max(centra, dolly));
+    camara.position.y = movil ? 0 : lerp(0.04, grupo.position.y, Math.max(centra, dolly));
     camara.lookAt(miraX, miraY, 0);
 
     var pulso = 0.7 + respira * 0.28 + abre * 0.14;
     fisura.material.opacity = clamp(pulso, 0.62, 1);
-    halo.material.opacity = 0.28 + respira * 0.14 + abre * 0.08 + dolly * 0.12;
-    halo.scale.set(lerp(1, 1.7, abre), lerp(1, 1.06, abre), 1);
-    fisura.scale.set(lerp(1, 1.35, abre), 1, 1);
+    halo.material.opacity = 0.26 + respira * 0.12 + abre * 0.08 + dolly * 0.08;
+    halo.scale.set(lerp(1, 1.85, abre), lerp(1, 1.08, abre), 1);
+    fisura.scale.set(lerp(1, 1.45, abre), 1, 1);
+    luzFisura.intensity = 1.5 + respira * 0.45 + abre * 1.3 + sale * 1.1;
 
     frenteZ = grosor * 0.5 + 0.05;
     fisura.position.set(0, 0, frenteZ + 0.004);
     halo.position.set(0, 0, frenteZ + 0.01);
+    luzFisura.position.set(0, 0, frenteZ + 0.18);
 
     var cerrado = abre < 0.92;
-    solido.visible = cerrado && dolly < 0.55;
+    solido.visible = cerrado && dolly < 0.72;
+    var estira = 1 + Math.sin(sale * Math.PI) * 0.22;
+    var velo = reducido ? 0 : Math.sin(sale * Math.PI) * 0.2;
     for (var k = 0; k < losas.length; k++) {
       var lado = losas[k].userData.lado;
       var capa = losas[k].userData.capa;
       var base = lado * (hueco / 2);
-      var viaje = Math.max(0, abre - 0.92) * (1.6 + capa * 0.2) + sale * ((movil ? 3.3 : 3.1) + capa * 0.24);
+      var viaje = Math.max(0, abre - 0.92) * (0.12 + capa * 0.02) + sale * ((movil ? 0.62 : 1.08) + capa * 0.04);
       losas[k].position.x = base + lado * viaje;
       losas[k].position.y = lado * abre * 0.012;
-      losas[k].rotation.y = lado * abre * 0.05;
-      losas[k].rotation.z = lado * sale * 0.02;
+      losas[k].rotation.y = lado * abre * 0.08;
+      losas[k].rotation.z = lado * sale * 0.015;
       losas[k].position.z = -capa * (grosor + 0.014);
-      var fuera = Math.abs(losas[k].position.x) > (movil ? 2.7 : 3.15);
+      losas[k].scale.x = estira;
+      var fuera = Math.abs(losas[k].position.x) > (movil ? 2.4 : 2.85) && sale > 0.92;
       losas[k].visible = !cerrado && !fuera && sale < 0.995;
+    }
+    for (var f = 0; f < fantasmas.length; f++) {
+      var origen = null;
+      for (var o = 0; o < losas.length; o++) {
+        if (losas[o].userData.capa === 0 && losas[o].userData.lado === fantasmas[f].userData.lado) origen = losas[o];
+      }
+      if (!origen) continue;
+      fantasmas[f].position.copy(origen.position);
+      fantasmas[f].position.x -= origen.userData.lado * 0.09 * Math.sin(sale * Math.PI);
+      fantasmas[f].rotation.copy(origen.rotation);
+      fantasmas[f].scale.copy(origen.scale);
+      fantasmas[f].material.opacity = velo;
+      fantasmas[f].visible = origen.visible && velo > 0.02;
     }
 
     var luzVisible = dolly < 0.995;
@@ -420,15 +508,20 @@ function construirHero(opciones, terminar) {
     suaveY += (punteroY - suaveY) * 0.06;
     var giroCursor = reducido ? 0 : suaveX * 0.14;
     var giroScroll = reducido ? 0 : p * 0.1;
-    grupo.rotation.y = lerp(0.42 + reposo + giroCursor + giroScroll, 0, Math.max(centra, dolly));
+    grupo.rotation.y = lerp(0.436 + reposo + giroCursor + giroScroll, 0, Math.max(centra, dolly));
     grupo.rotation.x = reducido ? -0.04 : -0.05 + suaveY * 0.06 * (1 - dolly);
     grupo.position.z = 0;
 
-    sombra.material.opacity = 0.46 * (1 - dolly);
+    sombra.material.opacity = 0.4 * (1 - dolly);
     sombra.visible = dolly < 0.92;
     sombra.position.x = grupo.position.x;
-    sombra.position.y = grupo.position.y - (alto * grupo.scale.y) / 2 - 0.1;
+    sombra.position.y = grupo.position.y - (alto * grupo.scale.y) / 2 - 0.08;
     sombra.quaternion.copy(camara.quaternion);
+    reflejo.material.opacity = 0.62 * (1 - dolly) * (0.82 + respira * 0.18);
+    reflejo.visible = dolly < 0.9;
+    reflejo.position.x = grupo.position.x;
+    reflejo.position.y = grupo.position.y - (alto * grupo.scale.y) / 2 - 0.12 * grupo.scale.y;
+    reflejo.quaternion.copy(camara.quaternion);
   }
 
   function dibujar(tiempo) {
