@@ -306,7 +306,7 @@
           else copy.style.visibility = "visible";
         }
         if (hoja) {
-          var nace = Math.max(0, Math.min(1, (p - 0.88) / 0.05));
+          var nace = Math.max(0, Math.min(1, (p - 0.86) / 0.05));
           var enfria = Math.max(0, Math.min(1, (p - 0.93) / 0.06));
           hoja.style.opacity = String(nace);
           hoja.style.visibility = nace > 0.02 ? "visible" : "hidden";

@@ -351,9 +351,10 @@ function construirHero(opciones, terminar) {
     new THREE.MeshBasicMaterial({
       map: texturaReflejo(),
       transparent: true,
-      opacity: 0.58,
+      opacity: 0.92,
       blending: THREE.AdditiveBlending,
-      depthWrite: false
+      depthWrite: false,
+      depthTest: false
     })
   );
   reflejo.renderOrder = 3;
@@ -411,13 +412,13 @@ function construirHero(opciones, terminar) {
     var giroBase = 25 * Math.PI / 180;
     var anchoProy = ancho * Math.cos(giroBase) + grosor * Math.sin(giroBase);
     var escala = esMovilAhora
-      ? (0.756 * anchoVista) / anchoProy
+      ? (0.80 * anchoVista) / anchoProy
       : (0.64 * altoVista) / alto;
     if (esMovilAhora) {
       var linea = document.querySelector(".hero-linea");
-      var tope = linea ? linea.getBoundingClientRect().bottom + 82 : altoC * 0.3;
-      var altoPx = (alto * escala / altoVista) * altoC;
-      var cabe = altoC - 20 - tope;
+      var tope = linea ? linea.getBoundingClientRect().bottom + 64 : altoC * 0.3;
+      var altoPx = (alto * 1.06 * escala / altoVista) * altoC;
+      var cabe = altoC - 10 - tope;
       if (altoPx > cabe) escala *= cabe / altoPx;
     }
     grupo.scale.setScalar(escala);
@@ -425,8 +426,8 @@ function construirHero(opciones, terminar) {
     var yMundo = 0.02;
     if (esMovilAhora) {
       var lineaMovil = document.querySelector(".hero-linea");
-      var topeMovil = lineaMovil ? lineaMovil.getBoundingClientRect().bottom + 82 : altoC * 0.3;
-      var altoPxMovil = (alto * escala / altoVista) * altoC;
+      var topeMovil = lineaMovil ? lineaMovil.getBoundingClientRect().bottom + 64 : altoC * 0.3;
+      var altoPxMovil = (alto * 1.06 * escala / altoVista) * altoC;
       var centroPx = topeMovil + altoPxMovil / 2;
       yMundo = (0.5 - centroPx / altoC) * altoVista;
     }
@@ -476,7 +477,7 @@ function construirHero(opciones, terminar) {
       var lado = losas[k].userData.lado;
       var capa = losas[k].userData.capa;
       var base = lado * (hueco / 2);
-      var viaje = Math.max(0, abre - 0.92) * (0.12 + capa * 0.02) + sale * ((movil ? 0.62 : 1.08) + capa * 0.04);
+      var viaje = Math.max(0, abre - 0.92) * (0.12 + capa * 0.02) + sale * ((movil ? 0.62 : 0.78) + capa * 0.03);
       losas[k].position.x = base + lado * viaje;
       losas[k].position.y = lado * abre * 0.012;
       losas[k].rotation.y = lado * abre * 0.08;
@@ -517,10 +518,10 @@ function construirHero(opciones, terminar) {
     sombra.position.x = grupo.position.x;
     sombra.position.y = grupo.position.y - (alto * grupo.scale.y) / 2 - 0.08;
     sombra.quaternion.copy(camara.quaternion);
-    reflejo.material.opacity = 0.62 * (1 - dolly) * (0.82 + respira * 0.18);
+    reflejo.material.opacity = 0.9 * (1 - dolly) * (0.86 + respira * 0.14);
     reflejo.visible = dolly < 0.9;
     reflejo.position.x = grupo.position.x;
-    reflejo.position.y = grupo.position.y - (alto * grupo.scale.y) / 2 - 0.12 * grupo.scale.y;
+    reflejo.position.y = grupo.position.y - (alto * grupo.scale.y) / 2 - 0.2 * grupo.scale.y;
     reflejo.quaternion.copy(camara.quaternion);
   }
 

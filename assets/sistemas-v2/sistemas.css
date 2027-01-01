@@ -310,8 +310,8 @@ ul,ol{list-style:none}
   .escena-papel .copia-final{top:calc(56% + 22vh + 52px)}
   .escena-papel .copia-escena{z-index:14;padding-bottom:18px;background:linear-gradient(180deg,#090909 62%,rgba(9,9,9,0) 100%)}
   .papel-escena{align-items:center;padding-bottom:0}
-  .pila{width:min(86vw,340px);height:580px;margin-top:0}
-  .papel-escena{padding-top:188px;align-items:start}
+  .pila{width:min(86vw,340px);height:568px;margin-top:0}
+  .papel-escena{padding-top:176px;align-items:start}
   .sistema{width:82vw;height:55vh;top:58%}
   .pedido-vivo{padding:16px 14px 12px;border-radius:20px;transform:perspective(900px) rotateX(6deg)}
   .pedido-vivo h3{font-size:1rem}
