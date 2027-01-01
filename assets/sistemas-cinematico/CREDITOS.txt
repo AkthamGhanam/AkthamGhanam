@@ -1,0 +1,43 @@
+Créditos de /sistemas-a-la-medida/ — prototipo «Sistemas cinemático»
+
+Librerías
+- GSAP 3.12.5 (gsap.min.js)
+  Fuente: copiado sin modificar desde la rama cursor/sistemas-a-la-medida-v2
+  (assets/sistemas-v2/vendor/gsap.min.js). Origen original:
+  https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js
+  Licencia: Standard "No Charge" GSAP License (vendor/LICENSE-gsap.txt)
+
+- ScrollTrigger 3.12.5 (ScrollTrigger.min.js)
+  Fuente: copiado sin modificar desde la rama cursor/sistemas-a-la-medida-v2
+  (assets/sistemas-v2/vendor/ScrollTrigger.min.js). Origen original:
+  https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js
+  Licencia: Standard "No Charge" GSAP License (vendor/LICENSE-gsap.txt)
+
+- Three.js 0.170.0 / r170 (three.module.min.js)
+  Fuente: copiado sin modificar desde la rama cursor/sistemas-a-la-medida-v2
+  (assets/sistemas-v2/vendor/three.module.min.js). Origen original:
+  https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js
+  Licencia: MIT (vendor/LICENSE-three.txt)
+
+Texturas de la Tierra
+- tierra-2k.webp (2048×1024) y tierra-1k.webp (1024×512)
+  Obra: Blue Marble: Next Generation, diciembre (NASA Visible Earth / Blue Marble 2002).
+  Fuente de descarga: Wikimedia Commons, archivo Blue Marble 2002
+  https://commons.wikimedia.org/wiki/File:Blue_Marble_2002.png
+  Origen: NASA Goddard Space Flight Center.
+  Licencia: dominio público (obra del gobierno de los Estados Unidos, NASA).
+  Tratamiento: reescalado y conversión a WebP autoalojado. Sin hotlink.
+
+Geometría de Venezuela
+- venezuela-admin0.json, venezuela-admin1.json y venezuela-mapa.svg
+  Fuente: Natural Earth, 50m admin-0 countries y 10m admin-1 states/provinces
+  https://www.naturalearthdata.com/
+  GeoJSON de trabajo: repositorio nvkelso/natural-earth-vector
+  Licencia: dominio público (Natural Earth)
+  Tratamiento: extracción de Venezuela, simplificación Douglas-Peucker y
+  proyección equirectangular a SVG autoalojado. No hay trazado a mano.
+
+Marca y tipografías
+- Isotipo: assets/brand/aktham-isotipo-blanco.svg (marca AKTHAM / Aktham Ghanam)
+- Plus Jakarta Sans e IBM Plex Mono: archivos ya presentes en assets/fonts/
+  Licencia de las tipografías: SIL Open Font License
