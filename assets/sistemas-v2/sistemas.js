@@ -102,20 +102,30 @@
     });
   }
 
+  function pintarCelda(celda, orden) {
+    if (!celda.hasAttribute("data-caos")) return;
+    celda.textContent = orden ? celda.getAttribute("data-orden") : celda.getAttribute("data-caos");
+    if (orden) {
+      celda.classList.remove("err");
+      if (celda.getAttribute("data-orden") === "Listo" || celda.getAttribute("data-orden") === "Enviado") {
+        celda.classList.add("ok");
+      }
+    } else {
+      celda.classList.add("err");
+      celda.classList.remove("ok");
+    }
+  }
+
   function textoCeldas(orden) {
     document.querySelectorAll("#hojaExcel [data-caos]").forEach(function (celda) {
-      celda.textContent = orden ? celda.getAttribute("data-orden") : celda.getAttribute("data-caos");
-      if (celda.hasAttribute("data-orden") && celda.parentNode) {
-        if (orden) {
-          celda.classList.remove("err");
-          if (celda.getAttribute("data-orden") === "Listo" || celda.getAttribute("data-orden") === "Enviado") {
-            celda.classList.add("ok");
-          }
-        } else {
-          celda.classList.add("err");
-          celda.classList.remove("ok");
-        }
-      }
+      pintarCelda(celda, orden);
+    });
+  }
+
+  function enderezarFila(fila, listo) {
+    fila.querySelectorAll("td").forEach(function (celda, j) {
+      var giro = listo ? 0 : (j % 2 ? 2.4 : -2.2);
+      celda.style.transform = "rotate(" + giro + "deg)";
     });
   }
 
@@ -133,28 +143,36 @@
       nota.style.opacity = "0";
       nota.style.visibility = "hidden";
     }
-    var bot = document.getElementById("botPieza");
     var panel = document.getElementById("panelBot");
-    if (bot) {
-      bot.style.opacity = "1";
-      bot.style.visibility = "visible";
-      bot.style.left = "auto";
-      bot.style.right = "6px";
-      bot.style.top = "78%";
-    }
+    var conector = document.getElementById("conectorExcel");
     if (panel) {
       panel.style.opacity = "1";
       panel.style.visibility = "visible";
     }
+    if (conector) {
+      conector.style.opacity = "1";
+      conector.style.visibility = "visible";
+    }
+    document.querySelectorAll("#hojaExcel tbody tr").forEach(function (fila) {
+      enderezarFila(fila, true);
+    });
     var excelFinal = document.getElementById("excelFinal");
     var papelFinal = document.getElementById("papelFinal");
     if (excelFinal) {
       excelFinal.style.opacity = "1";
       excelFinal.style.visibility = "visible";
+      excelFinal.querySelectorAll("span").forEach(function (parte) {
+        parte.style.opacity = "1";
+        parte.style.transform = "none";
+      });
     }
     if (papelFinal) {
       papelFinal.style.opacity = "1";
       papelFinal.style.visibility = "visible";
+      papelFinal.querySelectorAll("span").forEach(function (parte) {
+        parte.style.opacity = "1";
+        parte.style.transform = "none";
+      });
     }
     var pila = document.getElementById("pilaPapel");
     if (pila) {
@@ -162,9 +180,9 @@
       pila.style.visibility = "hidden";
     }
     var pedido = document.getElementById("estadoPedido");
-    if (pedido) pedido.textContent = "En camino";
-    var stock = document.getElementById("stockHarina");
-    if (stock) stock.textContent = "17";
+    var filaEstado = document.getElementById("estadoFila");
+    if (pedido) pedido.textContent = "Entregado";
+    if (filaEstado) filaEstado.textContent = "Entregado";
   }
 
   if (reducido) {
@@ -191,7 +209,7 @@
           });
           if (heroApi) {
             heroApi.setVisible(true);
-            if (reducido) heroApi.setProgreso(0.62);
+            if (reducido) heroApi.setProgreso(0);
           }
         }, 0);
       })
@@ -255,7 +273,7 @@
     gsap.registerPlugin(ScrollTrigger);
 
     if (reducido) {
-      if (heroApi) heroApi.setProgreso(0.62);
+      if (heroApi) heroApi.setProgreso(0);
       return;
     }
 
@@ -279,22 +297,36 @@
           else copy.style.visibility = "visible";
         }
         if (hoja) {
-          var entra = Math.max(0, Math.min(1, (p - 0.52) / 0.14));
-          hoja.style.opacity = String(Math.min(1, entra * 1.35));
-          hoja.style.visibility = entra > 0.02 ? "visible" : "hidden";
-          var escalaHoja = window.innerWidth < 760 ? 1 : 0.96 + entra * 0.08;
-          hoja.style.transform = "scale(" + escalaHoja + ")";
+          var nace = Math.max(0, Math.min(1, (p - 0.84) / 0.08));
+          var enfria = Math.max(0, Math.min(1, (p - 0.9) / 0.1));
+          hoja.style.opacity = String(nace);
+          hoja.style.visibility = nace > 0.02 ? "visible" : "hidden";
+          hoja.style.setProperty("--calor", String(1 - enfria));
+          hoja.style.transform = "scale(" + (0.92 + nace * 0.08) + ")";
+        }
+        if (canvas) {
+          var apaga = Math.max(0, Math.min(1, (p - 0.86) / 0.08));
+          canvas.style.opacity = String(1 - apaga);
         }
       }
     });
 
     var hojaWrap = document.getElementById("hojaWrap");
-    var bot = document.getElementById("botPieza");
     var panel = document.getElementById("panelBot");
+    var conector = document.getElementById("conectorExcel");
+    var ola = document.getElementById("olaLuz");
     var nota = document.getElementById("notaSuelta");
     var dup = document.querySelector("#hojaExcel .dup");
     var excelFinal = document.getElementById("excelFinal");
     var filas = Array.prototype.slice.call(document.querySelectorAll("#hojaExcel tbody tr"));
+    var altoHoja = 420;
+    function medirHoja() {
+      var hoja = document.getElementById("hojaExcel");
+      if (hoja) altoHoja = hoja.clientHeight || 420;
+    }
+    medirHoja();
+    addEventListener("resize", medirHoja);
+    filas.forEach(function (fila) { enderezarFila(fila, false); });
 
     ScrollTrigger.create({
       trigger: "#excel",
@@ -304,23 +336,12 @@
       onUpdate: function (self) {
         var p = self.progress;
         var movil = window.innerWidth < 760;
-        var endereza = Math.max(0, Math.min(1, (p - 0.12) / 0.28));
-        var orden = p > 0.28;
-        textoCeldas(orden);
+        var endereza = Math.max(0, Math.min(1, (p - 0.08) / 0.22));
         var dupOculto = false;
-        var entraPanelPrev = Math.max(0, Math.min(1, (p - 0.46) / 0.14));
         if (hojaWrap) {
-          var rx = movil ? 8 * (1 - endereza) : 18 * (1 - endereza);
-          var ry = movil ? -3 * (1 - endereza) : -8 * (1 - endereza);
-          var sc = movil
-            ? (1 - entraPanelPrev * 0.28)
-            : (1 - entraPanelPrev * 0.12);
-          var tx = !movil ? -entraPanelPrev * 16 : 0;
-          var ty = movil ? -entraPanelPrev * 16 : 0;
-          hojaWrap.style.transform =
-            "translate(-50%,-50%) translate(" + tx + "%," + ty + "%) scale(" + sc + ") rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
-          hojaWrap.style.left = movil ? "50%" : (64 - entraPanelPrev * 16) + "%";
-          hojaWrap.style.top = movil ? (58 - entraPanelPrev * 12) + "%" : "56%";
+          var rx = movil ? 8 * (1 - endereza * 0.35) : 16 * (1 - endereza * 0.35);
+          var ry = movil ? -3 * (1 - endereza * 0.35) : -9 * (1 - endereza * 0.35);
+          hojaWrap.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
         }
         if (dup) {
           var funde = Math.max(0, Math.min(1, (p - 0.22) / 0.16));
@@ -342,28 +363,46 @@
           if (quita > 0.98) nota.style.visibility = "hidden";
           else nota.style.visibility = "visible";
         }
-        filas.forEach(function (fila, i) {
-          var local = Math.max(0, Math.min(1, (p - 0.18 - i * 0.012) / 0.16));
-          fila.style.transform = "translateX(" + (1 - local) * 10 + "px)";
-        });
-        if (bot) {
-          var entraBot = Math.max(0, Math.min(1, (p - 0.4) / 0.08));
-          var recorre = Math.max(0, Math.min(1, (p - 0.42) / 0.32));
-          bot.style.opacity = String(entraBot);
-          bot.style.visibility = entraBot > 0.02 ? "visible" : "hidden";
-          bot.style.left = "auto";
-          bot.style.right = movil ? "5px" : "6px";
-          bot.style.top = (16 + recorre * 68) + "%";
+        var olaP = Math.max(0, Math.min(1, (p - 0.16) / 0.52));
+        if (ola) {
+          ola.style.opacity = olaP > 0.02 && olaP < 0.98 ? "1" : "0";
+          ola.style.transform = "translateY(" + (olaP * Math.max(120, altoHoja - 48)) + "px)";
         }
+        filas.forEach(function (fila, i) {
+          var paso = 0.18 + i * 0.048;
+          var local = Math.max(0, Math.min(1, (p - paso) / 0.07));
+          enderezarFila(fila, local > 0.55);
+          fila.querySelectorAll("[data-caos]").forEach(function (celda) {
+            pintarCelda(celda, local > 0.55);
+          });
+        });
         if (panel) {
-          var entraPanel = Math.max(0, Math.min(1, (p - 0.48) / 0.14));
+          var entraPanel = Math.max(0, Math.min(1, (p - 0.62) / 0.12));
           panel.style.opacity = String(entraPanel);
           panel.style.visibility = entraPanel > 0.02 ? "visible" : "hidden";
         }
+        if (conector) {
+          var entraCon = Math.max(0, Math.min(1, (p - 0.62) / 0.12));
+          conector.style.opacity = String(entraCon);
+          conector.style.visibility = entraCon > 0.02 ? "visible" : "hidden";
+        }
         if (excelFinal) {
-          var fin = Math.max(0, Math.min(1, (p - 0.78) / 0.12));
-          excelFinal.style.opacity = String(fin);
+          var fin = Math.max(0, Math.min(1, (p - 0.78) / 0.1));
+          var anclaExcel = document.getElementById("conjuntoExcel");
+          if (anclaExcel) {
+            var cajaExcel = anclaExcel.getBoundingClientRect();
+            var stickExcel = excelFinal.parentElement.getBoundingClientRect();
+            excelFinal.style.top = Math.round(cajaExcel.bottom - stickExcel.top + 56) + "px";
+            excelFinal.style.bottom = "auto";
+          }
+          excelFinal.style.opacity = fin > 0.02 ? "1" : "0";
           excelFinal.style.visibility = fin > 0.02 ? "visible" : "hidden";
+          excelFinal.style.transform = "translate(-50%, " + ((1 - fin) * 14) + "px)";
+          excelFinal.querySelectorAll("span").forEach(function (parte, i) {
+            var local = Math.max(0, Math.min(1, (fin - i * 0.28) / 0.72));
+            parte.style.opacity = String(local);
+            parte.style.transform = "translateY(" + ((1 - local) * 10) + "px)";
+          });
         }
       }
     });
@@ -377,9 +416,7 @@
     var sistema = document.getElementById("sistemaVivo");
     var papelFinal = document.getElementById("papelFinal");
     var pedido = document.getElementById("estadoPedido");
-    var stock = document.getElementById("stockHarina");
-    var pulso = document.getElementById("pulsoUnion");
-    var mods = Array.prototype.slice.call(document.querySelectorAll("#sistemaVivo .modulo"));
+    var filaEstado = document.getElementById("estadoFila");
 
     if (sistema && reducido) {
       sistema.style.opacity = "1";
@@ -394,66 +431,58 @@
       onUpdate: function (self) {
         var p = self.progress;
         var movil = window.innerWidth < 760;
-        var corte = Math.max(0, Math.min(1, (p - 0.18) / 0.24));
-        var orden = Math.max(0, Math.min(1, (p - 0.42) / 0.32));
-        var salePapel = Math.min(1, Math.max(corte, orden) * 1.15);
+        var salida = Math.max(0, Math.min(1, (p - (movil ? 0.1 : 0.16)) / (movil ? 0.18 : 0.42)));
+        var viajePapel = movil ? 168 : 128;
         if (izq) {
-          izq.style.transform = movil
-            ? "translateY(" + -corte * 28 + "%) rotate(" + -corte * 3 + "deg)"
-            : "translateX(" + -corte * 92 + "%) rotate(" + -corte * 3 + "deg)";
-          var opIzq = 1 - Math.max(0, (salePapel - (movil ? 0.62 : 0.72)) / 0.28);
-          izq.style.opacity = String(opIzq);
-          izq.style.visibility = opIzq < 0.02 ? "hidden" : "visible";
+          izq.style.transform = "translateX(" + (-salida * viajePapel) + "%) rotate(" + (-salida * 4) + "deg)";
+          izq.style.opacity = "1";
+          izq.style.visibility = salida > 0.98 ? "hidden" : "visible";
         }
         if (der) {
-          der.style.transform = movil
-            ? "translateY(" + corte * 78 + "%) rotate(" + corte * 3 + "deg)"
-            : "translateX(" + corte * 92 + "%) rotate(" + corte * 3 + "deg)";
-          var opDer = 1 - Math.max(0, (salePapel - (movil ? 0.62 : 0.72)) / 0.28);
-          der.style.opacity = String(opDer);
-          der.style.visibility = opDer < 0.02 ? "hidden" : "visible";
+          der.style.transform = "translateX(" + (salida * viajePapel) + "%) rotate(" + (salida * 4) + "deg)";
+          der.style.opacity = "1";
+          der.style.visibility = salida > 0.98 ? "hidden" : "visible";
         }
         if (atras) {
-          atras.style.transform =
-            "rotate(-7deg) translate(" + (-18 - Math.max(corte, orden) * 70) + "px," + (14 + Math.max(corte, orden) * 40) + "px)";
-          var fuera = Math.min(1, Math.max(corte, orden) * 2.2);
-          atras.style.opacity = String(1 - fuera);
-          atras.style.visibility = fuera > 0.98 ? "hidden" : "visible";
+          atras.style.transform = "rotate(-7deg) translate(" + (-18 - salida * 420) + "px," + (14 + salida * 40) + "px)";
+          atras.style.opacity = "1";
+          atras.style.visibility = salida > 0.35 ? "hidden" : "visible";
         }
         if (medio) {
-          medio.style.transform =
-            "rotate(5deg) translate(" + (16 + corte * 20) + "px," + (8 + corte * 80) + "px)";
-          var fueraMedio = Math.min(1, corte * 2.4);
-          medio.style.opacity = String(1 - fueraMedio);
-          medio.style.visibility = fueraMedio > 0.98 ? "hidden" : "visible";
+          medio.style.transform = "rotate(5deg) translate(" + (16 + salida * 420) + "px," + (8 + salida * 36) + "px)";
+          medio.style.opacity = "1";
+          medio.style.visibility = salida > 0.35 ? "hidden" : "visible";
         }
         if (pila) {
-          var papelFuera = salePapel > 0.98;
+          var papelFuera = salida > 0.98;
           pila.style.opacity = papelFuera ? "0" : "1";
           pila.style.visibility = papelFuera ? "hidden" : "visible";
         }
-        mods.forEach(function (mod, i) {
-          var llega = Math.max(0, Math.min(1, (p - 0.4 - i * 0.05) / 0.18));
-          mod.style.transform = "translateY(" + (1 - llega) * 28 + "px) scale(" + (0.94 + llega * 0.06) + ")";
-          mod.style.opacity = "1";
-        });
-        if (pulso) {
-          var t = (p * 4) % 1;
-          pulso.style.left = (t * 100) + "%";
-          pulso.style.top = "50%";
-        }
-        if (pedido) pedido.textContent = p > 0.82 ? "En camino" : "Preparando";
-        if (stock) stock.textContent = p > 0.86 ? "17" : "18";
+        var estado = p > 0.78 ? "Entregado" : (p > 0.52 ? "En camino" : "Preparando");
+        if (pedido) pedido.textContent = estado;
+        if (filaEstado) filaEstado.textContent = estado;
         if (papelFinal) {
-          var fin = Math.max(0, Math.min(1, (p - 0.8) / 0.12));
-          papelFinal.style.opacity = String(fin);
+          var fin = Math.max(0, Math.min(1, (p - 0.8) / 0.1));
+          if (sistema) {
+            var cajaPapel = sistema.getBoundingClientRect();
+            var stickPapel = papelFinal.parentElement.getBoundingClientRect();
+            papelFinal.style.top = Math.round(cajaPapel.bottom - stickPapel.top + 56) + "px";
+            papelFinal.style.bottom = "auto";
+          }
+          papelFinal.style.opacity = fin > 0.02 ? "1" : "0";
           papelFinal.style.visibility = fin > 0.02 ? "visible" : "hidden";
+          papelFinal.style.transform = "translate(-50%, " + ((1 - fin) * 14) + "px)";
+          papelFinal.querySelectorAll("span").forEach(function (parte, i) {
+            var local = Math.max(0, Math.min(1, (fin - i * 0.28) / 0.72));
+            parte.style.opacity = String(local);
+            parte.style.transform = "translateY(" + ((1 - local) * 10) + "px)";
+          });
         }
         if (sistema) {
-          var verSistema = Math.max(corte, orden);
-          sistema.style.opacity = String(verSistema > 0.02 ? 1 : 0);
+          var verSistema = Math.max(0, Math.min(1, (salida - 0.16) / 0.34));
+          sistema.style.opacity = String(verSistema);
           sistema.style.visibility = verSistema > 0.02 ? "visible" : "hidden";
-          sistema.style.transform = "scale(" + (1.06 - Math.min(1, verSistema) * 0.06) + ")";
+          sistema.style.transform = "translate(-50%, -50%) scale(" + (0.94 + verSistema * 0.06) + ")";
         }
       }
     });

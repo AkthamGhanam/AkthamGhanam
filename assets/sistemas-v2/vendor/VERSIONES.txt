@@ -8,4 +8,5 @@ Librerías autoalojadas de /sistemas-a-la-medida/
   Licencia: MIT (LICENSE-three.txt)
   Origen: https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js
   three.sistemas.min.js es un empaquetado propio, sin eval, con solo los módulos
-  que usa el hero (misma versión 0.170.0). La página carga ese archivo.
+  que usa el hero (misma versión 0.170.0), incluida CanvasTexture para la sombra
+  de contacto. La página carga ese archivo.

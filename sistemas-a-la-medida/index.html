@@ -27,6 +27,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/caveat-latin-normal-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/sistemas-v2/sistemas.css">
 <script type="application/ld+json">
 {
@@ -141,7 +142,7 @@
         <div class="hoja-canto"></div>
         <div class="hoja-bar"><b>Pedidos</b><span>Hoja1</span></div>
         <table class="tabla">
-          <thead><tr><th class="col" scope="col">N</th><th scope="col">A · Cliente</th><th scope="col">B · Producto</th><th scope="col">C · Cant.</th><th scope="col">D · Fecha</th><th scope="col">E · Estado</th></tr></thead>
+          <thead><tr><th class="col" scope="col">N</th><th scope="col"><span class="col-letra">A · </span>Cliente</th><th scope="col"><span class="col-letra">B · </span>Producto</th><th scope="col"><span class="col-letra">C · </span>Cant.</th><th scope="col"><span class="col-letra">D · </span>Fecha</th><th scope="col"><span class="col-letra">E · </span>Estado</th></tr></thead>
           <tbody>
             <tr><td class="col">1</td><td>Mostrador</td><td>Harina 25 kg</td><td>4</td><td>12/3</td><td class="err">pendiente?</td></tr>
             <tr><td class="col">2</td><td>Ruta norte</td><td>Aceite 1 L</td><td>12</td><td>3-12-26</td><td class="err">#REF!</td></tr>
@@ -162,13 +163,15 @@
       <h2 id="titulo-excel"><span class="ln"><span>Del Excel</span></span><span class="ln"><span>a la automatización</span></span></h2>
     </div>
     <div class="escenario">
+      <div class="conjunto-excel" id="conjuntoExcel">
       <div class="hoja-wrap" id="hojaWrap">
         <div class="hoja" id="hojaExcel">
           <div class="hoja-canto"></div>
+          <div class="ola" id="olaLuz" aria-hidden="true"></div>
           <div class="hoja-bar"><b>Pedidos · marzo</b><span>Hoja1</span></div>
           <table class="tabla">
             <thead>
-              <tr><th class="col" scope="col">N</th><th scope="col">A · Cliente</th><th scope="col">B · Producto</th><th scope="col">C · Cant.</th><th scope="col">D · Fecha</th><th scope="col">E · Estado</th></tr>
+              <tr><th class="col" scope="col">N</th><th scope="col"><span class="col-letra">A · </span>Cliente</th><th scope="col"><span class="col-letra">B · </span>Producto</th><th scope="col"><span class="col-letra">C · </span>Cant.</th><th scope="col"><span class="col-letra">D · </span>Fecha</th><th scope="col"><span class="col-letra">E · </span>Estado</th></tr>
             </thead>
             <tbody>
               <tr data-fila="1"><td class="col">1</td><td>Mostrador</td><td>Harina 25 kg</td><td>4</td><td data-caos="12/3" data-orden="12/03/2026">12/3</td><td data-caos="pendiente?" data-orden="Listo" class="err">pendiente?</td></tr>
@@ -183,20 +186,21 @@
               <tr class="fila-extra" data-fila="10"><td class="col">10</td><td>Ruta norte</td><td>Azúcar 1 kg</td><td>8</td><td data-caos="15-3-26" data-orden="15/03/2026">15-3-26</td><td data-caos="pendiente?" data-orden="Enviado" class="err">pendiente?</td></tr>
             </tbody>
           </table>
-          <p class="nota-suelta" id="notaSuelta">revisar con Luis</p>
-          <div class="bot" id="botPieza" aria-hidden="true">Bot</div>
+          <p class="nota-suelta" id="notaSuelta">revisar</p>
         </div>
       </div>
+      <i class="conector-excel" id="conectorExcel" aria-hidden="true"></i>
       <aside class="panel-bot" id="panelBot">
         <h3>Sistema</h3>
         <ul>
           <li><span><i class="punto"></i>Pedido #1042 confirmado</span><small>Listo</small></li>
-          <li><span><i class="punto"></i>Factura enviada a Distribuidora Lara</span><small>Enviado</small></li>
+          <li><span><i class="punto"></i>Factura enviada al proveedor</span><small>Enviado</small></li>
           <li><span><i class="punto"></i>Stock actualizado: Harina 25 kg</span><small>Al día</small></li>
         </ul>
       </aside>
+      </div>
     </div>
-    <p class="copia-final" id="excelFinal">Lo que antes copiabas a mano, ahora pasa solo.</p>
+    <p class="copia-final" id="excelFinal"><span>Lo que antes copiabas a mano,</span> <span>ahora pasa solo.</span></p>
   </div>
 </section>
 
@@ -207,64 +211,63 @@
     </div>
     <div class="papel-escena">
       <div class="sistema" id="sistemaVivo">
-        <article class="modulo m1">
-          <h3>Pedidos</h3>
+        <article class="pedido-vivo">
+          <header class="pedido-cab">
+            <h3>Pedidos</h3>
+            <p class="vivo" id="estadoPedido">Preparando</p>
+          </header>
           <ul>
-            <li><span>#1042 · Harina 25 kg</span><small class="vivo" id="estadoPedido">Preparando</small></li>
-            <li><span>#1043 · Aceite 1 L</span><small>En camino</small></li>
-            <li><span>#1044 · Café 500 g</span><small>Listo</small></li>
+            <li class="pedido-activo">
+              <span class="pedido-id">#1042</span>
+              <span class="pedido-dato">Harina 25 kg</span>
+              <span class="pedido-ruta">Ruta norte</span>
+              <small class="vivo" id="estadoFila">Preparando</small>
+            </li>
+            <li>
+              <span class="pedido-id">#1043</span>
+              <span class="pedido-dato">Aceite 1 L</span>
+              <span class="pedido-ruta">Ruta sur</span>
+              <small>En camino</small>
+            </li>
+            <li>
+              <span class="pedido-id">#1044</span>
+              <span class="pedido-dato">Café 500 g</span>
+              <span class="pedido-ruta">Mostrador</span>
+              <small>Listo</small>
+            </li>
           </ul>
         </article>
-        <article class="modulo m2">
-          <h3>Inventario</h3>
-          <ul>
-            <li><span>Harina 25 kg</span><small id="stockHarina">18</small></li>
-            <li><span>Aceite 1 L</span><small>42</small></li>
-            <li><span>Café 500 g</span><small>27</small></li>
-          </ul>
-        </article>
-        <article class="modulo m3">
-          <h3>Entregas</h3>
-          <ul>
-            <li><span>Ruta norte</span><small>09:40</small></li>
-            <li><span>Ruta sur</span><small>11:15</small></li>
-            <li><span>Mostrador</span><small>12:00</small></li>
-          </ul>
-        </article>
-        <article class="modulo m4">
-          <h3>Clientes</h3>
-          <ul>
-            <li><span>Mostrador</span><small>Activo</small></li>
-            <li><span>Ruta norte</span><small>Activo</small></li>
-            <li><span>Entrega local</span><small>Activo</small></li>
-          </ul>
-        </article>
-        <i class="union u1" aria-hidden="true"><i class="pulso" id="pulsoUnion"></i></i>
-        <i class="union u2" aria-hidden="true"></i>
       </div>
       <div class="pila" id="pilaPapel">
         <div class="hoja-papel atras" aria-hidden="true"></div>
         <div class="hoja-papel medio" aria-hidden="true"></div>
         <div class="libreta" id="libreta">
           <div class="mitad izq">
-            <div class="renglones"></div>
-            <div class="tinta" aria-hidden="true">
-              <svg viewBox="0 0 280 320" preserveAspectRatio="none"><path d="M8 28c40 6 70-8 118 2 30 6 62-4 96 4"/><path d="M10 86c36-4 78 8 120 0 28-6 70 6 104-2"/><path d="M6 146c48 8 86-6 130 2 34 6 68-8 108 2"/><path d="M12 206c32-6 74 8 116 0 40-8 78 6 112-2"/></svg>
+            <div class="grosor" aria-hidden="true"></div>
+            <div class="fibra" aria-hidden="true"></div>
+            <div class="cara">
+              <p class="mano m1">pedidos</p>
+              <p class="mano m2"><s>12 cajas</s></p>
+              <p class="mano m3">lunes</p>
+              <p class="mano m4">harina 25 kg</p>
+              <p class="mano m5">entrega</p>
+              <p class="mano m6"><s>ruta vieja</s></p>
             </div>
-            <span class="palabra p1">pedidos</span>
-            <span class="palabra p2">lunes</span>
-            <span class="palabra p3">entrega</span>
           </div>
           <div class="mitad der">
-            <div class="renglones"></div>
-            <div class="tinta" aria-hidden="true">
-              <svg viewBox="0 0 280 320" preserveAspectRatio="none"><path d="M8 28c40 6 70-8 118 2 30 6 62-4 96 4"/><path d="M10 86c36-4 78 8 120 0 28-6 70 6 104-2"/><path d="M6 146c48 8 86-6 130 2 34 6 68-8 108 2"/><path d="M12 206c32-6 74 8 116 0 40-8 78 6 112-2"/></svg>
+            <div class="grosor" aria-hidden="true"></div>
+            <div class="fibra" aria-hidden="true"></div>
+            <div class="cara">
+              <p class="mano m7">4 sacos</p>
+              <p class="mano m8">aceite 1 L</p>
+              <p class="mano m9"><s>falta café</s></p>
+              <p class="mano m10">mostrador</p>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <p class="copia-final" id="papelFinal">Tu operación, en un solo lugar y al día.</p>
+    <p class="copia-final" id="papelFinal"><span>Tu operación,</span> <span>en un solo lugar y al día.</span></p>
   </div>
 </section>
 
@@ -298,7 +301,7 @@
 
 <section class="cierre-cta" id="agenda" aria-labelledby="cta-titulo">
   <h2 id="cta-titulo">Agenda tu reunión hoy mismo</h2>
-  <p class="cierre-hora">Lunes a sábado · 11:00 a. m. a 9:00 p. m., hora de Venezuela · Domingos cerrado</p>
+  <p class="cierre-hora"><span>Lunes a sábado · 11:00 a. m. a 9:00 p. m.,</span> <span>hora de Venezuela · Domingos cerrado</span></p>
   <a class="cta-agenda" href="https://calendar.app.google/tJYMWpSdzHsZG8VPA" target="_blank" rel="noopener noreferrer">Agendar reunión</a>
 </section>
 </main>
