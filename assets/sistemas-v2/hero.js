@@ -93,24 +93,18 @@ function texturaMetal() {
   lienzo.height = 512;
   var ctx = lienzo.getContext("2d");
   var base = ctx.createLinearGradient(0, 0, 256, 0);
-  base.addColorStop(0, "#5c6360");
-  base.addColorStop(0.22, "#7a827e");
-  base.addColorStop(0.5, "#6c7470");
-  base.addColorStop(0.78, "#808884");
-  base.addColorStop(1, "#585f5c");
+  base.addColorStop(0, "#141816");
+  base.addColorStop(0.28, "#1a1f1c");
+  base.addColorStop(0.52, "#181c1a");
+  base.addColorStop(0.76, "#1c211e");
+  base.addColorStop(1, "#141816");
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, 256, 512);
   var y;
-  for (y = 0; y < 512; y += 3) {
-    ctx.fillStyle = y % 9 === 0 ? "rgba(255,255,255,0.028)" : "rgba(0,0,0,0.05)";
+  for (y = 0; y < 512; y += 2) {
+    ctx.fillStyle = y % 6 === 0 ? "rgba(255,255,255,0.018)" : "rgba(0,0,0,0.08)";
     ctx.fillRect(0, y, 256, 1);
   }
-  var brillo = ctx.createLinearGradient(40, 0, 150, 0);
-  brillo.addColorStop(0, "rgba(255,255,255,0)");
-  brillo.addColorStop(0.45, "rgba(255,255,255,0.08)");
-  brillo.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = brillo;
-  ctx.fillRect(0, 0, 256, 512);
   var tex = new THREE.CanvasTexture(lienzo);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
@@ -125,25 +119,25 @@ function texturaLuz(nucleo) {
   var g = ctx.createLinearGradient(0, 0, 128, 0);
   if (nucleo) {
     g.addColorStop(0, "rgba(155,214,127,0)");
-    g.addColorStop(0.42, "rgba(186,232,158,0.12)");
-    g.addColorStop(0.48, "rgba(231,248,220,0.95)");
+    g.addColorStop(0.46, "rgba(186,232,158,0.18)");
+    g.addColorStop(0.49, "rgba(231,248,220,0.95)");
     g.addColorStop(0.5, "rgba(255,255,248,1)");
-    g.addColorStop(0.52, "rgba(231,248,220,0.95)");
-    g.addColorStop(0.58, "rgba(186,232,158,0.12)");
+    g.addColorStop(0.51, "rgba(231,248,220,0.95)");
+    g.addColorStop(0.54, "rgba(186,232,158,0.18)");
     g.addColorStop(1, "rgba(155,214,127,0)");
   } else {
     g.addColorStop(0, "rgba(155,214,127,0)");
-    g.addColorStop(0.18, "rgba(155,214,127,0.16)");
-    g.addColorStop(0.5, "rgba(214,242,196,0.72)");
-    g.addColorStop(0.82, "rgba(155,214,127,0.16)");
+    g.addColorStop(0.28, "rgba(155,214,127,0.1)");
+    g.addColorStop(0.5, "rgba(214,242,196,0.55)");
+    g.addColorStop(0.72, "rgba(155,214,127,0.1)");
     g.addColorStop(1, "rgba(155,214,127,0)");
   }
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 128, 512);
   var fade = ctx.createLinearGradient(0, 0, 0, 512);
   fade.addColorStop(0, "rgba(0,0,0,1)");
-  fade.addColorStop(0.06, "rgba(0,0,0,0)");
-  fade.addColorStop(0.94, "rgba(0,0,0,0)");
+  fade.addColorStop(0.08, "rgba(0,0,0,0)");
+  fade.addColorStop(0.92, "rgba(0,0,0,0)");
   fade.addColorStop(1, "rgba(0,0,0,1)");
   ctx.globalCompositeOperation = "destination-out";
   ctx.fillStyle = fade;
@@ -155,18 +149,39 @@ function texturaLuz(nucleo) {
   return tex;
 }
 
-function texturaReflejo() {
+function texturaBloom() {
   var lienzo = document.createElement("canvas");
   lienzo.width = 256;
   lienzo.height = 256;
   var ctx = lienzo.getContext("2d");
-  var halo = ctx.createRadialGradient(128, 28, 3, 128, 64, 124);
-  halo.addColorStop(0, "rgba(231,248,220,0.9)");
-  halo.addColorStop(0.22, "rgba(155,214,127,0.34)");
-  halo.addColorStop(0.55, "rgba(155,214,127,0.08)");
+  var halo = ctx.createRadialGradient(128, 128, 2, 128, 128, 124);
+  halo.addColorStop(0, "rgba(255,255,248,0.95)");
+  halo.addColorStop(0.12, "rgba(231,248,220,0.55)");
+  halo.addColorStop(0.38, "rgba(155,214,127,0.16)");
   halo.addColorStop(1, "rgba(155,214,127,0)");
   ctx.fillStyle = halo;
   ctx.fillRect(0, 0, 256, 256);
+  var tex = new THREE.CanvasTexture(lienzo);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function texturaReflejo() {
+  var lienzo = document.createElement("canvas");
+  lienzo.width = 256;
+  lienzo.height = 128;
+  var ctx = lienzo.getContext("2d");
+  ctx.save();
+  ctx.translate(128, 46);
+  ctx.scale(1.7, 0.62);
+  var halo = ctx.createRadialGradient(0, 0, 2, 0, 0, 70);
+  halo.addColorStop(0, "rgba(214,242,196,0.55)");
+  halo.addColorStop(0.35, "rgba(155,214,127,0.16)");
+  halo.addColorStop(0.72, "rgba(155,214,127,0.04)");
+  halo.addColorStop(1, "rgba(155,214,127,0)");
+  ctx.fillStyle = halo;
+  ctx.fillRect(-90, -90, 180, 180);
+  ctx.restore();
   var tex = new THREE.CanvasTexture(lienzo);
   tex.needsUpdate = true;
   return tex;
@@ -226,7 +241,7 @@ function construirHero(opciones, terminar) {
 
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.32
+  renderer.toneMappingExposure = 1.16
   renderer.setClearColor(0x090909, 1);
   renderer.shadowMap.enabled = false;
 
@@ -239,42 +254,42 @@ function construirHero(opciones, terminar) {
   var camara = new THREE.PerspectiveCamera(28, 1, 0.06, 40);
   camara.position.set(0, 0.04, 7.2);
 
-  var hemi = new THREE.HemisphereLight(0xe6eae8, 0x1a1e1c, 1.05);
+  var hemi = new THREE.HemisphereLight(0xd5dbd7, 0x101412, 1.2);
   escena.add(hemi);
 
-  var principal = new THREE.DirectionalLight(0xf6f3ec, 2.85);
-  principal.position.set(0.6, 3.4, 5.2);
+  var principal = new THREE.DirectionalLight(0xf3f1ea, 1.7);
+  principal.position.set(-1.6, 2.6, 4.6);
   escena.add(principal);
 
-  var especular = new THREE.DirectionalLight(0xffffff, 3.1);
-  especular.position.set(-3.1, 2.6, 2.4);
+  var especular = new THREE.DirectionalLight(0xffffff, 1.7);
+  especular.position.set(-2.8, 2.2, 2.8);
   escena.add(especular);
 
-  var borde = new THREE.DirectionalLight(0x9bd67f, 3.6);
-  borde.position.set(4.2, 0.35, -2.8);
+  var borde = new THREE.DirectionalLight(0x9bd67f, 5.2);
+  borde.position.set(4.4, 0.25, -1.8);
   escena.add(borde);
 
-  var relleno = new THREE.DirectionalLight(0xc5cbc8, 0.62);
-  relleno.position.set(-0.6, -1.4, 2.6);
+  var relleno = new THREE.DirectionalLight(0x8f9893, 0.22);
+  relleno.position.set(0.2, -1.1, 2.4);
   escena.add(relleno);
 
   var metal = texturaMetal();
   var matGrafito = new THREE.MeshPhysicalMaterial({
-    color: 0x8d9591,
+    color: 0xffffff,
     map: metal,
-    metalness: 0.32,
-    roughness: 0.46,
-    clearcoat: 0.58,
-    clearcoatRoughness: 0.2,
-    envMapIntensity: 0.48
+    metalness: 0.14,
+    roughness: 0.44,
+    clearcoat: 0.36,
+    clearcoatRoughness: 0.3,
+    envMapIntensity: 0.22
   });
   var matCanto = new THREE.MeshPhysicalMaterial({
-    color: 0x1a201d,
-    metalness: 0.72,
-    roughness: 0.28,
-    clearcoat: 0.7,
-    clearcoatRoughness: 0.16,
-    envMapIntensity: 1.1
+    color: 0x121614,
+    metalness: 0.7,
+    roughness: 0.3,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.2,
+    envMapIntensity: 0.7
   });
 
   var grupo = new THREE.Group();
@@ -329,11 +344,22 @@ function construirHero(opciones, terminar) {
     })
   );
   var halo = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.16, 1.78),
+    new THREE.PlaneGeometry(0.11, 1.7),
     new THREE.MeshBasicMaterial({
       map: texturaLuz(false),
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.34,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: false
+    })
+  );
+  var bloom = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.42, 0.42),
+    new THREE.MeshBasicMaterial({
+      map: texturaBloom(),
+      transparent: true,
+      opacity: 0.72,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       depthTest: false
@@ -341,20 +367,21 @@ function construirHero(opciones, terminar) {
   );
   grupo.add(fisura);
   grupo.add(halo);
+  grupo.add(bloom);
 
-  var luzFisura = new THREE.PointLight(0xe7f8dc, 3.4, 7.5, 1.4);
-  luzFisura.position.set(0, 0, 0.42);
+  var luzFisura = new THREE.PointLight(0xe7f8dc, 0.22, 2.4, 2);
+  luzFisura.position.set(0, 0, 0.22);
   grupo.add(luzFisura);
 
   var reflejo = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.35, 0.78),
+    new THREE.PlaneGeometry(1.15, 0.42),
     new THREE.MeshBasicMaterial({
       map: texturaReflejo(),
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.55,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
-      depthTest: false
+      depthTest: true
     })
   );
   reflejo.renderOrder = 3;
@@ -401,9 +428,9 @@ function construirHero(opciones, terminar) {
     altoC = Math.max(1, canvas.clientHeight);
     renderer.setPixelRatio(dpr);
     renderer.setSize(anchoC, altoC, false);
-    renderer.toneMappingExposure = esMovilAhora ? 1.42 : 1.32;
-    hemi.intensity = esMovilAhora ? 1.22 : 1.05;
-    principal.intensity = esMovilAhora ? 3.15 : 2.85;
+    renderer.toneMappingExposure = esMovilAhora ? 1.2 : 1.16;
+    hemi.intensity = esMovilAhora ? 1.28 : 1.2;
+    principal.intensity = esMovilAhora ? 1.85 : 1.7;
     camara.aspect = anchoC / altoC;
     camara.updateProjectionMatrix();
     var distBase = esMovilAhora ? 7.35 : 7.15;
@@ -414,28 +441,38 @@ function construirHero(opciones, terminar) {
     var escala = esMovilAhora
       ? (0.80 * anchoVista) / anchoProy
       : (0.64 * altoVista) / alto;
+    var altoVisual = alto * 1.06;
     if (esMovilAhora) {
       var linea = document.querySelector(".hero-linea");
-      var tope = linea ? linea.getBoundingClientRect().bottom + 64 : altoC * 0.3;
-      var altoPx = (alto * 1.06 * escala / altoVista) * altoC;
-      var cabe = altoC - 10 - tope;
+      var tope = linea ? linea.getBoundingClientRect().bottom + 64 : altoC * 0.34;
+      var suelo = altoC - 22;
+      var sombraPx = 48;
+      var cabe = Math.max(80, suelo - tope - sombraPx);
+      var escalaMax = (0.80 * anchoVista) / anchoProy;
+      var escalaMin = (0.74 * anchoVista) / anchoProy;
+      escala = escalaMax;
+      var altoPx = (altoVisual * escala / altoVista) * altoC;
       if (altoPx > cabe) escala *= cabe / altoPx;
+      if (escala < escalaMin) {
+        var altoMin = (altoVisual * escalaMin / altoVista) * altoC;
+        if (altoMin <= cabe) escala = escalaMin;
+      }
     }
     grupo.scale.setScalar(escala);
     var xMundo = esMovilAhora ? 0 : 0.14 * anchoVista;
     var yMundo = 0.02;
     if (esMovilAhora) {
       var lineaMovil = document.querySelector(".hero-linea");
-      var topeMovil = lineaMovil ? lineaMovil.getBoundingClientRect().bottom + 64 : altoC * 0.3;
-      var altoPxMovil = (alto * 1.06 * escala / altoVista) * altoC;
+      var topeMovil = lineaMovil ? lineaMovil.getBoundingClientRect().bottom + 64 : altoC * 0.34;
+      var altoPxMovil = (altoVisual * escala / altoVista) * altoC;
       var centroPx = topeMovil + altoPxMovil / 2;
       yMundo = (0.5 - centroPx / altoC) * altoVista;
     }
     grupo.position.set(xMundo, yMundo, 0);
     sombra.scale.set(escala * 1.05, escala, 1);
-    sombra.position.set(grupo.position.x, grupo.position.y - (alto * escala) / 2 - 0.08, grupo.position.z - 0.28);
+    sombra.position.set(grupo.position.x, grupo.position.y - (alto * escala) / 2 - 0.06, grupo.position.z - 0.28);
     reflejo.scale.set(escala, escala, 1);
-    reflejo.position.set(grupo.position.x, grupo.position.y - (alto * escala) / 2 - 0.16 * escala, grupo.position.z + 0.02);
+    reflejo.position.set(grupo.position.x, grupo.position.y - (alto * escala) / 2 - 0.28 * escala, grupo.position.z - 0.02);
   }
 
   function aplicar(p, tiempo) {
@@ -459,15 +496,18 @@ function construirHero(opciones, terminar) {
 
     var pulso = 0.7 + respira * 0.28 + abre * 0.14;
     fisura.material.opacity = clamp(pulso, 0.62, 1);
-    halo.material.opacity = 0.26 + respira * 0.12 + abre * 0.08 + dolly * 0.08;
-    halo.scale.set(lerp(1, 1.85, abre), lerp(1, 1.08, abre), 1);
-    fisura.scale.set(lerp(1, 1.45, abre), 1, 1);
-    luzFisura.intensity = 1.5 + respira * 0.45 + abre * 1.3 + sale * 1.1;
+    halo.material.opacity = 0.3 + respira * 0.08 + abre * 0.06 + dolly * 0.06;
+    bloom.material.opacity = 0.58 + respira * 0.08 + abre * 0.06;
+    halo.scale.set(lerp(1, 1.7, abre), lerp(1, 1.06, abre), 1);
+    bloom.scale.setScalar(lerp(1, 1.35, abre));
+    fisura.scale.set(lerp(1, 1.35, abre), 1, 1);
+    luzFisura.intensity = 0.12 + respira * 0.04 + abre * 0.08 + sale * 0.06;
 
     frenteZ = grosor * 0.5 + 0.05;
-    fisura.position.set(0, 0, frenteZ + 0.004);
-    halo.position.set(0, 0, frenteZ + 0.01);
-    luzFisura.position.set(0, 0, frenteZ + 0.18);
+    fisura.position.set(0, 0, frenteZ + 0.006);
+    halo.position.set(0, 0, frenteZ + 0.006);
+    bloom.position.set(0, 0, frenteZ + 0.006);
+    luzFisura.position.set(0, 0, frenteZ + 0.02);
 
     var cerrado = abre < 0.92;
     solido.visible = cerrado && dolly < 0.72;
@@ -504,6 +544,7 @@ function construirHero(opciones, terminar) {
     var luzVisible = dolly < 0.995;
     fisura.visible = luzVisible;
     halo.visible = luzVisible;
+    bloom.visible = luzVisible;
 
     suaveX += (punteroX - suaveX) * 0.06;
     suaveY += (punteroY - suaveY) * 0.06;
@@ -516,12 +557,12 @@ function construirHero(opciones, terminar) {
     sombra.material.opacity = 0.4 * (1 - dolly);
     sombra.visible = dolly < 0.92;
     sombra.position.x = grupo.position.x;
-    sombra.position.y = grupo.position.y - (alto * grupo.scale.y) / 2 - 0.08;
+    sombra.position.y = grupo.position.y - (alto * grupo.scale.y) / 2 - 0.06;
     sombra.quaternion.copy(camara.quaternion);
-    reflejo.material.opacity = 0.9 * (1 - dolly) * (0.86 + respira * 0.14);
+    reflejo.material.opacity = 0.5 * (1 - dolly) * (0.88 + respira * 0.12);
     reflejo.visible = dolly < 0.9;
     reflejo.position.x = grupo.position.x;
-    reflejo.position.y = grupo.position.y - (alto * grupo.scale.y) / 2 - 0.2 * grupo.scale.y;
+    reflejo.position.y = grupo.position.y - (alto * grupo.scale.y) / 2 - 0.3 * grupo.scale.y;
     reflejo.quaternion.copy(camara.quaternion);
   }
 
