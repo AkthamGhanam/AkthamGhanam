@@ -87,8 +87,8 @@ ul,ol{list-style:none}
 .webgl-listo .hero-respaldo{opacity:0;visibility:hidden}
 .hero-copy{position:absolute;z-index:4;left:max(var(--gut),env(safe-area-inset-left,0px));top:50%;transform:translateY(-46%);max-width:min(42vw,620px);pointer-events:none;--salida:0}
 .hero-copy h1{font-weight:700;font-size:clamp(52px,8.2vw,132px);line-height:.92;letter-spacing:-.03em;color:var(--texto)}
-.hero-copy h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
-.hero-copy h1 .ln>span{display:block;transform:translateY(calc(var(--salida) * 120%))}
+.hero-copy h1 .ln{display:block;overflow:hidden;padding-block:.16em .22em;margin-block:-.16em -.22em}
+.hero-copy h1 .ln>span{display:block;transform:translateY(calc(var(--salida) * 130%))}
 .hero-linea{transform:translateY(calc(var(--salida) * 28px));opacity:calc(1 - var(--salida))}
 .hero-linea{margin-top:clamp(16px,2.4vh,28px);max-width:22em;color:var(--texto-2);font-size:clamp(1.05rem,1.4vw,1.28rem);line-height:1.45}
 .hero-hoja{position:absolute;z-index:3;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden}
@@ -98,13 +98,14 @@ ul,ol{list-style:none}
 
 .copia-escena{position:absolute;z-index:12;left:max(var(--gut),env(safe-area-inset-left,0px));top:clamp(92px,12vh,128px);max-width:min(34vw,460px);pointer-events:none}
 .copia-escena h2{font-weight:700;font-size:clamp(30px,3.6vw,56px);line-height:.94;letter-spacing:-.03em}
-.copia-escena h2 .ln{display:block;overflow:hidden}
+.copia-escena h2 .ln{display:block;overflow:hidden;padding-block:.16em .22em;margin-block:-.16em -.22em}
 .copia-escena h2 .ln>span{display:block}
 .copia-final{position:absolute;z-index:6;left:max(var(--gut),env(safe-area-inset-left,0px));bottom:clamp(28px,6vh,64px);max-width:28em;color:var(--texto);font-size:clamp(1.05rem,1.5vw,1.35rem);line-height:1.4;opacity:0;visibility:hidden}
 
 .escenario{position:absolute;inset:0;perspective:1400px;perspective-origin:58% 52%}
 .hoja-wrap{position:absolute;left:64%;top:56%;width:min(50vw,740px);transform:translate(-50%,-50%) rotateX(16deg) rotateY(-8deg);transform-style:preserve-3d}
 .hoja{position:relative;background:var(--superficie);border-radius:14px;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.55),0 2px 0 #2a2a2a,0 8px 0 #101010,inset 0 1px 0 rgba(255,255,255,.06);transform-style:preserve-3d}
+#hojaExcel{padding-right:58px}
 .hoja-canto{position:absolute;left:8px;right:8px;bottom:-10px;height:12px;border-radius:0 0 12px 12px;background:linear-gradient(180deg,#1a1a1a,#0d0d0d);z-index:-1}
 .hoja-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#101010;border-bottom:1px solid var(--linea)}
 .hoja-bar b{font-weight:600;font-size:.92rem}
@@ -120,7 +121,7 @@ ul,ol{list-style:none}
 .tabla .err{color:#e8b4b4}
 .tabla .ok{color:var(--verde-enfasis)}
 .nota-suelta{position:absolute;right:14px;top:52px;padding:8px 10px;background:#2a2618;color:#f1eee8;font-family:var(--mono);font-size:.72rem;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(3deg);z-index:2}
-.bot{position:absolute;z-index:7;width:54px;height:28px;border-radius:7px;background:linear-gradient(180deg,#6dcc48,#55B237);color:#090909;font-family:var(--mono);font-size:11px;font-weight:500;display:grid;place-items:center;box-shadow:0 10px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.28);opacity:0;visibility:hidden}
+.bot{position:absolute;z-index:7;right:6px;left:auto;top:52px;width:46px;height:26px;border-radius:7px;background:linear-gradient(180deg,#6dcc48,#55B237);color:#090909;font-family:var(--mono);font-size:11px;font-weight:500;display:grid;place-items:center;box-shadow:0 10px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.28);opacity:0;visibility:hidden}
 .panel-bot{position:absolute;z-index:6;right:max(var(--gut),3vw);top:52%;width:min(26vw,300px);transform:translateY(-42%);background:#171717;border-radius:16px;padding:18px 18px 16px;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);opacity:0;visibility:hidden}
 .panel-bot h3{font-size:1rem;font-weight:600;margin-bottom:12px}
 .panel-bot li{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--linea);font-size:.92rem}
@@ -148,21 +149,26 @@ ul,ol{list-style:none}
 .mitad.der{border-radius:0 10px 10px 0}
 .mitad.izq{clip-path:polygon(0 0,52% 0,48% 8%,53% 16%,47% 24%,52% 33%,46% 42%,53% 51%,47% 60%,52% 69%,46% 78%,53% 87%,48% 100%,0 100%)}
 .mitad.der{clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%,53% 87%,46% 78%,52% 69%,47% 60%,53% 51%,46% 42%,52% 33%,47% 24%,53% 16%,48% 8%)}
-.sistema{position:absolute;z-index:2;inset:18% 8% 16% 26%;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:auto auto;align-content:center;gap:14px;opacity:0;visibility:hidden}
+.sistema{position:absolute;z-index:2;inset:18% 8% 16% 26%;display:grid;grid-template-columns:1.1fr 18px .9fr;grid-template-rows:auto 18px auto;align-content:center;opacity:0;visibility:hidden}
+.modulo.m1{grid-column:1;grid-row:1}
+.modulo.m2{grid-column:3;grid-row:1}
+.modulo.m3{grid-column:1;grid-row:3}
+.modulo.m4{grid-column:3;grid-row:3}
 .modulo{background:#1a1a1a;border-radius:16px;padding:18px 18px 16px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
 .modulo li span{color:var(--texto)}
 .modulo h3{font-size:1.05rem;font-weight:600;margin-bottom:10px}
 .modulo li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--linea);font-size:.88rem}
 .modulo small{font-family:var(--mono);color:var(--texto-2);font-size:.72rem}
 .modulo .vivo{color:var(--verde-enfasis);font-family:var(--mono);font-size:.72rem}
-.union{position:absolute;background:linear-gradient(90deg,#55B237,#9BD67F);border-radius:99px;opacity:.9}
-.union.u1{left:48%;top:46%;width:8%;height:8px}
-.union.u2{left:46%;top:52%;width:8px;height:10%}
-.pulso{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--verde-enfasis);box-shadow:0 0 12px rgba(155,214,127,.7)}
+.union{background:#9BD67F;opacity:1;box-shadow:0 0 8px rgba(155,214,127,.45)}
+.union.u1{grid-column:2;grid-row:1;align-self:center;position:relative;height:2px;width:100%}
+.union.u2{grid-column:1;grid-row:2;justify-self:center;width:2px;height:100%}
+.pulso{position:absolute;top:50%;left:0;width:7px;height:7px;border-radius:50%;background:var(--verde-enfasis);box-shadow:0 0 10px rgba(155,214,127,.7);transform:translate(-50%,-50%)}
 
 .faq-bloque{background:var(--fondo);color:var(--texto);padding:clamp(72px,10vh,120px) var(--gut) clamp(56px,8vh,96px)}
 .faq-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px);max-width:1280px;margin:0 auto;align-items:start}
 .faq-bloque h2{font-weight:700;font-size:clamp(36px,4.6vw,72px);line-height:.94;letter-spacing:-.03em}
+.faq-bloque h2 .ln{padding-block:.16em .22em;margin-block:-.16em -.22em}
 .faqs{display:grid;border-top:1px solid var(--linea)}
 .faq{border-bottom:1px solid var(--linea);position:relative}
 .faq-h{margin:0;font:inherit}
@@ -252,6 +258,8 @@ ul,ol{list-style:none}
   .copia-escena{max-width:none;right:max(var(--gut),env(safe-area-inset-right,0px));top:clamp(84px,11vh,104px)}
   .copia-escena h2{font-size:clamp(28px,8.4vw,40px)}
   .hoja-wrap{left:50%;width:calc(100vw - 2 * var(--gut));top:58%}
+  #hojaExcel{padding-right:50px}
+  .bot{width:40px;height:24px;right:5px;font-size:10px}
   .tabla{font-size:10px}
   .tabla .col,.tabla .oculta-movil,.fila-extra,.tabla th:nth-child(5),.tabla td:nth-child(5){display:none}
   .nota-suelta{display:none}
@@ -263,8 +271,7 @@ ul,ol{list-style:none}
   .papel-escena{align-items:center;padding-bottom:0}
   .pila{width:min(78vw,320px);height:min(44vh,360px);margin-top:12vh}
   .papel-escena{padding-top:18vh;align-items:start}
-  .sistema{inset:20% 5% 14%;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;gap:8px;overflow:hidden}
-  .union.u2{height:7%}
+  .sistema{inset:20% 5% 14%;grid-template-columns:1fr 12px 1fr;grid-template-rows:auto 12px auto;align-content:center;overflow:hidden}
   .hero-hoja .hoja{transform:none}
   .modulo{padding:12px 10px 10px;border-radius:12px}
   .modulo h3{font-size:.86rem;margin-bottom:6px}

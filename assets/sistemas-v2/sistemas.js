@@ -84,6 +84,24 @@
     });
   });
 
+  function numerar(ordenado) {
+    var n = 1;
+    document.querySelectorAll("#hojaExcel tbody tr").forEach(function (fila) {
+      var celda = fila.querySelector(".col");
+      if (!celda) return;
+      if (fila.classList.contains("dup")) {
+        celda.textContent = ordenado ? "" : fila.getAttribute("data-fila");
+        return;
+      }
+      if (ordenado) {
+        celda.textContent = String(n);
+        n += 1;
+      } else {
+        celda.textContent = fila.getAttribute("data-fila");
+      }
+    });
+  }
+
   function textoCeldas(orden) {
     document.querySelectorAll("#hojaExcel [data-caos]").forEach(function (celda) {
       celda.textContent = orden ? celda.getAttribute("data-orden") : celda.getAttribute("data-caos");
@@ -109,6 +127,7 @@
       dup.style.visibility = "hidden";
       dup.style.display = "none";
     }
+    numerar(true);
     var nota = document.getElementById("notaSuelta");
     if (nota) {
       nota.style.opacity = "0";
@@ -119,6 +138,9 @@
     if (bot) {
       bot.style.opacity = "1";
       bot.style.visibility = "visible";
+      bot.style.left = "auto";
+      bot.style.right = "6px";
+      bot.style.top = "78%";
     }
     if (panel) {
       panel.style.opacity = "1";
@@ -285,6 +307,7 @@
         var endereza = Math.max(0, Math.min(1, (p - 0.12) / 0.28));
         var orden = p > 0.28;
         textoCeldas(orden);
+        var dupOculto = false;
         var entraPanelPrev = Math.max(0, Math.min(1, (p - 0.46) / 0.14));
         if (hojaWrap) {
           var rx = movil ? 8 * (1 - endereza) : 18 * (1 - endereza);
@@ -306,11 +329,13 @@
           if (funde > 0.98) {
             dup.style.visibility = "hidden";
             dup.style.display = "none";
+            dupOculto = true;
           } else {
             dup.style.visibility = "visible";
             dup.style.display = "";
           }
         }
+        numerar(dupOculto);
         if (nota) {
           var quita = Math.max(0, Math.min(1, (p - 0.3) / 0.12));
           nota.style.opacity = String(1 - quita);
@@ -326,10 +351,9 @@
           var recorre = Math.max(0, Math.min(1, (p - 0.42) / 0.32));
           bot.style.opacity = String(entraBot);
           bot.style.visibility = entraBot > 0.02 ? "visible" : "hidden";
-          var x = movil ? 58 : 52;
-          var y = movil ? 34 + recorre * 18 : 28 + recorre * 46;
-          bot.style.left = x + "%";
-          bot.style.top = y + "%";
+          bot.style.left = "auto";
+          bot.style.right = movil ? "5px" : "6px";
+          bot.style.top = (16 + recorre * 68) + "%";
         }
         if (panel) {
           var entraPanel = Math.max(0, Math.min(1, (p - 0.48) / 0.14));
@@ -415,8 +439,8 @@
         });
         if (pulso) {
           var t = (p * 4) % 1;
-          pulso.style.left = 46 + t * 10 + "%";
-          pulso.style.top = "48%";
+          pulso.style.left = (t * 100) + "%";
+          pulso.style.top = "50%";
         }
         if (pedido) pedido.textContent = p > 0.82 ? "En camino" : "Preparando";
         if (stock) stock.textContent = p > 0.86 ? "17" : "18";
@@ -435,7 +459,7 @@
     });
 
     gsap.from(".faq-bloque .ln > span", {
-      yPercent: 110,
+      yPercent: 130,
       duration: 0.9,
       stagger: 0.06,
       ease: "power3.out",
