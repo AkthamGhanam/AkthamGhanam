@@ -84,28 +84,24 @@
     });
   });
 
-  function numerar(ordenado) {
-    var n = 1;
+  function numerar() {
     document.querySelectorAll("#hojaExcel tbody tr").forEach(function (fila) {
       var celda = fila.querySelector(".col");
       if (!celda) return;
-      if (fila.classList.contains("dup")) {
-        celda.textContent = ordenado ? "" : fila.getAttribute("data-fila");
-        return;
-      }
-      if (ordenado) {
-        celda.textContent = String(n);
-        n += 1;
-      } else {
-        celda.textContent = fila.getAttribute("data-fila");
-      }
+      celda.textContent = fila.getAttribute("data-fila");
     });
   }
 
   function pintarCelda(celda, orden) {
     if (!celda.hasAttribute("data-caos")) return;
-    celda.textContent = orden ? celda.getAttribute("data-orden") : celda.getAttribute("data-caos");
-    if (orden) {
+    var t = typeof orden === "number" ? orden : (orden ? 1 : 0);
+    var caos = celda.querySelector(".v-caos");
+    var listo = celda.querySelector(".v-orden");
+    var sale = Math.max(0, Math.min(1, t / 0.48));
+    var entra = Math.max(0, Math.min(1, (t - 0.52) / 0.48));
+    if (caos) caos.style.opacity = String(1 - sale);
+    if (listo) listo.style.opacity = String(entra);
+    if (t > 0.55) {
       celda.classList.remove("err");
       if (celda.getAttribute("data-orden") === "Listo" || celda.getAttribute("data-orden") === "Enviado") {
         celda.classList.add("ok");
@@ -123,21 +119,34 @@
   }
 
   function enderezarFila(fila, listo) {
+    var t = typeof listo === "number" ? listo : (listo ? 1 : 0);
     fila.querySelectorAll("td").forEach(function (celda, j) {
-      var giro = listo ? 0 : (j % 2 ? 2.4 : -2.2);
+      var giro = (j % 2 ? 2.4 : -2.2) * (1 - t);
       celda.style.transform = "rotate(" + giro + "deg)";
     });
   }
 
+  function colocarExcelMovil(conjunto, reserva) {
+    var titulo = document.getElementById("titulo-excel");
+    var stick = conjunto && conjunto.parentElement;
+    if (!conjunto || !titulo || !stick) return;
+    var cajaTitulo = titulo.getBoundingClientRect();
+    var cajaStick = stick.getBoundingClientRect();
+    var minimo = cajaTitulo.bottom - cajaStick.top + 36;
+    conjunto.style.left = "50%";
+    conjunto.style.top = "0px";
+    conjunto.style.transform = "translateX(-50%)";
+    var alto = conjunto.getBoundingClientRect().height;
+    var suelo = cajaStick.height - 18 - (reserva || 0);
+    var centrado = minimo + Math.max(0, (suelo - minimo - alto) / 2);
+    var top = Math.max(minimo, centrado);
+    if (top + alto > suelo) top = Math.max(minimo, suelo - alto);
+    conjunto.style.top = Math.round(top) + "px";
+  }
+
   function estadoFinal() {
     textoCeldas(true);
-    var dup = document.querySelector("#hojaExcel .dup");
-    if (dup) {
-      dup.style.opacity = "0";
-      dup.style.visibility = "hidden";
-      dup.style.display = "none";
-    }
-    numerar(true);
+    numerar();
     var nota = document.getElementById("notaSuelta");
     if (nota) {
       nota.style.opacity = "0";
@@ -148,10 +157,12 @@
     if (panel) {
       panel.style.opacity = "1";
       panel.style.visibility = "visible";
+      panel.style.display = window.innerWidth < 760 ? "block" : "";
     }
     if (conector) {
       conector.style.opacity = "1";
       conector.style.visibility = "visible";
+      conector.style.display = window.innerWidth < 760 ? "block" : "";
     }
     document.querySelectorAll("#hojaExcel tbody tr").forEach(function (fila) {
       enderezarFila(fila, true);
@@ -316,7 +327,6 @@
     var conector = document.getElementById("conectorExcel");
     var ola = document.getElementById("olaLuz");
     var nota = document.getElementById("notaSuelta");
-    var dup = document.querySelector("#hojaExcel .dup");
     var excelFinal = document.getElementById("excelFinal");
     var filas = Array.prototype.slice.call(document.querySelectorAll("#hojaExcel tbody tr"));
     var altoHoja = 420;
@@ -327,6 +337,36 @@
     medirHoja();
     addEventListener("resize", medirHoja);
     filas.forEach(function (fila) { enderezarFila(fila, false); });
+    textoCeldas(0);
+    var conjuntoInicio = document.getElementById("conjuntoExcel");
+    if (window.innerWidth < 760) {
+      if (panel) {
+        panel.style.display = "block";
+        panel.style.opacity = "1";
+        panel.style.visibility = "visible";
+      }
+      if (conector) {
+        conector.style.display = "block";
+        conector.style.opacity = "1";
+        conector.style.visibility = "visible";
+      }
+    }
+    if (conjuntoInicio && window.innerWidth < 760) colocarExcelMovil(conjuntoInicio);
+    addEventListener("resize", function () {
+      var conjuntoAhora = document.getElementById("conjuntoExcel");
+      var movilAhora = window.innerWidth < 760;
+      if (panel && movilAhora) {
+        panel.style.display = "block";
+        panel.style.opacity = "1";
+        panel.style.visibility = "visible";
+      }
+      if (conector && movilAhora) {
+        conector.style.display = "block";
+        conector.style.opacity = "1";
+        conector.style.visibility = "visible";
+      }
+      if (conjuntoAhora && movilAhora) colocarExcelMovil(conjuntoAhora);
+    });
 
     ScrollTrigger.create({
       trigger: "#excel",
@@ -337,32 +377,18 @@
         var p = self.progress;
         var movil = window.innerWidth < 760;
         var endereza = Math.max(0, Math.min(1, (p - 0.08) / 0.22));
-        var dupOculto = false;
         if (hojaWrap) {
           var rx = movil ? 14 - endereza * 1.5 : 20 - endereza * 2;
           var ry = movil ? -7 + endereza * 0.6 : -13 + endereza * 1;
           hojaWrap.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
         }
         var conjunto = document.getElementById("conjuntoExcel");
-        if (conjunto) {
+        if (conjunto && !movil) {
           var dock = Math.max(0, Math.min(1, (p - 0.56) / 0.12));
-          var shift = movil ? 0 : dock * 188;
+          var shift = dock * 188;
           conjunto.style.transform = "translate(calc(-50% - " + shift + "px), -50%)";
         }
-        if (dup) {
-          var funde = Math.max(0, Math.min(1, (p - 0.22) / 0.16));
-          dup.style.opacity = String(1 - funde);
-          dup.style.transform = "translateX(" + funde * -18 + "px)";
-          if (funde > 0.98) {
-            dup.style.visibility = "hidden";
-            dup.style.display = "none";
-            dupOculto = true;
-          } else {
-            dup.style.visibility = "visible";
-            dup.style.display = "";
-          }
-        }
-        numerar(dupOculto);
+        numerar();
         if (nota) {
           var quita = Math.max(0, Math.min(1, (p - 0.3) / 0.12));
           nota.style.opacity = String(1 - quita);
@@ -376,24 +402,29 @@
         }
         filas.forEach(function (fila, i) {
           var paso = 0.18 + i * 0.048;
-          var local = Math.max(0, Math.min(1, (p - paso) / 0.07));
-          enderezarFila(fila, local > 0.55);
+          var local = Math.max(0, Math.min(1, (p - paso) / 0.08));
+          enderezarFila(fila, local);
           fila.querySelectorAll("[data-caos]").forEach(function (celda) {
-            pintarCelda(celda, local > 0.55);
+            pintarCelda(celda, local);
           });
         });
+        var entraDesde = movil ? 0 : 0.56;
         if (panel) {
-          var entraPanel = Math.max(0, Math.min(1, (p - 0.56) / 0.1));
+          var entraPanel = movil ? 1 : Math.max(0, Math.min(1, (p - entraDesde) / 0.1));
           panel.style.opacity = String(entraPanel);
           panel.style.visibility = entraPanel > 0.02 ? "visible" : "hidden";
+          if (movil) panel.style.display = "block";
         }
         if (conector) {
-          var entraCon = Math.max(0, Math.min(1, (p - 0.56) / 0.1));
+          var entraCon = movil ? 1 : Math.max(0, Math.min(1, (p - entraDesde) / 0.1));
           conector.style.opacity = String(entraCon);
           conector.style.visibility = entraCon > 0.02 ? "visible" : "hidden";
+          if (movil) conector.style.display = "block";
         }
+        var finExcel = Math.max(0, Math.min(1, (p - 0.78) / 0.1));
+        if (conjunto && movil) colocarExcelMovil(conjunto, finExcel > 0.02 ? 78 : 0);
         if (excelFinal) {
-          var fin = Math.max(0, Math.min(1, (p - 0.78) / 0.1));
+          var fin = finExcel;
           var anclaExcel = document.getElementById("conjuntoExcel");
           if (anclaExcel) {
             var cajaExcel = anclaExcel.getBoundingClientRect();
